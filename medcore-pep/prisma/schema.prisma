@@ -1,0 +1,410 @@
+// MEDCORE PEP — modelo de dados
+// Regras: IDs UUID; CPF nunca é chave; todo dado clínico pertence a um ambiente;
+// documento fechado não sofre update destrutivo (reforçado por trigger no banco).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProfessionalType {
+  MEDICO
+  ESTUDANTE
+  ENFERMEIRO
+  SECRETARIA
+  OUTRO
+}
+
+enum EnvironmentType {
+  USF
+  CONSULTORIO
+  OUTRO
+  AVULSO
+  TESTE
+}
+
+enum EnvironmentStatus {
+  ATIVO
+  ARQUIVADO
+  EXCLUIDO
+}
+
+enum MemberRole {
+  ADMIN
+  PROFISSIONAL
+  ESTUDANTE
+  SECRETARIA
+  LEITURA
+}
+
+enum DocumentType {
+  EVOLUCAO
+  SOLICITACAO_LAB
+  SOLICITACAO_IMAGEM
+  RECEITUARIO
+  RECEITUARIO_ESPECIAL
+  ATESTADO
+  DECLARACAO_COMPARECIMENTO
+  DOCUMENTO_RAPIDO
+  ATENDIMENTO_AVULSO
+  RETIFICACAO
+}
+
+enum DocumentStatus {
+  RASCUNHO
+  FECHADO
+  CANCELADO
+  DESCARTADO
+}
+
+enum ExamCategory {
+  LABORATORIAL
+  IMAGEM
+}
+
+enum DiagnosisCertainty {
+  HIPOTESE
+  CONFIRMADO
+  DESCARTADO
+}
+
+enum AppointmentStatus {
+  AGENDADO
+  COMPARECEU
+  FALTOU
+  CANCELOU
+}
+
+enum AppointmentType {
+  CONSULTA
+  RETORNO
+}
+
+model User {
+  id               String           @id @default(uuid()) @db.Uuid
+  username         String           @unique
+  fullName         String
+  email            String?
+  passwordHash     String
+  isActive         Boolean          @default(true)
+  isSystemAdmin    Boolean          @default(false)
+  professionalType ProfessionalType @default(MEDICO)
+  councilType      String?          // CRM, COREN...
+  councilNumber    String?
+  councilUf        String?          @db.Char(2)
+  // Habilitação para "Fechar e assinar" — concedida por administrador após conferência.
+  canSign          Boolean          @default(false)
+  failedLogins     Int              @default(0)
+  lockedUntil      DateTime?
+  mustChangePassword Boolean        @default(false)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  sessions    Session[]
+  memberships Membership[]
+}
+
+model Session {
+  id         String    @id @default(uuid()) @db.Uuid
+  tokenHash  String    @unique
+  userId     String    @db.Uuid
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now())
+  lastSeenAt DateTime  @default(now())
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  ip         String?
+  userAgent  String?
+
+  @@index([userId])
+}
+
+model Environment {
+  id           String            @id @default(uuid()) @db.Uuid
+  name         String
+  type         EnvironmentType
+  status       EnvironmentStatus @default(ATIVO)
+  institution  String?
+  municipality String?
+  uf           String?           @db.Char(2)
+  address      String?
+  phone        String?
+  specialty    String?
+  headerTitle  String?           // título institucional impresso
+  headerSubtitle String?
+  accentColor  String            @default("#1d4ed8")
+  agendaEnabled Boolean          @default(false)
+  // Receituário de controle especial só é liberado quando os requisitos legais forem configurados.
+  controlledRxEnabled Boolean    @default(false)
+  isTest       Boolean           @default(false)
+  ownerUserId  String?           @db.Uuid // ambiente pessoal de Atendimento Avulso
+  createdById  String            @db.Uuid
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  archivedAt   DateTime?
+  deletedAt    DateTime?
+
+  memberships Membership[]
+  patients    Patient[]
+  documents   ClinicalDocument[]
+
+  @@index([status])
+}
+
+model Membership {
+  id            String      @id @default(uuid()) @db.Uuid
+  userId        String      @db.Uuid
+  environmentId String      @db.Uuid
+  role          MemberRole
+  createdAt     DateTime    @default(now())
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  environment   Environment @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, environmentId])
+}
+
+model Patient {
+  id             String      @id @default(uuid()) @db.Uuid
+  environmentId  String      @db.Uuid
+  environment    Environment @relation(fields: [environmentId], references: [id])
+  fullName       String
+  normalizedName String
+  socialName     String?
+  birthDate      DateTime    @db.Date
+  sex            String?     // F, M, I (não informado)
+  cpf            String?     // apenas dígitos; opcional
+  municipality   String?
+  uf             String?     @db.Char(2)
+  address        String?
+  phone          String?
+  notes          String?
+  createdById    String      @db.Uuid
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  documents ClinicalDocument[]
+
+  @@unique([environmentId, cpf])
+  @@index([environmentId, normalizedName])
+}
+
+model ClinicalDocument {
+  id              String         @id @default(uuid()) @db.Uuid
+  number          Int            @default(autoincrement()) // código sequencial exibido
+  environmentId   String         @db.Uuid
+  environment     Environment    @relation(fields: [environmentId], references: [id])
+  patientId       String?        @db.Uuid
+  patient         Patient?       @relation(fields: [patientId], references: [id])
+  avulsoId        String?        @db.Uuid // documento emitido dentro de um Atendimento Avulso
+  type            DocumentType
+  template        String         // ex.: EVOLUCAO_LIVRE, EVOLUCAO_ESTRUTURADA, ADMISSAO
+  status          DocumentStatus @default(RASCUNHO)
+  title           String
+  content         Json
+  clinicalDate    DateTime       @default(now()) // data do atendimento
+  authorId        String         @db.Uuid
+  authorName      String
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  version         Int            @default(1)
+  finalizedAt     DateTime?
+  finalizedById   String?        @db.Uuid
+  finalizedByName String?
+  finalizedByCouncil String?
+  canceledAt      DateTime?
+  canceledById    String?        @db.Uuid
+  canceledByName  String?
+  cancelReason    String?
+  discardedAt     DateTime?
+  parentId        String?        @db.Uuid
+  relation        String?        // COPIA | RETIFICACAO
+  contentSha256   String?        // hash do conteúdo no fechamento (integridade)
+  subjectName     String?        // Atendimento Avulso: nome informado (identificação disponível)
+  subjectKey      String?        // chave de busca normalizada
+
+  @@index([environmentId, patientId, type])
+  @@index([environmentId, avulsoId])
+  @@index([parentId])
+  @@index([environmentId, type, subjectKey])
+}
+
+model ExamCatalogItem {
+  id         String       @id @default(uuid()) @db.Uuid
+  category   ExamCategory
+  name       String
+  normalized String
+  modality   String?      // imagem: USG, RX, TC, RM, ECO...
+  code       String?
+  source     String       @default("Lista inicial MEDCORE — validar com tabela oficial")
+  active     Boolean      @default(true)
+  createdAt  DateTime     @default(now())
+
+  @@unique([category, normalized])
+  @@index([category, normalized])
+}
+
+model CidCode {
+  id          String @id @default(uuid()) @db.Uuid
+  version     Int    // 10 ou 11
+  code        String
+  description String
+  normalized  String
+  source      String @default("Importação")
+
+  @@unique([version, code])
+  @@index([version, normalized])
+}
+
+model ExamResultEntry {
+  id            String       @id @default(uuid()) @db.Uuid
+  environmentId String       @db.Uuid
+  patientId     String?      @db.Uuid
+  avulsoId      String?      @db.Uuid
+  category      ExamCategory
+  examDate      DateTime     @db.Date // informada manualmente
+  text          String
+  authorId      String       @db.Uuid
+  authorName    String
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  deletedAt     DateTime?
+  revisions     ExamResultRevision[]
+
+  @@index([environmentId, patientId, category])
+}
+
+model ExamResultRevision {
+  id        String          @id @default(uuid()) @db.Uuid
+  entryId   String          @db.Uuid
+  entry     ExamResultEntry @relation(fields: [entryId], references: [id])
+  examDate  DateTime        @db.Date
+  text      String
+  editedById String         @db.Uuid
+  editedAt  DateTime        @default(now())
+}
+
+model Attachment {
+  id            String   @id @default(uuid()) @db.Uuid
+  environmentId String   @db.Uuid
+  patientId     String?  @db.Uuid
+  ownerType     String   // EXAM_RESULT | PATIENT | AVULSO
+  ownerId       String   @db.Uuid
+  fileName      String
+  mimeType      String
+  sizeBytes     Int
+  sha256        String
+  storageKey    String   @unique
+  uploadedById  String   @db.Uuid
+  createdAt     DateTime @default(now())
+  deletedAt     DateTime?
+
+  @@index([ownerType, ownerId])
+}
+
+model VitalSigns {
+  id            String   @id @default(uuid()) @db.Uuid
+  environmentId String   @db.Uuid
+  patientId     String?  @db.Uuid
+  avulsoId      String?  @db.Uuid
+  measuredAt    DateTime
+  pas           Int?
+  pad           Int?
+  fc            Int?
+  fr            Int?
+  temperature   Decimal? @db.Decimal(4, 1)
+  spo2          Int?
+  weightKg      Decimal? @db.Decimal(6, 2)
+  heightCm      Decimal? @db.Decimal(5, 1)
+  bmi           Decimal? @db.Decimal(5, 2)
+  capillaryGlucose Int?
+  notes         String?
+  authorId      String   @db.Uuid
+  authorName    String
+  createdAt     DateTime @default(now())
+  deletedAt     DateTime?
+
+  @@index([environmentId, patientId])
+}
+
+model Diagnosis {
+  id            String             @id @default(uuid()) @db.Uuid
+  environmentId String             @db.Uuid
+  patientId     String             @db.Uuid
+  cidVersion    Int?
+  code          String?
+  description   String
+  certainty     DiagnosisCertainty @default(HIPOTESE)
+  isComorbidity Boolean            @default(false)
+  isImportant   Boolean            @default(false)
+  notedAt       DateTime           @default(now())
+  authorId      String             @db.Uuid
+  authorName    String
+  updatedAt     DateTime           @updatedAt
+  deletedAt     DateTime?
+
+  @@index([environmentId, patientId])
+}
+
+model Allergy {
+  id            String   @id @default(uuid()) @db.Uuid
+  environmentId String   @db.Uuid
+  patientId     String   @db.Uuid
+  substance     String
+  reaction      String?
+  severity      String?
+  authorId      String   @db.Uuid
+  authorName    String
+  createdAt     DateTime @default(now())
+  deletedAt     DateTime?
+
+  @@index([environmentId, patientId])
+}
+
+model Appointment {
+  id            String            @id @default(uuid()) @db.Uuid
+  environmentId String            @db.Uuid
+  patientId     String?           @db.Uuid
+  patientName   String
+  startsAt      DateTime
+  durationMin   Int               @default(30)
+  type          AppointmentType   @default(CONSULTA)
+  status        AppointmentStatus @default(AGENDADO)
+  notes         String?
+  createdById   String            @db.Uuid
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([environmentId, startsAt])
+}
+
+model AuditEvent {
+  id            String   @id @default(uuid()) @db.Uuid
+  at            DateTime @default(now())
+  userId        String?  @db.Uuid
+  userName      String?
+  environmentId String?  @db.Uuid
+  action        String
+  entityType    String?
+  entityId      String?
+  ip            String?
+  // Metadados sem conteúdo clínico.
+  details       Json?
+
+  @@index([environmentId, at])
+  @@index([userId, at])
+}
+
+model ExportJob {
+  id            String   @id @default(uuid()) @db.Uuid
+  environmentId String   @db.Uuid
+  requestedById String   @db.Uuid
+  kind          String   // EXPORT_ENCRYPTED
+  createdAt     DateTime @default(now())
+  sizeBytes     Int?
+  sha256        String?
+  status        String   @default("CONCLUIDO")
+}
