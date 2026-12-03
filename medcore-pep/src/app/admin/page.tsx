@@ -3,13 +3,14 @@ import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
 import { api, fmtDateTime } from "@/lib/client/api";
 import { AppShell, Crumb, PROF_LABEL, useMe } from "@/components/AppShell";
-import { Field, Modal, Spinner, useAction } from "@/components/ui";
+import { Field, Modal, Spinner, useAction, useToast } from "@/components/ui";
 
 type U = { id: string; username: string; fullName: string; email: string | null; isActive: boolean; isSystemAdmin: boolean; professionalType: string; councilType: string | null; councilNumber: string | null; councilUf: string | null; canSign: boolean };
 
 function Inner() {
   const me = useMe();
   const { busy, run } = useAction();
+  const toast = useToast();
   const [users, setUsers] = useState<U[] | null>(null);
   const [ed, setEd] = useState<any>(null);
   const [cat, setCat] = useState({ kind: "EXAMES", source: "", csv: "" });
@@ -63,7 +64,7 @@ function Inner() {
           <Field label="Fonte"><input className="inp" value={cat.source} onChange={(e) => setCat({ ...cat, source: e.target.value })} placeholder="Ex.: SIGTAP competência 2026-11" /></Field>
           <Field label="Arquivo CSV (UTF-8)" className="sm:col-span-2"><input type="file" accept=".csv,text/csv,text/plain" className="inp" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setCat({ ...cat, csv: await f.text() }); }} /></Field>
         </div>
-        <div className="mt-3 flex justify-end"><button className="btn-primary" disabled={busy || !cat.csv || cat.source.trim().length < 3} onClick={async () => { const r = await run(() => api<{ imported: number }>("/api/admin/catalog", { body: cat })); if (r) { alert(`${r.imported} itens importados.`); setCat({ ...cat, csv: "" }); } }}>Importar</button></div>
+        <div className="mt-3 flex justify-end"><button className="btn-primary" disabled={busy || !cat.csv || cat.source.trim().length < 3} onClick={async () => { const r = await run(() => api<{ imported: number }>("/api/admin/catalog", { body: cat })); if (r) { toast("ok", `${r.imported} itens importados.`); setCat({ ...cat, csv: "" }); } }}>Importar</button></div>
       </section>
       <section className="card p-4">
         <h2 className="mb-3 text-sm font-bold uppercase text-mc-navy">Auditoria do sistema</h2>

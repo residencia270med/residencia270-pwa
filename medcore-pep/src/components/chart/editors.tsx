@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Plus, Trash2, AlertTriangle } from "lucide-react";
 import { api } from "@/lib/client/api";
+import { useToast } from "../ui";
 import { Highlight, type Subject } from "./common";
 
 // Editores dos modelos de documento. Cada editor recebe o conteúdo (JSON) e devolve alterações.
@@ -100,10 +101,11 @@ const ENF: [string, string, string][] = [
 export function EvolucaoEstruturada({ c, set, ro, subject, envId }: EdProps) {
   const enf = c.enfermagem ?? {};
   const setEnf = (k: string, v: unknown) => set({ ...c, enfermagem: { ...enf, [k]: v } });
+  const toast = useToast();
   async function importarSinais() {
     const q = subject.kind === "patient" ? `patientId=${subject.patient.id}` : `avulsoId=${subject.avulso.id}`;
     const v = (await api<any[]>(`/api/environments/${envId}/vitals?${q}`))[0];
-    if (!v) return alert("Não há sinais vitais registrados.");
+    if (!v) return toast("info", "Não há sinais vitais registrados.");
     set({ ...c, enfermagem: { ...enf, pas: v.pas, pad: v.pad, fc: v.fc, fr: v.fr, temp: v.temperature ? Number(v.temperature) : null, spo2: v.spo2, glicemia: v.capillaryGlucose } });
   }
   return (

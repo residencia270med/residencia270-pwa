@@ -1,0 +1,8 @@
+node_modules
+.next
+.env
+storage-private
+storage-test
+backups
+test-results
+playwright-report
