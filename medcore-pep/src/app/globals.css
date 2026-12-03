@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html, body { height: 100%; }
+body { background: #eef2f6; color: #13202e; -webkit-text-size-adjust: 100%; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded border px-3 py-1.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-45 focus:outline-none focus-visible:ring-2 focus-visible:ring-mc-sel/60; }
+  .btn-primary { @apply btn border-mc-blue bg-mc-blue text-white hover:bg-[#174f8c]; }
+  .btn-sec { @apply btn border-mc-line bg-white text-mc-navy hover:bg-mc-sky; }
+  .btn-danger { @apply btn border-red-700 bg-red-700 text-white hover:bg-red-800; }
+  .btn-ghost { @apply btn border-transparent bg-transparent text-mc-navy hover:bg-mc-sky; }
+  .inp { @apply w-full rounded border border-mc-line bg-white px-2.5 py-1.5 text-sm text-mc-navy placeholder:text-slate-400 focus:border-mc-sel focus:outline-none focus:ring-2 focus:ring-mc-sel/25 disabled:bg-slate-100; }
+  .lbl { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600; }
+  .card { @apply rounded-md border border-mc-line bg-white shadow-sm; }
+  .sheet-box { @apply border border-slate-400; }
+  .sheet-title { @apply border-b border-slate-400 bg-slate-100 px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-slate-700; }
+  .area { @apply block w-full resize-y border-0 bg-transparent px-2 py-1.5 text-[14px] leading-relaxed text-slate-900 focus:outline-none focus:ring-0 disabled:text-slate-800; font-family: inherit; }
+}
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+}

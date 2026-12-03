@@ -1,0 +1,17 @@
+{
+  "name": "MEDCORE PEP",
+  "short_name": "MEDCORE",
+  "description": "Prontuário Eletrônico do Paciente",
+  "start_url": "/ambientes",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f2a44",
+  "theme_color": "#0f2a44",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -40,6 +40,9 @@ export function authed<P = Record<string, string>>(fn: (actor: Actor, req: NextR
     try {
       checkOrigin(req);
       const actor = await requireActor(req.cookies.get(SESSION_COOKIE)?.value, clientIp(req));
+      const path = new URL(req.url).pathname;
+      if (actor.user.mustChangePassword && !["/api/auth/me", "/api/auth/logout", "/api/me/password"].includes(path))
+        throw new AppError(403, "Troque a senha provisória antes de continuar.", "TROCA_SENHA");
       const result = await fn(actor, req, (await ctx.params) as P);
       if (result instanceof Response) return result;
       return NextResponse.json(result ?? { ok: true });
