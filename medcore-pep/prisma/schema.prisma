@@ -143,6 +143,8 @@ model Environment {
   specialty    String?
   headerTitle  String?           // título institucional impresso
   headerSubtitle String?
+  /// Logotipo impresso no cabeçalho (data URL PNG/JPEG/WebP, até ~600 KB). Substitui o título em texto.
+  logoDataUrl  String?
   accentColor  String            @default("#1d4ed8")
   agendaEnabled Boolean          @default(false)
   // Receituário de controle especial só é liberado quando os requisitos legais forem configurados.

@@ -312,16 +312,18 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
       {copies.map((via, vi) => (
         <section key={vi} className="p-page">
           {watermark && <div className="p-wm" aria-hidden="true">{watermark}</div>}
-          <header className="p-head">
-            <div className="p-head-l">
-              <div className="p-inst">{env.headerTitle || env.institution || env.name}</div>
-              {env.headerSubtitle && <div className="p-inst2">{env.headerSubtitle}</div>}
-              {env.headerTitle && env.institution && <div className="p-inst2">{env.institution}</div>}
-            </div>
-            {via && <div className="p-via">{via}</div>}
-            {!via && ["CONSULTA_PRIMEIRA", "CONSULTA_RETORNO", "FOLHA_BRANCO"].includes(t) && (
-              <div className="p-brand"><b>MEDCORE PEP</b><span>Prontuário Eletrônico Ambulatorial</span></div>
+          <header className={`p-head ${env.logoDataUrl ? "p-head-logo" : ""}`}>
+            {env.logoDataUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="p-logo" src={env.logoDataUrl} alt={env.headerTitle || env.institution || env.name} />
+            ) : (
+              <div className="p-head-l">
+                <div className="p-inst">{env.headerTitle || env.institution || env.name}</div>
+                {env.headerSubtitle && <div className="p-inst2">{env.headerSubtitle}</div>}
+                {env.headerTitle && env.institution && <div className="p-inst2">{env.institution}</div>}
+              </div>
             )}
+            {via && <div className="p-via">{via}</div>}
           </header>
           <h1 className="p-title">{title}</h1>
           {SUBTITLES[t] && <div className="p-subtitle">{SUBTITLES[t]}</div>}
@@ -408,7 +410,7 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
           {!isTermo && (
             <footer className="p-foot">
               <div className="p-footrow">
-                <div className="p-when">{municipio && <div>Local: {municipio}{env.uf ? `/${env.uf}` : ""}</div>}Data: {dataBR(doc.finalizedAt || doc.clinicalDate)} - {horaBR(doc.finalizedAt || doc.clinicalDate)}</div>
+                <div className="p-when">Data: {dataBR(doc.finalizedAt || doc.clinicalDate)} - {horaBR(doc.finalizedAt || doc.clinicalDate)}</div>
                 <div className="p-sign">
                   <div className="p-line" />
                   {doc.finalizedAt ? (
@@ -424,15 +426,8 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
               </div>
             </footer>
           )}
-          <div className="p-meta">
-            {doc.finalizedAt ? (
-              <>Documento nº {doc.number}, fechado eletronicamente no MEDCORE em {formatDateTimeBR(doc.finalizedAt)} por {doc.finalizedByName} ({doc.finalizedByCouncil}). Código de integridade: {doc.contentSha256?.slice(0, 16)}. </>
-            ) : (
-              <>Documento nº {doc.number} não finalizado (rascunho) — sem validade. </>
-            )}
-            {data.authorIsStudent && doc.authorName !== doc.finalizedByName ? <>Elaborado por {doc.authorName} (estudante/interno) sob supervisão. </> : null}
-            Impresso em {formatDateTimeBR(data.printedAt)}.
-          </div>
+          {/* Nº do documento, hash e data de impressão ficam registrados no sistema (auditoria), não na folha. */}
+          {data.authorIsStudent && doc.authorName !== doc.finalizedByName && <div className="p-meta">Elaborado por {doc.authorName} (estudante/interno) sob supervisão.</div>}
           {(env.address || env.phone) && <div className="p-addr">{[env.address, env.municipality && `${env.municipality}${env.uf ? `/${env.uf}` : ""}`, env.phone && `Tel.: ${env.phone}`].filter(Boolean).join(" — ")}</div>}
         </section>
       ))}

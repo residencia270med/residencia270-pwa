@@ -18,6 +18,13 @@ const envInput = z.object({
   specialty: z.string().trim().max(120).optional().nullable(),
   headerTitle: z.string().trim().max(200).optional().nullable(),
   headerSubtitle: z.string().trim().max(200).optional().nullable(),
+  logoDataUrl: z
+    .string()
+    .max(800_000, "O logotipo está grande demais (máx. ~600 KB).")
+    .regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/, "Logotipo inválido: use PNG, JPG ou WebP.")
+    .optional()
+    .nullable()
+    .or(z.literal("").transform(() => null)),
   accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
   agendaEnabled: z.boolean().optional(),
   controlledRxEnabled: z.boolean().optional(),

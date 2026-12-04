@@ -100,7 +100,8 @@ test("consulta médica: novo, salvar, persistência após recarregar, fechar, co
   const [popup] = await Promise.all([context.waitForEvent("page"), page.getByRole("toolbar").getByRole("button", { name: "Imprimir" }).click()]);
   await popup.waitForLoadState();
   await expect(popup.locator(".p-page")).toContainText("João Conceição Fictício Pêssego");
-  await expect(popup.locator(".p-page")).toContainText("fechado eletronicamente no MEDCORE");
+  await expect(popup.locator(".p-page")).toContainText(/Data: \d{2}\/\d{2}\/\d{4} - \d{2}:\d{2}/);
+  await expect(popup.locator(".p-page")).not.toContainText("fechado eletronicamente");
   await expect(popup.locator(".p-wm")).toHaveCount(0);
   await popup.close();
 

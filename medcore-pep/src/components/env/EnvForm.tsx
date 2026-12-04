@@ -13,6 +13,7 @@ export type EnvData = {
   specialty?: string | null;
   headerTitle?: string | null;
   headerSubtitle?: string | null;
+  logoDataUrl?: string | null;
   agendaEnabled?: boolean;
   controlledRxEnabled?: boolean;
 };
@@ -65,6 +66,22 @@ export function EnvForm({ value, onChange, isNew, avulso }: { value: EnvData; on
           <Field label="Cabeçalho impresso — subtítulo" className="sm:col-span-2">
             <input className="inp" value={value.headerSubtitle ?? ""} onChange={(e) => set("headerSubtitle", e.target.value)} maxLength={200} placeholder="Ex.: Unidade de Saúde da Família ..." />
           </Field>
+          <Field label="Logotipo do cabeçalho (opcional)" className="sm:col-span-2">
+            <div className="flex flex-wrap items-center gap-3">
+              {value.logoDataUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={value.logoDataUrl} alt="Logotipo atual" className="h-14 max-w-[260px] rounded border border-mc-line bg-white object-contain p-1" data-testid="logo-preview" />
+              ) : (
+                <span className="text-xs text-slate-500">Sem logotipo: o cabeçalho usa o título em texto.</span>
+              )}
+              <label className="btn-sec cursor-pointer text-xs">
+                {value.logoDataUrl ? "Trocar imagem" : "Enviar imagem"}
+                <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" aria-label="Enviar logotipo" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) set("logoDataUrl", await reduzirLogo(f)); }} />
+              </label>
+              {value.logoDataUrl && <button type="button" className="btn-ghost text-xs text-red-700" onClick={() => set("logoDataUrl", null)}>Remover</button>}
+            </div>
+            <p className="mt-1 text-xs text-slate-500">Quando houver logotipo, ele substitui o título em texto no topo dos documentos impressos.</p>
+          </Field>
         </>
       )}
       {!avulso && (
@@ -74,4 +91,22 @@ export function EnvForm({ value, onChange, isNew, avulso }: { value: EnvData; on
       )}
     </div>
   );
+}
+
+/** Reduz a imagem no navegador (máx. 1400 px de largura) para caber no cadastro do ambiente. */
+async function reduzirLogo(file: File): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = url; });
+    const scale = Math.min(1, 1400 / img.naturalWidth);
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * scale);
+    c.height = Math.round(img.naturalHeight * scale);
+    c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
+    let out = c.toDataURL("image/png");
+    if (out.length > 750_000) out = c.toDataURL("image/jpeg", 0.88);
+    return out;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }

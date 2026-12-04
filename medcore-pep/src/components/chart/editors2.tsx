@@ -40,13 +40,14 @@ export const CONSULTA_RETORNO_CAMPOS: [string, string][] = [
 /** Campo retirado do retorno: só reaparece (no fim) em consultas antigas que já o tinham preenchido. */
 export const RETORNO_LEGADO: [string, string] = ["orientacoes", "Orientações e próximo retorno"];
 
-const ROWS: Record<string, number> = { qp: 3, hda: 7, evolucao: 7, exameFisico: 6, conduta: 6, avaliacao: 5, hd: 4 };
+// Altura inicial (linhas) de cada caixa; todas crescem com o texto. Retorno com o mesmo espaço da primeira consulta.
+const ROWS: Record<string, number> = { qp: 4, hda: 7, motivo: 5, evolucao: 7, medicacoes: 5, adesao: 5, exameFisico: 6, conduta: 6, avaliacao: 5, hd: 5 };
 
 function FormBox({ n, title, k, c, set, ro }: { n: number; title: string; k: string } & Pick<EdProps, "c" | "set" | "ro">) {
   return (
     <section className="form-box">
       <h3 className="form-box-t">{String(n).padStart(2, "0")}. {title}</h3>
-      <Area label={title} value={c[k] ?? ""} onChange={(v) => set({ ...c, [k]: v })} ro={ro} rows={ROWS[k] ?? 4} testid={`f-${k}`} />
+      <Area label={title} value={c[k] ?? ""} onChange={(v) => set({ ...c, [k]: v })} ro={ro} rows={ROWS[k] ?? 5} testid={`f-${k}`} />
     </section>
   );
 }
