@@ -35,8 +35,10 @@ export const CONSULTA_RETORNO_CAMPOS: [string, string][] = [
   ["hd", "Hipóteses diagnósticas / diagnóstico atual"],
   ["avaliacao", "Avaliação clínica"],
   ["conduta", "Conduta / plano terapêutico"],
-  ["orientacoes", "Orientações e próximo retorno"],
 ];
+
+/** Campo retirado do retorno: só reaparece (no fim) em consultas antigas que já o tinham preenchido. */
+export const RETORNO_LEGADO: [string, string] = ["orientacoes", "Orientações e próximo retorno"];
 
 const ROWS: Record<string, number> = { qp: 3, hda: 7, evolucao: 7, exameFisico: 6, conduta: 6, avaliacao: 5, hd: 4 };
 
@@ -50,9 +52,10 @@ function FormBox({ n, title, k, c, set, ro }: { n: number; title: string; k: str
 }
 
 export function ConsultaForm({ campos, ...p }: EdProps & { campos: [string, string][] }) {
+  const lista = campos === CONSULTA_RETORNO_CAMPOS && String(p.c[RETORNO_LEGADO[0]] ?? "").trim() ? [...campos, RETORNO_LEGADO] : campos;
   return (
     <div className="space-y-3">
-      {campos.map(([k, t], i) => <FormBox key={k} n={i + 1} title={t} k={k} c={p.c} set={p.set} ro={p.ro} />)}
+      {lista.map(([k, t], i) => <FormBox key={k} n={i + 1} title={t} k={k} c={p.c} set={p.set} ro={p.ro} />)}
     </div>
   );
 }

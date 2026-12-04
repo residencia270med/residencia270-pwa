@@ -79,7 +79,7 @@ function Livre({ texto }: { texto: string }) {
 
 const CONSULTA: Record<string, [string, string][]> = {
   CONSULTA_PRIMEIRA: [["qp", "Queixa principal (QP)"], ["hda", "História da doença atual (HDA)"], ["hd", "Hipóteses diagnósticas (HD)"], ["antecedentes", "Antecedentes pessoais e comorbidades"], ["antecedentesCirurgicosAlergicos", "Antecedentes cirúrgicos e alérgicos"], ["medicacoes", "Medicações em uso"], ["historiaFamiliar", "História familiar"], ["exameFisico", "Exame físico"], ["avaliacao", "Avaliação clínica"], ["conduta", "Conduta / plano terapêutico"], ["orientacoes", "Orientações e seguimento"]],
-  CONSULTA_RETORNO: [["motivo", "Motivo do retorno"], ["evolucao", "Evolução desde a última consulta"], ["medicacoes", "Medicações em uso"], ["adesao", "Adesão e resposta ao tratamento"], ["exameFisico", "Exame físico"], ["hd", "Hipóteses diagnósticas / diagnóstico atual"], ["avaliacao", "Avaliação clínica"], ["conduta", "Conduta / plano terapêutico"], ["orientacoes", "Orientações e próximo retorno"]],
+  CONSULTA_RETORNO: [["motivo", "Motivo do retorno"], ["evolucao", "Evolução desde a última consulta"], ["medicacoes", "Medicações em uso"], ["adesao", "Adesão e resposta ao tratamento"], ["exameFisico", "Exame físico"], ["hd", "Hipóteses diagnósticas / diagnóstico atual"], ["avaliacao", "Avaliação clínica"], ["conduta", "Conduta / plano terapêutico"]],
 };
 
 type Ctx = { c: C; template: string; subjectName: string; cpf: string; items: number[] | null; municipio: string; clinicalDate: Date | string; patient: any; env: any; profissional: string; council: string };
@@ -90,7 +90,13 @@ function Body(x: Ctx) {
     case "CONSULTA_PRIMEIRA":
     case "CONSULTA_RETORNO": {
       // Formulário institucional: todos os blocos, na ordem e numeração oficiais do modelo.
-      return <>{CONSULTA[template].map(([k, t], i) => <Box key={k} n={i + 1} t={t} v={c[k]} always />)}</>;
+      return (
+        <>
+          {CONSULTA[template].map(([k, t], i) => <Box key={k} n={i + 1} t={t} v={c[k]} always />)}
+          {/* Campo retirado do retorno: só aparece em consultas antigas que já o tinham preenchido. */}
+          {template === "CONSULTA_RETORNO" && <Box n={CONSULTA[template].length + 1} t="Orientações e próximo retorno" v={c.orientacoes} />}
+        </>
+      );
     }
     case "FOLHA_BRANCO":
       return <Livre texto={c.texto} />;

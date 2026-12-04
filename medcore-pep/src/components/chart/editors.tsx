@@ -16,7 +16,7 @@ export function emptyContent(template: string): any {
     case "CONSULTA_PRIMEIRA":
       return { qp: "", hda: "", hd: "", antecedentes: "", antecedentesCirurgicosAlergicos: "", medicacoes: "", historiaFamiliar: "", exameFisico: "", avaliacao: "", conduta: "", orientacoes: "" };
     case "CONSULTA_RETORNO":
-      return { motivo: "", evolucao: "", medicacoes: "", adesao: "", exameFisico: "", hd: "", avaliacao: "", conduta: "", orientacoes: "" };
+      return { motivo: "", evolucao: "", medicacoes: "", adesao: "", exameFisico: "", hd: "", avaliacao: "", conduta: "" };
     case "FOLHA_BRANCO":
       return { texto: "" };
     case "RESULTADO_LAB":
