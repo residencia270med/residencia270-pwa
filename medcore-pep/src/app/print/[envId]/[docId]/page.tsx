@@ -403,7 +403,7 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
             </footer>
           )}
           {t === "RECEITUARIO_ESPECIAL" && vi === 0 && (
-            <div className="p-forn-linha">Farmácia (fornecedor): assinatura do(a) farmacêutico(a) ______________________________ Data: ____/____/______</div>
+            <div className="p-forn-linha"><span>Farmácia (fornecedor): assinatura do(a) farmacêutico(a)</span><span className="p-forn-traco" /><span>Data: ____/____/______</span></div>
           )}
           {/* Nº do documento, hash e data de impressão ficam registrados no sistema (auditoria), não na folha. */}
           {data.authorIsStudent && doc.authorName !== doc.finalizedByName && <div className="p-meta">Elaborado por {doc.authorName} (estudante/interno) sob supervisão.</div>}
