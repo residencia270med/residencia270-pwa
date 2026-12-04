@@ -295,7 +295,6 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
   const copies = t === "RECEITUARIO_ESPECIAL" ? ["1ª VIA — FARMÁCIA", "2ª VIA — PACIENTE"] : [null];
   const profissional = doc.finalizedByName || doc.authorName;
   const council = doc.finalizedByCouncil || data.authorCouncil || "";
-  const showProf = ["CONSULTA_PRIMEIRA", "CONSULTA_RETORNO", "FOLHA_BRANCO", "ENCAMINHAMENTO"].includes(t);
   const cpf = patient?.cpf ? formatCpf(patient.cpf) : idA.cpf || "";
   const municipio = env.municipality || "";
   const termoTexto = isTermo && termo ? c.textoPreenchido || preencherTermo(termo.texto, { nome: subjectName, cpf, nascimento: patient ? formatDateBR(patient.birthDate) : "", idade: patient ? formatAge(patient.birthDate) : "", endereco: patient?.address ?? "", cidade: patient?.municipality ?? "", uf: patient?.uf ?? "", medico: profissional, crm: council, campos: c.campos ?? {} }) : "";
@@ -336,9 +335,6 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
                       <td><span>Data do atendimento</span>{dataBR(doc.clinicalDate)}</td>
                       <td><span>Horário</span>{horaBR(doc.clinicalDate)}</td>
                     </tr>
-                    {showProf && (
-                      <tr><td colSpan={3}><span>Profissional responsável</span>{profissional}</td><td colSpan={2}><span>Registro no conselho</span>{council || "—"}</td></tr>
-                    )}
                     {!isLetter && allergies.length > 0 && (
                       <tr><td colSpan={5}><span>Alergias</span>{allergies.map((a) => a.substance).join(", ")}</td></tr>
                     )}
