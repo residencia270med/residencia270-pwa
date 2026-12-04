@@ -36,8 +36,8 @@ function extenso(n: number): string {
 }
 
 /** Bloco retangular com título (formulário institucional). Só aparece se tiver conteúdo. */
-function Box({ t, v, n }: { t: string; v?: string | null; n?: number }) {
-  if (!v || !String(v).trim()) return null;
+function Box({ t, v, n, always }: { t: string; v?: string | null; n?: number; always?: boolean }) {
+  if (!always && (!v || !String(v).trim())) return null;
   return (
     <section className="p-box">
       <div className="p-box-t">{n ? `${String(n).padStart(2, "0")}. ` : ""}{t}</div>
@@ -46,17 +46,23 @@ function Box({ t, v, n }: { t: string; v?: string | null; n?: number }) {
   );
 }
 
-/** Folha em branco: "# " título, "## " subtítulo, "- " lista. */
+/** Negrito inline: **texto**. */
+function Inline({ s }: { s: string }) {
+  const parts = s.split(/(\*\*[^*]+\*\*)/g);
+  return <>{parts.map((x, i) => (/^\*\*[^*]+\*\*$/.test(x) ? <b key={i}>{x.slice(2, -2)}</b> : x))}</>;
+}
+
+/** Folha em branco: "# " título, "## " subtítulo, "- " lista, **negrito**. */
 function Livre({ texto }: { texto: string }) {
   const out: React.ReactNode[] = [];
   let list: string[] = [];
   let para: string[] = [];
   const flushList = () => {
-    if (list.length) out.push(<ul key={`l${out.length}`} className="p-ul">{list.map((x, i) => <li key={i}>{x}</li>)}</ul>);
+    if (list.length) out.push(<ul key={`l${out.length}`} className="p-ul">{list.map((x, i) => <li key={i}><Inline s={x} /></li>)}</ul>);
     list = [];
   };
   const flushPara = () => {
-    if (para.length) out.push(<p key={`p${out.length}`} className="p-text p-para">{para.join("\n")}</p>);
+    if (para.length) out.push(<p key={`p${out.length}`} className="p-text p-para"><Inline s={para.join("\n")} /></p>);
     para = [];
   };
   for (const line of (texto ?? "").split("\n")) {
@@ -83,8 +89,8 @@ function Body(x: Ctx) {
   switch (template) {
     case "CONSULTA_PRIMEIRA":
     case "CONSULTA_RETORNO": {
-      let n = 0;
-      return <>{CONSULTA[template].map(([k, t]) => (c[k] && String(c[k]).trim() ? <Box key={k} n={++n} t={t} v={c[k]} /> : null))}</>;
+      // Formulário institucional: todos os blocos, na ordem e numeração oficiais do modelo.
+      return <>{CONSULTA[template].map(([k, t], i) => <Box key={k} n={i + 1} t={t} v={c[k]} always />)}</>;
     }
     case "FOLHA_BRANCO":
       return <Livre texto={c.texto} />;
@@ -308,6 +314,9 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
               {env.headerTitle && env.institution && <div className="p-inst2">{env.institution}</div>}
             </div>
             {via && <div className="p-via">{via}</div>}
+            {!via && ["CONSULTA_PRIMEIRA", "CONSULTA_RETORNO", "FOLHA_BRANCO"].includes(t) && (
+              <div className="p-brand"><b>MEDCORE PEP</b><span>Prontuário Eletrônico Ambulatorial</span></div>
+            )}
           </header>
           <h1 className="p-title">{title}</h1>
           {SUBTITLES[t] && <div className="p-subtitle">{SUBTITLES[t]}</div>}
@@ -397,7 +406,7 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
           {!isTermo && (
             <footer className="p-foot">
               <div className="p-footrow">
-                <div className="p-when">Data: {dataBR(doc.finalizedAt || doc.clinicalDate)} - {horaBR(doc.finalizedAt || doc.clinicalDate)}</div>
+                <div className="p-when">{municipio && <div>Local: {municipio}{env.uf ? `/${env.uf}` : ""}</div>}Data: {dataBR(doc.finalizedAt || doc.clinicalDate)} - {horaBR(doc.finalizedAt || doc.clinicalDate)}</div>
                 <div className="p-sign">
                   <div className="p-line" />
                   {doc.finalizedAt ? (

@@ -127,7 +127,7 @@ Pedido do usuário (14 itens), situação **verificada** por teste automatizado 
   - todo texto é gravado em Unicode NFC;
   - a composição por tecla morta foi testada (á, ã, ê, ç).
   - Teclados externos precisam estar configurados no layout correto do sistema operacional (ABNT2 ou US-Internacional).
-- **Termos:** biblioteca com relatório em `BIBLIOTECA_DE_TERMOS.md`. Só o TCLE de laqueadura (texto FEBRASGO 2023) é transcrição de fonte; os demais estão como pendentes de validação.
+- **Termos:** biblioteca com relatório em `BIBLIOTECA_DE_TERMOS/RELATORIO.md` e uma pasta por especialidade com os metadados de cada termo. Só o TCLE de laqueadura (texto FEBRASGO 2023) é transcrição de fonte; os demais estão como pendentes de validação.
 - **Telas de login e ambientes:**
   - visual novo;
   - na criação de ambiente dá para informar o registro profissional (CRM fictício em teste);

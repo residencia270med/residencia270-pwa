@@ -1,6 +1,6 @@
 // Biblioteca de Termos e Consentimentos do MEDCORE PEP.
 //
-// Regras (ver docs/BIBLIOTECA_DE_TERMOS.md):
+// Regras (ver docs/BIBLIOTECA_DE_TERMOS/RELATORIO.md):
 // - Cada termo informa a origem, a classificação e a situação de validação.
 // - Texto de sociedade/órgão é reproduzido sem alteração de conteúdo; apenas os espaços em
 //   branco ("____") são preenchidos com dados do cadastro.
@@ -130,7 +130,7 @@ Confirmo que recebi explicações, li, compreendi e concordo com os itens acima 
     dataPublicacao: null,
     dataVerificacao: VERIF,
     situacao:
-      "Não foi localizado modelo oficial de termo para o RECEPTOR publicado pelo Ministério da Saúde ou pela ANVISA (a RDC ANVISA 34/2014 trata do termo do DOADOR). Há modelos institucionais (ex.: Beneficência Portuguesa, InCor-USP, Unimed-BH) listados em docs/BIBLIOTECA_DE_TERMOS.md. Texto redigido pelo MEDCORE: pendente de validação profissional e do serviço de hemoterapia.",
+      "Não foi localizado modelo oficial de termo para o RECEPTOR publicado pelo Ministério da Saúde ou pela ANVISA (a RDC ANVISA 34/2014 trata do termo do DOADOR). Há modelos institucionais (ex.: Beneficência Portuguesa, InCor-USP, Unimed-BH) listados em docs/BIBLIOTECA_DE_TERMOS/RELATORIO.md. Texto redigido pelo MEDCORE: pendente de validação profissional e do serviço de hemoterapia.",
     aviso: AVISO_MEDCORE + " Em caso de urgência com risco de morte, siga o protocolo do serviço e registre em prontuário.",
     campos: [
       { key: "hemocomponente", label: "Hemocomponente(s) indicado(s)", placeholder: "Ex.: concentrado de hemácias" },

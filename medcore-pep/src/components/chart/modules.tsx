@@ -325,3 +325,46 @@ export function Cadastro({ patient, onChanged }: { patient: Patient; onChanged: 
     </Panel>
   );
 }
+
+// ---------------- Fichas de resultado no formato antigo (somente leitura) ----------------
+
+/** Mostra as fichas de resultado criadas antes da mudança para documentos (nada é apagado). */
+export function ResultadosAnteriores({ subject }: { subject: Subject }) {
+  const { env } = useEnv();
+  const [rows, setRows] = useState<Result[]>([]);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const q = subjectQuery(subject);
+    Promise.all(["LABORATORIAL", "IMAGEM"].map((c) => api<Result[]>(`/api/environments/${env.id}/results?${q}&category=${c}`).catch(() => [] as Result[])))
+      .then(([a, b]) => setRows([...a, ...b].sort((x, y) => (x.examDate < y.examDate ? 1 : -1))));
+  }, [env.id, subject]);
+  if (rows.length === 0) return null;
+  return (
+    <>
+      <div className="no-print border-t border-mc-line bg-amber-50 px-3 py-1.5 text-xs text-amber-900">
+        Há {rows.length} ficha(s) de resultado registradas no formato anterior.{" "}
+        <button className="font-semibold underline" onClick={() => setOpen(true)} data-testid="resultados-anteriores">Ver fichas anteriores</button>
+      </div>
+      {open && (
+        <Modal title="Fichas de resultado anteriores (somente leitura)" wide onClose={() => setOpen(false)} footer={<button className="btn-sec" onClick={() => setOpen(false)}>Fechar</button>}>
+          <p className="mb-2 text-xs text-slate-600">Registros feitos antes de os resultados virarem documentos. Ficam guardados e visíveis; para acrescentar, crie um novo resultado (pode copiar o texto daqui).</p>
+          <div className="space-y-2">
+            {rows.map((r) => (
+              <div key={r.id} className="card">
+                <div className="border-b border-mc-line bg-slate-50 px-3 py-1.5 text-sm"><b className="text-mc-navy">{r.category === "IMAGEM" ? "Imagem" : "Laboratorial"} — exame de {fmtDate(r.examDate)}</b> <span className="text-xs text-slate-500">registrado por {r.authorName} em {fmtDateTime(r.createdAt)}</span></div>
+                <pre className="whitespace-pre-wrap break-words p-3 font-sans text-sm text-slate-800">{r.text}</pre>
+                {r.attachments.length > 0 && (
+                  <div className="flex flex-wrap gap-2 border-t border-mc-line px-3 py-2">
+                    {r.attachments.map((a) => (
+                      <a key={a.id} className="inline-flex items-center gap-1 rounded bg-mc-sky px-2 py-1 text-xs text-mc-blue hover:underline" href={`/api/environments/${env.id}/attachments/${a.id}`} target="_blank" rel="noopener"><Paperclip className="h-3 w-3" /> {a.fileName}</a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </Modal>
+      )}
+    </>
+  );
+}

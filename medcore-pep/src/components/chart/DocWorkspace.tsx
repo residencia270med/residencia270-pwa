@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Copy, FilePlus2, FileSignature, Lock, PenLine, Printer, Save, Search, Trash2, XCircle } from "lucide-react";
+import { CalendarDays, ClipboardCheck, Copy, FilePlus2, FileText, FileSignature, Lock, PenLine, Printer, Save, Search, Trash2, XCircle } from "lucide-react";
 import { api, ApiError, fmtDateTime, toLocalInput } from "@/lib/client/api";
 import { can, useEnv } from "../env/EnvContext";
 import { useMe } from "../AppShell";
@@ -424,8 +424,13 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
           <div className="grid gap-2 sm:grid-cols-2">
             {[hasPriorConsult ? "CONSULTA_RETORNO" : "CONSULTA_PRIMEIRA", "FOLHA_BRANCO"].map((t, i) => (
               <button key={t} data-autofocus={i === 0 ? true : undefined} className={`rounded-lg border-2 p-4 text-left transition hover:border-mc-blue hover:bg-mc-sky ${i === 0 ? "border-mc-blue bg-sky-50" : "border-mc-line"}`} onClick={() => { setChooserOpen(false); setTab(t); novo(t); }} data-testid={`modelo-${t}`}>
-                <div className="text-base font-semibold text-mc-navy">{CHOICES[t].label}</div>
-                <div className="mt-0.5 text-sm text-slate-600">{CHOICES[t].desc}</div>
+                <div className="flex items-start gap-3">
+                  {(() => { const I = t === "CONSULTA_PRIMEIRA" ? ClipboardCheck : t === "CONSULTA_RETORNO" ? CalendarDays : FileText; return <I className="mt-0.5 h-7 w-7 shrink-0 text-mc-blue" />; })()}
+                  <div>
+                    <div className="text-base font-semibold text-mc-navy">{CHOICES[t].label}</div>
+                    <div className="mt-0.5 text-sm text-slate-600">{CHOICES[t].desc}</div>
+                  </div>
+                </div>
               </button>
             ))}
           </div>

@@ -57,7 +57,9 @@ export function ConsultaForm({ campos, ...p }: EdProps & { campos: [string, stri
   );
 }
 
-export const ROTEIRO_LIVRE = "# HD\n\n# EM USO\n\n# HDA\n\n# EVOLUÇÃO\n\n# EXAME FÍSICO\n\n# CONDUTA\n";
+// Roteiro opcional descrito pelo usuário. Os itens de exames aqui são só títulos de texto livre;
+// os resultados continuam nos módulos próprios (Resultados / Solicitar exames).
+export const ROTEIRO_LIVRE = "# HD\n\n# EM USO\n\n# HDA\n\n# EVOLUÇÃO\n\n# EXAME FÍSICO\n\n# EXAMES LABORATORIAIS\n\n# EXAMES DE IMAGEM\n\n# CONDUTA\n";
 
 /** Folha em branco: texto livre com títulos (#), subtítulos (##) e listas (-). */
 export function FolhaBranco({ c, set, ro }: EdProps) {
@@ -82,15 +84,28 @@ export function FolhaBranco({ c, set, ro }: EdProps) {
       el.setSelectionRange(pos, pos);
     });
   }
+  function negrito() {
+    const el = ref.current;
+    if (!el) return;
+    const a = el.selectionStart ?? value.length;
+    const b = el.selectionEnd ?? a;
+    const sel = value.slice(a, b) || "texto";
+    set({ ...c, texto: value.slice(0, a) + `**${sel}**` + value.slice(b) });
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(a + 2, a + 2 + sel.length);
+    });
+  }
   return (
     <section className="form-box">
       {!ro && (
         <div className="flex flex-wrap items-center gap-1 border-b border-slate-400 bg-slate-50 px-2 py-1.5">
+          <button type="button" className="btn-sec px-2 py-1 text-xs font-bold" onClick={negrito} title="Negrito: selecione o texto e clique (fica **assim** no editor e em negrito na impressão)">N</button>
           <button type="button" className="btn-sec px-2 py-1 text-xs" onClick={() => insert("# ")} title="Transforma a linha em título"><Heading1 className="h-3.5 w-3.5" /> Título</button>
           <button type="button" className="btn-sec px-2 py-1 text-xs" onClick={() => insert("## ")} title="Transforma a linha em subtítulo"><Heading2 className="h-3.5 w-3.5" /> Subtítulo</button>
           <button type="button" className="btn-sec px-2 py-1 text-xs" onClick={() => insert("- ")} title="Item de lista"><List className="h-3.5 w-3.5" /> Lista</button>
           <button type="button" className="btn-sec px-2 py-1 text-xs" onClick={() => insert((value && !value.endsWith("\n") ? "\n" : "") + ROTEIRO_LIVRE, true)} title="Insere o roteiro # HD, # EM USO, # HDA..."><ListPlus className="h-3.5 w-3.5" /> Inserir roteiro (# HD, # HDA...)</button>
-          <span className="ml-auto text-[11px] text-slate-500">Linhas com # viram título; ## subtítulo; - lista.</span>
+          <span className="ml-auto text-[11px] text-slate-500">Linhas com # viram título; ## subtítulo; - lista; **texto** negrito.</span>
         </div>
       )}
       <textarea

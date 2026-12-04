@@ -4,7 +4,7 @@ import { AlertOctagon, ClipboardList, FileHeart, FileSignature, FlaskConical, Fo
 import { can, useEnv } from "../env/EnvContext";
 import { SubjectHeader, type Subject } from "./common";
 import { DocWorkspace, type ModuleDef } from "./DocWorkspace";
-import { Alergias, Cadastro, Historico } from "./modules";
+import { Alergias, Cadastro, Historico, ResultadosAnteriores } from "./modules";
 
 type Item = { key: string; label: string; icon: React.ComponentType<{ className?: string }>; doc?: ModuleDef; patientOnly?: boolean; avulsoOnly?: boolean; clinical?: boolean };
 
@@ -53,7 +53,10 @@ export function Chart({ subject, reload }: { subject: Subject; reload: () => voi
         </nav>
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           {!cur ? null : cur.doc ? (
-            <DocWorkspace key={cur.key} mod={cur.doc} subject={subject} fixedDocId={cur.key === "atendimento" && subject.kind === "avulso" ? subject.avulso.id : undefined} onSubjectChanged={reload} />
+            <>
+              <DocWorkspace key={cur.key} mod={cur.doc} subject={subject} fixedDocId={cur.key === "atendimento" && subject.kind === "avulso" ? subject.avulso.id : undefined} onSubjectChanged={reload} />
+              {cur.key === "resultados" && <ResultadosAnteriores subject={subject} />}
+            </>
           ) : cur.key === "alergias" && subject.kind === "patient" ? (
             <Alergias patient={subject.patient} onChanged={reload} />
           ) : cur.key === "historico" ? (
