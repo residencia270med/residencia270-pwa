@@ -312,7 +312,7 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
       {copies.map((via, vi) => (
         <section key={vi} className="p-page">
           {watermark && <div className="p-wm" aria-hidden="true">{watermark}</div>}
-          <header className={`p-head ${env.logoDataUrl ? "p-head-logo" : ""}`}>
+          <header className={`p-head ${env.logoDataUrl ? `p-head-logo p-logo-${(env.logoPosition || "CENTRO").toLowerCase()}` : ""}`}>
             {env.logoDataUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img className="p-logo" src={env.logoDataUrl} alt={env.headerTitle || env.institution || env.name} />
@@ -339,9 +339,7 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
                     <tr>
                       <td><span>Nascimento</span>{formatDateBR(patient.birthDate)}</td>
                       <td><span>Idade</span>{formatAge(patient.birthDate, new Date(doc.clinicalDate))}</td>
-                      <td><span>CPF</span>{cpf || "—"}</td>
-                      <td><span>Data do atendimento</span>{dataBR(doc.clinicalDate)}</td>
-                      <td><span>Horário</span>{horaBR(doc.clinicalDate)}</td>
+                      <td colSpan={3}><span>CPF</span>{cpf || "—"}</td>
                     </tr>
                     {!isLetter && allergies.length > 0 && (
                       <tr><td colSpan={5}><span>Alergias</span>{allergies.map((a) => a.substance).join(", ")}</td></tr>
@@ -351,9 +349,7 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
                 ) : (
                   <>
                     <tr>
-                      <td colSpan={3}><span>Nome (atendimento avulso)</span>{subjectName}</td>
-                      <td><span>Data do atendimento</span>{dataBR(doc.clinicalDate)}</td>
-                      <td><span>Horário</span>{horaBR(doc.clinicalDate)}</td>
+                      <td colSpan={5}><span>Nome (atendimento avulso)</span>{subjectName}</td>
                     </tr>
                     {(idA.cpf || idA.nascimento) && <tr><td colSpan={3}><span>CPF</span>{idA.cpf || "—"}</td><td colSpan={2}><span>Nascimento</span>{idA.nascimento ? formatDateBR(idA.nascimento) : "—"}</td></tr>}
                   </>
@@ -410,7 +406,7 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
           {!isTermo && (
             <footer className="p-foot">
               <div className="p-footrow">
-                <div className="p-when">Data: {dataBR(doc.finalizedAt || doc.clinicalDate)} - {horaBR(doc.finalizedAt || doc.clinicalDate)}</div>
+                <div className="p-when">Data: {dataBR(doc.clinicalDate)} - {horaBR(doc.clinicalDate)}</div>
                 <div className="p-sign">
                   <div className="p-line" />
                   {doc.finalizedAt ? (

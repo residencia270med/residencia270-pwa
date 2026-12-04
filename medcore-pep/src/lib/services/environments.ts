@@ -25,6 +25,7 @@ const envInput = z.object({
     .optional()
     .nullable()
     .or(z.literal("").transform(() => null)),
+  logoPosition: z.enum(["ESQUERDA", "CENTRO", "DIREITA"]).optional(),
   accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
   agendaEnabled: z.boolean().optional(),
   controlledRxEnabled: z.boolean().optional(),

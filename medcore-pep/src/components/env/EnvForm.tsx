@@ -14,6 +14,7 @@ export type EnvData = {
   headerTitle?: string | null;
   headerSubtitle?: string | null;
   logoDataUrl?: string | null;
+  logoPosition?: string;
   agendaEnabled?: boolean;
   controlledRxEnabled?: boolean;
 };
@@ -79,6 +80,13 @@ export function EnvForm({ value, onChange, isNew, avulso }: { value: EnvData; on
                 <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" aria-label="Enviar logotipo" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) set("logoDataUrl", await reduzirLogo(f)); }} />
               </label>
               {value.logoDataUrl && <button type="button" className="btn-ghost text-xs text-red-700" onClick={() => set("logoDataUrl", null)}>Remover</button>}
+              {value.logoDataUrl && (
+                <select className="inp w-auto text-sm" aria-label="Posição do logotipo" value={value.logoPosition ?? "CENTRO"} onChange={(e) => set("logoPosition", e.target.value)}>
+                  <option value="ESQUERDA">Logotipo à esquerda (menor)</option>
+                  <option value="CENTRO">Logotipo centralizado</option>
+                  <option value="DIREITA">Logotipo à direita (menor)</option>
+                </select>
+              )}
             </div>
             <p className="mt-1 text-xs text-slate-500">Quando houver logotipo, ele substitui o título em texto no topo dos documentos impressos.</p>
           </Field>

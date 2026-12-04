@@ -145,6 +145,8 @@ model Environment {
   headerSubtitle String?
   /// Logotipo impresso no cabeçalho (data URL PNG/JPEG/WebP, até ~600 KB). Substitui o título em texto.
   logoDataUrl  String?
+  /// Posição do logotipo no topo da impressão: ESQUERDA, CENTRO ou DIREITA.
+  logoPosition String            @default("CENTRO")
   accentColor  String            @default("#1d4ed8")
   agendaEnabled Boolean          @default(false)
   // Receituário de controle especial só é liberado quando os requisitos legais forem configurados.
