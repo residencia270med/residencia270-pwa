@@ -82,4 +82,4 @@
 .p-logo-direita { justify-content: flex-end; }
 .p-logo-esquerda .p-logo, .p-logo-direita .p-logo { max-height: 18mm; max-width: 45%; }
 .p-logo { display: block; max-height: 22mm; max-width: 70%; object-fit: contain; }
-.p-forn-linha { margin-top: 14px; font-size: 8.5pt; color: #222; break-inside: avoid; }
+.p-forn-linha { margin-top: 56px; font-size: 8.5pt; color: #222; break-inside: avoid; }
