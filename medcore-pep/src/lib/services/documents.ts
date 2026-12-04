@@ -278,7 +278,7 @@ export async function cancelDocument(actor: Actor, envId: string, id: string, ra
   if (d.finalizedById !== actor.user.id && ctx.role !== "ADMIN")
     throw forbidden("Somente quem fechou o documento ou o administrador do ambiente pode cancelá-lo.");
   if (!ctx.caps.has("clinical.sign")) throw forbidden();
-  const { reason } = z.object({ reason: z.string().trim().min(10, "A justificativa deve ter ao menos 10 caracteres.").max(2000) }).parse(raw);
+  const { reason } = z.object({ reason: z.string().trim().min(1, "Informe a justificativa (basta 1 caractere).").max(2000) }).parse(raw);
   await prisma.clinicalDocument.update({
     where: { id },
     data: { status: "CANCELADO", canceledAt: new Date(), canceledById: actor.user.id, canceledByName: actor.user.fullName, cancelReason: nfc(reason), version: { increment: 1 } },

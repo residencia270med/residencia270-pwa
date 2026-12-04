@@ -1,7 +1,8 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, LogOut, Settings, Shield, UserCircle2, LayoutGrid } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowLeft, ChevronDown, LogOut, Settings, Shield, UserCircle2, LayoutGrid } from "lucide-react";
 import { api } from "@/lib/client/api";
 import { Logo } from "./Logo";
 import { Spinner, ToastProvider } from "./ui";
@@ -26,16 +27,60 @@ export const useMe = () => useContext(MeCtx)!;
 
 export const PROF_LABEL: Record<string, string> = { MEDICO: "Médico(a)", ESTUDANTE: "Estudante/Interno(a)", ENFERMEIRO: "Enfermeiro(a)", SECRETARIA: "Secretaria", OUTRO: "Outro" };
 
+// Última tela aberta (só o endereço da página, sem nenhum dado clínico), para o app voltar ao
+// mesmo ponto quando o tablet/computador o reabre. Fica no próprio aparelho e vale por 12 horas.
+const LAST_KEY = "medcore.ultimaTela";
+const LAST_TTL = 12 * 60 * 60 * 1000;
+function lembrarTela(userId: string) {
+  const path = location.pathname + location.search;
+  if (!/^\/(a|conta|admin)(\/|$|\?)/.test(path)) return;
+  try { localStorage.setItem(LAST_KEY, JSON.stringify({ u: userId, path, t: Date.now() })); } catch {}
+}
+function telaSalva(userId: string): string | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+    return v && v.u === userId && Date.now() - v.t < LAST_TTL && typeof v.path === "string" && v.path.startsWith("/") ? v.path : null;
+  } catch { return null; }
+}
+/** Destino do botão Voltar quando não há página anterior no histórico. */
+function telaAcima(path: string) {
+  const m = path.match(/^\/a\/([^/]+)(\/.*)?$/);
+  if (m && m[2] && m[2] !== "/") return `/a/${m[1]}`;
+  return "/ambientes";
+}
+
 export function AppShell({ crumbs, children, envBadge }: { crumbs?: React.ReactNode; children: React.ReactNode; envBadge?: React.ReactNode }) {
   const [me, setMe] = useState<Me | null>(null);
   const [menu, setMenu] = useState(false);
+  const pathname = usePathname();
   useEffect(() => {
     api<Me>("/api/auth/me").then((m) => {
-      if (m.mustChangePassword && !location.pathname.startsWith("/conta")) location.href = "/conta?troca=1";
-      else setMe(m);
+      if (m.mustChangePassword && !location.pathname.startsWith("/conta")) { location.href = "/conta?troca=1"; return; }
+      // Ao reabrir o app (nova sessão da aba) na tela inicial, volta para onde estava.
+      let boot = true;
+      try { boot = !sessionStorage.getItem("medcore.aberto"); sessionStorage.setItem("medcore.aberto", "1"); } catch {}
+      const last = boot && location.pathname === "/ambientes" ? telaSalva(m.id) : null;
+      if (last) { location.replace(last); return; }
+      setMe(m);
     }).catch(() => {});
   }, []);
+  useEffect(() => {
+    if (!me) return;
+    lembrarTela(me.id);
+    const h = () => lembrarTela(me.id);
+    const vis = () => { if (document.visibilityState === "hidden") h(); };
+    window.addEventListener("pagehide", h);
+    window.addEventListener("popstate", h);
+    document.addEventListener("visibilitychange", vis);
+    const t = window.setInterval(h, 5000);
+    return () => { window.removeEventListener("pagehide", h); window.removeEventListener("popstate", h); document.removeEventListener("visibilitychange", vis); window.clearInterval(t); };
+  }, [me, pathname]);
+  function voltar() {
+    if (window.history.length > 1) window.history.back();
+    else location.href = telaAcima(location.pathname);
+  }
   async function sair() {
+    try { localStorage.removeItem(LAST_KEY); } catch {}
     try {
       await api("/api/auth/logout", { method: "POST" });
     } finally {
@@ -48,6 +93,11 @@ export function AppShell({ crumbs, children, envBadge }: { crumbs?: React.ReactN
       <ToastProvider>
         <div className="flex min-h-screen flex-col">
           <header className="no-print sticky top-0 z-40 flex h-12 shrink-0 items-center gap-3 bg-mc-navy px-3 text-white shadow">
+            {pathname !== "/ambientes" && (
+              <button onClick={voltar} className="-ml-1 flex shrink-0 items-center gap-1 rounded px-2 py-1 text-sm font-semibold hover:bg-white/10" aria-label="Voltar" data-testid="btn-voltar">
+                <ArrowLeft className="h-5 w-5" /><span className="hidden sm:inline">Voltar</span>
+              </button>
+            )}
             <Link href="/ambientes" aria-label="Início" className="shrink-0"><Logo light size={24} /></Link>
             <nav aria-label="Navegação" className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden text-xs uppercase tracking-wide text-sky-100">{crumbs}</nav>
             {envBadge}

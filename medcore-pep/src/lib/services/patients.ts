@@ -4,7 +4,7 @@ import { audit } from "../audit";
 import { badRequest, conflict, notFound } from "../errors";
 import type { Actor } from "../auth/session";
 import { requireCap } from "../authz";
-import { formatAge, formatProntuario, isValidCpf, nfc, onlyDigits, parseDateOnly, searchKey } from "../text";
+import { formatAge, isValidCpf, nfc, onlyDigits, parseDateOnly, searchKey } from "../text";
 
 const optStr = (max: number) =>
   z
@@ -72,7 +72,6 @@ export function patientView(p: {
   return {
     id: p.id,
     recordNumber: p.recordNumber ?? null,
-    prontuario: formatProntuario(p),
     fullName: p.fullName,
     socialName: p.socialName,
     birthDate: p.birthDate.toISOString().slice(0, 10),
@@ -100,11 +99,7 @@ export async function searchPatients(actor: Actor, envId: string, q: string, lim
   const digits = onlyDigits(query);
   let where;
   if (digits.length >= 3 && digits.length === query.replace(/[.\-\s]/g, "").length) {
-    // Dígitos: CPF (início) ou número de prontuário exato (ex.: 12 ou 000012).
-    const n = digits.length <= 9 ? Number(digits) : NaN;
-    where = { environmentId: envId, OR: [{ cpf: { startsWith: digits } }, ...(Number.isFinite(n) && n > 0 ? [{ recordNumber: n }] : [])] };
-  } else if (/^\d{1,2}$/.test(query)) {
-    where = { environmentId: envId, recordNumber: Number(query) };
+    where = { environmentId: envId, cpf: { startsWith: digits } };
   } else {
     const terms = searchKey(query).split(" ").filter(Boolean);
     where = { environmentId: envId, AND: terms.map((t) => ({ normalizedName: { contains: t } })) };

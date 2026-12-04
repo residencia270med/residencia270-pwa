@@ -13,6 +13,7 @@ function Inner() {
   const [prof, setProf] = useState({ fullName: me.fullName, councilType: me.councilType ?? "", councilNumber: me.councilNumber ?? "", councilUf: me.councilUf ?? "" });
   const forced = sp.get("troca") || me.mustChangePassword;
   const [rc, setRc] = useState({ password: "", code: "" });
+  const [lg, setLg] = useState({ username: "", password: "" });
   return (
     <main className="mx-auto w-full max-w-2xl space-y-4 p-4 sm:p-6">
       {forced && <div role="alert" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Defina uma nova senha pessoal para continuar usando o sistema.</div>}
@@ -28,6 +29,18 @@ function Inner() {
           <button className="btn-primary" disabled={busy || !p.current || p.next.length < 10 || p.next !== p.again} onClick={async () => { if (await run(() => api("/api/me/password", { body: { current: p.current, next: p.next } }), "Senha alterada.")) { setP({ current: "", next: "", again: "" }); if (forced) location.href = "/ambientes"; } }}>Alterar senha</button>
         </div>
       </section>
+      {!me.mustChangePassword && (
+        <section className="card p-4">
+          <h2 className="mb-1 text-sm font-bold uppercase text-mc-navy">Alterar login (nome de usuário)</h2>
+          <p className="mb-3 text-xs text-slate-600">Login atual: <b>{me.username}</b>. Use esta opção para transformar o usuário de teste no seu usuário principal: escolha o novo login aqui, troque a senha acima e corrija nome e CRM em “Dados profissionais”. Ambientes, pacientes e documentos continuam vinculados à mesma conta.</p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+            <Field label="Novo login"><input className="inp lowercase" autoComplete="username" value={lg.username} onChange={(e) => setLg({ ...lg, username: e.target.value.toLowerCase().replace(/\s/g, "") })} maxLength={40} data-testid="novo-login" /></Field>
+            <Field label="Sua senha (para confirmar)"><input type="password" className="inp" autoComplete="current-password" value={lg.password} onChange={(e) => setLg({ ...lg, password: e.target.value })} /></Field>
+            <button className="btn-primary" disabled={busy || lg.username.length < 3 || !lg.password} onClick={async () => { if (await run(() => api("/api/me/usuario", { body: lg }), `Login alterado. Nas próximas entradas use: ${lg.username}`)) setTimeout(() => location.reload(), 1200); }}>Alterar login</button>
+          </div>
+          <p className="mt-2 text-xs text-slate-500">3 a 40 caracteres: letras minúsculas, números, ponto, hífen ou sublinhado.</p>
+        </section>
+      )}
       {!me.mustChangePassword && (
         <section className="card p-4">
           <h2 className="mb-1 text-sm font-bold uppercase text-mc-navy">Código de recuperação de senha</h2>

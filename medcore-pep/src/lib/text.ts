@@ -104,8 +104,3 @@ export function bmi(weightKg?: number | null, heightCm?: number | null): number 
   const m = heightCm / 100;
   return Math.round((weightKg / (m * m)) * 100) / 100;
 }
-
-/** Número de prontuário exibido (000001). Sem número (registro antigo), usa o início do identificador. */
-export function formatProntuario(p: { recordNumber?: number | null; id: string }): string {
-  return typeof p.recordNumber === "number" ? String(p.recordNumber).padStart(6, "0") : p.id.slice(0, 8).toUpperCase();
-}

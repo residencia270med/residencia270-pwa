@@ -41,7 +41,7 @@ export function EnvForm({ value, onChange, isNew, avulso }: { value: EnvData; on
           </select>
         </Field>
       )}
-      <Field label="Instituição / serviço">
+      <Field label="Instituição / unidade (nome usado no texto do atestado)">
         <input className="inp" value={value.institution ?? ""} onChange={(e) => set("institution", e.target.value)} maxLength={200} />
       </Field>
       <Field label="Município">

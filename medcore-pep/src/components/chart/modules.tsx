@@ -1,4 +1,5 @@
 "use client";
+import { abrirImpressao } from "@/lib/client/print";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronDown, ChevronRight, FileText, Folder, Paperclip, Pencil, Plus, Printer, Trash2, History as HistIcon, Star } from "lucide-react";
 import { api, fmtDate, fmtDateTime, todayIso } from "@/lib/client/api";
@@ -280,7 +281,7 @@ export function Historico({ subject }: { subject: Subject }) {
             <article className="bg-white shadow ring-1 ring-slate-300">
               <header className="flex flex-wrap items-center gap-2 border-b border-slate-400 px-3 py-2">
                 <h3 className="text-sm font-bold uppercase text-mc-navy">{view.title}</h3><StatusPill s={view.status} /><span className="text-xs text-slate-500">Nº {view.number} · {fmtDateTime(view.clinicalDate)} · {view.authorName}</span>
-                <a className="btn-sec ml-auto px-2 py-1 text-xs" href={`/print/${env.id}/${view.id}`} target="_blank" rel="noopener"><Printer className="h-3.5 w-3.5" /> Imprimir</a>
+                <button className="btn-sec ml-auto px-2 py-1 text-xs" onClick={() => abrirImpressao(`/print/${env.id}/${view.id}`)}><Printer className="h-3.5 w-3.5" /> Imprimir</button>
               </header>
               {view.status === "CANCELADO" && <div className="bg-red-50 px-3 py-1.5 text-xs text-red-900">Cancelado: {view.cancelReason}</div>}
               <div className="space-y-2 p-3"><Editor template={view.template} c={view.content} set={() => {}} ro subject={subject} envId={env.id} /></div>
@@ -348,8 +349,10 @@ export function ResultadosAnteriores({ subject }: { subject: Subject }) {
       {open && (
         <Modal title="Fichas de resultado anteriores (somente leitura)" wide onClose={() => setOpen(false)} footer={<button className="btn-sec" onClick={() => setOpen(false)}>Fechar</button>}>
           <p className="mb-2 text-xs text-slate-600">Registros feitos antes de os resultados virarem documentos. Ficam guardados e visíveis; para acrescentar, crie um novo resultado (pode copiar o texto daqui).</p>
-          <div className="space-y-2">
-            {rows.map((r) => (
+          {(["LABORATORIAL", "IMAGEM"] as const).map((cat) => rows.some((r) => (r.category === "IMAGEM" ? "IMAGEM" : "LABORATORIAL") === cat) && (
+          <div key={cat} className="mb-4 space-y-2">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-mc-navy">{cat === "IMAGEM" ? "Exames de imagem" : "Exames laboratoriais"}</h3>
+            {rows.filter((r) => (r.category === "IMAGEM" ? "IMAGEM" : "LABORATORIAL") === cat).map((r) => (
               <div key={r.id} className="card">
                 <div className="border-b border-mc-line bg-slate-50 px-3 py-1.5 text-sm"><b className="text-mc-navy">{r.category === "IMAGEM" ? "Imagem" : "Laboratorial"} — exame de {fmtDate(r.examDate)}</b> <span className="text-xs text-slate-500">registrado por {r.authorName} em {fmtDateTime(r.createdAt)}</span></div>
                 <pre className="whitespace-pre-wrap break-words p-3 font-sans text-sm text-slate-800">{r.text}</pre>
@@ -363,6 +366,7 @@ export function ResultadosAnteriores({ subject }: { subject: Subject }) {
               </div>
             ))}
           </div>
+          ))}
         </Modal>
       )}
     </>

@@ -161,3 +161,17 @@ export async function listAudit(actor: Actor, envId?: string) {
   }
   return prisma.auditEvent.findMany({ where: envId ? { environmentId: envId } : {}, orderBy: { at: "desc" }, take: 300 });
 }
+
+/** Troca o nome de usuário (login) da própria conta. Exige a senha atual. */
+export async function changeOwnUsername(actor: Actor, raw: unknown) {
+  const d = z.object({
+    password: z.string().min(1),
+    username: z.string().trim().toLowerCase().regex(/^[a-z0-9._-]{3,40}$/, "Usuário: 3 a 40 caracteres (letras, números, . _ -)."),
+  }).parse(raw);
+  if (!(await verifyPassword(actor.user.passwordHash, d.password))) throw badRequest("Senha atual incorreta.");
+  if (d.username === actor.user.username) throw badRequest("Este já é o seu usuário.");
+  if (await prisma.user.findUnique({ where: { username: d.username } })) throw conflict("Este nome de usuário já está em uso.");
+  await prisma.user.update({ where: { id: actor.user.id }, data: { username: d.username } });
+  await audit({ action: "USUARIO_LOGIN_ALTERADO", userId: actor.user.id, userName: actor.user.fullName, ip: actor.ip, details: { de: actor.user.username, para: d.username } });
+  return { ok: true, username: d.username };
+}

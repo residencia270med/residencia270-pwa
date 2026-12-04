@@ -36,6 +36,7 @@ export const TEMPLATES = {
     type: "EVOLUCAO",
     label: "Consulta médica — primeiro atendimento",
     schema: z.object({
+      qphda: txt(),
       qp: txt(),
       hda: txt(),
       hd: txt(),
@@ -48,7 +49,7 @@ export const TEMPLATES = {
       conduta: txt(),
       orientacoes: txt(),
     }),
-    check: (c: any) => (c.qp.trim() || c.hda.trim() || c.conduta.trim() ? null : "Preencha ao menos a queixa principal, a HDA ou a conduta."),
+    check: (c: any) => (c.qphda.trim() || c.qp.trim() || c.hda.trim() || c.conduta.trim() ? null : "Preencha ao menos a queixa principal / HDA ou a conduta."),
   },
   CONSULTA_RETORNO: {
     type: "EVOLUCAO",

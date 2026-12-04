@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { Plus, Trash2, AlertTriangle } from "lucide-react";
 import { api } from "@/lib/client/api";
 import { Highlight, type Subject } from "./common";
-import { Apac, CONSULTA_PRIMEIRA_CAMPOS, CONSULTA_RETORNO_CAMPOS, ConsultaForm, Encaminhamento, FolhaBranco, ResultadoExame, TermoConsentimento } from "./editors2";
+import { localAtestado } from "@/lib/atestado";
+import { useEnv } from "../env/EnvContext";
+import { Apac, ConsultaForm, Encaminhamento, FolhaBranco, ResultadoExame, TermoConsentimento } from "./editors2";
 
 // Editores dos modelos de documento. Cada editor recebe o conteúdo (JSON) e devolve alterações.
 // Em documento fechado/cancelado ou sem permissão, ficam somente leitura.
@@ -14,7 +16,7 @@ export function emptyContent(template: string): any {
   const hoje = new Date().toISOString().slice(0, 10);
   switch (template) {
     case "CONSULTA_PRIMEIRA":
-      return { qp: "", hda: "", hd: "", antecedentes: "", antecedentesCirurgicosAlergicos: "", medicacoes: "", historiaFamiliar: "", exameFisico: "", avaliacao: "", conduta: "", orientacoes: "" };
+      return { qphda: "", medicacoes: "", antecedentes: "", historiaFamiliar: "", exameFisico: "", hd: "", conduta: "" };
     case "CONSULTA_RETORNO":
       return { motivo: "", evolucao: "", medicacoes: "", adesao: "", exameFisico: "", hd: "", avaliacao: "", conduta: "" };
     case "FOLHA_BRANCO":
@@ -357,14 +359,16 @@ export { CidPicker };
 
 export function Atestado({ c, set, ro, subject }: EdProps) {
   const nome = subject.kind === "patient" ? subject.patient.fullName : subject.avulso.subjectName || "__________";
+  const { env } = useEnv();
+  const la = localAtestado(env);
   return (
     <div className="space-y-2">
       <Box title="Atestado médico">
         <div className="space-y-3 p-3 text-[15px] leading-8">
           <p>
-            Atesto, para os devidos fins, que <b>{nome}</b> foi atendido(a) nesta data, necessitando de{" "}
+            Atesto, para os devidos fins, que <b>{nome}</b> {la.antes}{la.local ? <> <b>{la.local}</b></> : null} nesta data, devendo permanecer afastado(a) de suas atividades por{" "}
             <input className="inp inline-block w-16 px-1 py-0.5 text-center" inputMode="numeric" value={c.dias ?? ""} readOnly={ro} onChange={(e) => set({ ...c, dias: e.target.value === "" ? null : e.target.value.replace(/\D/g, "") })} aria-label="Dias de afastamento" data-testid="f-dias" />{" "}
-            dia(s) de afastamento de suas atividades a partir de{" "}
+            dia(s), a partir de{" "}
             <input type="date" className="inp inline-block w-40 px-1 py-0.5" value={c.dataInicio ?? ""} readOnly={ro} onChange={(e) => set({ ...c, dataInicio: e.target.value })} aria-label="Data de início" />.
           </p>
           <div className="rounded border border-mc-line bg-slate-50 p-2 text-sm leading-normal">
@@ -443,8 +447,8 @@ export function Retificacao({ c, set, ro }: EdProps) {
 
 export function Editor(props: EdProps & { template: string }) {
   switch (props.template) {
-    case "CONSULTA_PRIMEIRA": return <ConsultaForm {...props} campos={CONSULTA_PRIMEIRA_CAMPOS} />;
-    case "CONSULTA_RETORNO": return <ConsultaForm {...props} campos={CONSULTA_RETORNO_CAMPOS} />;
+    case "CONSULTA_PRIMEIRA": return <ConsultaForm {...props} template="CONSULTA_PRIMEIRA" />;
+    case "CONSULTA_RETORNO": return <ConsultaForm {...props} template="CONSULTA_RETORNO" />;
     case "FOLHA_BRANCO": return <FolhaBranco {...props} />;
     case "RESULTADO_LAB": return <ResultadoExame {...props} />;
     case "RESULTADO_IMAGEM": return <ResultadoExame {...props} imagem />;

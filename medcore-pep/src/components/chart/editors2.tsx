@@ -1,4 +1,5 @@
 "use client";
+import { camposConsulta } from "@/lib/consulta";
 import { useEffect, useRef } from "react";
 import { AlertTriangle, Heading1, Heading2, List, ListPlus, Info } from "lucide-react";
 import { fmtCpf, fmtDate } from "@/lib/client/api";
@@ -12,37 +13,9 @@ type EdProps = { c: any; set: (c: any) => void; ro: boolean; subject: Subject; e
 
 // ---------------- Consulta médica (modelos ambulatoriais) ----------------
 
-export const CONSULTA_PRIMEIRA_CAMPOS: [string, string][] = [
-  ["qp", "Queixa principal (QP)"],
-  ["hda", "História da doença atual (HDA)"],
-  ["hd", "Hipóteses diagnósticas (HD)"],
-  ["antecedentes", "Antecedentes pessoais e comorbidades"],
-  ["antecedentesCirurgicosAlergicos", "Antecedentes cirúrgicos e alérgicos"],
-  ["medicacoes", "Medicações em uso"],
-  ["historiaFamiliar", "História familiar"],
-  ["exameFisico", "Exame físico"],
-  ["avaliacao", "Avaliação clínica"],
-  ["conduta", "Conduta / plano terapêutico"],
-  ["orientacoes", "Orientações e seguimento"],
-];
-
-export const CONSULTA_RETORNO_CAMPOS: [string, string][] = [
-  ["motivo", "Motivo do retorno"],
-  ["evolucao", "Evolução desde a última consulta"],
-  ["medicacoes", "Medicações em uso"],
-  ["adesao", "Adesão e resposta ao tratamento"],
-  ["exameFisico", "Exame físico"],
-  ["hd", "Hipóteses diagnósticas / diagnóstico atual"],
-  ["avaliacao", "Avaliação clínica"],
-  ["conduta", "Conduta / plano terapêutico"],
-];
-
-/** Campo retirado do retorno: só reaparece (no fim) em consultas antigas que já o tinham preenchido. */
-export const RETORNO_LEGADO: [string, string] = ["orientacoes", "Orientações e próximo retorno"];
-
 // Altura inicial (linhas) de cada caixa; todas crescem com o texto. Retorno com o mesmo espaço da primeira consulta.
 // Espaçamento escolhido pelo usuário: caixas grandes (≥ 6 linhas) na primeira consulta e no retorno.
-const ROWS: Record<string, number> = { hda: 8, evolucao: 8 };
+const ROWS: Record<string, number> = { qphda: 10, hda: 8, evolucao: 8 };
 
 function FormBox({ n, title, k, c, set, ro }: { n: number; title: string; k: string } & Pick<EdProps, "c" | "set" | "ro">) {
   return (
@@ -53,8 +26,8 @@ function FormBox({ n, title, k, c, set, ro }: { n: number; title: string; k: str
   );
 }
 
-export function ConsultaForm({ campos, ...p }: EdProps & { campos: [string, string][] }) {
-  const lista = campos === CONSULTA_RETORNO_CAMPOS && String(p.c[RETORNO_LEGADO[0]] ?? "").trim() ? [...campos, RETORNO_LEGADO] : campos;
+export function ConsultaForm({ template, ...p }: EdProps & { template: string }) {
+  const lista = camposConsulta(template, p.c);
   return (
     <div className="space-y-3">
       {lista.map(([k, t], i) => <FormBox key={k} n={i + 1} title={t} k={k} c={p.c} set={p.set} ro={p.ro} />)}
@@ -266,7 +239,7 @@ export function dadosDoTermo(subject: Subject, me: { fullName: string; councilTy
   const base = p ? p.fullName : subject.kind === "avulso" ? subject.avulso.subjectName ?? "" : "";
   return {
     nome: rep?.ativo && rep.nome ? `${rep.nome}, representante legal de ${base}` : base,
-    cpf: p?.cpf ? fmtCpf(p.cpf) : "",
+    cpf: p?.cpf ? fmtCpf(p.cpf) : subject.kind === "avulso" ? ((subject.avulso.content as { identificacao?: { cpf?: string } } | null)?.identificacao?.cpf ?? "") : "",
     nascimento: p ? fmtDate(p.birthDate) : "",
     idade: p?.age ?? "",
     endereco: p?.address ?? "",

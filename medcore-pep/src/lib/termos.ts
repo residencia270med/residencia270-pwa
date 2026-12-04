@@ -280,8 +280,11 @@ const BLANK = "________________";
 
 /** Preenche os marcadores do termo. */
 export function preencherTermo(texto: string, d: DadosTermo) {
-  return texto.replace(/\{\{(campo:)?([a-zA-Z]+)\}\}/g, (_, campo, k) => {
+  return texto.replace(/\{\{(campo:)?([a-zA-Z]+)\}\}/g, (_, campo, k, off: number) => {
     const v = campo ? d.campos?.[k] : (d as Record<string, string | undefined>)[k];
-    return v && String(v).trim() ? String(v).trim() : BLANK;
+    let out = v && String(v).trim() ? String(v).trim() : BLANK;
+    // "inscrito no CRM sob o nº {{crm}}": evita repetir a sigla ("CRM ... nº CRM 00000").
+    if (k === "crm" && out !== BLANK && /(CRM|COREN|conselho)[^{}]{0,20}n[ºo°]\s*$/i.test(texto.slice(Math.max(0, off - 40), off))) out = out.replace(/^[A-Z]+\s+/, "");
+    return out;
   });
 }

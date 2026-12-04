@@ -21,3 +21,12 @@ describe("biblioteca de termos", () => {
     }
   });
 });
+
+import { preencherTermo as pt2 } from "../../src/lib/termos";
+import { describe as d2, it as it2, expect as ex2 } from "vitest";
+d2("preenchimento", () => {
+  it2("dados preenchidos não deixam traço; vazio vira linha; CRM não repete a sigla", () => {
+    const r = pt2("CPF {{cpf}}, residente na {{endereco}}, RG {{campo:rg}}, inscrito no CRM sob o nº {{crm}}.", { cpf: "000.000.000-00", endereco: "Rua Fictícia, 1", crm: "CRM 00000/PE", campos: {} });
+    ex2(r).toBe("CPF 000.000.000-00, residente na Rua Fictícia, 1, RG ________________, inscrito no CRM sob o nº 00000/PE.");
+  });
+});

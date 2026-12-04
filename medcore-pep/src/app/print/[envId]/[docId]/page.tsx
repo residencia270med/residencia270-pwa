@@ -3,7 +3,9 @@ import { redirect } from "next/navigation";
 import { SESSION_COOKIE, resolveSession } from "@/lib/auth/session";
 import { documentForPrint } from "@/lib/services/documents";
 import { AppError } from "@/lib/errors";
-import { formatAge, formatCpf, formatDateBR, formatDateTimeBR, formatProntuario } from "@/lib/text";
+import { formatAge, formatCpf, formatDateBR, formatDateTimeBR } from "@/lib/text";
+import { localAtestado } from "@/lib/atestado";
+import { camposConsulta } from "@/lib/consulta";
 import { preencherTermo, termoById } from "@/lib/termos";
 import { PrintToolbar } from "@/components/PrintToolbar";
 import "./print.css";
@@ -77,10 +79,6 @@ function Livre({ texto }: { texto: string }) {
   return <div className="p-livre">{out}</div>;
 }
 
-const CONSULTA: Record<string, [string, string][]> = {
-  CONSULTA_PRIMEIRA: [["qp", "Queixa principal (QP)"], ["hda", "História da doença atual (HDA)"], ["hd", "Hipóteses diagnósticas (HD)"], ["antecedentes", "Antecedentes pessoais e comorbidades"], ["antecedentesCirurgicosAlergicos", "Antecedentes cirúrgicos e alérgicos"], ["medicacoes", "Medicações em uso"], ["historiaFamiliar", "História familiar"], ["exameFisico", "Exame físico"], ["avaliacao", "Avaliação clínica"], ["conduta", "Conduta / plano terapêutico"], ["orientacoes", "Orientações e seguimento"]],
-  CONSULTA_RETORNO: [["motivo", "Motivo do retorno"], ["evolucao", "Evolução desde a última consulta"], ["medicacoes", "Medicações em uso"], ["adesao", "Adesão e resposta ao tratamento"], ["exameFisico", "Exame físico"], ["hd", "Hipóteses diagnósticas / diagnóstico atual"], ["avaliacao", "Avaliação clínica"], ["conduta", "Conduta / plano terapêutico"]],
-};
 
 type Ctx = { c: C; template: string; subjectName: string; cpf: string; items: number[] | null; municipio: string; clinicalDate: Date | string; patient: any; env: any; profissional: string; council: string };
 
@@ -92,9 +90,7 @@ function Body(x: Ctx) {
       // Formulário institucional: todos os blocos, na ordem e numeração oficiais do modelo.
       return (
         <>
-          {CONSULTA[template].map(([k, t], i) => <Box key={k} n={i + 1} t={t} v={c[k]} always />)}
-          {/* Campo retirado do retorno: só aparece em consultas antigas que já o tinham preenchido. */}
-          {template === "CONSULTA_RETORNO" && <Box n={CONSULTA[template].length + 1} t="Orientações e próximo retorno" v={c.orientacoes} />}
+          {camposConsulta(template, c).map(([k, t], i) => <Box key={k} n={i + 1} t={t} v={c[k]} always />)}
         </>
       );
     }
@@ -174,11 +170,12 @@ function Body(x: Ctx) {
         </div>
       );
     case "ATESTADO": {
+      const la = localAtestado(x.env);
       const dias = c.dias ? Number(c.dias) : null;
       return (
         <div className="p-letter">
           <p>
-            Atesto, para os devidos fins, que <b>{subjectName}</b>{x.cpf ? <>, inscrito(a) no CPF sob o nº <b>{x.cpf}</b>,</> : ""} esteve sob meus cuidados médicos em <b>{dataBR(x.clinicalDate)}</b>
+            Atesto, para os devidos fins, que <b>{subjectName}</b>{x.cpf ? <>, inscrito(a) no CPF sob o nº <b>{x.cpf}</b>,</> : ""} {la.antes}{la.local ? <> <b>{la.local}</b></> : null} no dia <b>{dataBR(x.clinicalDate)}</b>
             {dias ? <>, devendo permanecer afastado(a) de suas atividades por <b>{dias} ({extenso(dias)}) {dias === 1 ? "dia" : "dias"}</b>, a partir de <b>{c.dataInicio ? formatDateBR(c.dataInicio) : dataBR(x.clinicalDate)}</b></> : null}.
           </p>
           {c.cid && c.cidAutorizado && <p>CID-10: <b>{c.cid}</b></p>}
@@ -333,8 +330,7 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
                 {patient ? (
                   <>
                     <tr>
-                      <td colSpan={isTermo ? 5 : 4}><span>Paciente</span>{patient.fullName}</td>
-                      {!isTermo && <td><span>Prontuário</span>{formatProntuario(patient)}</td>}
+                      <td colSpan={5}><span>Paciente</span>{patient.fullName}</td>
                     </tr>
                     <tr>
                       <td><span>Nascimento</span>{formatDateBR(patient.birthDate)}</td>
@@ -355,11 +351,6 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
                   </>
                 )}
               </tbody>
-            </table>
-          )}
-          {t === "RECEITUARIO_ESPECIAL" && (
-            <table className="p-grid p-mt">
-              <tbody><tr><td colSpan={2}><span>Identificação do emitente</span>{profissional} — {council || "Registro: ________"}</td><td><span>Endereço do emitente</span>{[env.address, env.municipality && `${env.municipality}${env.uf ? `/${env.uf}` : ""}`].filter(Boolean).join(" — ") || "—"}</td></tr></tbody>
             </table>
           )}
           {doc.status === "CANCELADO" && <div className="p-cancel">DOCUMENTO CANCELADO em {formatDateTimeBR(doc.canceledAt)} por {doc.canceledByName}. Justificativa: {doc.cancelReason}</div>}
@@ -392,17 +383,6 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
               </div>
             )}
           </main>
-          {t === "RECEITUARIO_ESPECIAL" && (
-            <table className="p-grid p-rxid">
-              <tbody>
-                <tr><th colSpan={2}>Identificação do comprador</th><th>Identificação do fornecedor</th></tr>
-                <tr><td colSpan={2}><span>Nome</span>&nbsp;</td><td rowSpan={4} className="p-forn"><div className="p-line p-mt-big" />Assinatura do farmacêutico<div className="p-small p-mt">Data: ____/____/______</div></td></tr>
-                <tr><td><span>RG</span>&nbsp;</td><td><span>Órgão emissor</span>&nbsp;</td></tr>
-                <tr><td colSpan={2}><span>Endereço</span>&nbsp;</td></tr>
-                <tr><td><span>Cidade / UF</span>&nbsp;</td><td><span>Telefone</span>&nbsp;</td></tr>
-              </tbody>
-            </table>
-          )}
           {!isTermo && (
             <footer className="p-foot">
               <div className="p-footrow">
@@ -421,6 +401,9 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
                 </div>
               </div>
             </footer>
+          )}
+          {t === "RECEITUARIO_ESPECIAL" && vi === 0 && (
+            <div className="p-forn-linha">Farmácia (fornecedor): assinatura do(a) farmacêutico(a) ______________________________ Data: ____/____/______</div>
           )}
           {/* Nº do documento, hash e data de impressão ficam registrados no sistema (auditoria), não na folha. */}
           {data.authorIsStudent && doc.authorName !== doc.finalizedByName && <div className="p-meta">Elaborado por {doc.authorName} (estudante/interno) sob supervisão.</div>}

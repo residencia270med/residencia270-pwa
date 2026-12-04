@@ -68,7 +68,7 @@ test("cria ambiente, cadastra paciente com acentos (teclas mortas) e busca sem a
   await expect(page.getByRole("link", { name: /João Conceição/ })).toBeVisible();
 });
 
-async function novaConsulta(page: Page, modelo: "CONSULTA_PRIMEIRA" | "CONSULTA_RETORNO" | "FOLHA_BRANCO") {
+async function novaConsulta(page: Page, modelo: "CONSULTA_PRIMEIRA" | "FOLHA_BRANCO") {
   await page.getByRole("toolbar").getByRole("button", { name: "Novo" }).click();
   await page.getByTestId(`modelo-${modelo}`).click();
 }
@@ -101,7 +101,7 @@ test("consulta médica: novo, salvar, persistência após recarregar, fechar, co
   await popup.waitForLoadState();
   await expect(popup.locator(".p-page")).toContainText("João Conceição Fictício Pêssego");
   await expect(popup.locator(".p-page")).toContainText(/Data: \d{2}\/\d{2}\/\d{4} - \d{2}:\d{2}/);
-  await expect(popup.locator(".p-grid").first()).toContainText(/Prontuário\s*\d{6}/);
+  await expect(popup.locator(".p-grid").first()).not.toContainText("Prontuário");
   await expect(popup.locator(".p-page")).not.toContainText("fechado eletronicamente");
   await expect(popup.locator(".p-wm")).toHaveCount(0);
   await popup.close();
@@ -227,8 +227,8 @@ test("estudante elabora rascunho mas não fecha; profissional fecha", async ({ p
   await login(page, "estudante");
   await page.goto(patientUrl);
   await module(page, "Consulta médica");
-  await novaConsulta(page, "CONSULTA_RETORNO");
-  await page.getByTestId("f-motivo").fill("Retorno redigido pelo estudante (fictício).");
+  await novaConsulta(page, "CONSULTA_PRIMEIRA");
+  await page.getByTestId("f-qphda").fill("Consulta redigida pelo estudante (fictício).");
   await page.getByRole("toolbar").getByRole("button", { name: "Salvar" }).click();
   await expect(page.getByText(OK).first()).toBeVisible();
   await expect(page.getByRole("toolbar").getByRole("button", { name: "Fechar e assinar" })).toBeDisabled();
@@ -239,7 +239,7 @@ test("estudante elabora rascunho mas não fecha; profissional fecha", async ({ p
   await login(page, "medico");
   await page.goto(patientUrl);
   await module(page, "Consulta médica");
-  await page.getByTestId("doc-list").getByRole("button", { name: /retorno/i }).first().click();
+  await page.getByTestId("doc-list").getByRole("button", { name: /primeir/i }).first().click();
   await page.getByRole("toolbar").getByRole("button", { name: "Fechar e assinar" }).click();
   await expect(page.getByRole("dialog")).toContainText("como profissional responsável");
   await page.getByRole("dialog").getByRole("button", { name: "Fechar e assinar" }).click();
@@ -265,6 +265,26 @@ test("exclusão de ambiente com registros exige 2 confirmações e é bloqueada 
   await page.getByRole("button", { name: "Excluir definitivamente" }).click();
   await expect(page.getByText(/Exclusão bloqueada/)).toBeVisible();
   await expect(card).toBeVisible();
+});
+
+test("volta para onde estava: módulo no endereço, reabrir o app e botão Voltar", async ({ page, context }) => {
+  await login(page, "medico");
+  await page.goto(patientUrl);
+  await module(page, "Resultados");
+  await expect(page).toHaveURL(/[?&]m=resultados/);
+  await page.reload();
+  await expect(page.locator("nav[aria-label='Módulos do prontuário']").getByRole("button", { name: "Resultados" })).toHaveAttribute("aria-current", "page");
+  // Reabrir o app (aba nova, tela inicial): volta ao prontuário e ao mesmo módulo.
+  await page.waitForTimeout(300);
+  const nova = await context.newPage();
+  await nova.goto("/ambientes");
+  await expect(nova).toHaveURL(/\/p\/.*m=resultados/);
+  await nova.close();
+  // Voltar: retorna ao módulo anterior.
+  await module(page, "Atestado");
+  await page.getByTestId("btn-voltar").click();
+  await expect(page).toHaveURL(/m=resultados/);
+  await expect(page.locator("nav[aria-label='Módulos do prontuário']").getByRole("button", { name: "Resultados" })).toHaveAttribute("aria-current", "page");
 });
 
 test("atendimento avulso: registrar, localizar pelo nome e emitir receita", async ({ page }) => {

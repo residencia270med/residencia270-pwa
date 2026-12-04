@@ -132,9 +132,25 @@ Pedido do usuário (14 itens), situação **verificada** por teste automatizado 
   - visual novo;
   - na criação de ambiente dá para informar o registro profissional (CRM fictício em teste);
   - ambientes de TESTE podem ser excluídos com duas confirmações.
-- **Número de prontuário:** passou a ser sequencial por ambiente (000001, 000002...).
-  - O número sai de um contador do ambiente, incrementado na mesma transação do cadastro.
-  - Pacientes que já existiam foram numerados pela ordem de cadastro.
-  - Aparece no cabeçalho do prontuário, na impressão e na lista de pacientes.
-  - A busca encontra o paciente pelo número (com ou sem os zeros à esquerda).
-  - A restauração de backup mantém os números originais.
+- **Número de prontuário:** retirado da tela, da impressão, da lista e da busca. O banco guarda uma numeração interna por ambiente, que não aparece em lugar nenhum.
+- **Receituário de controle especial (impressão):**
+  - saíram a "Identificação do emitente" do topo (nome e CRM ficam só no carimbo) e o quadro "Identificação do comprador";
+  - o fornecedor virou uma linha simples só na 1ª via: assinatura do(a) farmacêutico(a) e data;
+  - o endereço do paciente continua só neste receituário, porque o modelo da Portaria SVS/MS 344/1998 pede nome e endereço do paciente; nas demais impressões o endereço não aparece.
+- **Atestado:** o texto muda conforme o ambiente.
+  - Avulso: "esteve sob meus cuidados médicos".
+  - Clínica: "foi atendido(a) em consulta médica na <clínica>".
+  - Unidade de saúde: "foi atendido(a) na unidade de saúde <nome>".
+  - O nome vem do campo "Instituição / unidade" do ambiente e não precisa aparecer no cabeçalho.
+- **Cancelamento:** a justificativa aceita a partir de 1 caractere.
+- **Consulta médica:** "Novo" oferece só duas opções, Primeira consulta e Folha em branco.
+  - A primeira consulta tem 7 itens: QP/HDA, medicações em uso, antecedentes pessoais e comorbidades, antecedentes familiares, exame físico, hipóteses diagnósticas e conduta/plano terapêutico.
+  - Consultas antigas, de retorno ou do modelo anterior, continuam legíveis.
+- **Voltar para onde estava:**
+  - o módulo e o documento abertos ficam no endereço da página;
+  - ao reabrir o app (tablet ou Mac), ele volta à última tela por até 12 horas; o aparelho guarda só o endereço, nenhum dado clínico;
+  - um botão "Voltar" no topo volta à tela anterior;
+  - no app instalado ou em tela de toque, a impressão abre na mesma janela, com o botão "Voltar".
+- **Minha conta:** dá para trocar o login (nome de usuário) com confirmação de senha. Assim o usuário de teste pode virar o usuário principal, e o seed não recria o `medico.teste` depois da troca.
+- **Termos:** os dados do cadastro (CPF, endereço, cidade, UF) são preenchidos sem deixar traço; o que estiver vazio, como o RG, fica com a linha para preencher à caneta. A sigla do CRM não se repete ("CRM sob o nº 00000/PE").
+- **Resultados:** a lista lateral mostra só os documentos da aba aberta (laboratoriais ou imagem); as fichas antigas aparecem separadas por tipo.

@@ -1,8 +1,9 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CalendarDays, ClipboardCheck, Copy, FilePlus2, FileText, FileSignature, Lock, PenLine, Printer, Save, Search, Trash2, XCircle } from "lucide-react";
+import { ClipboardCheck, Copy, FilePlus2, FileText, FileSignature, Lock, PenLine, Printer, Save, Search, Trash2, XCircle } from "lucide-react";
 import { api, ApiError, fmtDateTime, toLocalInput } from "@/lib/client/api";
 import { can, useEnv } from "../env/EnvContext";
+import { abrirImpressao } from "@/lib/client/print";
 import { useMe } from "../AppShell";
 import { Confirm, Empty, Field, Modal, Spinner, useToast } from "../ui";
 import { StatusPill, subjectBody, subjectQuery, type Doc, type Subject } from "./common";
@@ -17,12 +18,14 @@ export type ModuleDef = {
   types: string[];
   /** Consulta médica: "Novo" abre a escolha do modelo conforme o histórico do paciente. */
   chooser?: boolean;
+  /** Resultados: a lista lateral mostra só os documentos da aba aberta (laboratoriais ou imagem). */
+  listByTab?: boolean;
 };
 
 const CHOICES: Record<string, { label: string; desc: string }> = {
-  CONSULTA_PRIMEIRA: { label: "Primeira consulta médica", desc: "Primeiro atendimento / avaliação clínica inicial" },
+  CONSULTA_PRIMEIRA: { label: "Primeira consulta médica", desc: "Admissão do paciente: QP/HDA, medicações, antecedentes, exame físico, hipóteses e conduta" },
   CONSULTA_RETORNO: { label: "Consulta de retorno", desc: "Reavaliação e acompanhamento do tratamento" },
-  FOLHA_BRANCO: { label: "Folha em branco", desc: "Documento livre, com títulos, subtítulos e listas" },
+  FOLHA_BRANCO: { label: "Folha em branco", desc: "Consultas seguintes e reavaliações: texto livre com títulos e listas" },
 };
 
 const OK = "OPERAÇÃO REALIZADA COM SUCESSO";
@@ -67,6 +70,9 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
       const d = await api<Doc>(`/api/environments/${env.id}/documents/${id}`);
       setDoc(d);
       setContent(d.content);
+      // Documento aberto fica no endereço (?d=...), sem criar nova entrada no histórico.
+      const u = new URL(window.location.href);
+      if (u.searchParams.get("d") !== d.id) { u.searchParams.set("d", d.id); window.history.replaceState(window.history.state, "", u); }
       setClinicalDate(toLocalInput(d.clinicalDate));
       setDirty(false);
       setLastSaved(null);
@@ -80,6 +86,8 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
       try {
         const all = await loadList();
         if (fixedDocId) return open(fixedDocId);
+        const wanted = new URLSearchParams(window.location.search).get("d");
+        if (wanted && all.some((d) => d.id === wanted)) return open(wanted);
         // Abre o rascunho mais recente do usuário, se houver; senão o último documento.
         const mine = all.find((d) => d.status === "RASCUNHO" && d.authorId === me.id && d.type !== "RETIFICACAO");
         if (mine) await open(mine.id);
@@ -241,10 +249,12 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
   async function imprimir(items?: number[]) {
     if (dirty && !(await save(true))) return;
     const q = items ? `?itens=${items.join(",")}` : "";
-    window.open(`/print/${env.id}/${doc!.id}${q}`, "_blank", "noopener");
+    abrirImpressao(`/print/${env.id}/${doc!.id}${q}`);
   }
 
+  const tplOf = (d: Doc) => (d.template === "RETIFICACAO" ? list?.find((x) => x.id === d.parentId)?.template : d.template);
   const shown = (list ?? []).filter((d) => {
+    if (mod.listByTab && tplOf(d) !== tab) return false;
     if (statusF && d.status !== statusF) return false;
     if (!filter.trim()) return true;
     const k = filter.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -419,20 +429,23 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
       {chooserOpen && (
         <Modal title={`Nova ${mod.label.toLowerCase()} — selecione o modelo`} onClose={() => setChooserOpen(false)} wide>
           <p className="mb-3 text-sm text-slate-600">
-            {hasPriorConsult ? "Este paciente já tem consulta registrada: o modelo indicado é a consulta de retorno." : "Este paciente ainda não tem consulta registrada: o modelo indicado é a primeira consulta."}
+            {hasPriorConsult ? "Este paciente já tem consulta registrada: as consultas seguintes são feitas em folha em branco." : "Este paciente ainda não tem consulta registrada: o modelo indicado é a primeira consulta."}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
-            {[hasPriorConsult ? "CONSULTA_RETORNO" : "CONSULTA_PRIMEIRA", "FOLHA_BRANCO"].map((t, i) => (
-              <button key={t} data-autofocus={i === 0 ? true : undefined} className={`rounded-lg border-2 p-4 text-left transition hover:border-mc-blue hover:bg-mc-sky ${i === 0 ? "border-mc-blue bg-sky-50" : "border-mc-line"}`} onClick={() => { setChooserOpen(false); setTab(t); novo(t); }} data-testid={`modelo-${t}`}>
+            {["CONSULTA_PRIMEIRA", "FOLHA_BRANCO"].map((t) => {
+              const indicado = t === (hasPriorConsult ? "FOLHA_BRANCO" : "CONSULTA_PRIMEIRA");
+              return (
+              <button key={t} data-autofocus={indicado ? true : undefined} className={`rounded-lg border-2 p-4 text-left transition hover:border-mc-blue hover:bg-mc-sky ${indicado ? "border-mc-blue bg-sky-50" : "border-mc-line"}`} onClick={() => { setChooserOpen(false); setTab(t); novo(t); }} data-testid={`modelo-${t}`}>
                 <div className="flex items-start gap-3">
-                  {(() => { const I = t === "CONSULTA_PRIMEIRA" ? ClipboardCheck : t === "CONSULTA_RETORNO" ? CalendarDays : FileText; return <I className="mt-0.5 h-7 w-7 shrink-0 text-mc-blue" />; })()}
+                  {(() => { const I = t === "CONSULTA_PRIMEIRA" ? ClipboardCheck : FileText; return <I className="mt-0.5 h-7 w-7 shrink-0 text-mc-blue" />; })()}
                   <div>
                     <div className="text-base font-semibold text-mc-navy">{CHOICES[t].label}</div>
                     <div className="mt-0.5 text-sm text-slate-600">{CHOICES[t].desc}</div>
                   </div>
                 </div>
               </button>
-            ))}
+              );
+            })}
           </div>
         </Modal>
       )}
@@ -475,12 +488,12 @@ function CancelModal({ number, onClose, onConfirm, busy }: { number: number; onC
     <Modal
       title="Cancelar documento"
       onClose={onClose}
-      footer={<><button className="btn-sec" onClick={onClose}>Voltar</button><button className="btn-danger" disabled={busy || reason.trim().length < 10} onClick={() => onConfirm(reason)}>Confirmar cancelamento</button></>}
+      footer={<><button className="btn-sec" onClick={onClose}>Voltar</button><button className="btn-danger" disabled={busy || reason.trim().length < 1} onClick={() => onConfirm(reason)}>Confirmar cancelamento</button></>}
     >
       <p className="mb-3 text-sm text-slate-700">Para cancelar um documento é preciso justificar. O documento permanece no histórico, marcado como cancelado.</p>
       <Field label="Código"><input className="inp" value={number} readOnly /></Field>
       <Field label="Justificativa *" className="mt-3">
-        <textarea className="inp" rows={4} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={2000} placeholder="Mínimo de 10 caracteres" />
+        <textarea className="inp" rows={4} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={2000} placeholder="Motivo do cancelamento" />
       </Field>
     </Modal>
   );

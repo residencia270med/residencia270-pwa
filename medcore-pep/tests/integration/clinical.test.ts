@@ -63,15 +63,12 @@ describe("pacientes e isolamento de ambientes", () => {
     const ok = await pats.createPatient(actor(med), envId, { fullName: "José da Conceição Fictício", birthDate: "1980-05-20", confirmHomonym: true });
     expect(ok.id).toBeTruthy();
   });
-  it("número de prontuário é sequencial por ambiente e serve na busca", async () => {
+  it("numeração interna do paciente é sequencial por ambiente (não é impressa)", async () => {
     const a = await pats.createPatient(actor(med), envId, { fullName: "Sequência Fictícia A", birthDate: "1991-01-01" });
     const b = await pats.createPatient(actor(med), envId, { fullName: "Sequência Fictícia B", birthDate: "1992-01-01" });
     expect(b.recordNumber).toBe((a.recordNumber as number) + 1);
-    expect(b.prontuario).toBe(String(b.recordNumber).padStart(6, "0"));
     const outro = await pats.createPatient(actor(med2), env2Id, { fullName: "Outro Ambiente Fictício", birthDate: "1993-01-01" });
     expect(outro.recordNumber).toBe(1);
-    const achados = await pats.searchPatients(actor(med), envId, b.prontuario);
-    expect(achados.map((x) => x.id)).toContain(b.id);
   });
   it("usuário de outro ambiente não vê pacientes", async () => {
     await expect(pats.searchPatients(actor(med2), envId, "jose")).rejects.toThrow(/Ambiente não encontrado/);
@@ -132,7 +129,7 @@ describe("ciclo do documento clínico", () => {
   it("cancelar exige justificativa e mantém o documento", async () => {
     const d = await docs.createDocument(actor(med), envId, { patientId, template: "ATESTADO", content: { dias: 2, dataInicio: "2026-12-03" } });
     await docs.closeDocument(actor(med), envId, d.id, { version: d.version });
-    await expect(docs.cancelDocument(actor(med), envId, d.id, { reason: "curto" })).rejects.toThrow(/10 caracteres/);
+    await expect(docs.cancelDocument(actor(med), envId, d.id, { reason: "   " })).rejects.toThrow(/justificativa/);
     const c = await docs.cancelDocument(actor(med), envId, d.id, { reason: "Emitido para o paciente errado." });
     expect(c.status).toBe("CANCELADO");
     expect(c.cancelReason).toBe("Emitido para o paciente errado.");
@@ -266,5 +263,17 @@ describe("ambientes: arquivar, excluir, exportar e restaurar", () => {
     expect(await prisma.patient.count({ where: { environmentId: r.environmentId } })).toBe(await prisma.patient.count({ where: { environmentId: envId } }));
     const att = await prisma.attachment.findFirst({ where: { environmentId: r.environmentId } });
     expect(att).not.toBeNull();
+  });
+});
+
+describe("conta: trocar login", () => {
+  it("exige senha, recusa login em uso e permite entrar com o novo login", async () => {
+    const u = await mkUser(prisma, "teste.troca", "MEDICO");
+    await expect((await import("../../src/lib/services/users")).changeOwnUsername(actor(u), { username: "novo.login", password: "errada" })).rejects.toThrow(/Senha atual/);
+    const users = await import("../../src/lib/services/users");
+    await expect(users.changeOwnUsername(actor(u), { username: "med", password: PASSWORD })).rejects.toThrow(/em uso/);
+    await users.changeOwnUsername(actor(u), { username: "Novo.Login", password: PASSWORD });
+    expect((await prisma.user.findUnique({ where: { id: u.id } }))!.username).toBe("novo.login");
+    await expect(login("novo.login", PASSWORD, "127.0.0.1")).resolves.toBeTruthy();
   });
 });

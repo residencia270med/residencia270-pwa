@@ -96,10 +96,14 @@ async function seedTestUser() {
   const senha = process.env.SEED_TESTE_SENHA;
   if (!senha) return;
   let u = await prisma.user.findUnique({ where: { username: "medico.teste" } });
+  // Se o usuário de teste já foi criado alguma vez (e depois teve o login trocado para virar o usuário
+  // principal), não recria: a marca fica na auditoria.
+  if (!u && (await prisma.auditEvent.findFirst({ where: { OR: [{ action: "USUARIO_TESTE_CRIADO" }, { action: "USUARIO_LOGIN_ALTERADO", details: { path: ["de"], equals: "medico.teste" } }] } }))) return;
   if (!u) {
     u = await prisma.user.create({
       data: { username: "medico.teste", fullName: "Médico de Teste", professionalType: "MEDICO", councilType: "CRM", councilNumber: "00000", councilUf: "PE", canSign: true, isSystemAdmin: true, passwordHash: await hashPassword(senha) },
     });
+    await prisma.auditEvent.create({ data: { action: "USUARIO_TESTE_CRIADO", userId: u.id, userName: u.fullName } });
     console.log("Usuário medico.teste criado (CRM fictício 00000/PE).");
   }
   const env = await prisma.environment.findFirst({ where: { name: "Ambiente de Demonstração (TESTE)", isTest: true } });
