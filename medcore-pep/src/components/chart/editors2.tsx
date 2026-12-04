@@ -41,13 +41,14 @@ export const CONSULTA_RETORNO_CAMPOS: [string, string][] = [
 export const RETORNO_LEGADO: [string, string] = ["orientacoes", "Orientações e próximo retorno"];
 
 // Altura inicial (linhas) de cada caixa; todas crescem com o texto. Retorno com o mesmo espaço da primeira consulta.
-const ROWS: Record<string, number> = { qp: 4, hda: 7, motivo: 5, evolucao: 7, medicacoes: 5, adesao: 5, exameFisico: 6, conduta: 6, avaliacao: 5, hd: 5 };
+// Espaçamento escolhido pelo usuário: caixas grandes (≥ 6 linhas) na primeira consulta e no retorno.
+const ROWS: Record<string, number> = { hda: 8, evolucao: 8 };
 
 function FormBox({ n, title, k, c, set, ro }: { n: number; title: string; k: string } & Pick<EdProps, "c" | "set" | "ro">) {
   return (
     <section className="form-box">
       <h3 className="form-box-t">{String(n).padStart(2, "0")}. {title}</h3>
-      <Area label={title} value={c[k] ?? ""} onChange={(v) => set({ ...c, [k]: v })} ro={ro} rows={ROWS[k] ?? 5} testid={`f-${k}`} />
+      <Area label={title} value={c[k] ?? ""} onChange={(v) => set({ ...c, [k]: v })} ro={ro} rows={ROWS[k] ?? 6} testid={`f-${k}`} />
     </section>
   );
 }
