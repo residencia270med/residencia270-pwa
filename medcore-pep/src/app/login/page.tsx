@@ -68,8 +68,9 @@ function LoginInner() {
           <button className="btn-primary mt-4 w-full py-2" disabled={phase === "entrando"}>
             {phase === "entrando" ? <><Loader2 className="h-4 w-4 animate-spin" /> Entrando...</> : "Entrar"}
           </button>
-          <p className="mt-6 text-[11px] leading-relaxed text-slate-500">
-            Acesso restrito a usuários autorizados. Todas as ações são registradas em trilha de auditoria. Esqueceu a senha? Procure o administrador do sistema.
+          <a href="/recuperar-senha" className="mt-3 block text-center text-sm text-mc-blue hover:underline">Esqueci minha senha</a>
+          <p className="mt-5 text-[11px] leading-relaxed text-slate-500">
+            Acesso restrito a usuários autorizados. Todas as ações são registradas em trilha de auditoria.
           </p>
         </form>
         <div className="relative hidden flex-1 overflow-hidden rounded-r-lg bg-gradient-to-br from-mc-navy via-[#14406b] to-mc-teal md:block" aria-hidden="true">

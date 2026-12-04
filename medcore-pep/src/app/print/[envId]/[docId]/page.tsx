@@ -34,7 +34,7 @@ function Body({ template, c, subjectName, items }: { template: string; c: C; sub
         <>
           <Sec t="Hipóteses diagnósticas" v={c.hipoteses} />
           <div className="p-2col"><Sec t="Medicações em uso" v={c.medicacoesEmUso} /><Sec t="Dispositivos" v={c.dispositivos} /></div>
-          <Sec t="Dados da enfermagem" v={vit} />
+          <Sec t="Sinais vitais" v={vit} />
           <Sec t="Evolução" v={c.evolucao} />
           <Sec t="Exame físico" v={c.exameFisico} />
           <Sec t="Condutas" v={c.condutas} />
@@ -200,10 +200,11 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
             <div className="p-sign">
               <div className="p-line" />
               {doc.finalizedAt ? (
-                <>
+                <div className="p-stamp">
                   <b>{doc.finalizedByName}</b>
+                  <div>{doc.finalizedByCouncil?.startsWith("CRM") ? "Médico(a)" : doc.finalizedByCouncil?.startsWith("COREN") ? "Enfermeiro(a)" : "Profissional de saúde"}</div>
                   <div>{doc.finalizedByCouncil}</div>
-                </>
+                </div>
               ) : (
                 <div>Assinatura e carimbo do profissional</div>
               )}

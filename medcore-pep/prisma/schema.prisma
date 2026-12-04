@@ -101,6 +101,8 @@ model User {
   failedLogins     Int              @default(0)
   lockedUntil      DateTime?
   mustChangePassword Boolean        @default(false)
+  // Código de recuperação de senha (gerado pelo próprio usuário; guardado só o hash; uso único).
+  recoveryCodeHash String?
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 
@@ -407,4 +409,15 @@ model ExportJob {
   sizeBytes     Int?
   sha256        String?
   status        String   @default("CONCLUIDO")
+}
+
+model PasswordResetRequest {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @db.Uuid
+  createdAt    DateTime  @default(now())
+  ip           String?
+  resolvedAt   DateTime?
+  resolvedById String?   @db.Uuid
+
+  @@index([resolvedAt])
 }

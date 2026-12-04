@@ -1,10 +1,10 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Activity, AlertOctagon, ClipboardList, FileHeart, FilePlus, FileText, FlaskConical, FolderTree, IdCard, LayoutDashboard, NotebookPen, Pill, Stethoscope } from "lucide-react";
+import { AlertOctagon, ClipboardList, FileHeart, FileText, FlaskConical, FolderTree, IdCard, LayoutDashboard, NotebookPen, Pill, Stethoscope } from "lucide-react";
 import { can, useEnv } from "../env/EnvContext";
 import { SubjectHeader, type Subject } from "./common";
 import { DocWorkspace, type ModuleDef } from "./DocWorkspace";
-import { Alergias, Cadastro, Historico, Problemas, Resultados, Resumo, SinaisVitais } from "./modules";
+import { Alergias, Cadastro, Historico, Problemas, Resultados, Resumo } from "./modules";
 
 type Item = { key: string; label: string; icon: React.ComponentType<{ className?: string }>; doc?: ModuleDef; patientOnly?: boolean; avulsoOnly?: boolean; clinical?: boolean };
 
@@ -18,10 +18,8 @@ export function Chart({ subject, reload }: { subject: Subject; reload: () => voi
       { key: "evolucao", label: "Evolução", icon: Stethoscope, clinical: true, doc: { key: "evolucao", label: "Evolução", tabs: [{ template: "EVOLUCAO_LIVRE", label: "Texto livre" }, { template: "EVOLUCAO_ESTRUTURADA", label: "Estruturada" }, { template: "ADMISSAO", label: "1ª consulta / admissão" }], types: ["EVOLUCAO"] } },
       { key: "exames", label: "Solicitar exames", icon: FlaskConical, clinical: true, doc: { key: "exames", label: "Exames", tabs: [{ template: "SOLICITACAO_LAB", label: "Laboratoriais" }, { template: "SOLICITACAO_IMAGEM", label: "Imagem" }], types: ["SOLICITACAO_LAB", "SOLICITACAO_IMAGEM"] } },
       { key: "resultados", label: "Resultados", icon: ClipboardList, clinical: true },
-      { key: "receita", label: "Receituário", icon: Pill, clinical: true, doc: { key: "receita", label: "Receituário", tabs: [{ template: "RECEITUARIO", label: "Simples" }, { template: "RECEITUARIO_ESPECIAL", label: "Controle especial", disabled: rxOff }], types: ["RECEITUARIO", "RECEITUARIO_ESPECIAL"] } },
-      { key: "atestado", label: "Atestado", icon: FileHeart, clinical: true, doc: { key: "atestado", label: "Atestado", tabs: [{ template: "ATESTADO", label: "Atestado" }, { template: "DECLARACAO_COMPARECIMENTO", label: "Declaração de comparecimento" }], types: ["ATESTADO", "DECLARACAO_COMPARECIMENTO"] } },
-      { key: "documentos", label: "Documentos", icon: FilePlus, clinical: true, doc: { key: "documentos", label: "Documentos", tabs: [{ template: "DOCUMENTO_RAPIDO", label: "Documento rápido" }], types: ["DOCUMENTO_RAPIDO"] } },
-      { key: "sinais", label: "Sinais vitais", icon: Activity, clinical: true },
+      { key: "receita", label: "Receituário", icon: Pill, clinical: true, doc: { key: "receita", label: "Receituário", tabs: [{ template: "RECEITUARIO", label: "Receituário simples" }, { template: "RECEITUARIO_ESPECIAL", label: "Controle especial", disabled: rxOff }], types: ["RECEITUARIO", "RECEITUARIO_ESPECIAL"] } },
+      { key: "atestado", label: "Atestado", icon: FileHeart, clinical: true, doc: { key: "atestado", label: "Atestado", tabs: [{ template: "ATESTADO", label: "Atestado médico" }, { template: "DECLARACAO_COMPARECIMENTO", label: "Declaração de comparecimento" }, { template: "DOCUMENTO_RAPIDO", label: "Relatório / outro documento" }], types: ["ATESTADO", "DECLARACAO_COMPARECIMENTO", "DOCUMENTO_RAPIDO"] } },
       { key: "problemas", label: "Problemas", icon: FileText, patientOnly: true, clinical: true },
       { key: "alergias", label: "Alergias", icon: AlertOctagon, patientOnly: true, clinical: true },
       { key: "historico", label: "Histórico", icon: FolderTree, clinical: true },
@@ -61,8 +59,6 @@ export function Chart({ subject, reload }: { subject: Subject; reload: () => voi
             <Resumo patient={subject.patient} go={setMod} />
           ) : cur.key === "resultados" ? (
             <Resultados subject={subject} />
-          ) : cur.key === "sinais" ? (
-            <SinaisVitais subject={subject} />
           ) : cur.key === "problemas" && subject.kind === "patient" ? (
             <Problemas patient={subject.patient} />
           ) : cur.key === "alergias" && subject.kind === "patient" ? (

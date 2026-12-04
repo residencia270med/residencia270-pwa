@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Plus, Trash2, AlertTriangle } from "lucide-react";
 import { api } from "@/lib/client/api";
-import { useToast } from "../ui";
 import { Highlight, type Subject } from "./common";
 
 // Editores dos modelos de documento. Cada editor recebe o conteúdo (JSON) e devolve alterações.
@@ -98,16 +97,9 @@ const ENF: [string, string, string][] = [
   ["glicemia", "Glicemia capilar", "mg/dL"],
 ];
 
-export function EvolucaoEstruturada({ c, set, ro, subject, envId }: EdProps) {
+export function EvolucaoEstruturada({ c, set, ro }: EdProps) {
   const enf = c.enfermagem ?? {};
   const setEnf = (k: string, v: unknown) => set({ ...c, enfermagem: { ...enf, [k]: v } });
-  const toast = useToast();
-  async function importarSinais() {
-    const q = subject.kind === "patient" ? `patientId=${subject.patient.id}` : `avulsoId=${subject.avulso.id}`;
-    const v = (await api<any[]>(`/api/environments/${envId}/vitals?${q}`))[0];
-    if (!v) return toast("info", "Não há sinais vitais registrados.");
-    set({ ...c, enfermagem: { ...enf, pas: v.pas, pad: v.pad, fc: v.fc, fr: v.fr, temp: v.temperature ? Number(v.temperature) : null, spo2: v.spo2, glicemia: v.capillaryGlucose } });
-  }
   return (
     <div className="space-y-2">
       <TextBox title="Hipóteses diagnósticas" k="hipoteses" c={c} set={set} ro={ro} />
@@ -115,7 +107,7 @@ export function EvolucaoEstruturada({ c, set, ro, subject, envId }: EdProps) {
         <TextBox title="Medicações em uso" k="medicacoesEmUso" c={c} set={set} ro={ro} />
         <TextBox title="Dispositivos" k="dispositivos" c={c} set={set} ro={ro} />
       </div>
-      <Box title="Dados da enfermagem / sinais vitais">
+      <Box title="Sinais vitais">
         <div className="grid grid-cols-2 gap-2 p-2 sm:grid-cols-4 lg:grid-cols-8">
           {ENF.map(([k, l, u]) => (
             <label key={k} className="text-[11px] font-semibold uppercase text-slate-600">
@@ -131,11 +123,6 @@ export function EvolucaoEstruturada({ c, set, ro, subject, envId }: EdProps) {
             <input className="inp px-1.5 py-1" value={enf.diurese ?? ""} readOnly={ro} onChange={(e) => setEnf("diurese", e.target.value)} aria-label="Diurese" />
           </label>
         </div>
-        {!ro && (
-          <div className="px-2 pb-2">
-            <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={importarSinais}>Importar últimos sinais vitais registrados</button>
-          </div>
-        )}
       </Box>
       <TextBox title="Evolução" k="evolucao" c={c} set={set} ro={ro} rows={6} />
       <TextBox title="Exame físico" k="exameFisico" c={c} set={set} ro={ro} rows={5} />

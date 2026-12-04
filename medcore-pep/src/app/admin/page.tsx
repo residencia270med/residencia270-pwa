@@ -15,10 +15,14 @@ function Inner() {
   const [ed, setEd] = useState<any>(null);
   const [cat, setCat] = useState({ kind: "EXAMES", source: "", csv: "" });
   const [audit, setAudit] = useState<any[] | null>(null);
+  const [resets, setResets] = useState<any[]>([]);
+  const [temp, setTemp] = useState<{ name: string; pass: string } | null>(null);
+  const loadResets = () => api<any[]>("/api/admin/reset-requests").then(setResets).catch(() => {});
   const load = () => api<U[]>("/api/admin/users").then(setUsers).catch(() => setUsers([]));
   useEffect(() => {
     if (me.isSystemAdmin) {
       load();
+      loadResets();
       api<any[]>("/api/admin/audit").then(setAudit).catch(() => setAudit([]));
     }
   }, [me.isSystemAdmin]);
@@ -33,6 +37,24 @@ function Inner() {
   }
   return (
     <main className="mx-auto w-full max-w-5xl space-y-4 p-4 sm:p-6">
+      {(resets.length > 0 || temp) && (
+        <section className="card border-amber-300 p-4">
+          <h2 className="mb-2 text-sm font-bold uppercase text-amber-900">Pedidos de redefinição de senha</h2>
+          {temp && (
+            <div className="mb-3 rounded border-2 border-dashed border-amber-400 bg-amber-50 p-3 text-sm">
+              Senha provisória de <b>{temp.name}</b>: <span className="font-mono text-lg font-bold" data-testid="temp-pass">{temp.pass}</span>
+              <div className="text-xs text-slate-600">Entregue pessoalmente. No primeiro acesso o usuário criará nova senha. Ela não será mostrada novamente.</div>
+              <button className="btn-sec mt-2" onClick={() => setTemp(null)}>Já entreguei</button>
+            </div>
+          )}
+          {resets.map((r) => (
+            <div key={r.id} className="flex flex-wrap items-center gap-2 border-t border-mc-line py-2 text-sm">
+              <span className="flex-1">{r.fullName} <span className="text-xs text-slate-500">({r.username}) · pedido em {fmtDateTime(r.createdAt)}</span></span>
+              <button className="btn-primary" disabled={busy} onClick={async () => { const x = await run(() => api<{ provisionalPassword: string }>(`/api/admin/reset-requests/${r.id}`, { method: "POST" })); if (x) { setTemp({ name: r.fullName, pass: x.provisionalPassword }); loadResets(); load(); } }}>Gerar senha provisória</button>
+            </div>
+          ))}
+        </section>
+      )}
       <section className="card p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-bold uppercase text-mc-navy">Usuários</h2>

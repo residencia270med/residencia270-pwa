@@ -124,6 +124,51 @@ test("evolução: novo, salvar, persistência após recarregar, fechar, copiar, 
   await page.getByLabel("Justificativa *").fill("Registro feito no prontuário errado (teste).");
   await confirmBtn.click();
   await expect(page.getByTestId("doc-sheet")).toContainText("Documento cancelado");
+
+  // Corrigir: copiar a evolução cancelada, ajustar, fechar e assinar de novo
+  await page.getByRole("button", { name: "Copiar para corrigir" }).click();
+  await expect(page.getByTestId("doc-sheet")).toContainText("(cópia)");
+  const nova = page.getByTestId("f-texto");
+  await expect(nova).toHaveValue(/Pressão arterial controlada/);
+  await nova.click();
+  await page.keyboard.press("Control+End");
+  await page.keyboard.type("\nCorreção: retorno em 15 dias.");
+  await page.getByRole("toolbar").getByRole("button", { name: "Fechar e assinar" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Fechar e assinar" }).click();
+  await expect(page.getByTestId("doc-sheet")).toContainText("Fechado e assinado eletronicamente");
+  await expect(page.getByTestId("f-texto")).toHaveValue(/Correção: retorno em 15 dias\./);
+});
+
+test("esqueci minha senha: código de recuperação gerado em Minha conta", async ({ page }) => {
+  await login(page, "medico2");
+  await page.goto("/conta");
+  await page.getByLabel("Confirme sua senha atual").fill(PASS);
+  await page.getByRole("button", { name: "Gerar código" }).click();
+  const code = (await page.getByTestId("recovery-code").textContent())!.trim();
+  await page.getByRole("button", { name: "Já anotei" }).click();
+  await logout(page);
+  await page.getByRole("link", { name: "Esqueci minha senha" }).click();
+  await page.getByLabel("Usuário").fill("medico2");
+  await page.getByLabel("Código de recuperação").fill("AAAA-BBBB-CCCC-DDDD");
+  await page.getByLabel(/^Nova senha/).fill("NovaSenha2026x");
+  await page.getByLabel("Repita a nova senha").fill("NovaSenha2026x");
+  await page.getByRole("button", { name: "Redefinir senha" }).click();
+  await expect(page.getByText("Usuário ou código de recuperação inválidos.")).toBeVisible();
+  await page.getByLabel("Código de recuperação").fill(code.toLowerCase());
+  await page.getByRole("button", { name: "Redefinir senha" }).click();
+  await expect(page.getByText("Senha alterada com sucesso.")).toBeVisible();
+  await page.goto("/login");
+  await page.fill("#u", "medico2");
+  await page.fill("#p", "NovaSenha2026x");
+  await page.click("button:has-text('Entrar')");
+  await expect(page.getByText("Selecione o ambiente de trabalho")).toBeVisible();
+  // volta a senha padrão para os testes seguintes
+  await page.goto("/conta");
+  await page.getByLabel("Senha atual", { exact: true }).fill("NovaSenha2026x");
+  await page.getByLabel(/^Nova senha/).fill(PASS);
+  await page.getByLabel("Repita a nova senha").fill(PASS);
+  await page.getByRole("button", { name: "Alterar senha" }).click();
+  await expect(page.getByText("Senha alterada.")).toBeVisible();
 });
 
 test("dados persistem após sair e entrar novamente", async ({ page }) => {

@@ -32,7 +32,6 @@ export function Resumo({ patient, go }: { patient: Patient; go: (m: string) => v
   }, [env.id, patient.id]);
   if (!s) return <Spinner />;
   if (s.error) return <Empty>Não foi possível carregar o resumo.</Empty>;
-  const v = s.lastVitals;
   return (
     <Panel title="Resumo clínico">
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -45,14 +44,6 @@ export function Resumo({ patient, go }: { patient: Patient; go: (m: string) => v
         <Box title="Alergias" className="bg-white">
           {s.allergies.length === 0 ? <p className="p-2 text-sm text-slate-500">Não registradas.</p> : <ul className="p-2 text-sm text-red-800">{s.allergies.map((a: any) => <li key={a.id}><b>{a.substance}</b>{a.reaction ? ` — ${a.reaction}` : ""}</li>)}</ul>}
           <button className="btn-ghost m-1 px-2 py-1 text-xs" onClick={() => go("alergias")}>Gerenciar alergias</button>
-        </Box>
-        <Box title="Últimos sinais vitais" className="bg-white">
-          {!v ? <p className="p-2 text-sm text-slate-500">Nenhum registro.</p> : (
-            <div className="p-2 text-sm">
-              <div className="text-xs text-slate-500">{fmtDateTime(v.measuredAt)}</div>
-              {[v.pas && `PA ${v.pas}/${v.pad ?? "?"} mmHg`, v.fc && `FC ${v.fc} bpm`, v.fr && `FR ${v.fr} irpm`, v.temperature && `T ${v.temperature} °C`, v.spo2 && `SpO₂ ${v.spo2}%`, v.weightKg && `Peso ${v.weightKg} kg`, v.bmi && `IMC ${v.bmi}`, v.capillaryGlucose && `Glicemia ${v.capillaryGlucose} mg/dL`].filter(Boolean).join(" · ")}
-            </div>
-          )}
         </Box>
         <Box title="Documentos" className="bg-white">
           <div className="p-2 text-sm">
@@ -159,58 +150,6 @@ export function Resultados({ subject }: { subject: Subject }) {
         </Modal>
       )}
       {del && <Confirm title="Inativar ficha" text="Deseja inativar esta ficha de resultado? Ela deixa de aparecer, mas permanece guardada para auditoria." danger onNo={() => setDel(null)} onYes={async () => { const r = del; setDel(null); if (await run(() => api(`/api/environments/${env.id}/results/${r.id}`, { method: "DELETE" }), "Ficha inativada.")) load(); }} />}
-    </Panel>
-  );
-}
-
-// ---------------- Sinais vitais ----------------
-
-const VS: [string, string][] = [["pas", "PAS (mmHg)"], ["pad", "PAD (mmHg)"], ["fc", "FC (bpm)"], ["fr", "FR (irpm)"], ["temperature", "Temp. (°C)"], ["spo2", "SpO₂ (%)"], ["weightKg", "Peso (kg)"], ["heightCm", "Altura (cm)"], ["capillaryGlucose", "Glicemia cap. (mg/dL)"]];
-
-export function SinaisVitais({ subject }: { subject: Subject }) {
-  const { env } = useEnv();
-  const { busy, run } = useAction();
-  const [rows, setRows] = useState<any[] | null>(null);
-  const [f, setF] = useState<Record<string, string>>({});
-  const load = useCallback(() => api<any[]>(`/api/environments/${env.id}/vitals?${subjectQuery(subject)}`).then(setRows), [env.id, subject]);
-  useEffect(() => {
-    load().catch(() => setRows([]));
-  }, [load]);
-  async function salvar() {
-    const body: Record<string, unknown> = { ...subjectBody(subject), notes: f.notes || null };
-    for (const [k] of VS) if (f[k]?.trim()) body[k] = f[k].replace(",", ".");
-    if (await run(() => api(`/api/environments/${env.id}/vitals`, { body }), "OPERAÇÃO REALIZADA COM SUCESSO")) {
-      setF({});
-      load();
-    }
-  }
-  return (
-    <Panel title="Sinais vitais e medidas">
-      {can(env, "clinical.write") && (
-        <div className="card mb-3 p-3">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-            {VS.map(([k, l]) => <Field key={k} label={l}><input className="inp" inputMode="decimal" value={f[k] ?? ""} onChange={(e) => setF({ ...f, [k]: e.target.value })} /></Field>)}
-            <Field label="Observação" className="col-span-2 sm:col-span-3 lg:col-span-5"><input className="inp" value={f.notes ?? ""} onChange={(e) => setF({ ...f, notes: e.target.value })} /></Field>
-          </div>
-          <div className="mt-3 flex justify-end"><button className="btn-primary" disabled={busy || !VS.some(([k]) => f[k]?.trim())} onClick={salvar}>Registrar</button></div>
-        </div>
-      )}
-      {!rows ? <Spinner /> : rows.length === 0 ? <div className="card"><Empty>Nenhum registro.</Empty></div> : (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
-            <thead className="bg-slate-50 text-left text-[11px] uppercase text-slate-600"><tr><th className="px-2 py-1.5">Data/hora</th><th>PA</th><th>FC</th><th>FR</th><th>T</th><th>SpO₂</th><th>Peso</th><th>Altura</th><th>IMC</th><th>Glic.</th><th>Registrado por</th></tr></thead>
-            <tbody>
-              {rows.map((v) => (
-                <tr key={v.id} className="border-t border-mc-line">
-                  <td className="px-2 py-1.5">{fmtDateTime(v.measuredAt)}</td>
-                  <td>{v.pas ? `${v.pas}/${v.pad ?? "?"}` : ""}</td><td>{v.fc ?? ""}</td><td>{v.fr ?? ""}</td><td>{v.temperature ?? ""}</td><td>{v.spo2 ?? ""}</td><td>{v.weightKg ?? ""}</td><td>{v.heightCm ?? ""}</td><td>{v.bmi ?? ""}</td><td>{v.capillaryGlucose ?? ""}</td>
-                  <td className="text-xs text-slate-500">{v.authorName}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
     </Panel>
   );
 }

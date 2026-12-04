@@ -192,7 +192,7 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
     }
   }
   async function cancelar(reason: string) {
-    const d = await act(() => api<Doc>(`/api/environments/${env.id}/documents/${doc!.id}/cancel`, { body: { reason } }));
+    const d = await act(() => api<Doc>(`/api/environments/${env.id}/documents/${doc!.id}/cancel`, { body: { reason } }), "Documento cancelado. Para corrigir, clique em “Copiar para corrigir”: um novo rascunho idêntico será aberto.");
     if (d) {
       setCancelOpen(false);
       await loadList();
@@ -294,6 +294,12 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
                 {doc.status === "CANCELADO" && (
                   <div className="border-b border-red-200 bg-red-50 px-3 py-2 text-xs text-red-900">
                     <b>Documento cancelado</b> em {fmtDateTime(doc.canceledAt)} por {doc.canceledByName}. Justificativa: {doc.cancelReason}
+                    {can(env, "clinical.write") && doc.type !== "RETIFICACAO" && doc.type !== "ATENDIMENTO_AVULSO" && (
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <button className="btn-primary px-2 py-1 text-xs" disabled={busy} onClick={copiar}><Copy className="h-3.5 w-3.5" /> Copiar para corrigir</button>
+                        <span>Cria um novo rascunho idêntico, para você ajustar e fechar e assinar novamente.</span>
+                      </div>
+                    )}
                   </div>
                 )}
                 <div className={`space-y-2 p-2 sm:p-3 ${doc.status === "CANCELADO" ? "opacity-70" : ""}`}>
@@ -381,7 +387,7 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
         {can(env, "clinical.sign") && (
           <>
             <button className="btn-sec" disabled={busy || !doc || doc.status !== "FECHADO"} onClick={retificar}><PenLine className="h-4 w-4" /> Retificar</button>
-            <button className="btn-sec text-red-700" disabled={busy || !doc || doc.status !== "FECHADO"} onClick={() => setCancelOpen(true)}><XCircle className="h-4 w-4" /> Cancelar</button>
+            <button className="btn-sec text-red-700" disabled={busy || !doc || doc.status !== "FECHADO"} onClick={() => setCancelOpen(true)}><XCircle className="h-4 w-4" /> Cancelar documento</button>
           </>
         )}
         <button className="btn-sec" disabled={busy || !doc} onClick={() => (isExam ? setPrintOpen(true) : imprimir())}><Printer className="h-4 w-4" /> Imprimir</button>

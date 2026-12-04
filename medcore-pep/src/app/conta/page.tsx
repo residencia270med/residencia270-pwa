@@ -12,6 +12,7 @@ function Inner() {
   const [p, setP] = useState({ current: "", next: "", again: "" });
   const [prof, setProf] = useState({ fullName: me.fullName, councilType: me.councilType ?? "", councilNumber: me.councilNumber ?? "", councilUf: me.councilUf ?? "" });
   const forced = sp.get("troca") || me.mustChangePassword;
+  const [rc, setRc] = useState({ password: "", code: "" });
   return (
     <main className="mx-auto w-full max-w-2xl space-y-4 p-4 sm:p-6">
       {forced && <div role="alert" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Defina uma nova senha pessoal para continuar usando o sistema.</div>}
@@ -27,6 +28,24 @@ function Inner() {
           <button className="btn-primary" disabled={busy || !p.current || p.next.length < 10 || p.next !== p.again} onClick={async () => { if (await run(() => api("/api/me/password", { body: { current: p.current, next: p.next } }), "Senha alterada.")) { setP({ current: "", next: "", again: "" }); if (forced) location.href = "/ambientes"; } }}>Alterar senha</button>
         </div>
       </section>
+      {!me.mustChangePassword && (
+        <section className="card p-4">
+          <h2 className="mb-1 text-sm font-bold uppercase text-mc-navy">Código de recuperação de senha</h2>
+          <p className="mb-3 text-xs text-slate-600">Se você esquecer a senha, use este código na tela “Esqueci minha senha”. Ele vale uma única vez; gerar um novo invalida o anterior. Anote e guarde em local seguro.</p>
+          {rc.code ? (
+            <div className="rounded border-2 border-dashed border-mc-blue bg-mc-sky p-4 text-center">
+              <div className="font-mono text-2xl font-bold tracking-widest text-mc-navy" data-testid="recovery-code">{rc.code}</div>
+              <p className="mt-2 text-xs text-slate-600">Este código não será mostrado novamente.</p>
+              <button className="btn-sec mt-2" onClick={() => setRc({ password: "", code: "" })}>Já anotei</button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
+              <Field label="Confirme sua senha atual"><input type="password" className="inp" value={rc.password} onChange={(e) => setRc({ ...rc, password: e.target.value })} autoComplete="current-password" /></Field>
+              <button className="btn-primary" disabled={busy || !rc.password} onClick={async () => { const r = await run(() => api<{ code: string }>("/api/me/codigo-recuperacao", { body: { password: rc.password } })); if (r) setRc({ password: "", code: r.code }); }}>Gerar código</button>
+            </div>
+          )}
+        </section>
+      )}
       {!me.mustChangePassword && (
         <section className="card p-4">
           <h2 className="mb-1 text-sm font-bold uppercase text-mc-navy">Dados profissionais</h2>

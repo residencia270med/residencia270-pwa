@@ -44,11 +44,18 @@ A identidade visual (logotipo, paleta azul-marinho e turquesa, ícones) é próp
 | Responsivo (celular, tablet, desktop) e PWA (manifest, ícones, service worker que guarda só o casco estático) | layout, `public/` | E2E @mobile |
 | Administração do sistema: usuários, habilitação para assinar, importação de catálogos, auditoria | `/admin` | build/tipos |
 
+## 3.1 Ajustes pedidos em 04/12/2026
+- Cancelar evolução (ou qualquer documento) fechada: botão **Cancelar documento** na barra inferior, com justificativa. Depois, **Copiar para corrigir** no aviso do documento cancelado abre um rascunho idêntico para ajustar e fechar e assinar novamente. Teste E2E cobre o fluxo inteiro.
+- **Esqueci minha senha** no login: (1) código de recuperação pessoal gerado em *Minha conta* (uso único) ou (2) pedido ao administrador, que gera senha provisória em *Administração*. Sem serviço de e-mail (nenhum contratado).
+- Barra lateral: removido o módulo "Sinais vitais"; os sinais vitais ficam dentro da evolução (quadro "Sinais vitais", sem "enfermagem"). Removido "Documentos"; o "Relatório / outro documento" passou a ser aba do módulo **Atestado** (Atestado médico · Declaração de comparecimento · Relatório). Receituário com abas Simples · Controle especial.
+- Impressão com **carimbo** (nome, profissão e CRM de quem fechou).
+- `scripts/criar-usuario-teste.ts`: cria médico de teste com CRM fictício habilitado a fechar e assinar.
+
 ## 4. Testes executados (últimos resultados)
 - `npm run lint` (tsc): sem erros.
 - `npm run build`: concluído.
-- `npm test` (Vitest): **29/29 aprovados**. Unidade (Unicode, CPF, idade, IMC) e integração com banco real `medcore_test`, cobrindo login, bloqueio, expiração, isolamento, imutabilidade por gatilho, conflito de versão, cópia, estudante/supervisor, cancelamento, CID com autorização, retificação, auditoria imutável, anexos cifrados, export/restore e retenção.
-- `npm run test:e2e` (Playwright, Chromium): **10/10 aprovados** (9 no desktop e 1 no celular, Pixel 7).
+- `npm test` (Vitest): **29/29 aprovados** (04/12/2026). Unidade (Unicode, CPF, idade, IMC) e integração com banco real `medcore_test`, cobrindo login, bloqueio, expiração, isolamento, imutabilidade por gatilho, conflito de versão, cópia, estudante/supervisor, cancelamento, CID com autorização, retificação, auditoria imutável, anexos cifrados, export/restore e retenção.
+- `npm run test:e2e` (Playwright, Chromium): **11/11 aprovados** (10 no desktop e 1 no celular, Pixel 7), incluindo cancelar → copiar para corrigir → fechar e recuperação de senha por código.
 - `npm audit`: 0 vulnerabilidades.
 
 ## 5. Problemas encontrados e correções
@@ -77,7 +84,8 @@ A identidade visual (logotipo, paleta azul-marinho e turquesa, ícones) é próp
 - Assinatura digital ICP-Brasil (exige certificado ou integração contratada): não implementada.
 - Edição offline do prontuário: não implementada, por decisão de segurança.
 - CID-11: o esquema suporta, mas a tabela não foi carregada.
-- Segundo fator (2FA) e recuperação de senha por e-mail: não implementados. A senha é redefinida pelo administrador.
+- Segundo fator (2FA) e recuperação de senha por **e-mail**: não implementados (não há serviço de e-mail contratado). Há recuperação por código pessoal e por pedido ao administrador.
+- Link público de teste: não gerado nesta sessão (o ambiente bloqueia expor serviço à internet).
 - Limite de requisições por IP: existe só o bloqueio por conta. Recomenda-se limitar no proxy.
 - A geração de PDF é feita pelo navegador ("Imprimir / salvar PDF"); não há PDF gerado no servidor.
 - Agenda: visão diária simples, sem recorrência.
