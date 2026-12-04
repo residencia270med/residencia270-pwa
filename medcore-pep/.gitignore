@@ -11,3 +11,4 @@ playwright-report/
 next-env.d.ts
 storage-test
 playwright-report
+.vercel

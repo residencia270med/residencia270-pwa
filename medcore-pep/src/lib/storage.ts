@@ -1,11 +1,14 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes, randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { prisma } from "./db";
 
 // Armazenamento privado de arquivos: fora da pasta pública, cifrado em repouso (AES-256-GCM)
 // e servido apenas por rota autenticada com verificação de permissão do ambiente.
 
 const ROOT = path.resolve(process.env.STORAGE_DIR || "./storage-private");
+// "disk" (padrão): pasta privada no servidor. "db": tabela StoredBlob (para hospedagem sem disco persistente).
+const DRIVER = process.env.STORAGE_DRIVER === "db" ? "db" : "disk";
 
 function key(): Buffer {
   const k = process.env.STORAGE_KEY;
@@ -35,6 +38,10 @@ export async function putEncrypted(buf: Buffer): Promise<{ storageKey: string; s
   const c = createCipheriv("aes-256-gcm", key(), iv);
   const enc = Buffer.concat([c.update(buf), c.final()]);
   const out = Buffer.concat([Buffer.from("MCv1"), iv, c.getAuthTag(), enc]);
+  if (DRIVER === "db") {
+    await prisma.storedBlob.create({ data: { key: storageKey, data: out } });
+    return { storageKey, sha256 };
+  }
   const full = path.join(ROOT, storageKey);
   await mkdir(path.dirname(full), { recursive: true, mode: 0o700 });
   await writeFile(full, out, { mode: 0o600 });
@@ -43,7 +50,10 @@ export async function putEncrypted(buf: Buffer): Promise<{ storageKey: string; s
 
 export async function getDecrypted(storageKey: string): Promise<Buffer> {
   if (!/^\d{4}-\d{2}\/[0-9a-f-]{36}\.bin$/.test(storageKey)) throw new Error("Chave de armazenamento inválida");
-  const raw = await readFile(path.join(ROOT, storageKey));
+  const raw =
+    DRIVER === "db"
+      ? Buffer.from((await prisma.storedBlob.findUniqueOrThrow({ where: { key: storageKey } })).data)
+      : await readFile(path.join(ROOT, storageKey));
   if (raw.subarray(0, 4).toString() !== "MCv1") throw new Error("Formato de arquivo desconhecido");
   const iv = raw.subarray(4, 16);
   const tag = raw.subarray(16, 32);

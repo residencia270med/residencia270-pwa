@@ -90,11 +90,28 @@ async function seedDemo() {
   console.log(`Demonstração: usuários medico.demo / estudante.demo / secretaria.demo (senha definida em SEED_DEMO_PASSWORD).`);
 }
 
+/** Médico de teste com CRM fictício (SEED_TESTE_SENHA). Criado uma vez; depois o próprio usuário edita nome e CRM. */
+async function seedTestUser() {
+  const senha = process.env.SEED_TESTE_SENHA;
+  if (!senha) return;
+  let u = await prisma.user.findUnique({ where: { username: "medico.teste" } });
+  if (!u) {
+    u = await prisma.user.create({
+      data: { username: "medico.teste", fullName: "Médico de Teste", professionalType: "MEDICO", councilType: "CRM", councilNumber: "00000", councilUf: "PE", canSign: true, isSystemAdmin: true, passwordHash: await hashPassword(senha) },
+    });
+    console.log("Usuário medico.teste criado (CRM fictício 00000/PE).");
+  }
+  const env = await prisma.environment.findFirst({ where: { name: "Ambiente de Demonstração (TESTE)", isTest: true } });
+  if (env && !(await prisma.membership.findFirst({ where: { environmentId: env.id, userId: u.id } })))
+    await prisma.membership.create({ data: { environmentId: env.id, userId: u.id, role: "ADMIN" } });
+}
+
 async function main() {
   await seedCid();
   await seedExams();
   await seedAdmin();
   await seedDemo();
+  await seedTestUser();
 }
 
 main()

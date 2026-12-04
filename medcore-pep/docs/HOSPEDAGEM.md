@@ -25,3 +25,13 @@ Checklist antes de publicar:
 4. Catálogo de exames validado ou importado da tabela oficial.
 5. Rotina de backup testada, incluindo um teste de restauração.
 6. Política de privacidade, termo de uso e definição do controlador e do operador (LGPD).
+
+## Publicação de teste atual (Vercel + Supabase)
+
+- Endereço: https://medcore-pep.vercel.app (somente dados fictícios; ambiente de TESTE).
+- Aplicação: projeto `medcore-pep` na Vercel, região `gru1` (São Paulo), configurada em `vercel.json`.
+- Banco: projeto Supabase "MEDCORE PEP TESTE" (sa-east-1), esquema próprio `medcore` e usuário próprio `medcore_app` (sem acesso aos demais projetos).
+- Anexos: `STORAGE_DRIVER=db` guarda o conteúdo cifrado (AES-256-GCM) na tabela `StoredBlob`, imutável por trigger, porque a Vercel não tem disco persistente.
+- Cada publicação roda `npm run vercel-build`: aplica as migrações, roda o seed (idempotente) e compila.
+- Variáveis (cadastradas como cifradas na Vercel, nunca no repositório): DATABASE_URL, STORAGE_KEY, STORAGE_DRIVER, APP_ORIGIN, APP_TZ, COOKIE_SECURE, SESSION_*, SEED_ADMIN_PASSWORD, SEED_DEMO, SEED_DEMO_PASSWORD, SEED_TESTE_SENHA.
+- Publicar de novo: `npx vercel deploy --prod` na pasta `medcore-pep`.
