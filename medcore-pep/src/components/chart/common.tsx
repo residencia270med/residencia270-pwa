@@ -44,6 +44,11 @@ export type Patient = {
   address: string | null;
   phone: string | null;
   notes: string | null;
+  motherName?: string | null;
+  cns?: string | null;
+  legalRepName?: string | null;
+  legalRepRelation?: string | null;
+  legalRepCpf?: string | null;
   allergies: { id: string; substance: string; reaction: string | null; severity: string | null }[];
 };
 
@@ -84,7 +89,7 @@ export function SubjectHeader({ s }: { s: Subject }) {
   const allergy = p.allergies.length ? p.allergies.map((a) => a.substance).join(", ") : "Não registradas";
   return (
     <div className="grid grid-cols-2 border-b border-mc-line bg-white text-[12px] sm:grid-cols-4 lg:grid-cols-[2.4fr_1fr_1fr_1fr_1fr_1.6fr_0.8fr]" data-testid="subject-header">
-      <Cell l="Paciente" v={p.fullName + (p.socialName ? ` (${p.socialName})` : "")} strong />
+      <Cell l="Paciente" v={p.fullName} strong />
       <Cell l="Prontuário" v={p.id.slice(0, 8).toUpperCase()} />
       <Cell l="Nascimento" v={fmtDate(p.birthDate)} />
       <Cell l="Idade" v={p.age} />

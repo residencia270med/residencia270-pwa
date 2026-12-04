@@ -73,19 +73,17 @@ A identidade visual (logotipo, paleta azul-marinho e turquesa, ícones) é próp
 4. Ambiente real com registros clínicos não pode ser excluído (Lei 13.787/2018: guarda mínima de 20 anos). A alternativa é arquivar.
 5. Anexos cifrados em repouso e servidos só por rota autenticada.
 6. Nenhum dado clínico no navegador (sem `localStorage`). O autosave vai para o servidor e o PWA guarda somente o casco.
-7. O receituário de controle especial começa desabilitado.
+7. Receituário de controle especial: disponível para receita branca em 2 vias (Portaria 344/98, listas C1/C5 e antimicrobianos RDC 471/2021). Notificações A (amarela), B (azul) e de retinoides/talidomida exigem o talonário numerado da Vigilância Sanitária e **não** são emitidas pelo sistema.
 8. O CID no atestado exige marcação explícita da autorização do paciente (Res. CFM 1.658/2002).
 9. Catálogo de exames inicial marcado "validar com tabela oficial", com importador para tabela oficial.
 10. Nenhum provedor de hospedagem foi fixado; a análise está em `HOSPEDAGEM.md`.
 
 ## 7. Pendências e limitações (não declaradas como concluídas)
-- **Publicação em produção:** não realizada, por falta de autorização, domínio e credenciais.
-- **Push para o GitHub:** recusado (403, o app do Claude não tem acesso de escrita ao repositório). Os commits estão locais na sessão.
+- **Publicação:** existe um ambiente de **teste** em https://medcore-pep.vercel.app (Vercel + Supabase, região São Paulo), somente com dados fictícios. Não é produção clínica.
 - Assinatura digital ICP-Brasil (exige certificado ou integração contratada): não implementada.
 - Edição offline do prontuário: não implementada, por decisão de segurança.
 - CID-11: o esquema suporta, mas a tabela não foi carregada.
 - Segundo fator (2FA) e recuperação de senha por **e-mail**: não implementados (não há serviço de e-mail contratado). Há recuperação por código pessoal e por pedido ao administrador.
-- Link público de teste: não gerado nesta sessão (o ambiente bloqueia expor serviço à internet).
 - Limite de requisições por IP: existe só o bloqueio por conta. Recomenda-se limitar no proxy.
 - A geração de PDF é feita pelo navegador ("Imprimir / salvar PDF"); não há PDF gerado no servidor.
 - Agenda: visão diária simples, sem recorrência.
@@ -96,3 +94,41 @@ A identidade visual (logotipo, paleta azul-marinho e turquesa, ícones) é próp
 - Sem 2FA, a segurança depende de senhas fortes e do bloqueio por tentativas.
 - O catálogo de exames não oficial pode gerar nomenclatura divergente até a importação oficial.
 - O uso clínico real exige adequação à LGPD (bases legais, controlador/operador, RIPD) e validação institucional.
+
+## 9. Rodada de 04/12/2026 — modelos ambulatoriais
+Pedido do usuário (14 itens), situação **verificada** por teste automatizado (`flow2` local + suíte Playwright/Vitest):
+- **Barra lateral:**
+  - Resumo e Problemas foram retirados.
+  - "Evolução" passou a se chamar **Consulta médica**.
+  - Entraram **Encaminhamento** e **Termo de consentimento**.
+  - Alergias continuam no menu.
+- **Consulta médica — modelos:**
+  - Primeiro atendimento (11 blocos), Retorno (9 blocos) e Folha em branco.
+  - Escolha inteligente: sem consulta fechada anterior, o sistema sugere Primeira consulta + Folha; com consulta anterior, Retorno + Folha.
+  - Copiar cria um novo registro, sem sobrescrever o original.
+- **Impressão:**
+  - Data e horário ficam em células separadas.
+  - O nome social não aparece entre parênteses.
+  - Rodapé: "Data: dd/mm/aaaa - hh:mm", assinatura e carimbo com o CRM.
+  - Blocos longos continuam na página seguinte sem cortar o texto. Evidência: PDF de 4 páginas com 120 linhas.
+- **Atestado:**
+  - texto formal;
+  - sem "(incluído com autorização…)";
+  - sem "MEDCORE PEP / Doc nº" no topo;
+  - o número do prontuário foi mantido.
+- **Exames:** a coluna Observação some quando está vazia. O Laudo APAC (SUS) está em Solicitar exames e em Encaminhamento.
+- **Resultados:** laboratoriais e de imagem viraram documentos, com lista por data e hora, fechar, cancelar e copiar para corrigir.
+- **Receituário:** campo de texto livre. O controle especial está liberado (veja o item 7 da seção 6).
+- **Cadastro:**
+  - corrigido o bug do cursor que voltava para "Nome completo";
+  - novos campos: nome da mãe, CNS e representante legal, este destacado para menores.
+- **Colar texto:** os limites passaram para 100 mil caracteres e a gravação automática foi protegida contra perda de alterações feitas durante o envio. O corte relatado não foi reproduzido no Chrome de computador.
+- **Acentos:**
+  - todo texto é gravado em Unicode NFC;
+  - a composição por tecla morta foi testada (á, ã, ê, ç).
+  - Teclados externos precisam estar configurados no layout correto do sistema operacional (ABNT2 ou US-Internacional).
+- **Termos:** biblioteca com relatório em `BIBLIOTECA_DE_TERMOS.md`. Só o TCLE de laqueadura (texto FEBRASGO 2023) é transcrição de fonte; os demais estão como pendentes de validação.
+- **Telas de login e ambientes:**
+  - visual novo;
+  - na criação de ambiente dá para informar o registro profissional (CRM fictício em teste);
+  - ambientes de TESTE podem ser excluídos com duas confirmações.

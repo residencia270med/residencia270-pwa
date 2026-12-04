@@ -41,12 +41,17 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 // ---------- Modal ----------
 export function Modal({ title, onClose, children, footer, wide }: { title: string; onClose: () => void; children: React.ReactNode; footer?: React.ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  // Foco inicial só ao abrir (antes reexecutava a cada digitação e devolvia o cursor ao 1º campo).
   useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", k);
     ref.current?.querySelector<HTMLElement>("input,textarea,select,button[data-autofocus]")?.focus();
+  }, []);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
+    window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [onClose]);
+  }, []);
   return (
     <div className="no-print fixed inset-0 z-[90] flex items-end justify-center bg-slate-900/45 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={title}>
       <div ref={ref} className={`flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-lg bg-white shadow-2xl sm:rounded-lg ${wide ? "sm:max-w-3xl" : "sm:max-w-lg"}`}>

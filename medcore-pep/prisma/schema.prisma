@@ -52,6 +52,11 @@ enum DocumentType {
   DOCUMENTO_RAPIDO
   ATENDIMENTO_AVULSO
   RETIFICACAO
+  RESULTADO_LAB
+  RESULTADO_IMAGEM
+  ENCAMINHAMENTO
+  APAC
+  TERMO_CONSENTIMENTO
 }
 
 enum DocumentStatus {
@@ -184,6 +189,11 @@ model Patient {
   address        String?
   phone          String?
   notes          String?
+  motherName     String?     // nome da mãe (exigido em laudos SUS/APAC)
+  cns            String?     // Cartão Nacional de Saúde (opcional)
+  legalRepName     String?   // representante legal (menor de idade ou incapaz)
+  legalRepRelation String?   // vínculo: mãe, pai, tutor(a), curador(a)...
+  legalRepCpf      String?
   createdById    String      @db.Uuid
   createdAt      DateTime    @default(now())
   updatedAt      DateTime    @updatedAt

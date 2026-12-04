@@ -72,13 +72,6 @@ export function EnvForm({ value, onChange, isNew, avulso }: { value: EnvData; on
           <input type="checkbox" checked={!!value.agendaEnabled} onChange={(e) => set("agendaEnabled", e.target.checked)} /> Habilitar agenda neste ambiente
         </label>
       )}
-      <label className="flex items-start gap-2 text-sm sm:col-span-2">
-        <input type="checkbox" className="mt-1" checked={!!value.controlledRxEnabled} onChange={(e) => set("controlledRxEnabled", e.target.checked)} />
-        <span>
-          Habilitar receituário de controle especial
-          <span className="block text-xs text-slate-500">Somente após conferir os requisitos legais (Portaria SVS/MS 344/98 e normas vigentes) para o serviço e o prescritor.</span>
-        </span>
-      </label>
     </div>
   );
 }

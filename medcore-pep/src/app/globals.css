@@ -17,7 +17,9 @@ body { background: #eef2f6; color: #13202e; -webkit-text-size-adjust: 100%; }
   .card { @apply rounded-md border border-mc-line bg-white shadow-sm; }
   .sheet-box { @apply border border-slate-400; }
   .sheet-title { @apply border-b border-slate-400 bg-slate-100 px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-slate-700; }
-  .area { @apply block w-full resize-y border-0 bg-transparent px-2 py-1.5 text-[14px] leading-relaxed text-slate-900 focus:outline-none focus:ring-0 disabled:text-slate-800; font-family: inherit; }
+  .form-box { @apply border border-slate-500 bg-white; }
+  .form-box-t { @apply border-b border-slate-500 bg-[#e6ecf3] px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-wide text-mc-navy; }
+  .area { @apply block w-full resize-y overflow-hidden border-0 bg-transparent px-2 py-1.5 text-[14px] leading-relaxed text-slate-900 focus:outline-none focus:ring-0 disabled:text-slate-800; font-family: inherit; }
 }
 
 @media print {

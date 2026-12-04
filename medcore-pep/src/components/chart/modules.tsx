@@ -309,6 +309,11 @@ export function Cadastro({ patient, onChanged }: { patient: Patient; onChanged: 
     address: patient.address ?? "",
     phone: patient.phone ?? "",
     notes: patient.notes ?? "",
+    motherName: patient.motherName ?? "",
+    cns: patient.cns ?? "",
+    legalRepName: patient.legalRepName ?? "",
+    legalRepRelation: patient.legalRepRelation ?? "",
+    legalRepCpf: patient.legalRepCpf ?? "",
   });
   const w = can(env, "patient.write");
   const { confirmHomonym: _c, ...body } = { ...cleanPatient(v), confirmHomonym: undefined };

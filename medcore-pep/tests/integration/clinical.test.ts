@@ -151,11 +151,13 @@ describe("ciclo do documento clínico", () => {
     expect(g.contentSha256).toBe(f.contentSha256);
   });
 
-  it("receituário especial bloqueado até habilitação do ambiente", async () => {
-    await expect(docs.createDocument(actor(med), envId, { patientId, template: "RECEITUARIO_ESPECIAL", content: {} })).rejects.toThrow(/não está habilitado/);
-    await envs.updateEnvironment(actor(med), envId, { controlledRxEnabled: true });
-    const d = await docs.createDocument(actor(med), envId, { patientId, template: "RECEITUARIO_ESPECIAL", content: { items: [{ medicamento: "Medicamento fictício 10 mg" }] } });
+  it("receituário especial disponível, em texto livre, e não fecha vazio", async () => {
+    const d = await docs.createDocument(actor(med), envId, { patientId, template: "RECEITUARIO_ESPECIAL", content: {} });
     expect(d.type).toBe("RECEITUARIO_ESPECIAL");
+    await expect(docs.closeDocument(actor(med), envId, d.id, { version: d.version })).rejects.toThrow(/medicamento ou o texto/);
+    const s = await docs.saveDocument(actor(med), envId, d.id, { version: d.version, content: { texto: "Medicamento fictício 10 mg — uso conforme orientação." } });
+    const c = await docs.closeDocument(actor(med), envId, d.id, { version: s.version });
+    expect(c.status).toBe("FECHADO");
   });
 
   it("impressão registra auditoria e separa data de impressão da de fechamento", async () => {

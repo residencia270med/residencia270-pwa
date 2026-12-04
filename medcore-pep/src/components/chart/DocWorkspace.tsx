@@ -15,6 +15,14 @@ export type ModuleDef = {
   tabs: { template: string; label: string; disabled?: string }[];
   /** Tipos listados no histórico lateral deste módulo. */
   types: string[];
+  /** Consulta médica: "Novo" abre a escolha do modelo conforme o histórico do paciente. */
+  chooser?: boolean;
+};
+
+const CHOICES: Record<string, { label: string; desc: string }> = {
+  CONSULTA_PRIMEIRA: { label: "Primeira consulta médica", desc: "Primeiro atendimento / avaliação clínica inicial" },
+  CONSULTA_RETORNO: { label: "Consulta de retorno", desc: "Reavaliação e acompanhamento do tratamento" },
+  FOLHA_BRANCO: { label: "Folha em branco", desc: "Documento livre, com títulos, subtítulos e listas" },
 };
 
 const OK = "OPERAÇÃO REALIZADA COM SUCESSO";
@@ -38,8 +46,11 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
   const [closeOpen, setCloseOpen] = useState(false);
   const [printOpen, setPrintOpen] = useState(false);
   const [leaveTo, setLeaveTo] = useState<null | (() => void)>(null);
+  const [chooserOpen, setChooserOpen] = useState(false);
   const docRef = useRef<Doc | null>(null);
   docRef.current = doc;
+  const contentRef = useRef<any>(null);
+  contentRef.current = content;
 
   const types = useMemo(() => [...mod.types, "RETIFICACAO"], [mod.types]);
 
@@ -100,13 +111,15 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
       const d = docRef.current;
       if (!d || d.status !== "RASCUNHO") return d;
       setBusy(true);
+      const sent = content;
       try {
         const r = await api<Doc>(`/api/environments/${env.id}/documents/${d.id}`, {
           method: "PUT",
-          body: { content, version: d.version, clinicalDate: clinicalDate ? new Date(clinicalDate).toISOString() : undefined },
+          body: { content: sent, version: d.version, clinicalDate: clinicalDate ? new Date(clinicalDate).toISOString() : undefined },
         });
         setDoc(r);
-        setDirty(false);
+        // Se o usuário continuou digitando durante o salvamento, mantém como "não salvo".
+        if (contentRef.current === sent) setDirty(false);
         setLastSaved(new Date());
         if (!silent) toast("ok", OK);
         loadList().catch(() => {});
@@ -161,6 +174,12 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
     }
   }
 
+  /** Paciente já tem consulta fechada? (o simples cadastro não conta como consulta) */
+  const hasPriorConsult = !!list?.some((d) => d.type === "EVOLUCAO" && d.status === "FECHADO");
+  function pedirNovo() {
+    if (mod.chooser) setChooserOpen(true);
+    else novo();
+  }
   async function novo(template = tab) {
     const d = await act(() => api<Doc>(`/api/environments/${env.id}/documents`, { body: { ...subjectBody(subject), template, content: emptyContent(template) } }), "Novo documento criado em rascunho.");
     if (d) {
@@ -240,7 +259,7 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* Centro: folha do documento */}
         <section className="flex min-h-0 min-w-0 flex-1 flex-col">
-          {mod.tabs.length > 1 && (
+          {mod.tabs.length > 1 && !mod.chooser && (
             <div className="no-print flex gap-0.5 overflow-x-auto border-b border-mc-line bg-slate-100 px-2 pt-1.5" role="tablist">
               {mod.tabs.map((t) => (
                 <button
@@ -269,7 +288,7 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
               <div className="mx-auto max-w-3xl rounded border border-mc-line bg-white p-8 text-center">
                 <p className="text-sm text-slate-600">Nenhum documento aberto.</p>
                 {can(env, "clinical.write") && !mod.tabs.find((t) => t.template === tab)?.disabled && (
-                  <button className="btn-primary mt-4" onClick={() => novo()} disabled={busy}><FilePlus2 className="h-4 w-4" /> Novo — {mod.tabs.find((t) => t.template === tab)?.label}</button>
+                  <button className="btn-primary mt-4" onClick={pedirNovo} disabled={busy}><FilePlus2 className="h-4 w-4" /> {mod.chooser ? `Nova ${mod.label.toLowerCase()}` : `Novo — ${mod.tabs.find((t) => t.template === tab)?.label}`}</button>
                 )}
               </div>
             ) : (
@@ -373,7 +392,7 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
       {/* Barra inferior de ações */}
       <div className="no-print sticky bottom-0 z-20 flex flex-wrap items-center gap-1.5 border-t border-mc-line bg-white px-2 py-2 shadow-[0_-2px_6px_rgba(0,0,0,0.05)]" role="toolbar" aria-label="Ações do documento">
         {can(env, "clinical.write") && !fixedDocId && (
-          <button className="btn-sec" disabled={busy || !!mod.tabs.find((t) => t.template === tab)?.disabled} onClick={() => guard(() => novo())}><FilePlus2 className="h-4 w-4" /> Novo</button>
+          <button className="btn-sec" disabled={busy || !!mod.tabs.find((t) => t.template === tab)?.disabled} onClick={() => guard(pedirNovo)}><FilePlus2 className="h-4 w-4" /> Novo</button>
         )}
         <button className="btn-sec" disabled={busy || !editable || !dirty} onClick={() => save()}><Save className="h-4 w-4" /> Salvar</button>
         {can(env, "clinical.write") && (
@@ -397,6 +416,21 @@ export function DocWorkspace({ mod, subject, fixedDocId, onSubjectChanged }: { m
         {busy && <span className="ml-auto text-xs text-slate-500">Processando...</span>}
       </div>
 
+      {chooserOpen && (
+        <Modal title={`Nova ${mod.label.toLowerCase()} — selecione o modelo`} onClose={() => setChooserOpen(false)} wide>
+          <p className="mb-3 text-sm text-slate-600">
+            {hasPriorConsult ? "Este paciente já tem consulta registrada: o modelo indicado é a consulta de retorno." : "Este paciente ainda não tem consulta registrada: o modelo indicado é a primeira consulta."}
+          </p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {[hasPriorConsult ? "CONSULTA_RETORNO" : "CONSULTA_PRIMEIRA", "FOLHA_BRANCO"].map((t, i) => (
+              <button key={t} data-autofocus={i === 0 ? true : undefined} className={`rounded-lg border-2 p-4 text-left transition hover:border-mc-blue hover:bg-mc-sky ${i === 0 ? "border-mc-blue bg-sky-50" : "border-mc-line"}`} onClick={() => { setChooserOpen(false); setTab(t); novo(t); }} data-testid={`modelo-${t}`}>
+                <div className="text-base font-semibold text-mc-navy">{CHOICES[t].label}</div>
+                <div className="mt-0.5 text-sm text-slate-600">{CHOICES[t].desc}</div>
+              </button>
+            ))}
+          </div>
+        </Modal>
+      )}
       {askDiscard && <Confirm title="Excluir documento" text="Deseja realmente excluir este documento?" danger onNo={() => setAskDiscard(null)} onYes={() => descartar(askDiscard)} />}
       {closeOpen && doc && (
         <Confirm

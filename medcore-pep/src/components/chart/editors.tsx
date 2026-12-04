@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Plus, Trash2, AlertTriangle } from "lucide-react";
 import { api } from "@/lib/client/api";
 import { Highlight, type Subject } from "./common";
+import { Apac, CONSULTA_PRIMEIRA_CAMPOS, CONSULTA_RETORNO_CAMPOS, ConsultaForm, Encaminhamento, FolhaBranco, ResultadoExame, TermoConsentimento } from "./editors2";
 
 // Editores dos modelos de documento. Cada editor recebe o conteúdo (JSON) e devolve alterações.
 // Em documento fechado/cancelado ou sem permissão, ficam somente leitura.
@@ -10,7 +11,24 @@ import { Highlight, type Subject } from "./common";
 export const EVOLUCAO_LIVRE_MODELO = "# HD\n\n# EM USO\n\n# HDA\n\n# EVOLUÇÃO\n\n# EXAME FÍSICO\n\n# EXAMES LAB\n\n# EXAMES IMAGEM\n\n# CONDUTA\n";
 
 export function emptyContent(template: string): any {
+  const hoje = new Date().toISOString().slice(0, 10);
   switch (template) {
+    case "CONSULTA_PRIMEIRA":
+      return { qp: "", hda: "", hd: "", antecedentes: "", antecedentesCirurgicosAlergicos: "", medicacoes: "", historiaFamiliar: "", exameFisico: "", avaliacao: "", conduta: "", orientacoes: "" };
+    case "CONSULTA_RETORNO":
+      return { motivo: "", evolucao: "", medicacoes: "", adesao: "", exameFisico: "", hd: "", avaliacao: "", conduta: "", orientacoes: "" };
+    case "FOLHA_BRANCO":
+      return { texto: "" };
+    case "RESULTADO_LAB":
+      return { dataExame: hoje, horaExame: "", texto: "" };
+    case "RESULTADO_IMAGEM":
+      return { dataExame: hoje, horaExame: "", exame: "", texto: "" };
+    case "ENCAMINHAMENTO":
+      return { destino: "", servico: "", prioridade: "", motivo: "", resumo: "", hd: "", cid: "", cidDescricao: "", exames: "", tratamento: "", observacoes: "" };
+    case "APAC":
+      return { estabelecimento: "", cnes: "", procedimentoCodigo: "", procedimentoNome: "", quantidade: "1", secundarios: "", diagnostico: "", cid: "", cidDescricao: "", cidSecundario: "", cidCausas: "", justificativa: "", observacoes: "" };
+    case "TERMO_CONSENTIMENTO":
+      return { termoId: "", versao: "", campos: {}, complemento: "", representante: { ativo: false, nome: "", vinculo: "", cpf: "" } };
     case "EVOLUCAO_LIVRE":
       return { texto: EVOLUCAO_LIVRE_MODELO };
     case "EVOLUCAO_ESTRUTURADA":
@@ -276,35 +294,27 @@ export function SolicitacaoExames({ c, set, ro, category }: EdProps & { category
 
 export function Receituario({ c, set, ro, especial }: EdProps & { especial?: boolean }) {
   const items: any[] = c.items ?? [];
-  const upd = (i: number, k: string, v: string) => set({ ...c, items: items.map((x, j) => (j === i ? { ...x, [k]: v } : x)) });
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       {especial && (
-        <div className="flex items-start gap-2 rounded border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> Receituário de controle especial: confira os requisitos legais (Portaria SVS/MS 344/98) — vias, identificação do comprador e quantidade por extenso.
+        <div className="flex items-start gap-2 rounded border border-amber-300 bg-amber-50 p-2 text-xs leading-relaxed text-amber-900">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <div>
+            <b>Receita de controle especial (receita branca, em 2 vias)</b> — Portaria SVS/MS 344/1998. Use para medicamentos das listas C1, C5 e adendos (ex.: antidepressivos, anticonvulsivantes) e, pela RDC 471/2021, para antimicrobianos. A impressão sai com 1ª via (farmácia) e 2ª via (paciente) e os quadros de identificação do comprador e do fornecedor.
+            <br />Escreva a quantidade também <b>por extenso</b>. As notificações de receita <b>A (amarela)</b> e <b>B (azul)</b> e a de retinoides/talidomida usam talonário numerado fornecido pela Vigilância Sanitária e não podem ser emitidas pelo sistema.
+          </div>
         </div>
       )}
-      <Box title="Medicamentos">
-        {items.map((it, i) => (
-          <div key={i} className="grid grid-cols-1 gap-1 border-b border-mc-line p-2 sm:grid-cols-[2rem_2fr_1fr_1fr_auto]" data-testid="rx-row">
-            <span className="pt-1.5 text-sm font-semibold text-slate-500">{i + 1}.</span>
-            <input className="inp" placeholder="Medicamento, concentração e forma" value={it.medicamento} readOnly={ro} onChange={(e) => upd(i, "medicamento", e.target.value)} aria-label="Medicamento" />
-            <input className="inp" placeholder="Via (ex.: oral)" value={it.via ?? ""} readOnly={ro} onChange={(e) => upd(i, "via", e.target.value)} aria-label="Via" />
-            <input className="inp" placeholder="Quantidade" value={it.quantidade ?? ""} readOnly={ro} onChange={(e) => upd(i, "quantidade", e.target.value)} aria-label="Quantidade" />
-            {!ro ? <button type="button" className="rounded p-1 text-red-700 hover:bg-red-50" onClick={() => set({ ...c, items: items.filter((_, j) => j !== i) })} aria-label="Remover medicamento"><Trash2 className="h-4 w-4" /></button> : <span />}
-            <span />
-            <textarea className="inp sm:col-span-3" rows={2} placeholder="Posologia (como usar)" value={it.posologia ?? ""} readOnly={ro} onChange={(e) => upd(i, "posologia", e.target.value)} aria-label="Posologia" />
-          </div>
-        ))}
-        {!ro && (
-          <div className="p-2">
-            <button type="button" className="btn-sec px-2 py-1 text-xs" onClick={() => set({ ...c, items: [...items, { medicamento: "", via: "", quantidade: "", posologia: "" }] })}>
-              <Plus className="h-3.5 w-3.5" /> Adicionar medicamento
-            </button>
-          </div>
-        )}
-      </Box>
-      <TextBox title="Prescrição em texto livre / orientações" k="texto" c={c} set={set} ro={ro} rows={6} />
+      {items.length > 0 && (
+        <section className="form-box">
+          <h3 className="form-box-t">Itens de versão anterior do modelo</h3>
+          <ol className="list-decimal space-y-1 p-2 pl-7 text-sm">{items.map((it, i) => <li key={i}><b>{it.medicamento}</b> {it.via} {it.quantidade} — {it.posologia}</li>)}</ol>
+        </section>
+      )}
+      <section className="form-box">
+        <h3 className="form-box-t">Prescrição</h3>
+        <Area label="Prescrição" value={c.texto ?? ""} onChange={(v) => set({ ...c, texto: v })} ro={ro} rows={18} testid="f-texto" />
+      </section>
     </div>
   );
 }
@@ -329,7 +339,7 @@ function CidPicker({ value, onChange, ro }: { value: string; onChange: (code: st
         {value && <span className="flex items-center whitespace-nowrap rounded bg-mc-sky px-2 text-sm font-semibold">{value} <button type="button" className="ml-1 text-red-700" onClick={() => onChange("")} aria-label="Remover CID">×</button></span>}
       </div>
       {opts.length > 0 && (
-        <ul className="absolute z-30 mt-1 max-h-60 w-full overflow-y-auto rounded border border-mc-line bg-white text-sm shadow-lg">
+        <ul data-testid="cid-opcoes" className="absolute z-30 mt-1 max-h-60 w-full overflow-y-auto rounded border border-mc-line bg-white text-sm shadow-lg">
           {opts.map((o) => (
             <li key={o.code}>
               <button type="button" className="block w-full px-3 py-1.5 text-left hover:bg-mc-sky" onClick={() => { onChange(o.code, o.description); setQ(""); setOpts([]); }}>
@@ -433,6 +443,14 @@ export function Retificacao({ c, set, ro }: EdProps) {
 
 export function Editor(props: EdProps & { template: string }) {
   switch (props.template) {
+    case "CONSULTA_PRIMEIRA": return <ConsultaForm {...props} campos={CONSULTA_PRIMEIRA_CAMPOS} />;
+    case "CONSULTA_RETORNO": return <ConsultaForm {...props} campos={CONSULTA_RETORNO_CAMPOS} />;
+    case "FOLHA_BRANCO": return <FolhaBranco {...props} />;
+    case "RESULTADO_LAB": return <ResultadoExame {...props} />;
+    case "RESULTADO_IMAGEM": return <ResultadoExame {...props} imagem />;
+    case "ENCAMINHAMENTO": return <Encaminhamento {...props} />;
+    case "APAC": return <Apac {...props} />;
+    case "TERMO_CONSENTIMENTO": return <TermoConsentimento {...props} />;
     case "EVOLUCAO_LIVRE": return <EvolucaoLivre {...props} />;
     case "EVOLUCAO_ESTRUTURADA": return <EvolucaoEstruturada {...props} />;
     case "ADMISSAO": return <Admissao {...props} />;

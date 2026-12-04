@@ -4,7 +4,7 @@ import type { DocumentType } from "@prisma/client";
 // Modelos de documento: estrutura do conteúdo (JSON) e regras mínimas para fechamento.
 // Rascunho aceita campos vazios; o fechamento exige o mínimo clínico de cada modelo.
 
-const txt = (max = 20000) => z.string().max(max, "Texto muito longo.").optional().default("");
+const txt = (max = 100000) => z.string().max(max, "Texto muito longo.").optional().default("");
 const num = z.union([z.number(), z.string()]).optional().nullable().transform((v) => {
   if (v === null || v === undefined || v === "") return null;
   const n = typeof v === "number" ? v : Number(String(v).replace(",", "."));
@@ -29,7 +29,116 @@ const rxItem = z.object({
   via: z.string().max(60).optional().default(""),
 });
 
+const s = (max = 300) => z.string().max(max).optional().default("");
+
 export const TEMPLATES = {
+  CONSULTA_PRIMEIRA: {
+    type: "EVOLUCAO",
+    label: "Consulta médica — primeiro atendimento",
+    schema: z.object({
+      qp: txt(),
+      hda: txt(),
+      hd: txt(),
+      antecedentes: txt(),
+      antecedentesCirurgicosAlergicos: txt(),
+      medicacoes: txt(),
+      historiaFamiliar: txt(),
+      exameFisico: txt(),
+      avaliacao: txt(),
+      conduta: txt(),
+      orientacoes: txt(),
+    }),
+    check: (c: any) => (c.qp.trim() || c.hda.trim() || c.conduta.trim() ? null : "Preencha ao menos a queixa principal, a HDA ou a conduta."),
+  },
+  CONSULTA_RETORNO: {
+    type: "EVOLUCAO",
+    label: "Consulta médica — retorno",
+    schema: z.object({
+      motivo: txt(),
+      evolucao: txt(),
+      medicacoes: txt(),
+      adesao: txt(),
+      exameFisico: txt(),
+      hd: txt(),
+      avaliacao: txt(),
+      conduta: txt(),
+      orientacoes: txt(),
+    }),
+    check: (c: any) => (c.motivo.trim() || c.evolucao.trim() || c.conduta.trim() ? null : "Preencha ao menos o motivo do retorno, a evolução ou a conduta."),
+  },
+  FOLHA_BRANCO: {
+    type: "EVOLUCAO",
+    label: "Consulta médica — folha em branco",
+    schema: z.object({ texto: txt() }),
+    check: (c: any) => (c.texto.trim() ? null : "Escreva o texto do documento."),
+  },
+  RESULTADO_LAB: {
+    type: "RESULTADO_LAB",
+    label: "Resultado de exames laboratoriais",
+    schema: z.object({ dataExame: s(10), horaExame: s(5), texto: txt() }),
+    check: (c: any) => (!c.dataExame ? "Informe a data do exame." : c.texto.trim() ? null : "Digite ou cole o resultado."),
+  },
+  RESULTADO_IMAGEM: {
+    type: "RESULTADO_IMAGEM",
+    label: "Resultado de exames de imagem",
+    schema: z.object({ dataExame: s(10), horaExame: s(5), exame: s(300), texto: txt() }),
+    check: (c: any) => (!c.dataExame ? "Informe a data do exame." : c.texto.trim() ? null : "Digite ou cole o laudo."),
+  },
+  ENCAMINHAMENTO: {
+    type: "ENCAMINHAMENTO",
+    label: "Encaminhamento",
+    schema: z.object({
+      destino: s(300),
+      servico: s(300),
+      prioridade: s(40),
+      motivo: txt(),
+      resumo: txt(),
+      hd: txt(),
+      cid: s(10),
+      cidDescricao: s(300),
+      exames: txt(),
+      tratamento: txt(),
+      observacoes: txt(),
+    }),
+    check: (c: any) => (!c.destino.trim() ? "Informe a especialidade ou o serviço de destino." : c.motivo.trim() ? null : "Informe o motivo do encaminhamento."),
+  },
+  APAC: {
+    type: "APAC",
+    label: "Laudo para solicitação de APAC (SUS)",
+    schema: z.object({
+      estabelecimento: s(300),
+      cnes: s(20),
+      procedimentoCodigo: s(20),
+      procedimentoNome: s(300),
+      quantidade: s(10),
+      secundarios: txt(),
+      diagnostico: txt(),
+      cid: s(10),
+      cidDescricao: s(300),
+      cidSecundario: s(10),
+      cidCausas: s(10),
+      justificativa: txt(),
+      observacoes: txt(),
+    }),
+    check: (c: any) => (!c.procedimentoNome.trim() ? "Informe o procedimento solicitado." : !c.cid ? "Informe o CID-10 principal." : c.justificativa.trim() ? null : "Preencha a justificativa / observações clínicas."),
+  },
+  TERMO_CONSENTIMENTO: {
+    type: "TERMO_CONSENTIMENTO",
+    label: "Termo de consentimento",
+    schema: z.object({
+      termoId: s(80),
+      versao: s(80),
+      campos: z.record(z.string(), z.string().max(2000)).optional().default({}),
+      complemento: txt(),
+      /** Texto final preenchido (fica congelado no fechamento). */
+      textoPreenchido: txt(),
+      representante: z
+        .object({ ativo: z.boolean().optional().default(false), nome: s(200), vinculo: s(60), cpf: s(20) })
+        .optional()
+        .default({ ativo: false, nome: "", vinculo: "", cpf: "" }),
+    }),
+    check: (c: any) => (c.termoId ? null : "Escolha o termo na biblioteca."),
+  },
   EVOLUCAO_LIVRE: {
     type: "EVOLUCAO",
     label: "Evolução — texto livre",
@@ -75,13 +184,13 @@ export const TEMPLATES = {
   SOLICITACAO_LAB: {
     type: "SOLICITACAO_LAB",
     label: "Solicitação de exames laboratoriais",
-    schema: z.object({ items: z.array(examItem).max(200).default([]), indicacao: txt(2000), observacoes: txt(2000) }),
+    schema: z.object({ items: z.array(examItem).max(200).default([]), indicacao: txt(), observacoes: txt() }),
     check: (c: any) => (c.items.length ? null : "Inclua ao menos um exame."),
   },
   SOLICITACAO_IMAGEM: {
     type: "SOLICITACAO_IMAGEM",
     label: "Solicitação de exames de imagem",
-    schema: z.object({ items: z.array(examItem).max(100).default([]), indicacao: txt(2000), observacoes: txt(2000) }),
+    schema: z.object({ items: z.array(examItem).max(100).default([]), indicacao: txt(), observacoes: txt() }),
     check: (c: any) => (c.items.length ? null : "Inclua ao menos um exame."),
   },
   RECEITUARIO: {
@@ -160,7 +269,7 @@ export const TEMPLATES = {
 export type TemplateKey = keyof typeof TEMPLATES;
 
 export const TYPE_LABEL: Record<DocumentType, string> = {
-  EVOLUCAO: "Evolução",
+  EVOLUCAO: "Consulta médica",
   SOLICITACAO_LAB: "Solicitação de exames laboratoriais",
   SOLICITACAO_IMAGEM: "Solicitação de exames de imagem",
   RECEITUARIO: "Receituário",
@@ -170,6 +279,11 @@ export const TYPE_LABEL: Record<DocumentType, string> = {
   DOCUMENTO_RAPIDO: "Documento rápido",
   ATENDIMENTO_AVULSO: "Atendimento avulso",
   RETIFICACAO: "Retificação",
+  RESULTADO_LAB: "Resultado de exames laboratoriais",
+  RESULTADO_IMAGEM: "Resultado de exames de imagem",
+  ENCAMINHAMENTO: "Encaminhamento",
+  APAC: "Laudo APAC (SUS)",
+  TERMO_CONSENTIMENTO: "Termo de consentimento",
 };
 
 export function isTemplateKey(k: string): k is TemplateKey {

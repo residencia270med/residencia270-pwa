@@ -11,6 +11,11 @@ type Env = { id: string; name: string; type: string; status: string; institution
 
 const ROLE_LABEL: Record<string, string> = { ADMIN: "Administrador", PROFISSIONAL: "Profissional", ESTUDANTE: "Estudante", SECRETARIA: "Secretaria", LEITURA: "Somente leitura" };
 
+function saudacao() {
+  const h = new Date().getHours();
+  return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+}
+
 function Inner() {
   const me = useMe();
   const toast = useToast();
@@ -20,6 +25,7 @@ function Inner() {
   const [restore, setRestore] = useState(false);
   const [del, setDel] = useState<{ env: Env; step: 1 | 2 } | null>(null);
   const [showArchived, setShowArchived] = useState(false);
+  const [cons, setCons] = useState({ councilType: me.councilType ?? "CRM", councilNumber: me.councilNumber ?? "", councilUf: me.councilUf ?? "" });
 
   const load = useCallback(() => api<Env[]>("/api/environments").then(setEnvs).catch((e) => toast("erro", e.message)), [toast]);
   useEffect(() => {
@@ -32,6 +38,11 @@ function Inner() {
   const arquivados = envs.filter((e) => e.status === "ARQUIVADO");
 
   async function criar() {
+    const mudou = cons.councilType !== (me.councilType ?? "CRM") || cons.councilNumber !== (me.councilNumber ?? "") || cons.councilUf !== (me.councilUf ?? "");
+    if (mudou && cons.councilNumber.trim()) {
+      const ok = await run(() => api("/api/me", { method: "PATCH", body: { fullName: me.fullName, councilType: cons.councilType.trim() || null, councilNumber: cons.councilNumber.trim() || null, councilUf: cons.councilUf.trim() || null } }));
+      if (!ok) return;
+    }
     const r = await run(() => api<{ id: string }>("/api/environments", { body: novo }), "Ambiente criado com sucesso.");
     if (r) {
       setNovo(null);
@@ -48,11 +59,12 @@ function Inner() {
   }
 
   const Card = ({ e }: { e: Env }) => (
-    <div className={`card flex flex-col p-4 ${e.status === "ARQUIVADO" ? "opacity-80" : ""}`} data-testid="env-card">
+    <div className={`card group relative flex flex-col overflow-hidden p-5 pt-6 transition hover:-translate-y-0.5 hover:shadow-lg ${e.status === "ARQUIVADO" ? "opacity-80" : ""}`} data-testid="env-card">
+      <div className={`absolute inset-x-0 top-0 h-1 ${e.isTest ? "bg-gradient-to-r from-amber-400 to-amber-300" : "bg-gradient-to-r from-mc-blue to-mc-teal"}`} />
       <div className="flex items-start gap-3">
-        <div className={`rounded-md p-2 ${e.isTest ? "bg-amber-100 text-amber-800" : "bg-mc-sky text-mc-blue"}`}>{e.isTest ? <FlaskConical className="h-5 w-5" /> : <Building2 className="h-5 w-5" />}</div>
+        <div className={`rounded-lg p-2.5 ${e.isTest ? "bg-amber-100 text-amber-800" : "bg-mc-sky text-mc-blue"}`}>{e.isTest ? <FlaskConical className="h-5 w-5" /> : <Building2 className="h-5 w-5" />}</div>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-semibold text-mc-navy">{e.name}</div>
+          <div className="line-clamp-2 font-semibold leading-snug text-mc-navy" title={e.name}>{e.name}</div>
           <div className="text-xs text-slate-500">{ENV_TYPE_LABEL[e.type]}{e.municipality ? ` · ${e.municipality}${e.uf ? `/${e.uf}` : ""}` : ""}</div>
           <div className="mt-1 flex flex-wrap gap-1 text-[11px]">
             <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-700">{ROLE_LABEL[e.role]}</span>
@@ -62,7 +74,7 @@ function Inner() {
           </div>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-auto flex flex-wrap gap-2 pt-5">
         <Link href={`/a/${e.id}`} className="btn-primary flex-1">Entrar</Link>
         {e.role === "ADMIN" && (
           <>
@@ -81,16 +93,20 @@ function Inner() {
 
   return (
     <main className="mx-auto w-full max-w-6xl p-4 sm:p-6">
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold text-mc-navy">Selecione o ambiente de trabalho</h1>
-          <p className="text-sm text-slate-600">Cada ambiente tem pacientes, documentos e configurações independentes.</p>
+      <div className="relative mb-6 flex flex-wrap items-end justify-between gap-4 overflow-hidden rounded-xl bg-gradient-to-r from-mc-navy via-[#123a63] to-[#0d6e74] px-6 py-7 text-white shadow-md">
+        <svg className="pointer-events-none absolute -right-10 top-0 h-full w-2/3 opacity-25" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="0,70 150,70 175,30 200,105 228,12 252,90 270,70 400,70" fill="none" stroke="#7ee3ea" strokeWidth="2.5" />
+        </svg>
+        <div className="relative">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-sky-100/70">{saudacao()}, {me.fullName.split(" ")[0]}</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight">Selecione o ambiente de trabalho</h1>
+          <p className="mt-1 text-sm text-sky-50/80">Cada ambiente tem pacientes, documentos e configurações independentes.</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="relative flex flex-wrap gap-2">
           {(me.professionalType !== "SECRETARIA" || me.isSystemAdmin) && (
             <>
-              <button className="btn-sec" onClick={() => setRestore(true)}><FolderInput className="h-4 w-4" /> Restaurar exportação</button>
-              <button className="btn-primary" onClick={() => setNovo({ name: "", type: "USF", agendaEnabled: false, controlledRxEnabled: false })}><Plus className="h-4 w-4" /> Novo ambiente</button>
+              <button className="btn-sec border-white/30 bg-white/10 text-white hover:bg-white/20" onClick={() => setRestore(true)}><FolderInput className="h-4 w-4" /> Restaurar exportação</button>
+              <button className="btn-primary bg-white text-mc-navy hover:bg-sky-50" onClick={() => setNovo({ name: "", type: "USF", agendaEnabled: false, controlledRxEnabled: false })}><Plus className="h-4 w-4" /> Novo ambiente</button>
             </>
           )}
         </div>
@@ -107,7 +123,7 @@ function Inner() {
         </Link>
       )}
 
-      <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Ambientes</h2>
+      <h2 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">Ambientes <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] text-slate-600">{ativos.length}</span></h2>
       {ativos.length === 0 ? (
         <div className="card"><Empty>Nenhum ambiente ativo. Crie um ambiente (USF, consultório ou teste) para começar.</Empty></div>
       ) : (
@@ -126,6 +142,15 @@ function Inner() {
       {novo && (
         <Modal title="Novo ambiente" wide onClose={() => setNovo(null)} footer={<><button className="btn-sec" onClick={() => setNovo(null)}>Cancelar</button><button className="btn-primary" disabled={busy || novo.name.trim().length < 2} onClick={criar}>Criar ambiente</button></>}>
           <EnvForm value={novo} onChange={setNovo} isNew />
+          <fieldset className="mt-4 rounded-md border border-mc-line p-3" data-testid="env-conselho">
+            <legend className="px-1 text-xs font-bold uppercase tracking-wider text-mc-navy">Seu registro profissional</legend>
+            <p className="mb-2 text-xs text-slate-500">Aparece no rodapé e no carimbo dos documentos. Em ambiente de <b>teste</b>, use um número fictício (ex.: 00000). Se você alterar um número já cadastrado, a habilitação para “Fechar e assinar” fica suspensa até o administrador do sistema conferir.</p>
+            <div className="grid grid-cols-4 gap-2">
+              <Field label="Conselho"><input className="inp" value={cons.councilType} onChange={(e) => setCons({ ...cons, councilType: e.target.value.toUpperCase() })} placeholder="CRM" /></Field>
+              <Field label="Número" className="col-span-2"><input className="inp" value={cons.councilNumber} onChange={(e) => setCons({ ...cons, councilNumber: e.target.value })} aria-label="Número do conselho" /></Field>
+              <Field label="UF"><input className="inp" maxLength={2} value={cons.councilUf} onChange={(e) => setCons({ ...cons, councilUf: e.target.value.toUpperCase() })} aria-label="UF do conselho" /></Field>
+            </div>
+          </fieldset>
           <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-500"><Users className="h-3.5 w-3.5" /> Você será o administrador e poderá vincular outros usuários.</p>
         </Modal>
       )}

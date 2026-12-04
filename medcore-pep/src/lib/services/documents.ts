@@ -1,3 +1,4 @@
+import { termoById } from "../termos";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { ClinicalDocument, DocumentStatus, DocumentType, Prisma } from "@prisma/client";
@@ -49,6 +50,9 @@ function parseContent(template: TemplateKey, raw: unknown) {
 
 function defaultTitle(template: TemplateKey, content: Record<string, unknown>) {
   if (template === "DOCUMENTO_RAPIDO" && typeof content.titulo === "string" && content.titulo.trim()) return nfc(content.titulo.trim());
+  if (template === "TERMO_CONSENTIMENTO" && typeof content.termoId === "string" && content.termoId) return termoById(content.termoId)?.nome ?? TEMPLATES[template].label;
+  if (template === "RESULTADO_IMAGEM" && typeof content.exame === "string" && content.exame.trim()) return `Resultado de imagem — ${nfc(content.exame.trim())}`;
+  if (template === "ENCAMINHAMENTO" && typeof content.destino === "string" && content.destino.trim()) return `Encaminhamento — ${nfc(content.destino.trim())}`;
   return TEMPLATES[template].label;
 }
 
@@ -134,8 +138,6 @@ export async function createDocument(actor: Actor, envId: string, raw: unknown) 
   if (!isTemplateKey(input.template) || input.template === "RETIFICACAO") throw badRequest("Modelo de documento inválido.");
   const template = input.template;
   const type = TEMPLATES[template].type;
-  if (type === "RECEITUARIO_ESPECIAL" && !ctx.env.controlledRxEnabled)
-    throw forbidden("Receituário de controle especial não está habilitado neste ambiente. Configure os requisitos legais nas configurações.");
 
   let patientId: string | null = null;
   let avulsoId: string | null = null;
@@ -207,7 +209,6 @@ export async function copyDocument(actor: Actor, envId: string, id: string) {
   const ctx = await requireCap(actor, envId, "clinical.write");
   const d = await loadDoc(envId, id);
   if (d.type === "RETIFICACAO") throw badRequest("Retificações não podem ser copiadas.");
-  if (d.type === "RECEITUARIO_ESPECIAL" && !ctx.env.controlledRxEnabled) throw forbidden("Receituário de controle especial não está habilitado.");
   const n = await prisma.clinicalDocument.create({
     data: {
       environmentId: envId,
@@ -342,6 +343,7 @@ export async function documentForPrint(actor: Actor, envId: string, id: string) 
     allergies,
     retificacoes: retificacoes.map(docView),
     authorIsStudent: author?.professionalType === "ESTUDANTE",
+    authorCouncil: author?.councilNumber ? `${author.councilType ?? "CRM"} ${author.councilNumber}${author.councilUf ? `/${author.councilUf}` : ""}` : null,
     printedAt: new Date(),
     printedBy: actor.user.fullName,
   };

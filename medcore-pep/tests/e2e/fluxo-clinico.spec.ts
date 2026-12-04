@@ -68,11 +68,17 @@ test("cria ambiente, cadastra paciente com acentos (teclas mortas) e busca sem a
   await expect(page.getByRole("link", { name: /João Conceição/ })).toBeVisible();
 });
 
-test("evolução: novo, salvar, persistência após recarregar, fechar, copiar, cancelar e imprimir", async ({ page, context }) => {
+async function novaConsulta(page: Page, modelo: "CONSULTA_PRIMEIRA" | "CONSULTA_RETORNO" | "FOLHA_BRANCO") {
+  await page.getByRole("toolbar").getByRole("button", { name: "Novo" }).click();
+  await page.getByTestId(`modelo-${modelo}`).click();
+}
+
+test("consulta médica: novo, salvar, persistência após recarregar, fechar, copiar, cancelar e imprimir", async ({ page, context }) => {
   await login(page, "medico");
   await page.goto(patientUrl);
-  await module(page, "Evolução");
-  await page.getByRole("toolbar").getByRole("button", { name: "Novo" }).click();
+  await module(page, "Consulta médica");
+  await novaConsulta(page, "FOLHA_BRANCO");
+  await page.getByRole("button", { name: "Inserir roteiro" }).click();
   const area = page.getByTestId("f-texto");
   await expect(area).toHaveValue(/# HD/);
   await area.click();
@@ -82,7 +88,7 @@ test("evolução: novo, salvar, persistência após recarregar, fechar, copiar, 
   await expect(page.getByText(OK).first()).toBeVisible();
 
   await page.reload();
-  await module(page, "Evolução");
+  await module(page, "Consulta médica");
   await expect(page.getByTestId("f-texto")).toHaveValue(/Pressão arterial controlada; ação: manter\./);
 
   await page.getByRole("toolbar").getByRole("button", { name: "Fechar e assinar" }).click();
@@ -94,7 +100,7 @@ test("evolução: novo, salvar, persistência após recarregar, fechar, copiar, 
   const [popup] = await Promise.all([context.waitForEvent("page"), page.getByRole("toolbar").getByRole("button", { name: "Imprimir" }).click()]);
   await popup.waitForLoadState();
   await expect(popup.locator(".p-page")).toContainText("João Conceição Fictício Pêssego");
-  await expect(popup.locator(".p-page")).toContainText("Documento fechado eletronicamente no MEDCORE");
+  await expect(popup.locator(".p-page")).toContainText("fechado eletronicamente no MEDCORE");
   await expect(popup.locator(".p-wm")).toHaveCount(0);
   await popup.close();
 
@@ -116,7 +122,7 @@ test("evolução: novo, salvar, persistência após recarregar, fechar, copiar, 
   await expect(page.getByText("Rascunho excluído.")).toBeVisible();
 
   // Cancelar o documento fechado com justificativa
-  await page.getByTestId("doc-list").getByRole("button", { name: /Evolução — texto livre/ }).first().click();
+  await page.getByTestId("doc-list").getByRole("button", { name: /folha em branco/i }).first().click();
   await page.getByRole("toolbar").getByRole("button", { name: "Cancelar" }).click();
   await expect(page.getByText("Para cancelar um documento é preciso justificar")).toBeVisible();
   const confirmBtn = page.getByRole("button", { name: "Confirmar cancelamento" });
@@ -175,7 +181,7 @@ test("dados persistem após sair e entrar novamente", async ({ page }) => {
   await login(page, "medico");
   await page.goto(patientUrl);
   await module(page, "Histórico");
-  await page.getByRole("tree").getByRole("button", { name: /Evolução/ }).first().click();
+  await page.getByRole("tree").getByRole("button", { name: /Consulta médica/ }).first().click();
   await expect(page.getByRole("tree")).toContainText("Cancelado");
   await logout(page);
   await login(page, "medico");
@@ -218,10 +224,9 @@ test("estudante elabora rascunho mas não fecha; profissional fecha", async ({ p
 
   await login(page, "estudante");
   await page.goto(patientUrl);
-  await module(page, "Evolução");
-  await page.getByRole("tab", { name: "Estruturada" }).click();
-  await page.getByRole("toolbar").getByRole("button", { name: "Novo" }).click();
-  await page.getByTestId("f-evolucao").fill("Evolução redigida pelo estudante (fictícia).");
+  await module(page, "Consulta médica");
+  await novaConsulta(page, "CONSULTA_RETORNO");
+  await page.getByTestId("f-motivo").fill("Retorno redigido pelo estudante (fictício).");
   await page.getByRole("toolbar").getByRole("button", { name: "Salvar" }).click();
   await expect(page.getByText(OK).first()).toBeVisible();
   await expect(page.getByRole("toolbar").getByRole("button", { name: "Fechar e assinar" })).toBeDisabled();
@@ -231,9 +236,8 @@ test("estudante elabora rascunho mas não fecha; profissional fecha", async ({ p
 
   await login(page, "medico");
   await page.goto(patientUrl);
-  await module(page, "Evolução");
-  await page.getByRole("tab", { name: "Estruturada" }).click();
-  await page.getByTestId("doc-list").getByRole("button", { name: /Evolução estruturada/ }).first().click();
+  await module(page, "Consulta médica");
+  await page.getByTestId("doc-list").getByRole("button", { name: /retorno/i }).first().click();
   await page.getByRole("toolbar").getByRole("button", { name: "Fechar e assinar" }).click();
   await expect(page.getByRole("dialog")).toContainText("como profissional responsável");
   await page.getByRole("dialog").getByRole("button", { name: "Fechar e assinar" }).click();
@@ -272,8 +276,7 @@ test("atendimento avulso: registrar, localizar pelo nome e emitir receita", asyn
   await expect(page.getByTestId("subject-header")).toContainText("Visitante Fictício Avulso");
   await module(page, "Receituário");
   await page.getByRole("toolbar").getByRole("button", { name: "Novo" }).click();
-  await page.getByRole("button", { name: "Adicionar medicamento" }).click();
-  await page.getByRole("textbox", { name: "Medicamento" }).fill("Medicamento fictício 500 mg");
+  await page.getByTestId("f-texto").fill("Medicamento fictício 500 mg — 1 comprimido de 8/8 h por 5 dias.");
   await page.getByRole("toolbar").getByRole("button", { name: "Salvar" }).click();
   await expect(page.getByText(OK).first()).toBeVisible();
   await page.goto(page.url().split("/av/")[0]);
@@ -291,7 +294,7 @@ test("layout responsivo no celular @mobile", async ({ page }) => {
   await page.getByTestId("f-nome").fill("Pessoa Fictícia Celular");
   await page.getByRole("toolbar").getByRole("button", { name: "Salvar" }).click();
   await expect(page.getByText(OK).first()).toBeVisible();
-  await module(page, "Evolução");
+  await module(page, "Consulta médica");
   await expect(page.getByRole("toolbar")).toBeVisible();
   over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(over).toBeLessThanOrEqual(1);

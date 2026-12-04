@@ -92,7 +92,7 @@ function PatientsHome() {
             {rows.map((p) => (
               <li key={p.id}>
                 <Link href={`/a/${env.id}/p/${p.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-mc-sky">
-                  <span className="min-w-0 flex-1 font-medium text-mc-navy">{p.fullName}{p.socialName && <span className="ml-2 text-xs text-slate-500">({p.socialName})</span>}</span>
+                  <span className="min-w-0 flex-1 font-medium text-mc-navy">{p.fullName}</span>
                   <span className="text-xs text-slate-600">Nasc. {fmtDate(p.birthDate)} · {p.age}</span>
                   {p.cpf && <span className="text-xs text-slate-500">CPF {fmtCpf(p.cpf)}</span>}
                 </Link>

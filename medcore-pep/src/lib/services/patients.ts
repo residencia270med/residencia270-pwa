@@ -26,6 +26,11 @@ const patientInput = z.object({
   address: optStr(300),
   phone: optStr(40),
   notes: optStr(2000),
+  motherName: optStr(200),
+  cns: z.string().optional().nullable().transform((v) => (v && v.replace(/\D/g, "") ? v.replace(/\D/g, "").slice(0, 15) : null)),
+  legalRepName: optStr(200),
+  legalRepRelation: optStr(60),
+  legalRepCpf: z.string().optional().nullable().transform((v) => (v && v.replace(/\D/g, "") ? v.replace(/\D/g, "").slice(0, 11) : null)),
   /** Confirmação explícita quando há homônimo com a mesma data de nascimento. */
   confirmHomonym: z.boolean().optional(),
 });
@@ -56,6 +61,11 @@ export function patientView(p: {
   address: string | null;
   phone: string | null;
   notes: string | null;
+  motherName?: string | null;
+  cns?: string | null;
+  legalRepName?: string | null;
+  legalRepRelation?: string | null;
+  legalRepCpf?: string | null;
   createdAt: Date;
 }) {
   return {
@@ -71,6 +81,11 @@ export function patientView(p: {
     address: p.address,
     phone: p.phone,
     notes: p.notes,
+    motherName: p.motherName ?? null,
+    cns: p.cns ?? null,
+    legalRepName: p.legalRepName ?? null,
+    legalRepRelation: p.legalRepRelation ?? null,
+    legalRepCpf: p.legalRepCpf ?? null,
     createdAt: p.createdAt,
   };
 }
@@ -134,6 +149,11 @@ export async function createPatient(actor: Actor, envId: string, raw: unknown) {
       address: data.address,
       phone: data.phone,
       notes: data.notes,
+      motherName: data.motherName,
+      cns: data.cns,
+      legalRepName: data.legalRepName,
+      legalRepRelation: data.legalRepRelation,
+      legalRepCpf: data.legalRepCpf,
       createdById: actor.user.id,
     },
   });
@@ -160,7 +180,7 @@ export async function updatePatient(actor: Actor, envId: string, id: string, raw
     }
     upd.cpf = cpf;
   }
-  for (const k of ["socialName", "sex", "municipality", "uf", "address", "phone", "notes"] as const) {
+  for (const k of ["socialName", "sex", "municipality", "uf", "address", "phone", "notes", "motherName", "cns", "legalRepName", "legalRepRelation", "legalRepCpf"] as const) {
     if (data[k] !== undefined) upd[k] = data[k];
   }
   const p = await prisma.patient.update({ where: { id }, data: upd });
