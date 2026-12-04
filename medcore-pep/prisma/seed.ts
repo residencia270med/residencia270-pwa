@@ -11,6 +11,7 @@ const prisma = new PrismaClient();
 const dataDir = path.join(__dirname, "data");
 
 async function seedCid() {
+  await seedCidUpdates();
   const count = await prisma.cidCode.count({ where: { version: 10 } });
   if (count > 10000) return console.log(`CID-10 já carregado (${count}).`);
   const lines = readFileSync(path.join(dataDir, "cid10.csv"), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
@@ -21,6 +22,17 @@ async function seedCid() {
   });
   for (let i = 0; i < rows.length; i += 2000) await prisma.cidCode.createMany({ data: rows.slice(i, i + 2000), skipDuplicates: true });
   console.log(`CID-10: ${rows.length} códigos.`);
+}
+
+/** Códigos acrescentados à CID-10 depois da tabela DATASUS V2008 (ex.: COVID-19). Sempre conferido. */
+async function seedCidUpdates() {
+  const lines = readFileSync(path.join(dataDir, "cid10-atualizacoes.csv"), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
+  const data = lines.map((l) => {
+    const [code, description] = l.split(";").map((x) => x.trim());
+    return { version: 10, code, description, normalized: searchKey(`${code} ${description}`), source: "OMS — atualização da CID-10 (COVID-19)" };
+  });
+  const r = await prisma.cidCode.createMany({ data, skipDuplicates: true });
+  if (r.count) console.log(`CID-10: ${r.count} códigos de atualização adicionados.`);
 }
 
 async function seedExams() {

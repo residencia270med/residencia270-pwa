@@ -1,3 +1,4 @@
+import { buscarCid, buscarExames, limparCacheCid, limparCacheExames } from "./catalogo-busca";
 import { z } from "zod";
 import type { ExamCategory, Prisma } from "@prisma/client";
 import { prisma } from "../db";
@@ -10,34 +11,12 @@ import { docView } from "./documents";
 
 // ---------------- Catálogos ----------------
 
-export async function searchExamCatalog(category: "LABORATORIAL" | "IMAGEM", q: string, limit = 20) {
-  const terms = searchKey(q || "").split(" ").filter(Boolean);
-  if (!terms.length) return [];
-  const rows = await prisma.examCatalogItem.findMany({
-    where: { category: category as ExamCategory, active: true, AND: terms.map((t) => ({ normalized: { contains: t } })) },
-    take: 200,
-  });
-  const first = terms[0];
-  rows.sort((a, b) => {
-    const sa = a.normalized.startsWith(first) ? 0 : 1;
-    const sb = b.normalized.startsWith(first) ? 0 : 1;
-    return sa - sb || a.normalized.localeCompare(b.normalized);
-  });
-  return rows.slice(0, limit).map((r) => ({ id: r.id, name: r.name, modality: r.modality, code: r.code, source: r.source }));
+export async function searchExamCatalog(category: "LABORATORIAL" | "IMAGEM", q: string, limit = 30) {
+  return buscarExames(category, q, limit);
 }
 
-export async function searchCid(q: string, limit = 20) {
-  const query = (q || "").trim();
-  if (!query) return [];
-  const codeLike = /^[A-Za-z]\d{0,2}(\.\d{0,2})?$/.test(query);
-  const rows = codeLike
-    ? await prisma.cidCode.findMany({ where: { version: 10, code: { startsWith: query.toUpperCase() } }, orderBy: { code: "asc" }, take: limit })
-    : await prisma.cidCode.findMany({
-        where: { version: 10, AND: searchKey(query).split(" ").filter(Boolean).map((t) => ({ normalized: { contains: t } })) },
-        orderBy: { code: "asc" },
-        take: limit,
-      });
-  return rows.map((r) => ({ code: r.code, description: r.description, version: r.version }));
+export async function searchCid(q: string, limit = 30) {
+  return buscarCid(q, limit);
 }
 
 /** Importação administrativa do catálogo de exames (CSV: categoria;nome;modalidade;codigo). */
@@ -55,6 +34,7 @@ export async function importExamCatalog(actor: Actor, csv: string, source: strin
     });
     n++;
   }
+  limparCacheExames();
   await audit({ action: "CATALOGO_EXAMES_IMPORTADO", userId: actor.user.id, userName: actor.user.fullName, details: { itens: n, fonte: source } });
   return { imported: n };
 }
@@ -73,6 +53,7 @@ export async function importCid(actor: Actor, csv: string, version: 10 | 11, sou
     });
     n++;
   }
+  limparCacheCid();
   await audit({ action: "CID_IMPORTADO", userId: actor.user.id, userName: actor.user.fullName, details: { itens: n, versao: version, fonte: source } });
   return { imported: n };
 }

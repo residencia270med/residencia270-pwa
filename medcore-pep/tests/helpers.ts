@@ -19,7 +19,7 @@ export async function resetDb(prisma: PrismaClient) {
 }
 
 export async function seedCatalogs(prisma: PrismaClient) {
-  if ((await prisma.examCatalogItem.count()) === 0) {
+  {
     const lines = readFileSync(path.join(__dirname, "../prisma/data/exames.csv"), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
     await prisma.examCatalogItem.createMany({
       data: lines.map((l) => {
@@ -38,6 +38,11 @@ export async function seedCatalogs(prisma: PrismaClient) {
     });
     for (let i = 0; i < rows.length; i += 3000) await prisma.cidCode.createMany({ data: rows.slice(i, i + 3000), skipDuplicates: true });
   }
+  const upd = readFileSync(path.join(__dirname, "../prisma/data/cid10-atualizacoes.csv"), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
+  await prisma.cidCode.createMany({
+    data: upd.map((l) => { const [code, description] = l.split(";"); return { version: 10, code, description, normalized: searchKey(`${code} ${description}`) }; }),
+    skipDuplicates: true,
+  });
 }
 
 export const PASSWORD = "Teste2026senha";

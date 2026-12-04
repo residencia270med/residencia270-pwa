@@ -173,6 +173,7 @@ export function Admissao(p: EdProps) {
 // ---------------- Solicitação de exames ----------------
 
 type CatItem = { id: string; name: string; modality: string | null };
+const MODALIDADE: Record<string, string> = { RX: "Raio-X", USG: "Ultrassom", TC: "Tomografia", RM: "Ressonância", ECO: "Ecocardiograma", MN: "Medicina nuclear", END: "Endoscopia", FUNC: "Exame funcional", CARDIO: "Cardiologia", DENS: "Densitometria" };
 
 function ExamSearch({ category, onPick }: { category: "LABORATORIAL" | "IMAGEM"; onPick: (i: { catalogId: string | null; name: string; modality?: string }) => void }) {
   const [q, setQ] = useState("");
@@ -215,7 +216,7 @@ function ExamSearch({ category, onPick }: { category: "LABORATORIAL" | "IMAGEM";
             <li key={o.id} role="option" aria-selected={i === hi}>
               <button type="button" className={`block w-full px-3 py-1.5 text-left ${i === hi ? "bg-mc-sel text-white" : "hover:bg-mc-sky"}`} onMouseDown={(e) => { e.preventDefault(); pick(o); }}>
                 <Highlight text={o.name} q={q} />
-                {o.modality && <span className={`ml-2 text-xs ${i === hi ? "text-sky-100" : "text-slate-500"}`}>{o.modality}</span>}
+                {o.modality && <span className={`ml-2 text-xs ${i === hi ? "text-sky-100" : "text-slate-500"}`}>{MODALIDADE[o.modality] ?? o.modality}</span>}
               </button>
             </li>
           ))}

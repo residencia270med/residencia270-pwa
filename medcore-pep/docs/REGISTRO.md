@@ -154,3 +154,12 @@ Pedido do usuário (14 itens), situação **verificada** por teste automatizado 
 - **Minha conta:** dá para trocar o login (nome de usuário) com confirmação de senha. Assim o usuário de teste pode virar o usuário principal, e o seed não recria o `medico.teste` depois da troca.
 - **Termos:** os dados do cadastro (CPF, endereço, cidade, UF) são preenchidos sem deixar traço; o que estiver vazio, como o RG, fica com a linha para preencher à caneta. A sigla do CRM não se repete ("CRM sob o nº 00000/PE").
 - **Resultados:** a lista lateral mostra só os documentos da aba aberta (laboratoriais ou imagem); as fichas antigas aparecem separadas por tipo.
+- **Busca de CID-10 (atestado, encaminhamento, APAC):**
+  - a tabela oficial DATASUS (14.233 códigos) já estava completa; o problema era a busca;
+  - a busca nova aceita erros de digitação ("chron", "pneumunia"), códigos com ou sem ponto ("K501") e nomes de uso clínico que não estão na descrição oficial (retocolite, AVC, IAM, DPOC, ITU, DM2, TDAH, etc.), ligados aos códigos oficiais em `src/lib/cid-sinonimos.ts`;
+  - um teste confere que todo código do dicionário existe na tabela;
+  - foram acrescentados os códigos de COVID-19 publicados pela OMS depois de 2008 (U07.1, U07.2, U08.9, U09.9, U10.9).
+- **Catálogo de exames:** passou de 196 para 992 itens, ainda sem código SIGTAP/TUSS e a validar com a tabela oficial.
+  - Laboratoriais (526): inclui líquido ascítico (paracentese), pleural (toracocentese), líquor (punção lombar), sinovial e pericárdico; culturas com antibiograma; sorologias, hormônios, marcadores tumorais, autoimunidade, níveis de medicamentos, genética e anatomia patológica.
+  - Imagem e procedimentos (466): RX simples e contrastado, ultrassonografia, Doppler, tomografia e ressonância com e sem contraste por região, angiotomografia, angiorressonância, medicina nuclear, endoscopias e exames funcionais.
+  - A busca entende siglas e nomes de procedimento: TC, RM, USG, RX, EAS, HMG, GASA, "paracentese", "toracocentese", "punção lombar".
