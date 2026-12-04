@@ -132,3 +132,9 @@ Pedido do usuário (14 itens), situação **verificada** por teste automatizado 
   - visual novo;
   - na criação de ambiente dá para informar o registro profissional (CRM fictício em teste);
   - ambientes de TESTE podem ser excluídos com duas confirmações.
+- **Número de prontuário:** passou a ser sequencial por ambiente (000001, 000002...).
+  - O número sai de um contador do ambiente, incrementado na mesma transação do cadastro.
+  - Pacientes que já existiam foram numerados pela ordem de cadastro.
+  - Aparece no cabeçalho do prontuário, na impressão e na lista de pacientes.
+  - A busca encontra o paciente pelo número (com ou sem os zeros à esquerda).
+  - A restauração de backup mantém os números originais.

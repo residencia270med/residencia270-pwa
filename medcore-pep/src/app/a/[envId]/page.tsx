@@ -9,7 +9,7 @@ import { Confirm, Empty, Modal, Spinner, useAction } from "@/components/ui";
 import { PatientForm, cleanPatient, type PatientData } from "@/components/PatientForm";
 import { StatusPill } from "@/components/chart/common";
 
-type P = { id: string; fullName: string; socialName: string | null; birthDate: string; age: string; sex: string | null; cpf: string | null; municipality: string | null };
+type P = { id: string; prontuario?: string; fullName: string; socialName: string | null; birthDate: string; age: string; sex: string | null; cpf: string | null; municipality: string | null };
 type Av = { id: string; number: number; subjectName: string | null; clinicalDate: string; status: string; authorName: string; content: any };
 
 export default function EnvHome() {
@@ -78,7 +78,7 @@ function PatientsHome() {
         <div className="flex flex-wrap items-center gap-2 border-b border-mc-line bg-slate-50 p-3">
           <div className="relative min-w-[220px] flex-1">
             <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
-            <input className="inp pl-8" placeholder="Buscar paciente por nome ou CPF" value={q} onChange={(e) => setQ(e.target.value)} autoFocus aria-label="Buscar paciente" />
+            <input className="inp pl-8" placeholder="Buscar paciente por nome, CPF ou nº de prontuário" value={q} onChange={(e) => setQ(e.target.value)} autoFocus aria-label="Buscar paciente" />
           </div>
           {can(env, "patient.write") && (
             <button className="btn-primary" onClick={() => setNovo({ fullName: q && !/\d/.test(q) ? q : "", birthDate: "" })}><Plus className="h-4 w-4" /> Novo paciente</button>
@@ -94,6 +94,7 @@ function PatientsHome() {
                 <Link href={`/a/${env.id}/p/${p.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-mc-sky">
                   <span className="min-w-0 flex-1 font-medium text-mc-navy">{p.fullName}</span>
                   <span className="text-xs text-slate-600">Nasc. {fmtDate(p.birthDate)} · {p.age}</span>
+                  {p.prontuario && <span className="text-xs text-slate-500">Pront. {p.prontuario}</span>}
                   {p.cpf && <span className="text-xs text-slate-500">CPF {fmtCpf(p.cpf)}</span>}
                 </Link>
               </li>

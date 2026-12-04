@@ -125,8 +125,15 @@ export async function restoreEnvironment(actor: Actor, buf: Buffer, passphrase: 
           memberships: { create: { userId: actor.user.id, role: "ADMIN" } },
         },
       });
-      for (const r of p.patients as Row[])
-        await tx.patient.create({ data: { ...r, id: id(r.id)!, environmentId: newEnvId, birthDate: dt(r.birthDate)!, createdAt: dt(r.createdAt)!, updatedAt: dt(r.updatedAt)! } });
+      // Mantém os números de prontuário do backup; quem não tiver número recebe o próximo.
+      const pats = p.patients as Row[];
+      let seq = pats.reduce((m, r) => Math.max(m, typeof r.recordNumber === "number" ? r.recordNumber : 0), 0);
+      const ordered = [...pats].sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
+      for (const r of ordered) {
+        const recordNumber = typeof r.recordNumber === "number" ? r.recordNumber : ++seq;
+        await tx.patient.create({ data: { ...r, id: id(r.id)!, recordNumber, environmentId: newEnvId, birthDate: dt(r.birthDate)!, createdAt: dt(r.createdAt)!, updatedAt: dt(r.updatedAt)! } });
+      }
+      await tx.environment.update({ where: { id: newEnvId }, data: { patientSeq: seq } });
       for (const r of p.documents as Row[]) {
         const { number: _n, ...rest } = r;
         await tx.clinicalDocument.create({

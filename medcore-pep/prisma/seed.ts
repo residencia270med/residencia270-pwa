@@ -83,9 +83,10 @@ async function seedDemo() {
     const names = ["Paciente Fictício Um", "Paciente Fictícia Dois", "Paciente Fictício Três"];
     for (const [i, n] of names.entries()) {
       await prisma.patient.create({
-        data: { environmentId: env.id, fullName: n, normalizedName: searchKey(n), birthDate: new Date(`19${60 + i * 10}-0${i + 1}-15T00:00:00Z`), sex: i % 2 ? "F" : "M", createdById: med.id },
+        data: { environmentId: env.id, recordNumber: i + 1, fullName: n, normalizedName: searchKey(n), birthDate: new Date(`19${60 + i * 10}-0${i + 1}-15T00:00:00Z`), sex: i % 2 ? "F" : "M", createdById: med.id },
       });
     }
+    await prisma.environment.update({ where: { id: env.id }, data: { patientSeq: names.length } });
   }
   console.log(`Demonstração: usuários medico.demo / estudante.demo / secretaria.demo (senha definida em SEED_DEMO_PASSWORD).`);
 }

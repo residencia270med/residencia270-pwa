@@ -101,6 +101,7 @@ test("consulta médica: novo, salvar, persistência após recarregar, fechar, co
   await popup.waitForLoadState();
   await expect(popup.locator(".p-page")).toContainText("João Conceição Fictício Pêssego");
   await expect(popup.locator(".p-page")).toContainText(/Data: \d{2}\/\d{2}\/\d{4} - \d{2}:\d{2}/);
+  await expect(popup.locator(".p-grid").first()).toContainText(/Prontuário\s*\d{6}/);
   await expect(popup.locator(".p-page")).not.toContainText("fechado eletronicamente");
   await expect(popup.locator(".p-wm")).toHaveCount(0);
   await popup.close();

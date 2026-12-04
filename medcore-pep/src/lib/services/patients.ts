@@ -4,7 +4,7 @@ import { audit } from "../audit";
 import { badRequest, conflict, notFound } from "../errors";
 import type { Actor } from "../auth/session";
 import { requireCap } from "../authz";
-import { formatAge, isValidCpf, nfc, onlyDigits, parseDateOnly, searchKey } from "../text";
+import { formatAge, formatProntuario, isValidCpf, nfc, onlyDigits, parseDateOnly, searchKey } from "../text";
 
 const optStr = (max: number) =>
   z
@@ -51,6 +51,7 @@ function validBirth(s: string): Date {
 
 export function patientView(p: {
   id: string;
+  recordNumber?: number | null;
   fullName: string;
   socialName: string | null;
   birthDate: Date;
@@ -70,6 +71,8 @@ export function patientView(p: {
 }) {
   return {
     id: p.id,
+    recordNumber: p.recordNumber ?? null,
+    prontuario: formatProntuario(p),
     fullName: p.fullName,
     socialName: p.socialName,
     birthDate: p.birthDate.toISOString().slice(0, 10),
@@ -97,7 +100,11 @@ export async function searchPatients(actor: Actor, envId: string, q: string, lim
   const digits = onlyDigits(query);
   let where;
   if (digits.length >= 3 && digits.length === query.replace(/[.\-\s]/g, "").length) {
-    where = { environmentId: envId, cpf: { startsWith: digits } };
+    // Dígitos: CPF (início) ou número de prontuário exato (ex.: 12 ou 000012).
+    const n = digits.length <= 9 ? Number(digits) : NaN;
+    where = { environmentId: envId, OR: [{ cpf: { startsWith: digits } }, ...(Number.isFinite(n) && n > 0 ? [{ recordNumber: n }] : [])] };
+  } else if (/^\d{1,2}$/.test(query)) {
+    where = { environmentId: envId, recordNumber: Number(query) };
   } else {
     const terms = searchKey(query).split(" ").filter(Boolean);
     where = { environmentId: envId, AND: terms.map((t) => ({ normalizedName: { contains: t } })) };
@@ -135,9 +142,13 @@ export async function createPatient(actor: Actor, envId: string, raw: unknown) {
       throw e;
     }
   }
-  const p = await prisma.patient.create({
+  const p = await prisma.$transaction(async (tx) => {
+    // Número de prontuário sequencial por ambiente (incremento atômico).
+    const { patientSeq } = await tx.environment.update({ where: { id: envId }, data: { patientSeq: { increment: 1 } }, select: { patientSeq: true } });
+    return tx.patient.create({
     data: {
       environmentId: envId,
+      recordNumber: patientSeq,
       fullName,
       normalizedName,
       socialName: data.socialName,
@@ -156,6 +167,7 @@ export async function createPatient(actor: Actor, envId: string, raw: unknown) {
       legalRepCpf: data.legalRepCpf,
       createdById: actor.user.id,
     },
+    });
   });
   await audit({ action: "PACIENTE_CRIADO", userId: actor.user.id, userName: actor.user.fullName, environmentId: envId, entityType: "Patient", entityId: p.id, ip: actor.ip });
   return patientView(p);

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { SESSION_COOKIE, resolveSession } from "@/lib/auth/session";
 import { documentForPrint } from "@/lib/services/documents";
 import { AppError } from "@/lib/errors";
-import { formatAge, formatCpf, formatDateBR, formatDateTimeBR } from "@/lib/text";
+import { formatAge, formatCpf, formatDateBR, formatDateTimeBR, formatProntuario } from "@/lib/text";
 import { preencherTermo, termoById } from "@/lib/termos";
 import { PrintToolbar } from "@/components/PrintToolbar";
 import "./print.css";
@@ -334,7 +334,7 @@ export default async function PrintPage({ params, searchParams }: { params: Prom
                   <>
                     <tr>
                       <td colSpan={isTermo ? 5 : 4}><span>Paciente</span>{patient.fullName}</td>
-                      {!isTermo && <td><span>Prontuário</span>{patient.id.slice(0, 8).toUpperCase()}</td>}
+                      {!isTermo && <td><span>Prontuário</span>{formatProntuario(patient)}</td>}
                     </tr>
                     <tr>
                       <td><span>Nascimento</span>{formatDateBR(patient.birthDate)}</td>

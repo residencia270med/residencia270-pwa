@@ -147,6 +147,7 @@ model Environment {
   logoDataUrl  String?
   /// Posição do logotipo no topo da impressão: ESQUERDA, CENTRO ou DIREITA.
   logoPosition String            @default("CENTRO")
+  patientSeq   Int               @default(0) // último nº de prontuário emitido neste ambiente
   accentColor  String            @default("#1d4ed8")
   agendaEnabled Boolean          @default(false)
   // Receituário de controle especial só é liberado quando os requisitos legais forem configurados.
@@ -182,6 +183,7 @@ model Patient {
   id             String      @id @default(uuid()) @db.Uuid
   environmentId  String      @db.Uuid
   environment    Environment @relation(fields: [environmentId], references: [id])
+  recordNumber   Int?        // nº de prontuário sequencial dentro do ambiente
   fullName       String
   normalizedName String
   socialName     String?
@@ -205,6 +207,7 @@ model Patient {
   documents ClinicalDocument[]
 
   @@unique([environmentId, cpf])
+  @@unique([environmentId, recordNumber])
   @@index([environmentId, normalizedName])
 }
 

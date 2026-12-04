@@ -1,5 +1,6 @@
 "use client";
 import { fmtCpf, fmtDate } from "@/lib/client/api";
+import { formatProntuario } from "@/lib/text";
 
 export type Doc = {
   id: string;
@@ -33,6 +34,8 @@ export type Doc = {
 
 export type Patient = {
   id: string;
+  recordNumber?: number | null;
+  prontuario?: string;
   fullName: string;
   socialName: string | null;
   birthDate: string;
@@ -90,7 +93,7 @@ export function SubjectHeader({ s }: { s: Subject }) {
   return (
     <div className="grid grid-cols-2 border-b border-mc-line bg-white text-[12px] sm:grid-cols-4 lg:grid-cols-[2.4fr_1fr_1fr_1fr_1fr_1.6fr_0.8fr]" data-testid="subject-header">
       <Cell l="Paciente" v={p.fullName} strong />
-      <Cell l="Prontuário" v={p.id.slice(0, 8).toUpperCase()} />
+      <Cell l="Prontuário" v={formatProntuario(p)} />
       <Cell l="Nascimento" v={fmtDate(p.birthDate)} />
       <Cell l="Idade" v={p.age} />
       <Cell l="Sexo / CPF" v={`${p.sex ? SEX[p.sex] : "—"}${p.cpf ? ` · ${fmtCpf(p.cpf)}` : ""}`} />

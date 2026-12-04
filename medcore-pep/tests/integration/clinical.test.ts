@@ -63,6 +63,16 @@ describe("pacientes e isolamento de ambientes", () => {
     const ok = await pats.createPatient(actor(med), envId, { fullName: "José da Conceição Fictício", birthDate: "1980-05-20", confirmHomonym: true });
     expect(ok.id).toBeTruthy();
   });
+  it("número de prontuário é sequencial por ambiente e serve na busca", async () => {
+    const a = await pats.createPatient(actor(med), envId, { fullName: "Sequência Fictícia A", birthDate: "1991-01-01" });
+    const b = await pats.createPatient(actor(med), envId, { fullName: "Sequência Fictícia B", birthDate: "1992-01-01" });
+    expect(b.recordNumber).toBe((a.recordNumber as number) + 1);
+    expect(b.prontuario).toBe(String(b.recordNumber).padStart(6, "0"));
+    const outro = await pats.createPatient(actor(med2), env2Id, { fullName: "Outro Ambiente Fictício", birthDate: "1993-01-01" });
+    expect(outro.recordNumber).toBe(1);
+    const achados = await pats.searchPatients(actor(med), envId, b.prontuario);
+    expect(achados.map((x) => x.id)).toContain(b.id);
+  });
   it("usuário de outro ambiente não vê pacientes", async () => {
     await expect(pats.searchPatients(actor(med2), envId, "jose")).rejects.toThrow(/Ambiente não encontrado/);
     expect(await pats.searchPatients(actor(med2), env2Id, "jose")).toEqual([]);
