@@ -333,6 +333,7 @@ def run(check, path):
 
     ladders(check, path)
     laudo_modelo(check, path)
+    mesmo_paciente(check, path)
 
 
 # ============================================================================ laddergrams
@@ -478,3 +479,178 @@ def laudo_modelo(check, path):
         (f"Morris 1,6 mm × 88 ms (medido {o['morris_mm']:.1f} × {o['morris_ms']:.0f})", abs(o["morris_mm"] - 1.6) < 0.05 and round(o["morris_ms"]) == 88),
         (f"strain V6: infra 1,1 mm e T −4,1 mm (medido {o['st_v6']:.1f} / {o['tv6']:.1f})", abs(o["st_v6"] + 1.1) < 0.05 and abs(o["tv6"] + 4.1) < 0.05)], r)
     return out, r
+
+
+# ============================================================================ "mesmo paciente" (§3.4)
+
+def _panel_grid(name, cells, cols, cell_w_s=1.3, row_h=34, title_h=7, sub_h=5, scale=1.0, foot=None):
+    """cells: dicts {title, sub, sig, lead, t0, color}. Mesma escala (25 mm/s, 10 mm/mV) em todas as células."""
+    from matplotlib.patches import Rectangle
+    from ecg.render import Canvas, MM_PER_S, MM_PER_MV
+    rows = math.ceil(len(cells) / cols)
+    cw = cell_w_s * MM_PER_S + 4
+    width = cols * cw + 2
+    rh = row_h + title_h + sub_h
+    height = rows * rh + 2 + (6 if foot else 0)
+    cv = Canvas(width, height, scale=scale)
+    for i, c in enumerate(cells):
+        r_, k = divmod(i, cols)
+        x0 = 2 + k * cw
+        top = height - r_ * rh
+        cv.ax.add_patch(Rectangle((x0 - 1, top - title_h + 0.6), cw - 2, title_h - 1.2, fc="white", ec="#c9d3e0", lw=0.5, zorder=5))
+        cv.ax.text(x0 - 1 + (cw - 2) / 2, top - title_h / 2, c["title"], ha="center", va="center", fontsize=6.4, fontweight="bold",
+                   color=c.get("color", "#1b2a41"), zorder=6)
+        yb = top - title_h - row_h * (1 - c.get("base", 0.42))
+        tt, L = c["sig"][0], c["sig"][1]
+        cv.trace(tt, L[c["lead"]], x0, yb, c["t0"], c["t0"] + cell_w_s, lead=None)
+        cv.ax.text(x0 + 0.5, top - title_h - row_h + 1.0, c["lead"], fontsize=5.8, color="#555", zorder=6)
+        if c.get("sub"):
+            cv.ax.text(x0 - 1 + (cw - 2) / 2, top - title_h - row_h - sub_h / 2, c["sub"], ha="center", va="center", fontsize=5.9,
+                       color="#33415c", zorder=6, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
+    if foot:
+        cv.ax.text(2, 2.0, foot, fontsize=6.0, color="#444", va="bottom")
+    cv.save(path_(name))
+
+
+path_ = None
+
+
+def mesmo_paciente(check, path):
+    global path_
+    path_ = path
+    from matplotlib.patches import Rectangle
+    from ecg.render import Canvas, MM_PER_S, MM_PER_MV, TRACE, GRID_MAJOR
+    # ---------------------------------------------------- (a) N, 2N, N/2 e 50 mm/s — o mesmo ECG
+    b = sinus(4, hr=75, start=0.30)
+    s = synth(4, b)
+    t, L = s[0], s[1]
+    r = summarize(s, b)
+    confs = [("N · 10 mm/mV · 25 mm/s (padrão)", 1.0, 25), ("2N · 20 mm/mV · 25 mm/s", 2.0, 25),
+             ("N/2 · 5 mm/mV · 25 mm/s", 0.5, 25), ("N · 10 mm/mV · 50 mm/s", 1.0, 50)]
+    win = 2.4
+    width = 14 + win * 50 + 4
+    rows_h = [34, 52, 26, 34]
+    height = sum(rows_h) + 4 * 7 + 8
+    cv = Canvas(width, height, scale=1.0)
+    y = height
+    meas = []
+    for (lab, g, v), h in zip(confs, rows_h):
+        y -= 7
+        cv.ax.add_patch(Rectangle((0.5, y), width - 1, 6.2, fc="#1b2a41", ec="none", zorder=5))
+        cv.ax.text(3, y + 3.1, lab, fontsize=6.8, color="white", fontweight="bold", va="center", zorder=6)
+        yb = y - h * 0.62
+        # pulso de calibração com o ganho/velocidade da linha
+        xs = [1.5, 2.5, 2.5, 2.5 + 0.2 * v, 2.5 + 0.2 * v, 3.5 + 0.2 * v]
+        ys = [yb, yb, yb + 10 * g, yb + 10 * g, yb, yb]
+        cv.ax.plot(xs, ys, color=TRACE, lw=0.9, zorder=4)
+        m = (t >= 0.2) & (t <= 0.2 + win)
+        cv.ax.plot(14 + (t[m] - 0.2) * v, yb + L["II"][m] * 10 * g, color=TRACE, lw=0.85, zorder=4)
+        rr_mm = (b[2].t0 - b[1].t0) * v
+        meas.append((g, v, r["leads"]["II"]["R"] * 10 * g, rr_mm))
+        cv.ax.text(width - 3, yb + 10 * g * 0.9 if g < 2 else yb + 13, f"R de DII = {r['leads']['II']['R']*10*g:.0f} mm · RR = {rr_mm:.0f} mm".replace(".", ","),
+                   fontsize=6.0, ha="right", color="#c62828", fontweight="bold", zorder=7,
+                   bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
+        y -= h
+    cv.ax.text(2, 2, "SINTÉTICO · AUDITADO · o mesmo batimento registrado com 4 configurações · leia sempre o pulso de calibração e a velocidade",
+               fontsize=6.0, color="#444")
+    cv.save(path("mesmo_ecg_ganho_velocidade"))
+    r0 = meas[0][2]
+    check("mesmo_ecg_ganho_velocidade", [(f"2N dobra a amplitude ({meas[1][2]:.1f} = 2 × {r0:.1f})", abs(meas[1][2] - 2 * r0) < 0.05),
+                                         (f"N/2 reduz à metade ({meas[2][2]:.1f})", abs(meas[2][2] - r0 / 2) < 0.05),
+                                         (f"50 mm/s dobra o RR no papel ({meas[3][3]:.0f} mm = 2 × {meas[0][3]:.0f})", abs(meas[3][3] - 2 * meas[0][3]) < 0.05)])
+
+    # ---------------------------------------------------- (b) hipercalemia em série no mesmo paciente
+    def hk(stage):
+        if stage == 0:
+            return normal(55), sinus_p(), 0.16
+        if stage == 4:
+            m = P.hyperk(3)
+            m.qrs = [Comp(c.vec, c.amp * 0.85, c.tc * 1.5, c.sl * 1.9, c.sr * 1.9) for c in m.qrs]
+            m.qrs_dur = 0.240
+            m.t_sl, m.t_sr = 0.060, 0.050
+            m.t_amp = 0.55
+            return m, None, None
+        pm = {1: sinus_p(), 2: sinus_p(0.55, 0.55), 3: sinus_p(0.22, 0.22)}[stage]
+        return P.hyperk(stage), pm, {1: 0.16, 2: 0.22, 3: 0.24}[stage]
+    cells, qrs = [], {}
+    labels = ["1 · Basal", "2 · T apiculada", "3 · P baixa, QRS ↑", "4 · QRS largo", "5 · Sinusoidal", "6 · Após cálcio IV"]
+    for i, st_ in enumerate([0, 1, 2, 3, 4, 1]):
+        m, pm, pr = hk(st_)
+        hr = 50 if st_ == 4 else 60
+        if pm is None:
+            bb = [Beat(0.30, m, 60 / hr), Beat(0.30 + 60 / hr, m, 60 / hr)]
+        else:
+            if i == 5:
+                pm = sinus_p(0.22, 0.22)
+                pr = 0.24
+            bb = sinus(3, hr=hr, morph=m, pmorph=pm, pr=pr, start=0.12 + pr)
+        ss = synth(3, bb)
+        q0, q1 = qrs_bounds(bb[0])
+        qrs[i] = (q1 - q0) * 1000
+        tpk = (val(ss, "V3", beat_fiducials(bb[0])["t_peak"]) - base_at(ss, "V3", q0 - 0.01)) * 10
+        cells.append(dict(title=labels[i], sub=f"QRS {qrs[i]:.0f} ms · T {tpk:.0f} mm".replace(".", ","), sig=ss, lead="V3", t0=0.02,
+                          color="#c62828" if i in (3, 4) else ("#2e7d32" if i == 5 else "#1b2a41")))
+    _panel_grid("hipercalemia_serie", cells, cols=3, cell_w_s=1.2, row_h=40,
+                foot="SINTÉTICO · AUDITADO · V3 do mesmo paciente · estágios didáticos")
+    check("hipercalemia_serie", [(f"QRS aumenta com a gravidade ({qrs[0]:.0f} < {qrs[2]:.0f} < {qrs[3]:.0f} < {qrs[4]:.0f})", qrs[0] < qrs[2] < qrs[3] < qrs[4]),
+                                 (f"após cálcio o QRS estreita ({qrs[5]:.0f} < {qrs[3]:.0f})", qrs[5] < qrs[3])])
+
+    # ---------------------------------------------------- (c) galeria de supra de ST (mesma escala, V2)
+    gal = [("Oclusão aguda (DA)", P.stemi_anterior(), "V2", "#c62828"), ("Pericardite aguda", P.pericarditis(), "V3", "#1565c0"),
+           ("Repolarização precoce", P.early_repol(), "V4", "#2e7d32"), ("HVE (supra discordante)", P.lvh(), "V2", "#ef6c00"),
+           ("BRE (supra discordante)", P.lbbb(), "V2", "#6a1b9a"), ("Brugada tipo 1", P.brugada(1), "V2", "#00838f")]
+    cells, sts = [], {}
+    for ttl, m, ld, col in gal:
+        bb = sinus(3, hr=70, morph=m, start=0.30)
+        ss = synth(3, bb)
+        q0, q1 = qrs_bounds(bb[0])
+        st = (val(ss, ld, q1 + 0.04) - base_at(ss, ld, q0 - 0.01)) * 10
+        sts[ttl] = st
+        cells.append(dict(title=ttl, sub=f"{ld} · ST (J+40 ms) {st:+.1f} mm".replace(".", ","), sig=ss, lead=ld, t0=0.02, color=col, base=0.45))
+    _panel_grid("galeria_supra_st", cells, cols=3, cell_w_s=1.1, row_h=46,
+                foot="SINTÉTICO · AUDITADO · mesma escala: 25 mm/s, 10 mm/mV")
+    check("galeria_supra_st", [(f"{k}: ST em J+40 ms > 0 (medido {v:+.1f} mm)", v > 0) for k, v in sts.items()])
+
+    # ---------------------------------------------------- (d) evolução do IAM anterior: V2–V4 em série
+    def evo(stage):
+        if stage == 0:
+            return P.hyperacute_anterior()
+        if stage == 1:
+            return P.stemi_anterior(st=0.34, hyper=True)
+        m = P.stemi_anterior(st=0.14 if stage == 2 else 0.0, hyper=False, q=True)
+        m.qrs[2] = Comp(m.qrs[2].vec, m.qrs[2].amp * 0.55, m.qrs[2].tc, m.qrs[2].sl)
+        m.t_vec, m.t_amp, m.t_sl, m.t_sr = tuple(unit((0.15, 0.2, -1))), (0.30 if stage == 2 else 0.42), 0.05, 0.05
+        return m
+    cells = []
+    tags = ["Minutos", "1–2 h", "Dias", "Semanas"]
+    stv3, sigs = [], []
+    for k in range(4):
+        m = evo(k)
+        bb = sinus(3, hr=80, morph=m, start=0.30)
+        ss = synth(3, bb)
+        q0, q1 = qrs_bounds(bb[0])
+        stv3.append((val(ss, "V3", q1) - base_at(ss, "V3", q0 - 0.01)) * 10)
+        sigs.append(ss)
+    for ld in ("V2", "V3", "V4"):
+        for k in range(4):
+            cells.append(dict(title=f"{tags[k]} · {ld}", sig=sigs[k], lead=ld, t0=0.02, color="#c62828" if k < 2 else "#1b2a41", base=0.36))
+    _panel_grid("evolucao_iam_12d", cells, cols=4, cell_w_s=0.9, row_h=34,
+                foot="SINTÉTICO · AUDITADO · o mesmo paciente em 4 momentos (V2–V4)")
+    check("evolucao_iam_12d", [(f"supra no ponto J de V3 máximo em 1–2 h ({stv3[1]:.1f} mm ≥ 2)", stv3[1] == max(stv3) and stv3[1] >= 2),
+                                   (f"semanas: ST de V3 sem supra ({stv3[3]:+.1f} mm)", stv3[3] <= 0.5)])
+
+    # ---------------------------------------------------- (e) troca de eletrodos × correto (periféricas)
+    b = sinus(4, hr=75, start=0.30)
+    tt, Ls, _ = synth(4, b)
+    sw = P.swap_la_ra(Ls)
+    cells = []
+    for ld in ("I", "II", "III", "aVR", "aVL", "aVF"):
+        cells.append(dict(title=f"{ld} · correto", sig=(tt, Ls), lead=ld, t0=0.10, color="#2e7d32"))
+        cells.append(dict(title=f"{ld} · braços trocados", sig=(tt, sw), lead=ld, t0=0.10, color="#c62828"))
+    _panel_grid("troca_eletrodos_lado_a_lado", cells, cols=4, cell_w_s=1.2, row_h=30,
+                foot="SINTÉTICO · AUDITADO · mesmo paciente: DI se inverte, DII↔DIII e aVR↔aVL trocam; aVF e as precordiais não mudam")
+    r = summarize((tt, Ls), b)
+    rs = summarize((tt, sw), b)
+    check("troca_eletrodos_lado_a_lado", [("DI negativo com braços trocados", rs["leads"]["I"]["S"] > rs["leads"]["I"]["R"]),
+                                         ("aVR positivo com braços trocados", rs["leads"]["aVR"]["R"] > rs["leads"]["aVR"]["S"]),
+                                         ("aVF inalterado", abs(rs["leads"]["aVF"]["R"] - r["leads"]["aVF"]["R"]) < 1e-6)])
