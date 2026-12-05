@@ -1,10 +1,10 @@
-# Relatório de Qualidade — Atlas Clínico de Eletrocardiografia
+# Relatório de Qualidade — MEDCORE Manual de Eletrocardiografia, Volume I
 
 Versão: dezembro de 2026 · Atualização bibliográfica: até novembro de 2026
 
 ## 1. Síntese
 
-- PDF final: **160 páginas**, A4, sumário clicável (links internos com número de página) e marcadores (bookmarks) por parte, capítulo e seção.
+- PDF final: **162 páginas**, A4, sumário clicável (links internos com número de página) e marcadores (bookmarks) por parte, capítulo e seção.
 - **41 capítulos** em 11 partes + referências; **147 figuras** no texto (156 arquivos vetoriais SVG gerados); **50 tabelas**; **60 quadros** padronizados (pontos-chave, alerta, erro frequente, raciocínio clínico, evidência).
 - **18 fluxogramas** (mínimo exigido: 12); **16 casos clínicos** com a estrutura completa (cenário, ECG, pergunta, raciocínio, diagnóstico, conduta, erro comum).
 - Auditoria automática dos traçados: **131/131 verificações aprovadas** em 61 figuras com critérios mensuráveis.
@@ -26,7 +26,7 @@ Versão: dezembro de 2026 · Atualização bibliográfica: até novembro de 2026
 | Atlas de consulta rápida | Concluído (Parte XI) |
 | ≥ 12 fluxogramas obrigatórios | Concluído (18) |
 | Padrão A (sem marcação) / B (anotado) / C (comparação) | Concluído para os padrões principais; comparação (C) por painéis e tabelas comparativas |
-| Capa, sumário clicável, cabeçalhos, paginação, numeração de figuras/tabelas, quadros | Concluído |
+| Capa e contracapa MEDCORE (arte fornecida pelo autor), folha de rosto, sumário clicável, cabeçalhos, paginação, numeração de figuras/tabelas, quadros | Concluído |
 | Referências com DOI/URL e status de verificação | Concluído (48 referências; arquivo separado MD/CSV) |
 | Código-fonte editável | Concluído (pasta src/, reconstrução com `python3 src/build.py`) |
 
@@ -124,7 +124,7 @@ Medidas automáticas: FC, PR, QRS (limiar de 4% da magnitude vetorial), QT, QTc 
 
 ## 6. Conteúdo do pacote
 
-- `Atlas_Clinico_de_Eletrocardiografia.pdf` — atlas final.
-- `Referencias_Atlas_ECG.md` / `.csv` — referências com DOI/URL e status de verificação.
-- `Relatorio_Qualidade_Atlas_ECG.md` / `.pdf` — este relatório.
+- `Medcore_Manual_de_Eletrocardiografia_Vol1.pdf` — manual final, com capa e contracapa MEDCORE.
+- `Referencias_Medcore_ECG.md` / `.csv` — referências com DOI/URL e status de verificação.
+- `Relatorio_Qualidade_Medcore_ECG.md` / `.pdf` — este relatório.
 - `fonte_editavel/` — código-fonte (HTML/CSS do texto, motor de ECG em Python, diagramas, fluxogramas Graphviz, script de build) e figuras SVG.

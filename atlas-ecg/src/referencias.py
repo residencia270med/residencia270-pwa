@@ -86,13 +86,13 @@ def html_chapter():
 
 def write_files(dist):
     os.makedirs(dist, exist_ok=True)
-    md = ["# Referências — Atlas Clínico de Eletrocardiografia", "",
+    md = ["# Referências — MEDCORE Manual de Eletrocardiografia, Volume I", "",
           "Lista numerada na ordem de citação no atlas. Coluna *Verificação*: Crossref = DOI conferido na API Crossref; Site oficial = conferido na página da sociedade; Editora = livro conferido em catálogo.", "",
           "| Nº | Autores / Sociedade | Título | Fonte | Ano | DOI / URL | Verificação | Observações |", "|---|---|---|---|---|---|---|---|"]
     for n, au, ti, src, soc, yr, doi, url, st, note in REFS:
         md.append(f"| {n} | {au} ({soc}) | {ti} | {src} | {yr} | {doi or url} | {st} | {note} |")
-    open(os.path.join(dist, "Referencias_Atlas_ECG.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
-    with open(os.path.join(dist, "Referencias_Atlas_ECG.csv"), "w", newline="", encoding="utf-8") as f:
+    open(os.path.join(dist, "Referencias_Medcore_ECG.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    with open(os.path.join(dist, "Referencias_Medcore_ECG.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["numero", "autores", "titulo", "fonte", "sociedade", "ano", "doi", "url", "verificacao", "observacoes"])
         for r in REFS:

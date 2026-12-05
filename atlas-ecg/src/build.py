@@ -67,12 +67,13 @@ def main():
     doc, toc = assemble()
     os.makedirs(BUILD, exist_ok=True)
     shutil.copy(os.path.join(HERE, "style.css"), os.path.join(BUILD, "style.css"))
+    shutil.copytree(os.path.join(HERE, "assets"), os.path.join(BUILD, "assets"), dirs_exist_ok=True)
     out_html = os.path.join(BUILD, "atlas.html")
     with open(out_html, "w", encoding="utf-8") as f:
         f.write(doc)
     from weasyprint import HTML
     os.makedirs(DIST, exist_ok=True)
-    pdf = os.path.join(DIST, "Atlas_Clinico_de_Eletrocardiografia.pdf")
+    pdf = os.path.join(DIST, "Medcore_Manual_de_Eletrocardiografia_Vol1.pdf")
     HTML(out_html, base_url=BUILD).write_pdf(pdf, pdf_variant=None)
     print("PDF:", pdf, f"{os.path.getsize(pdf)/1e6:.1f} MB", "| títulos no sumário:", sum(1 for t in toc if t[0] != "h3"))
 

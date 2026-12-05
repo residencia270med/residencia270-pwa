@@ -1,4 +1,4 @@
-/* Atlas Clínico de Eletrocardiografia — folha de estilo editorial (WeasyPrint, A4) */
+/* MEDCORE — Manual de Eletrocardiografia — folha de estilo editorial (WeasyPrint, A4) */
 @font-face { font-family: "Inter"; src: local("Inter"); }
 
 :root {
@@ -13,8 +13,8 @@
   @top-left { content: string(parttitle); font: 600 7.4pt Inter; color: #8492a6; letter-spacing: .04em; text-transform: uppercase; }
   @top-right { content: string(chaptitle); font: 500 7.4pt Inter; color: #8492a6; }
   @bottom-center { content: counter(page); font: 600 8pt Inter; color: var(--navy); }
-  @bottom-left { content: "Atlas Clínico de Eletrocardiografia"; font: 400 6.8pt Inter; color: #a0abbb; }
-  @bottom-right { content: "Biblioteca Médica de Raciocínio Clínico"; font: 400 6.8pt Inter; color: #a0abbb; }
+  @bottom-left { content: "MEDCORE · Manual de Eletrocardiografia"; font: 400 6.8pt Inter; color: #a0abbb; }
+  @bottom-right { content: "Volume I"; font: 400 6.8pt Inter; color: #a0abbb; }
 }
 @page cover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none } @bottom-left { content: none } @bottom-right { content: none } }
 @page part { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none } @bottom-left { content: none } @bottom-right { content: none } }
@@ -132,3 +132,15 @@ ol.reflist li { margin: 0 0 1.3mm; break-inside: avoid; text-align: left; }
 ol.reflist a { word-break: break-all; }
 .vs { color: #7b8798; font-size: 7pt; }
 h2.refs-h { counter-increment: none; }
+
+/* ---------- capa/contracapa em imagem e folha de rosto ---------- */
+.cover-img { background: #0b1220; }
+.cover-img img { position: absolute; top: 0; left: 0; width: 210mm; height: 297mm; display: block; }
+.cover-img.back { break-before: page; break-after: auto; }
+.rosto { page: cover; height: 297mm; width: 210mm; position: relative; break-after: page; background: #fffdfb; }
+.rosto .r-series { position: absolute; top: 62mm; left: 25mm; font: 800 13pt Inter; letter-spacing: .42em; color: #b3261e; }
+.rosto h1 { position: absolute; top: 74mm; left: 25mm; right: 25mm; margin: 0; font: 800 30pt/1.08 "Inter Display", Inter; color: #1b2a41; bookmark-level: none; string-set: none; }
+.rosto .r-vol { position: absolute; top: 110mm; left: 25mm; font: 700 12pt Inter; color: #5d6b7e; letter-spacing: .12em; text-transform: uppercase; }
+.rosto .r-rule { position: absolute; top: 122mm; left: 25mm; width: 30mm; height: 1.2mm; background: #b3261e; }
+.rosto .r-sub { position: absolute; top: 132mm; left: 25mm; right: 30mm; font: 400 12pt/1.5 Inter; color: #2d3b4e; }
+.rosto .r-meta { position: absolute; bottom: 28mm; left: 25mm; right: 25mm; font: 400 8.6pt/1.65 Inter; color: #5d6b7e; border-top: .3mm solid #d5dce6; padding-top: 4mm; }

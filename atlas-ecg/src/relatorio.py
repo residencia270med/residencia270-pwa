@@ -7,7 +7,7 @@ import subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 BUILD, DIST = os.path.join(ROOT, "build"), os.path.join(ROOT, "dist")
-PDF = os.path.join(DIST, "Atlas_Clinico_de_Eletrocardiografia.pdf")
+PDF = os.path.join(DIST, "Medcore_Manual_de_Eletrocardiografia_Vol1.pdf")
 
 
 def stats():
@@ -25,7 +25,7 @@ def stats():
 def report(s):
     L = []
     a = L.append
-    a("# Relatório de Qualidade — Atlas Clínico de Eletrocardiografia\n")
+    a("# Relatório de Qualidade — MEDCORE Manual de Eletrocardiografia, Volume I\n")
     a("Versão: dezembro de 2026 · Atualização bibliográfica: até novembro de 2026\n")
     a("## 1. Síntese\n")
     a(f"- PDF final: **{s['pages']} páginas**, A4, sumário clicável (links internos com número de página) e marcadores (bookmarks) por parte, capítulo e seção.")
@@ -47,7 +47,7 @@ def report(s):
         ("Atlas de consulta rápida", "Concluído (Parte XI)"),
         ("≥ 12 fluxogramas obrigatórios", f"Concluído ({len(s['flows'])})"),
         ("Padrão A (sem marcação) / B (anotado) / C (comparação)", "Concluído para os padrões principais; comparação (C) por painéis e tabelas comparativas"),
-        ("Capa, sumário clicável, cabeçalhos, paginação, numeração de figuras/tabelas, quadros", "Concluído"),
+        ("Capa e contracapa MEDCORE (arte fornecida pelo autor), folha de rosto, sumário clicável, cabeçalhos, paginação, numeração de figuras/tabelas, quadros", "Concluído"),
         ("Referências com DOI/URL e status de verificação", "Concluído (48 referências; arquivo separado MD/CSV)"),
         ("Código-fonte editável", "Concluído (pasta src/, reconstrução com `python3 src/build.py`)"),
     ]
@@ -85,7 +85,7 @@ def report(s):
     ]:
         a(f"- {t}")
     a("\n## 6. Conteúdo do pacote\n")
-    a("- `Atlas_Clinico_de_Eletrocardiografia.pdf` — atlas final.\n- `Referencias_Atlas_ECG.md` / `.csv` — referências com DOI/URL e status de verificação.\n- `Relatorio_Qualidade_Atlas_ECG.md` / `.pdf` — este relatório.\n- `fonte_editavel/` — código-fonte (HTML/CSS do texto, motor de ECG em Python, diagramas, fluxogramas Graphviz, script de build) e figuras SVG.\n")
+    a("- `Medcore_Manual_de_Eletrocardiografia_Vol1.pdf` — manual final, com capa e contracapa MEDCORE.\n- `Referencias_Medcore_ECG.md` / `.csv` — referências com DOI/URL e status de verificação.\n- `Relatorio_Qualidade_Medcore_ECG.md` / `.pdf` — este relatório.\n- `fonte_editavel/` — código-fonte (HTML/CSS do texto, motor de ECG em Python, diagramas, fluxogramas Graphviz, script de build) e figuras SVG.\n")
     return "\n".join(L)
 
 
@@ -136,6 +136,6 @@ def inline(t):
 
 if __name__ == "__main__":
     md = report(stats())
-    open(os.path.join(DIST, "Relatorio_Qualidade_Atlas_ECG.md"), "w", encoding="utf-8").write(md)
-    md_to_pdf(md, os.path.join(DIST, "Relatorio_Qualidade_Atlas_ECG.pdf"))
+    open(os.path.join(DIST, "Relatorio_Qualidade_Medcore_ECG.md"), "w", encoding="utf-8").write(md)
+    md_to_pdf(md, os.path.join(DIST, "Relatorio_Qualidade_Medcore_ECG.pdf"))
     print("relatório ok")

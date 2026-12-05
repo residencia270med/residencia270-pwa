@@ -4,12 +4,12 @@ import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DIST = os.path.join(ROOT, "dist")
-ZIP = os.path.join(DIST, "Atlas_Clinico_ECG_2026.zip")
-TOP = "Atlas_Clinico_ECG_2026"
+ZIP = os.path.join(DIST, "Medcore_Manual_ECG_Vol1.zip")
+TOP = "Medcore_Manual_ECG_Vol1"
 
 with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-    for f in ("Atlas_Clinico_de_Eletrocardiografia.pdf", "Referencias_Atlas_ECG.md", "Referencias_Atlas_ECG.csv",
-              "Relatorio_Qualidade_Atlas_ECG.md", "Relatorio_Qualidade_Atlas_ECG.pdf"):
+    for f in ("Medcore_Manual_de_Eletrocardiografia_Vol1.pdf", "Referencias_Medcore_ECG.md", "Referencias_Medcore_ECG.csv",
+              "Relatorio_Qualidade_Medcore_ECG.md", "Relatorio_Qualidade_Medcore_ECG.pdf"):
         z.write(os.path.join(DIST, f), f"{TOP}/{f}")
     z.write(os.path.join(ROOT, "README.md"), f"{TOP}/fonte_editavel/README.md")
     for base, sub in ((os.path.join(ROOT, "src"), "src"), (os.path.join(ROOT, "build", "fig"), "figuras_svg")):

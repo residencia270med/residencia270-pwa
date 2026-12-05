@@ -1,4 +1,4 @@
-# Referências — Atlas Clínico de Eletrocardiografia
+# Referências — MEDCORE Manual de Eletrocardiografia, Volume I
 
 Lista numerada na ordem de citação no atlas. Coluna *Verificação*: Crossref = DOI conferido na API Crossref; Site oficial = conferido na página da sociedade; Editora = livro conferido em catálogo.
 
