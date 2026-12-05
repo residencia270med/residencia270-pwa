@@ -58,6 +58,11 @@ REFS = [
     (46, "Goldberger AL, Goldberger ZD, Shvilkin A.", "Goldberger's Clinical Electrocardiography: A Simplified Approach. 10th ed.", "Philadelphia: Elsevier; 2023. ISBN 978-0-323-82475-0", "Livro", 2023, "", "", "Editora", ""),
     (47, "Strauss DG, Schocken DD, et al.", "Marriott's Practical Electrocardiography. 13th ed.", "Philadelphia: Wolters Kluwer; 2021. ISBN 978-1-4963-9745-4", "Livro", 2021, "", "", "Editora", ""),
     (48, "Ghorayeb N, Stein R, Daher DJ, et al.", "Atualização da Diretriz em Cardiologia do Esporte e do Exercício da Sociedade Brasileira de Cardiologia e da Sociedade Brasileira de Medicina do Exercício e Esporte – 2019", "Arq Bras Cardiol. 2019", "SBC/SBMEE", 2019, "10.5935/abc.20190048", "", "Crossref", "Volume/páginas não retornados pela Crossref; não reproduzidos."),
+    (49, "Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T.", "PTB-XL, a large publicly available electrocardiography dataset (version 1.0.3)", "PhysioNet. 2022", "PhysioNet", 2022, "10.13026/kfzx-aw45", "https://physionet.org/content/ptb-xl/1.0.3/", "Site oficial",
+     "Licença CC BY 4.0 conferida na página do projeto. Fonte dos painéis C (ECG real). DOI DataCite (não Crossref). O artigo descritivo em Scientific Data não teve o DOI conferido e não é citado."),
+    (50, "Strodthoff N, Mehari T, Nagel C, et al.", "PTB-XL+, a comprehensive electrocardiographic feature dataset", "Sci Data. 2023;10:279 · PhysioNet, versão 1.0.1 (DOI 10.13026/g6h6-7g88)", "PhysioNet", 2023, "10.1038/s41597-023-02153-8", "https://physionet.org/content/ptb-xl-plus/1.0.1/", "Crossref",
+     "Licença CC BY 4.0. Fonte das medidas automáticas (algoritmo GE 12SL) citadas nas legendas dos painéis C."),
+    (51, "Goldberger AL, Amaral LAN, Glass L, et al.", "PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals", "Circulation. 2000;101(23):e215-e220", "—", 2000, "10.1161/01.CIR.101.23.e215", "", "Crossref", "Citação padrão exigida pela PhysioNet."),
 ]
 
 

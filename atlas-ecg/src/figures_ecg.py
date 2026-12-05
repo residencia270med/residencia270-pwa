@@ -801,6 +801,8 @@ def main():
         case_figs()
     import figures_v2
     figures_v2.run(check, path)
+    import figures_real
+    figures_real.run(check, path)
     with open(os.path.join(OUT, "..", "validacao_figuras.json"), "w") as f:
         json.dump(VALID, f, ensure_ascii=False, indent=1)
     n = sum(len(v["verificacoes"]) for v in VALID)

@@ -1,0 +1,313 @@
+{
+ "normal": {
+  "ecg_id": 43,
+  "file": "00043_hr",
+  "age": "25.0",
+  "sex": "1",
+  "scp_codes": {
+   "NORM": 100.0,
+   "SR": 0.0
+  },
+  "report": "sinusrhythmus normales ekg",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 79.0,
+   "pr": 148.0,
+   "qrs": 86.0,
+   "qt": 358.0,
+   "qtc": 410.0,
+   "ax": 79.0,
+   "pax": 48.0
+  },
+  "source_path": "records500/00000/00043_hr"
+ },
+ "wpw": {
+  "ecg_id": 19428,
+  "file": "19428_hr",
+  "age": "24.0",
+  "sex": "1",
+  "scp_codes": {
+   "WPW": 100.0,
+   "ABQRS": 0.0,
+   "SR": 0.0
+  },
+  "report": "sinusrhythmus linkstyp qrs(t) abnorm    inferiorer myokardschaden st & t abnorm, wahrscheinlich    hochlaterale ischÄmie oder linksbelastung",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 61.0,
+   "pr": 90.0,
+   "qrs": 112.0,
+   "qt": 426.0,
+   "qtc": 428.0,
+   "ax": -9.0,
+   "pax": -18.0
+  },
+  "source_path": "records500/19000/19428_hr"
+ },
+ "brd": {
+  "ecg_id": 621,
+  "file": "00621_hr",
+  "age": "70.0",
+  "sex": "0",
+  "scp_codes": {
+   "CRBBB": 100.0,
+   "SR": 0.0
+  },
+  "report": "sinus rhythm. right bundle branch block. Edit: ASMI 50, CRBBB, MI5,4% BBB 82%, (CRBBB)",
+  "infarction_stadium1": "Stadium III",
+  "gs12sl": {
+   "hr": 58.0,
+   "pr": 204.0,
+   "qrs": 168.0,
+   "qt": 466.0,
+   "qtc": 457.0,
+   "ax": 27.0,
+   "pax": 43.0
+  },
+  "source_path": "records500/00000/00621_hr"
+ },
+ "bre": {
+  "ecg_id": 338,
+  "file": "00338_hr",
+  "age": "69.0",
+  "sex": "1",
+  "scp_codes": {
+   "CLBBB": 100.0,
+   "SR": 0.0
+  },
+  "report": "sinus rhythm. left bundle branch block, this is most commonly due to    ischaemic heart disease.",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 75.0,
+   "pr": 184.0,
+   "qrs": 146.0,
+   "qt": 410.0,
+   "qtc": 457.0,
+   "ax": -24.0,
+   "pax": 21.0
+  },
+  "source_path": "records500/00000/00338_hr"
+ },
+ "bdas": {
+  "ecg_id": 786,
+  "file": "00786_hr",
+  "age": "45.0",
+  "sex": "1",
+  "scp_codes": {
+   "LAFB": 100.0,
+   "SR": 0.0
+  },
+  "report": "sinusrhythmus ueberdrehter linkstyp linksanteriorer hemiblock pathologisch",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 74.0,
+   "pr": 148.0,
+   "qrs": 92.0,
+   "qt": 350.0,
+   "qtc": 388.0,
+   "ax": -59.0,
+   "pax": 27.0
+  },
+  "source_path": "records500/00000/00786_hr"
+ },
+ "hve": {
+  "ecg_id": 138,
+  "file": "00138_hr",
+  "age": "74.0",
+  "sex": "1",
+  "scp_codes": {
+   "LVH": 100.0,
+   "SR": 0.0
+  },
+  "report": "sinusrytm vÄnster kammarhypertrofi",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 93.0,
+   "pr": 184.0,
+   "qrs": 82.0,
+   "qt": 364.0,
+   "qtc": 452.0,
+   "ax": 62.0,
+   "pax": 85.0
+  },
+  "source_path": "records500/00000/00138_hr"
+ },
+ "iam_anterior": {
+  "ecg_id": 1063,
+  "file": "01063_hr",
+  "age": "69.0",
+  "sex": "0",
+  "scp_codes": {
+   "ASMI": 100.0,
+   "ILMI": 100.0,
+   "SR": 0.0
+  },
+  "report": "sinus rhythm. st segments are markedly elevated in ii, iii, avf,  v1-5. recent inferior and anterior myocardial infarction is likely.",
+  "infarction_stadium1": "Stadium I",
+  "gs12sl": {
+   "hr": 88.0,
+   "pr": 136.0,
+   "qrs": 112.0,
+   "qt": 374.0,
+   "qtc": 452.0,
+   "ax": 68.0,
+   "pax": 62.0
+  },
+  "source_path": "records500/01000/01063_hr"
+ },
+ "iam_inferior": {
+  "ecg_id": 4827,
+  "file": "04827_hr",
+  "age": "80.0",
+  "sex": "0",
+  "scp_codes": {
+   "IMI": 100.0,
+   "3AVB": 100.0
+  },
+  "report": "kammer-rhythmus lagetyp normal av-block iii. grades intraventr. leitungsstÖrung in avf sicher subakuter inferiorer-posteriorer infarkt path. ekg",
+  "infarction_stadium1": "Stadium I",
+  "gs12sl": {
+   "hr": 70.0,
+   "pr": null,
+   "qrs": 86.0,
+   "qt": 412.0,
+   "qtc": 444.0,
+   "ax": -2.0,
+   "pax": null
+  },
+  "source_path": "records500/04000/04827_hr"
+ },
+ "bav1": {
+  "ecg_id": 4387,
+  "file": "04387_hr",
+  "age": "48.0",
+  "sex": "0",
+  "scp_codes": {
+   "1AVB": 100.0,
+   "SR": 0.0
+  },
+  "report": "sinusrhythmus a-v block i",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 54.0,
+   "pr": 240.0,
+   "qrs": 92.0,
+   "qt": 404.0,
+   "qtc": 383.0,
+   "ax": 28.0,
+   "pax": 56.0
+  },
+  "source_path": "records500/04000/04387_hr"
+ },
+ "bavt": {
+  "ecg_id": 7688,
+  "file": "07688_hr",
+  "age": "86.0",
+  "sex": "1",
+  "scp_codes": {
+   "3AVB": 100.0,
+   "LVH": 50.0,
+   "ISC_": 100.0,
+   "NST_": 0.0,
+   "SR": 0.0
+  },
+  "report": "atrial rate = 60/min. p waves are often inconspicuous. sinus rhythm with dropped beats due to second degree av block of wenckebach type. compared with tracing of 24:1,92, it is otherwise  generally similar with st-t wave changes.",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 40.0,
+   "pr": 312.0,
+   "qrs": 102.0,
+   "qt": 442.0,
+   "qtc": 360.0,
+   "ax": 21.0,
+   "pax": 88.0
+  },
+  "source_path": "records500/07000/07688_hr"
+ },
+ "fa": {
+  "ecg_id": 8215,
+  "file": "08215_hr",
+  "age": "71.0",
+  "sex": "1",
+  "scp_codes": {
+   "AFIB": 100.0
+  },
+  "report": "normokardes vorhofflimmern                              linkstyp",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 81.0,
+   "pr": null,
+   "qrs": 90.0,
+   "qt": 376.0,
+   "qtc": 436.0,
+   "ax": 6.0,
+   "pax": null
+  },
+  "source_path": "records500/08000/08215_hr"
+ },
+ "flutter": {
+  "ecg_id": 1773,
+  "file": "01773_hr",
+  "age": "65.0",
+  "sex": "0",
+  "scp_codes": {
+   "AFLT": 100.0
+  },
+  "report": "vorhofflattern mit wechselnder Überleitung llt t zeitweise spitz in v2-v4",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 54.0,
+   "pr": null,
+   "qrs": 94.0,
+   "qt": 412.0,
+   "qtc": 390.0,
+   "ax": 8.0,
+   "pax": 268.0
+  },
+  "source_path": "records500/01000/01773_hr"
+ },
+ "esv": {
+  "ecg_id": 219,
+  "file": "00219_hr",
+  "age": "78.0",
+  "sex": "1",
+  "scp_codes": {
+   "NORM": 50.0,
+   "PVC": 100.0,
+   "SR": 0.0
+  },
+  "report": "ventrikulÄre extrasystole(n) sinusrhythmus linkstyp vorhofsueberlastung links",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 74.0,
+   "pr": 168.0,
+   "qrs": 98.0,
+   "qt": 388.0,
+   "qtc": 430.0,
+   "ax": -4.0,
+   "pax": 41.0
+  },
+  "source_path": "records500/00000/00219_hr"
+ },
+ "marcapasso": {
+  "ecg_id": 144,
+  "file": "00144_hr",
+  "age": "81.0",
+  "sex": "0",
+  "scp_codes": {
+   "PACE": 100.0
+  },
+  "report": "pacemaker ekg",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 70.0,
+   "pr": null,
+   "qrs": 184.0,
+   "qt": 492.0,
+   "qtc": 531.0,
+   "ax": -82.0,
+   "pax": null
+  },
+  "source_path": "records500/00000/00144_hr"
+ }
+}
