@@ -129,7 +129,7 @@ def main():
         ("s", "start", "Todas as P são seguidas de QRS?"),
         ("q1", "q", "PR > 200 ms constante?"), ("b1", "ok", "BAV de 1º grau"), ("nl", "ok", "Condução AV normal"),
         ("q2", "q", "Há P conduzidas (relação P–QRS fixa em algum momento)?"),
-        ("b3", "red", "BAV total: PP e RR regulares e independentes; FA ≫ FV"),
+        ("b3", "red", "BAV total: PP e RR regulares e independentes; frequência atrial > ventricular"),
         ("q3", "q", "Condução 2:1?"),
         ("b21", "warn", "BAV 2:1 — não classificável como Mobitz I/II; QRS largo, ausência de melhora com atropina/esforço sugerem infra-hissiano"),
         ("q4", "q", "≥ 2 P consecutivas bloqueadas?"), ("bav", "red", "BAV avançado (alto grau)"),

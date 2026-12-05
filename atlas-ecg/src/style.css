@@ -1,0 +1,134 @@
+/* Atlas Clínico de Eletrocardiografia — folha de estilo editorial (WeasyPrint, A4) */
+@font-face { font-family: "Inter"; src: local("Inter"); }
+
+:root {
+  --navy: #1b2a41; --ink: #1f2933; --muted: #5d6b7e; --line: #d5dce6;
+  --red: #b3261e; --red-bg: #fdeceb; --blue: #1559a8; --blue-bg: #e9f1fb;
+  --green: #2a6f32; --green-bg: #eaf5eb; --amber: #a35400; --amber-bg: #fff4e2;
+  --teal: #00707a; --teal-bg: #e3f4f5; --paper: #fffdfb;
+}
+
+@page {
+  size: A4; margin: 20mm 17mm 19mm 17mm;
+  @top-left { content: string(parttitle); font: 600 7.4pt Inter; color: #8492a6; letter-spacing: .04em; text-transform: uppercase; }
+  @top-right { content: string(chaptitle); font: 500 7.4pt Inter; color: #8492a6; }
+  @bottom-center { content: counter(page); font: 600 8pt Inter; color: var(--navy); }
+  @bottom-left { content: "Atlas Clínico de Eletrocardiografia"; font: 400 6.8pt Inter; color: #a0abbb; }
+  @bottom-right { content: "Biblioteca Médica de Raciocínio Clínico"; font: 400 6.8pt Inter; color: #a0abbb; }
+}
+@page cover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+@page part { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+@page front { @top-left { content: none } @top-right { content: none } @bottom-center { content: counter(page, lower-roman); } }
+
+html { font-family: "Inter", "DejaVu Sans", sans-serif; font-size: 9.6pt; line-height: 1.5; color: var(--ink); }
+body { margin: 0; counter-reset: chapter figure table; }
+p { margin: 0 0 .55em 0; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
+strong, b { color: #0f1a2a; font-weight: 650; }
+a { color: var(--blue); text-decoration: none; }
+sup.r { font-size: 6.6pt; color: var(--blue); font-weight: 600; }
+ul, ol { margin: .2em 0 .6em 1.25em; padding: 0; }
+li { margin: .12em 0; }
+.small { font-size: 8.2pt; color: var(--muted); }
+
+/* ---------- capa ---------- */
+.cover { page: cover; height: 297mm; width: 210mm; background: linear-gradient(160deg, #0f1b2d 0%, #1b2a41 55%, #3a1620 100%); color: white; position: relative; overflow: hidden; break-after: page; }
+.cover .art { position: absolute; top: 92mm; left: 0; width: 210mm; opacity: .95; }
+.cover .series { position: absolute; top: 24mm; left: 20mm; font: 600 9pt Inter; letter-spacing: .28em; text-transform: uppercase; color: #ffb4a9; }
+.cover .rule { position: absolute; top: 33mm; left: 20mm; width: 26mm; height: 1.2mm; background: #ff6f61; }
+.cover h1 { position: absolute; top: 40mm; left: 20mm; right: 20mm; margin: 0; font: 800 34pt/1.05 "Inter Display", Inter; letter-spacing: -.01em; color: white; bookmark-level: none; string-set: none; }
+.cover .sub { position: absolute; top: 210mm; left: 20mm; right: 26mm; font: 400 12.5pt/1.45 Inter; color: #dbe4f0; }
+.cover .meta { position: absolute; bottom: 22mm; left: 20mm; right: 20mm; font: 500 8.6pt/1.6 Inter; color: #aab7c9; border-top: .3mm solid rgba(255,255,255,.25); padding-top: 4mm; }
+.cover .meta b { color: white; }
+.cover .badge { position: absolute; top: 24mm; right: 20mm; font: 700 8pt Inter; color: #1b2a41; background: #ffd7d1; padding: 1.6mm 3mm; border-radius: 2mm; }
+
+/* ---------- páginas iniciais ---------- */
+.front { page: front; }
+.front h2 { break-before: page; }
+.toc { page: front; break-before: page; }
+.toc-title { font: 800 22pt "Inter Display", Inter; color: var(--navy); margin: 0 0 6mm; bookmark-level: 1; bookmark-label: "Sumário"; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { color: var(--ink); }
+.toc li a::after { content: leader(dotted) " " target-counter(attr(href url), page); color: #7b8798; }
+.toc li.toc-part { margin-top: 3.2mm; font: 750 9.6pt Inter; color: var(--navy); text-transform: uppercase; letter-spacing: .02em; }
+.toc li.toc-part a { color: var(--red); }
+.toc li.toc-chap { margin-left: 5mm; font-size: 8.9pt; padding: .3mm 0; }
+
+/* ---------- partes ---------- */
+h1 { string-set: parttitle content(); bookmark-level: 1; }
+.part { page: part; break-before: page; break-after: page; height: 297mm; width: 210mm; position: relative; background: linear-gradient(150deg, #1b2a41 0%, #24395a 70%, #5a1f2b 100%); color: white; }
+.part .num { position: absolute; top: 70mm; left: 22mm; font: 800 70pt "Inter Display", Inter; color: rgba(255,255,255,.12); }
+.part h1 { position: absolute; top: 108mm; left: 22mm; right: 22mm; margin: 0; font: 800 27pt/1.12 "Inter Display", Inter; color: white; }
+.part .lead { position: absolute; top: 160mm; left: 22mm; right: 30mm; font: 400 11pt/1.55 Inter; color: #d6deea; }
+.part .lead ul { margin-top: 4mm; }
+.part .kicker { position: absolute; top: 100mm; left: 22mm; font: 700 8.5pt Inter; letter-spacing: .3em; color: #ff9d90; text-transform: uppercase; }
+
+/* ---------- capítulos e seções ---------- */
+h2 { counter-increment: chapter; counter-reset: figure table; break-before: page; string-set: chaptitle attr(data-t); bookmark-level: 2;
+     font: 800 18.5pt/1.18 "Inter Display", Inter; color: var(--navy); margin: 0 0 5mm; padding-bottom: 3mm; border-bottom: .7mm solid var(--red); }
+h2 .cn { display: block; font: 700 8.4pt Inter; color: var(--red); letter-spacing: .22em; text-transform: uppercase; margin-bottom: 1.5mm; }
+h2.notoc { counter-increment: none; }
+h3 { bookmark-level: 3; font: 750 12pt/1.25 Inter; color: var(--navy); margin: 6mm 0 2.4mm; break-after: avoid; }
+h3::before { content: ""; display: inline-block; width: 2.2mm; height: 2.2mm; background: var(--red); margin-right: 2mm; border-radius: .4mm; vertical-align: .4mm; }
+h4 { bookmark-level: none; font: 700 10pt Inter; color: #233a5e; margin: 4mm 0 1.6mm; break-after: avoid; }
+h5 { font: 700 8.8pt Inter; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 3mm 0 1mm; break-after: avoid; }
+.intro { font-size: 10.4pt; color: #2d3b4e; border-left: 1mm solid var(--line); padding-left: 4mm; margin-bottom: 4mm; }
+
+/* ---------- figuras ---------- */
+figure { margin: 3.5mm 0 4.5mm; break-inside: avoid; counter-increment: figure; }
+figure img { width: 100%; display: block; }
+figure.w80 img { width: 80%; margin: 0 auto; }
+figure.w70 img { width: 70%; margin: 0 auto; }
+figure.w60 img { width: 60%; margin: 0 auto; }
+figure.w50 img { width: 50%; margin: 0 auto; }
+figure.ecg img { border: .25mm solid #e2b7b7; }
+figcaption { font-size: 8.1pt; line-height: 1.4; color: #3c4a5c; margin-top: 1.6mm; text-align: left; }
+figcaption::before { content: "Figura " counter(chapter) "." counter(figure) " · "; font-weight: 750; color: var(--red); }
+.tag { display: inline-block; font: 700 6.6pt Inter; padding: .3mm 1.4mm; border-radius: .8mm; background: #eef1f6; color: var(--muted); margin-left: 1mm; vertical-align: .3mm; letter-spacing: .03em; }
+.pair { break-inside: avoid; }
+
+/* ---------- tabelas ---------- */
+table { width: 100%; border-collapse: collapse; margin: 2.5mm 0 4mm; font-size: 8.3pt; line-height: 1.35; break-inside: auto; }
+caption { caption-side: top; text-align: left; font: 700 8.4pt Inter; color: var(--navy); margin-bottom: 1.4mm; counter-increment: table; }
+caption::before { content: "Tabela " counter(chapter) "." counter(table) " · "; color: var(--red); }
+th { background: var(--navy); color: white; font-weight: 650; text-align: left; padding: 1.5mm 2mm; vertical-align: bottom; }
+td { padding: 1.3mm 2mm; border-bottom: .2mm solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #f7f9fc; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+td.c, th.c { text-align: center; }
+
+/* ---------- quadros ---------- */
+.box { border-radius: 1.6mm; padding: 2.8mm 3.6mm 2.2mm; margin: 3.5mm 0 4mm; break-inside: avoid; font-size: 8.9pt; }
+.box > .bt { font: 800 7.8pt Inter; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1.3mm; display: block; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.key { background: var(--blue-bg); border-left: 1.3mm solid var(--blue); } .key .bt { color: var(--blue); }
+.alert { background: var(--red-bg); border-left: 1.3mm solid var(--red); } .alert .bt { color: var(--red); }
+.pitfall { background: var(--amber-bg); border-left: 1.3mm solid #e08a00; } .pitfall .bt { color: var(--amber); }
+.think { background: var(--teal-bg); border-left: 1.3mm solid var(--teal); } .think .bt { color: var(--teal); }
+.evid { background: #f3f0fa; border-left: 1.3mm solid #5e35b1; } .evid .bt { color: #4527a0; }
+.refs { font-size: 7.6pt; color: var(--muted); border-top: .3mm solid var(--line); margin-top: 5mm; padding-top: 2mm; }
+.refs b { color: var(--muted); }
+
+/* ---------- casos ---------- */
+.case { break-before: page; }
+.case .scen { background: #f4f6f9; border: .3mm solid var(--line); border-radius: 1.6mm; padding: 2.6mm 3.6mm; margin-bottom: 3mm; }
+.case .lvl { float: right; font: 700 7.2pt Inter; color: white; background: var(--navy); padding: .6mm 2mm; border-radius: 1mm; }
+.case dl { margin: 0; }
+.case dt { font: 800 7.8pt Inter; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-top: 2.6mm; break-after: avoid; }
+.case dd { margin: .6mm 0 0 0; }
+
+/* ---------- consulta rápida ---------- */
+.quick table { font-size: 7.9pt; }
+.quick h3 { margin-top: 4mm; }
+.cols2 { column-count: 2; column-gap: 6mm; }
+.flow img { max-height: 225mm; width: auto; max-width: 100%; margin: 0 auto; }
+.flow.tall img { max-height: 238mm; }
+.nobreak { break-inside: avoid; }
+.pb { break-before: page; }
+
+/* ---------- referências ---------- */
+ol.reflist { font-size: 7.9pt; line-height: 1.4; padding-left: 7mm; margin-left: 0; }
+ol.reflist li { margin: 0 0 1.3mm; break-inside: avoid; text-align: left; }
+ol.reflist a { word-break: break-all; }
+.vs { color: #7b8798; font-size: 7pt; }
+h2.refs-h { counter-increment: none; }
