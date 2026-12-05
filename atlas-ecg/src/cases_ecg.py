@@ -25,7 +25,7 @@ def build(tw, rstrip, path, check, cb):
     twl("caso02", sinus(10, hr=48, pr=0.23, morph=P.early_repol()), checks=lambda r: [("FC < 50", r["hr"] < 50), ("PR > 200", r["pr_ms"] > 200)])
     # 3 IAM inferior + VD
     m = P.stemi_inferior(rv=True)
-    b = sinus(10, hr=52, morph=m, pr=0.22)
+    b = sinus(10, hr=46, morph=m, pr=0.22)
     s, r = twl("caso03", b, checks=lambda r: [("supra DIII > DII", r["leads"]["III"]["st60"] > r["leads"]["II"]["st60"]), ("infra aVL", r["leads"]["aVL"]["st60"] < 0),
                                                 ("supra V4R ≥ 1 mm", r["leads"]["V4R"]["st60"] * 10 >= 1)])
     strip(s, path("caso03_direitas"), leads=("V1", "V4R"), t0=0, t1=5, row_h=26, scale=0.85, footer="Derivações direitas do mesmo paciente")
@@ -48,7 +48,7 @@ def build(tw, rstrip, path, check, cb):
     twl("caso08", bts, atr, checks=lambda r: [("QRS ≥ 140", r["qrs_ms"] >= 140)])
     # 9 hipercalemia moderada-grave
     m = P.hyperk(2)
-    twl("caso09", sinus(10, hr=54, morph=m, pr=0.24, pmorph=sinus_p(0.45, 0.45)), checks=lambda r: [("QRS ≥ 110", r["qrs_ms"] >= 110), ("T apiculada", r["leads"]["V3"]["t_max"] * 10 > 8)])
+    twl("caso09", sinus(10, hr=46, morph=m, pr=0.24, pmorph=sinus_p(0.45, 0.45)), checks=lambda r: [("QRS ≥ 110", r["qrs_ms"] >= 110), ("T apiculada", r["leads"]["V3"]["t_max"] * 10 > 8)])
     # 10 TEP
     twl("caso10", sinus(10, hr=118, morph=P.pe_pattern()), checks=lambda r: [("FC > 100", r["hr"] > 100)])
     # 11 BRE + Sgarbossa

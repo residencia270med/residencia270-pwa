@@ -332,6 +332,7 @@ def run(check, path):
     check("lupa_brugada_1x2", [(f"tipo 1: elevação do J ≥ 2 mm (medido {js[1]:.1f})", js[1] >= 2), (f"tipo 2: elevação ≥ 0,5 mm (medido {js[2]:.1f})", js[2] >= 0.5)])
 
     ladders(check, path)
+    laudo_modelo(check, path)
 
 
 # ============================================================================ laddergrams
@@ -449,3 +450,31 @@ def ladders(check, path):
     ladder(s, path("escada_trav"), "II", 0, 5, segs, footer="SINTÉTICO · AUDITADO · TRAV: desce pelo nó AV, sobe pela via acessória (tracejado)",
            notes=[(b[4].t0 + 0.09, 1.5, "via acessória")])
     check("escada_trav", [("RP (QRS → P retrógrada) > 70 ms", 0.125 > 0.07)])
+
+
+# ============================================================================ laudo-modelo (Cap. 5)
+
+def laudo_modelo(check, path):
+    from ecg.render import twelve_lead
+    pm = sinus_p(scale_la=1.5, la_delay=0.035, dur_extra=0.012)
+    b = sinus(10, hr=72, morph=P.lvh(), pmorph=pm, pr=0.17)
+    s = synth(10, b)
+    r = summarize(s, b)
+    twelve_lead(s, path("laudo_modelo"), footer="ECG do laudo-modelo · SINTÉTICO · AUDITADO · 25 mm/s · 10 mm/mV")
+    p0, p1 = p_bounds(b[2])
+    out = dict(hr=r["hr"], pr=r["pr_ms"], qrs=r["qrs_ms"], qt=r["qt_ms"], qtc=r["qtc_bazett_ms"], axis=r["axis_deg"],
+               pdur=(p1 - p0) * 1000, sok=r["sokolow_mm"], cor=r["cornell_mm"],
+               st_v6=r["leads"]["V6"]["st60"] * 10, tv6=r["leads"]["V6"]["t_min"] * 10)
+    seg = s[1]["V1"][int(p0 * FS):int(p1 * FS) + 1] - base_at(s, "V1", p0 - 0.01)
+    neg = np.where(seg < -0.005)[0]
+    term = np.split(neg, np.where(np.diff(neg) != 1)[0] + 1)[-1]
+    out["morris_mm"], out["morris_ms"] = -seg[term].min() * 10, len(term) / FS * 1000
+    o = out
+    check("laudo_modelo", [
+        (f"FC 72 bpm (medido {o['hr']:.0f})", round(o["hr"]) == 72), (f"PR 175 ms (medido {o['pr']:.0f})", round(o["pr"]) == 175),
+        (f"P 146 ms ≥ 120 (medido {o['pdur']:.0f})", round(o["pdur"]) == 146), (f"QRS 80 ms (medido {o['qrs']:.0f})", round(o["qrs"]) == 80),
+        (f"QTc 400 ms (medido {o['qtc']:.0f})", round(o["qtc"]) == 400), (f"eixo +19° (medido {o['axis']:.0f})", round(o["axis"]) == 19),
+        (f"Sokolow 43,5 mm > 35 (medido {o['sok']:.1f})", abs(o["sok"] - 43.5) < 0.1), (f"Cornell 24 mm ≤ 28 em homem (medido {o['cor']:.1f})", abs(o["cor"] - 24) < 0.1),
+        (f"Morris 1,6 mm × 88 ms (medido {o['morris_mm']:.1f} × {o['morris_ms']:.0f})", abs(o["morris_mm"] - 1.6) < 0.05 and round(o["morris_ms"]) == 88),
+        (f"strain V6: infra 1,1 mm e T −4,1 mm (medido {o['st_v6']:.1f} / {o['tv6']:.1f})", abs(o["st_v6"] + 1.1) < 0.05 and abs(o["tv6"] + 4.1) < 0.05)], r)
+    return out, r

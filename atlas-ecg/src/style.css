@@ -146,3 +146,16 @@ h2.refs-h { counter-increment: none; }
 .rosto .r-meta { position: absolute; bottom: 28mm; left: 25mm; right: 25mm; font: 400 8.6pt/1.65 Inter; color: #5d6b7e; border-top: .3mm solid #d5dce6; padding-top: 4mm; }
 
 div.tkeep { break-inside: avoid; }
+
+.box.laudo-box { background: #f3f7fb; border-left: 1.3mm solid #1d3557; }
+.box.laudo-box .bt { color: #1d3557; }
+.box.laudo-box p.small { font-size: 8.2pt; color: #3c4a5c; margin-top: 1.6mm; }
+table.laudo td:first-child { white-space: nowrap; font-weight: 700; color: var(--navy); }
+
+.case dd.laudo-dd { background: #f3f7fb; border-left: 1.3mm solid #1d3557; padding: 1.2mm 2.4mm; font-weight: 600; }
+h2.apx-h { counter-increment: none; counter-reset: figure table; }
+.apx-a caption::before { content: "Tabela A." counter(table) " · "; }
+.apx-b caption::before { content: "Tabela B." counter(table) " · "; }
+.apx-a figcaption::before { content: "Figura A." counter(figure) " · "; }
+.apx-b figcaption::before { content: "Figura B." counter(figure) " · "; }
+.ps { string-set: parttitle content(); font-size: 0; line-height: 0; height: 0; margin: 0; overflow: hidden; }
