@@ -87,7 +87,7 @@ def html_chapter():
 def write_files(dist):
     os.makedirs(dist, exist_ok=True)
     md = ["# Referências — MEDCORE Manual de Eletrocardiografia, Volume I", "",
-          "Lista numerada na ordem de citação no atlas. Coluna *Verificação*: Crossref = DOI conferido na API Crossref; Site oficial = conferido na página da sociedade; Editora = livro conferido em catálogo.", "",
+          "Lista numerada na ordem de citação no manual. Coluna *Verificação*: Crossref = DOI conferido na API Crossref; Site oficial = conferido na página da sociedade; Editora = livro conferido em catálogo.", "",
           "| Nº | Autores / Sociedade | Título | Fonte | Ano | DOI / URL | Verificação | Observações |", "|---|---|---|---|---|---|---|---|"]
     for n, au, ti, src, soc, yr, doi, url, st, note in REFS:
         md.append(f"| {n} | {au} ({soc}) | {ti} | {src} | {yr} | {doi or url} | {st} | {note} |")

@@ -29,7 +29,7 @@ def wrap(s, w=34):
     return "\\n".join(out)
 
 
-def flow(name, nodes, edges, rankdir="TB", width=34, extra="", ranks=()):
+def flow(name, nodes, edges, rankdir="TB", width=34, extra="", ranks=(), clusters=()):
     lines = [f'digraph G {{ rankdir={rankdir}; nodesep=0.28; ranksep=0.32; splines=ortho; bgcolor="transparent";',
              'node [shape=box, style="rounded,filled", fontname="Inter", fontsize=10.5, margin="0.14,0.07", penwidth=1.1];',
              'edge [fontname="Inter", fontsize=9, color="#5b6b80", arrowsize=0.7, fontcolor="#33415c"];', extra]
@@ -41,6 +41,8 @@ def flow(name, nodes, edges, rankdir="TB", width=34, extra="", ranks=()):
         lines.append(f"{a} -> {b}{lab};")
     for r in ranks:
         lines.append("{rank=same; " + "; ".join(r) + ";}")
+    for i, (lab, ids) in enumerate(clusters):
+        lines.append(f'subgraph cluster_{i} {{ label="{lab}"; labeljust=l; fontname="Inter"; fontsize=10; fontcolor="#1d3557"; style="rounded,dashed"; color="#9aa9bd"; ' + "; ".join(ids) + "; }")
     lines.append("}")
     dot = "\n".join(lines)
     src = os.path.join(OUT, name + ".dot")
@@ -65,7 +67,9 @@ def main():
     nodes = [("s", "start", "ECG de 12 derivações em mãos", 40)] + [(f"n{i}", "a" if i < 11 else "ok", t, 46) for i, t in enumerate(steps)]
     nodes.append(("al", "red", "A qualquer momento: paciente instável, supra de ST/equivalente, bradi ou taquiarritmia grave → acionar emergência ANTES de terminar o laudo", 40))
     edges = [("s", "n0")] + [(f"n{i}", f"n{i+1}") for i in range(11)] + [("s", "al")]
-    flow("fluxo_leitura", nodes, edges)
+    blocos = [("TÉCNICA", ["n0"]), ("RITMO E ÁTRIOS", ["n1", "n2", "n3", "n4"]), ("VENTRÍCULOS", ["n5", "n6", "n7", "n8"]),
+              ("REPOLARIZAÇÃO", ["n9"]), ("SÍNTESE", ["n10", "n11"])]
+    flow("fluxo_leitura", nodes, edges, clusters=blocos)
 
     # 2 — eixo
     flow("fluxo_eixo", [

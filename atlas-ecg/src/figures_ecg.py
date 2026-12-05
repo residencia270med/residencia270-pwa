@@ -334,8 +334,8 @@ def fig_st_t_panels():
         {"title": "Infra ascendente", "morph": m_st((-1, -.2, -.45), 0.30, "upslope"), "lead": "V5", "color": ACCENT["blue"]},
         {"title": "Supra côncavo", "morph": m_st(lat, 0.12, "plateau", t_amp=0.55), "lead": "V5", "color": ACCENT["red"]},
         {"title": "Supra convexo", "morph": m_st(lat, 0.30, "plateau", t_amp=0.20, sl=0.05), "lead": "V5", "color": ACCENT["red"]},
-        {"title": "Supra + T hiperaguda", "morph": m_st(lat, 0.10, "plateau", t_amp=0.95, t_vec=lat, sl=0.07, sr=0.05), "lead": "V5", "color": ACCENT["red"]},
-        {"title": "\"Lápide\" (tombstone)", "morph": m_st(lat, 0.42, "plateau", t_amp=0.10, sl=0.06), "lead": "V5", "color": ACCENT["red"]},
+        {"title": "T hiperaguda", "morph": m_st(lat, 0.10, "plateau", t_amp=0.95, t_vec=lat, sl=0.07, sr=0.05), "lead": "V5", "color": ACCENT["red"]},
+        {"title": "Lápide", "morph": m_st(lat, 0.42, "plateau", t_amp=0.10, sl=0.06), "lead": "V5", "color": ACCENT["red"]},
     ]
     single_beat_panel("st_morfologias", items, cols=4, cell_s=0.78, row_h=34, scale=1.0)
     items = [
@@ -799,6 +799,8 @@ def main():
     fig_others()
     if os.path.exists(os.path.join(os.path.dirname(__file__), "cases_ecg.py")):
         case_figs()
+    import figures_v2
+    figures_v2.run(check, path)
     with open(os.path.join(OUT, "..", "validacao_figuras.json"), "w") as f:
         json.dump(VALID, f, ensure_ascii=False, indent=1)
     n = sum(len(v["verificacoes"]) for v in VALID)

@@ -29,6 +29,14 @@ def assemble():
     parts = sorted(f for f in os.listdir(CONTENT) if f.endswith(".html"))
     body = "\n".join(open(os.path.join(CONTENT, f), encoding="utf-8").read() for f in parts)
     toc, used = [], set()
+    body = re.sub(r'<div class="kicker">(Parte [IVXL]+)</div>\s*<h1>', r'<div class="kicker">\1</div>\n<h1 data-kicker="\1">', body)
+
+    def keep_small(m):  # tabelas curtas não se partem (evita título órfão no pé da página)
+        t = m.group(0)
+        if t.count("<tr") <= 16 and 'class="' not in t[:12]:
+            t = '<div class="tkeep">' + t + "</div>"
+        return t
+    body = re.sub(r"<table.*?</table>", keep_small, body, flags=re.S)
 
     def add_id(m):
         tag, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
@@ -42,6 +50,9 @@ def assemble():
         used.add(hid)
         label = re.sub(r'<span class="cn">(.*?)</span>', r"\1 · ", inner)
         label = re.sub(r"<[^>]+>", "", label)
+        km = re.search(r'data-kicker="([^"]+)"', attrs)
+        if km:
+            label = f"{km.group(1)} · {label}"
         toc.append((tag, hid, label))
         dt = f' data-t="{html.escape(re.sub(r"<[^>]+>", "", re.sub(r'<span class="cn">.*?</span>', "", inner)).strip())}"' if tag == "h2" else ""
         return f'<{tag} id="{hid}"{dt}{attrs}>{inner}</{tag}>'
