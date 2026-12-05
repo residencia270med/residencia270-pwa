@@ -8,7 +8,7 @@ Data: 05/12/2026 · Base: `01_AUDITORIA_COMPLETA` (auditoria MEDCORE × Cardiopa
 |---|---|
 | Auditoria (MD/PDF) | Lida inteira. |
 | Imagens de referência do guia | Conferidas. **O índice do §7 está deslocado em alguns arquivos:** `15_zoom_BAV1…` é a página de pré-excitação (p. 40), `24_laudo_modelo…` é a página-divisória "Roteiro para laudar", `26_BAV_zoom_inset_D2` é a hipercalemia (p. 78). Não muda o plano: as técnicas descritas existem no guia. |
-| Manual Cardiopapers 1ª ed. (Drive, ID 1qMgw…) | **Não acessível além do sumário.** O conector devolve só o sumário (398 p. escaneadas, sem texto) e recusa o download (40 MB > limite de 10 MB). **Nenhum item [CONFIRMAR NO MANUAL] pôde ser confirmado.** Para isso: dividir o PDF em partes < 10 MB e subir na mesma pasta. O plano abaixo não depende disso. |
+| Manual Cardiopapers 1ª ed. (Drive, ID 1qMgw…) | **Lido inteiro (398 p., como imagem)** após o compartilhamento por link. Contraste capítulo a capítulo em `CONTRASTE_MEDCORE_x_MANUAL_CARDIOPAPERS.md`. Único item [CONFIRMAR NO MANUAL] (exercícios): **confirmado — o Manual não tem exercícios**, só 4 ECGs resolvidos no Cap. 17. |
 | PTB-XL (PhysioNet) | Acessível daqui; licença **CC BY 4.0** confirmada na página do projeto; biblioteca `wfdb` instalável. Painel C com ECG real é viável. |
 | Observação | A cópia do guia anexada tem marca d'água de um canal de redistribuição ("medvideos.su"). Reforça a regra: nada dele entra no MEDCORE, só técnica. |
 
@@ -76,4 +76,4 @@ Data: 05/12/2026 · Base: `01_AUDITORIA_COMPLETA` (auditoria MEDCORE × Cardiopa
 1. **OK geral** para executar P1 → P2 → P3 nessa ordem?
 2. **PTB-XL (painel C)**: aprova? (Também resolve a promessa "ECGs reais" da contracapa.)
 3. **Volume**: ~290 páginas está bom, ou prefere cortar os exercícios (−22) e/ou os infográficos (−11)?
-4. **Manual Cardiopapers no Drive**: vai dividir e subir as partes? Se sim, faço a conferência dos itens [CONFIRMAR NO MANUAL] numa etapa final; se não, sigo sem ele e registro a limitação no relatório.
+4. ~~Manual no Drive~~ — resolvido: lido e contrastado.
