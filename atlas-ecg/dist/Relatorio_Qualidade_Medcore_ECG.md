@@ -4,7 +4,7 @@ Versão: dezembro de 2026 · Atualização bibliográfica: até novembro de 2026
 
 ## 1. Síntese
 
-- PDF final: **242 páginas**, A4, sumário clicável (links internos com número de página) e marcadores (bookmarks) por parte, capítulo e seção.
+- PDF final: **245 páginas**, A4, sumário clicável (links internos com número de página) e marcadores (bookmarks) por parte, capítulo e seção.
 - **44 capítulos** em 11 partes + referências; **208 figuras** no texto (226 arquivos vetoriais SVG gerados); **67 tabelas**; **85 quadros** padronizados (pontos-chave, alerta, erro frequente, raciocínio clínico, evidência, dica de plantão, analogia, laudo).
 - **20 ECGs reais** do PTB-XL (CC BY 4.0) como painéis C e exercícios; listas de figuras e tabelas, índice remissivo, pergunta-guia em 40 capítulos e remissões internas clicáveis.
 - **18 fluxogramas** (mínimo exigido: 12); **16 casos clínicos** com a estrutura completa (cenário, ECG, pergunta, raciocínio, diagnóstico, conduta, erro comum).

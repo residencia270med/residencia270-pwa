@@ -22,7 +22,36 @@ STY = {
 }
 
 
+# Siglas por extenso nos fluxogramas (o livro evita siglas fora das tabelas).
+import re as _re
+_EXT = [("IAMCSST", "infarto com supra de ST"), ("BAVT", "bloqueio AV total"), ("BAV", "bloqueio AV"),
+        ("TVNS", "taquicardia ventricular não sustentada"), ("TV", "taquicardia ventricular"),
+        ("TSV", "taquicardia supraventricular"), ("TRAV", "reentrada atrioventricular"), ("TRN", "reentrada nodal"),
+        ("IAM", "infarto"), ("BRE", "bloqueio de ramo esquerdo"), ("BRD", "bloqueio de ramo direito"),
+        ("BR", "bloqueio de ramo"), ("BDAS", "bloqueio divisional anterossuperior"),
+        ("BDPI", "bloqueio divisional posteroinferior"), ("FC", "frequência"), ("FA", "fibrilação atrial"),
+        ("MP", "marca-passo"), ("TEP", "embolia pulmonar"), ("CVE", "cardioversão elétrica"),
+        ("HVE", "hipertrofia ventricular esquerda"), ("HVD", "hipertrofia ventricular direita"),
+        ("ICP", "angioplastia"), ("PCR", "parada cardíaca"), ("SCA", "síndrome coronariana aguda"),
+        ("ICA", "insuficiência cardíaca aguda"), ("TAM", "taquicardia atrial multifocal"),
+        ("CAVD", "cardiomiopatia arritmogênica do ventrículo direito"), ("CMH", "cardiomiopatia hipertrófica"),
+        ("HSA", "hemorragia subaracnóidea"), ("AVC", "acidente vascular cerebral"), ("PA", "pressão arterial"),
+        ("BB", "betabloqueador"), ("BCC", "bloqueador de canal de cálcio"), ("FEVE", "fração de ejeção"),
+        ("TCE", "trauma craniano"), ("DA", "descendente anterior"), ("SQTL", "síndrome do QT longo"),
+        ("RM", "ressonância"), ("VCI", "veia cava inferior"), ("VE", "ventrículo esquerdo"), ("VD", "ventrículo direito"),
+        ("TC", "tomografia")]
+_EXT_RE = _re.compile(r"(?<![\w])(" + "|".join(k for k, _ in _EXT) + r")(?![\w])")
+_EXT_D = dict(_EXT)
+
+
+def extenso(s):
+    return _EXT_RE.sub(lambda m: _EXT_D[m.group(1)], s)
+
+
 def wrap(s, w=34):
+    s0, s = s, extenso(s)
+    if s0[:1].isupper() and s[:1].islower():
+        s = s[0].upper() + s[1:]
     out = []
     for para in s.split("\n"):
         out += textwrap.wrap(para, w) or [""]
@@ -37,7 +66,7 @@ def flow(name, nodes, edges, rankdir="TB", width=34, extra="", ranks=(), cluster
         lines.append(f'{nid} [label="{wrap(text, w[0] if w else width)}", {STY[kind]}];')
     for e in edges:
         a, b = e[0], e[1]
-        lab = f' [xlabel="{e[2]}"]' if len(e) > 2 and e[2] else ""
+        lab = f' [xlabel="{extenso(e[2])}"]' if len(e) > 2 and e[2] else ""
         lines.append(f"{a} -> {b}{lab};")
     for r in ranks:
         lines.append("{rank=same; " + "; ".join(r) + ";}")
@@ -78,7 +107,7 @@ def main():
         ("n", "ok", "Eixo normal (0° a +90°)"), ("d2", "q", "DII positivo?"),
         ("n2", "ok", "Normal (0° a −30°)"), ("le", "warn", "Desvio para a esquerda (−30° a −90°): BDAS? IAM inferior? marca-passo? HVE?"),
         ("rd", "warn", "Desvio para a direita (+90° a +180°): HVD/cor pulmonale? BDPI? IAM lateral? biotipo/jovem? troca de eletrodos?"),
-        ("ex", "red", "Eixo extremo (−90° a ±180°): TV? hiperK grave? troca de eletrodos? cardiopatia congênita?"),
+        ("ex", "red", "Eixo extremo (−90° a ±180°): TV? hipercalemia grave? troca de eletrodos? cardiopatia congênita?"),
         ("ref", "a", "Refinar: derivação isoelétrica (QRS bifásico de menor área) → eixo é perpendicular a ela, no sentido da derivação mais positiva"),
     ], [("s", "q1"), ("q1", "q2", "sim"), ("q1", "q3", "não"), ("q2", "n", "sim"), ("q2", "d2", "não"), ("d2", "n2", "sim"), ("d2", "le", "não"),
         ("q3", "rd", "sim"), ("q3", "ex", "não"), ("n", "ref"), ("n2", "ref")], width=30)
@@ -112,7 +141,7 @@ def main():
         ("sca", "red", "SCA sem supra possível: troponina ultrassensível seriada (0/1 h ou 0/2 h), ECGs seriados, risco (GRACE/HEART)"),
         ("q4", "q", "T negativa profunda V2–V3 em paciente sem dor após episódio anginoso?"),
         ("wel", "red", "Wellens: estenose crítica proximal da DA — NÃO fazer teste de esforço; cateterismo precoce"),
-        ("oth", "warn", "Outras: CMH (apical), CAVD, TEP, AVC/HSA, pós-taquicardia, memória cardíaca, hipoK, variante normal (V1; jovens)"),
+        ("oth", "warn", "Outras: CMH (apical), CAVD, TEP, AVC/HSA, pós-taquicardia, memória cardíaca, hipocalemia, variante normal (V1; jovens)"),
     ], [("s", "q0"), ("q0", "post", "sim"), ("q0", "q1", "não"), ("q1", "avr", "sim"), ("q1", "q2", "não"), ("q2", "sec", "sim"), ("q2", "q3", "não"),
         ("q3", "sca", "sim"), ("q3", "q4", "não"), ("sca", "q4"), ("q4", "wel", "sim"), ("q4", "oth", "não")], width=30)
 
@@ -149,7 +178,7 @@ def main():
         ("cv", "red", "Cardioversão elétrica sincronizada imediata (sedação se possível). Sem pulso → protocolo de PCR"),
         ("q1", "q", "QRS estreito (< 120 ms)?"),
         ("qr", "q", "Regular?"), ("qr2", "q", "Regular?"),
-        ("nr", "a", "TSV regular: taqui sinusal, TRN, TRAV, taqui atrial, flutter 2:1"),
+        ("nr", "a", "TSV regular: taquicardia sinusal, TRN, TRAV, taquicardia atrial, flutter 2:1"),
         ("ni", "a", "Estreita irregular: FA, flutter com condução variável, TAM"),
         ("wr", "warn", "Largo regular: TV até prova em contrário; TSV com aberrância/pré-excitação"),
         ("wi", "red", "Largo irregular: FA pré-excitada, FA com BR, TV polimórfica/torsades"),
@@ -164,11 +193,11 @@ def main():
         ("q2", "q", "Ondas P visíveis? relação P:QRS?"),
         ("sin", "ok", "P sinusal 1:1 e início gradual → taquicardia sinusal: TRATAR A CAUSA (febre, dor, hipovolemia, anemia, TEP, sepse)"),
         ("flu", "warn", "Ondas F ~300/min (FC ~150): flutter 2:1"),
-        ("vag", "a", "Manobra vagal (Valsalva modificada) → adenosina 6 mg IV rápida + flush; se necessário 12 mg"),
+        ("vag", "a", "Sem P visível ou P retrógrada: manobra vagal (Valsalva modificada) → adenosina 6 mg IV rápida + flush; se necessário 12 mg"),
         ("q3", "q", "Reverteu?"),
         ("re", "ok", "Provável reentrada (TRN/TRAV): ECG pós-reversão (pré-excitação?), encaminhar"),
-        ("un", "warn", "Revela flutter/taqui atrial (bloqueio AV transitório) ou não reverteu: BB/BCC não di-hidropiridínico (se FEVE preservada, sem pré-excitação) ou CVE"),
-    ], [("s", "q1"), ("q1", "irr", "não"), ("q1", "q2", "sim"), ("q2", "sin", "P sinusal"), ("q2", "flu", "ondas F"), ("q2", "vag", "P ausentes/retrógradas"),
+        ("un", "warn", "Revela flutter/taquicardia atrial (bloqueio AV transitório) ou não reverteu: BB/BCC não di-hidropiridínico (se FEVE preservada, sem pré-excitação) ou CVE"),
+    ], [("s", "q1"), ("q1", "irr", "não"), ("q1", "q2", "sim"), ("q2", "sin"), ("q2", "flu"), ("q2", "vag"),
         ("vag", "q3"), ("q3", "re", "sim"), ("q3", "un", "não")], width=30)
 
     # 9 — QRS largo
@@ -176,7 +205,7 @@ def main():
         ("s", "start", "Taquicardia de QRS largo (≥ 120 ms)"),
         ("q0", "q", "Instável?"), ("cv", "red", "CVE sincronizada (TV monomórfica); TV polimórfica sem pulso/instável → desfibrilação"),
         ("q1", "q", "Cardiopatia estrutural / IAM prévio / FEVE reduzida?"),
-        ("tv", "red", "TV até prova em contrário (VPP > 90%)"),
+        ("tv", "red", "TV até prova em contrário (valor preditivo positivo > 90%)"),
         ("q2", "q", "Dissociação AV, captura/fusão, concordância precordial, eixo noroeste, RS > 100 ms (Brugada), R inicial em aVR (Vereckei)?"),
         ("q3", "q", "QRS idêntico a BR prévio conhecido ou padrão típico de BRD/BRE?"),
         ("svt", "warn", "TSV com aberrância possível — ainda assim, na dúvida, tratar como TV"),
@@ -202,7 +231,7 @@ def main():
         ("m", "a", "Medir em DII/V5 (maior QT), método da tangente; excluir onda U; QRS largo → considerar JT/correções específicas; FC 60–100 → Bazett aceitável; extremos → Fridericia/Framingham"),
         ("q1", "q", "QTc > 500 ms ou aumento > 60 ms do basal?"),
         ("hi", "red", "Alto risco de torsades: monitorização, suspender fármacos que prolongam QT, corrigir K+ (meta ≥ 4,0) e Mg2+, evitar bradicardia"),
-        ("q2", "q", "Causa adquirida? fármacos (antiarrítmicos, macrolídeos, quinolonas, antipsicóticos, ondansetrona, metadona), hipoK, hipoMg, hipoCa, bradicardia, isquemia, AVC/HSA, hipotermia, hipotireoidismo"),
+        ("q2", "q", "Causa adquirida? fármacos (antiarrítmicos, macrolídeos, quinolonas, antipsicóticos, ondansetrona, metadona), hipocalemia, hipomagnesemia, hipocalcemia, bradicardia, isquemia, AVC/HSA, hipotermia, hipotireoidismo"),
         ("acq", "warn", "Corrigir/suspender e repetir ECG"),
         ("q3", "q", "Persiste sem causa, síncope, PCR abortada ou história familiar de morte súbita?"),
         ("lqts", "red", "Investigar SQTL congênita: escore de Schwartz, ECG de familiares, Holter, teste de esforço (QT na recuperação), teste genético; especialista"),
@@ -256,7 +285,7 @@ def main():
     flow("fluxo_sincope", [
         ("s", "start", "Síncope / pré-síncope"),
         ("a", "a", "História detalhada (pródromos, posição, esforço, palpitações, trauma), exame, PA ortostática, ECG"),
-        ("q1", "q", "ECG de alto risco? Mobitz II, BAVT, bloqueio de ramo alternante, bradi < 40 ou pausas > 3 s, TV/TVNS, pré-excitação, QT longo/curto, Brugada tipo 1, CAVD, IAM agudo, disfunção de MP"),
+        ("q1", "q", "ECG de alto risco? Mobitz II, BAVT, bloqueio de ramo alternante, bradi < 40 ou pausas > 3 s, TV sustentada ou não, pré-excitação, QT longo/curto, Brugada tipo 1, CAVD, IAM agudo, disfunção de MP"),
         ("hi", "red", "Internação com monitorização contínua; tratamento específico"),
         ("q2", "q", "Síncope ao esforço, em decúbito, precedida de palpitação, cardiopatia estrutural, história familiar de morte súbita precoce?"),
         ("mid", "warn", "Avaliação cardiológica prioritária: eco, monitorização prolongada (Holter, looper, monitor implantável), teste de esforço"),
@@ -278,7 +307,7 @@ def main():
     # 17 — dispneia / hipotensão / choque
     flow("fluxo_choque", [
         ("s", "start", "Dispneia, hipotensão ou choque"),
-        ("a", "a", "Monitor, ECG imediato, POCUS (função de VE/VD, derrame, VCI), lactato, gasometria, troponina, BNP, K+"),
+        ("a", "a", "Monitor, ECG imediato, ultrassom à beira do leito (função de VE/VD, derrame, VCI), lactato, gasometria, troponina, BNP, K+"),
         ("q1", "q", "Arritmia como causa? (FC < 50 ou > 150 com instabilidade)"),
         ("arr", "red", "Tratar arritmia: CVE sincronizada / marca-passo — algoritmos de bradi e taqui"),
         ("q2", "q", "Isquemia/oclusão no ECG?"),
@@ -287,7 +316,7 @@ def main():
         ("tep", "red", "TEP de alto risco possível: eco/angio-TC; considerar trombólise"),
         ("q4", "q", "Baixa voltagem + taquicardia ± alternância elétrica?"),
         ("tam", "red", "Tamponamento: eco imediato e pericardiocentese"),
-        ("oth", "warn", "Outros: hiperK (T apiculada/QRS largo), intoxicações (QRS largo, QT longo), sepse (taqui sinusal)"),
+        ("oth", "warn", "Outros: hipercalemia (T apiculada/QRS largo), intoxicações (QRS largo, QT longo), sepse (taquicardia sinusal)"),
     ], [("s", "a"), ("a", "q1"), ("q1", "arr", "sim"), ("q1", "q2", "não"), ("q2", "cs", "sim"), ("q2", "q3", "não"), ("q3", "tep", "sim"), ("q3", "q4", "não"),
         ("q4", "tam", "sim"), ("q4", "oth", "não")], width=32)
 
@@ -298,7 +327,7 @@ def main():
         ("q2", "q", "PR curto + onda delta?"), ("wpw", "warn", "Pré-excitação ventricular"),
         ("q3", "q", "Morfologia típica de BRD ou BRE?"), ("br", "a", "Bloqueio de ramo: novo? sintomas? avaliar isquemia (Sgarbossa) e cardiopatia estrutural"),
         ("q4", "q", "Contexto metabólico/tóxico? (K+ alto, antidepressivo tricíclico, antiarrítmico classe I, cocaína)"),
-        ("tox", "red", "Emergência: cálcio IV (hiperK), bicarbonato de sódio (bloqueio de canais de Na+), monitorização"),
+        ("tox", "red", "Emergência: cálcio IV (hipercalemia), bicarbonato de sódio (bloqueio de canais de Na+), monitorização"),
         ("ivcd", "warn", "Distúrbio de condução intraventricular inespecífico: cardiomiopatia? fibrose? eco"),
     ], [("s", "q1"), ("q1", "mp", "sim"), ("q1", "q2", "não"), ("q2", "wpw", "sim"), ("q2", "q3", "não"), ("q3", "br", "sim"), ("q3", "q4", "não"),
         ("q4", "tox", "sim"), ("q4", "ivcd", "não")], width=32)

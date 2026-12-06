@@ -69,7 +69,7 @@ def coracao(uid="h", ativo=(), repol=(), conducao=True, vasos=True, brilho=(), r
     s.append(f'<path d="M86,{AV_Y} L186,{AV_Y+2}" stroke="#fbf3ee" stroke-width="4" stroke-dasharray="9 5"/>')
     s.append(f'<path d="M208,{AV_Y+1} L344,{AV_Y-4}" stroke="#fbf3ee" stroke-width="4" stroke-dasharray="9 5"/>')
     if rotulos:
-        for t, x, y in (("AD", 128, 172), ("AE", 290, 160), ("VD", 140, 268), ("VE", 296, 300)):
+        for t, x, y in (("AD", 106, 192), ("AE", 290, 160), ("VD", 140, 268), ("VE", 296, 300)):
             s.append(f'<text x="{x}" y="{y}" font-size="17" font-weight="700" text-anchor="middle" fill="#b0544b">{t}</text>')
     if conducao:
         s.append(conducao_svg(brilho))
@@ -154,7 +154,7 @@ EVENTOS = [  # (título, frase, ativas, repol, condução acesa, vetor, trecho d
     ("1 · Onda P", "O nó sinusal dispara e a ativação\nse espalha pelos dois átrios", ("atrios",), (), ("sinusal", "internodal", "bachmann"), (136, 124, 236, 186), (0.05, 0.155), 0.155),
     ("2 · Segmento PR", "O nó AV segura o estímulo:\nnenhuma massa grande se ativa", ("atrios",), (), ("av", "his"), None, (0.155, 0.205), 0.205),
     ("3 · Onda q", "O septo se ativa primeiro,\nda esquerda para a direita", ("septo",), (), ("ramos",), (246, 286, 192, 280), (0.205, 0.225), 0.225),
-    ("4 · Onda R", "Ápice e paredes: o VE, mais\ngrosso, comanda o vetor", ("septo", "corpo"), (), ("ramos", "purkinje"), (226, 262, 316, 380), (0.225, 0.252), 0.252),
+    ("4 · Onda R", "Ápice e paredes: o ventrículo\nesquerdo, mais grosso, manda no vetor", ("septo", "corpo"), (), ("ramos", "purkinje"), (226, 262, 316, 380), (0.225, 0.252), 0.252),
     ("5 · Onda s", "Por último, as bases dos\nventrículos, de baixo para cima", ("ventriculos",), (), (), (300, 262, 290, 214), (0.252, 0.28), 0.28),
     ("6 · Segmento ST", "Ventrículos todos ativados: sem\ndiferença de carga, linha reta", ("ventriculos",), (), (), None, (0.28, 0.40), 0.40),
     ("7 · Onda T", "Os ventrículos voltam ao\nrepouso (repolarização)", (), ("ventriculos",), (), (226, 262, 316, 380), (0.40, 0.58), 0.58),
@@ -231,8 +231,8 @@ def fig_celula_cargas():
             ("Repolarização chegando", "Agora a onda que vem traz o sinal oposto: o traçado desce.", "repol", 0.55, -1)]
     body = ""
     for i, (tit, frase, est, fr, defl) in enumerate(rows):
-        y = 40 + i * 138
-        body += f'<text x="20" y="{y-14}" font-size="14" font-weight="800" fill="{RED if i else NAVY}">{tit}</text>'
+        y = 56 + i * 164
+        body += f'<text x="20" y="{y-30}" font-size="14" font-weight="800" fill="{RED if i else NAVY}">{tit}</text>'
         body += f'<text x="20" y="{y+104}" font-size="12" fill="{GREY}">{frase}</text>'
         body += _celula(20, y + 6, 470, fr, est, True)
         # mini traço
@@ -244,10 +244,10 @@ def fig_celula_cargas():
             d = f"M{x0},{y+33} L{x0+50},{y+33} C{x0+62},{y+33} {x0+68},{y+33+a} {x0+80},{y+33+a} C{x0+92},{y+33+a} {x0+98},{y+33} {x0+110},{y+33} L{x0+150},{y+33}"
         body += f'<rect x="{x0-10}" y="{y-6}" width="172" height="80" rx="6" fill="#fdf3f1" stroke="#f0c9c2"/>'
         body += f'<path d="{d}" stroke="{RED}" stroke-width="2.6" fill="none"/>'
-    body += (f'<text x="20" y="590" font-size="12" fill="{NAVY}"><tspan font-weight="800">Regra: </tspan>'
+    body += (f'<text x="20" y="680" font-size="12" fill="{NAVY}"><tspan font-weight="800">Regra: </tspan>'
              'carga positiva vindo na direção do eletrodo = deflexão para cima; carga positiva indo embora = para baixo.</text>')
     defs = f'<defs><marker id="ahk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="{NAVY}"/></marker></defs>'
-    return svg(780, 602, defs + body, "k")
+    return svg(780, 694, defs + body, "k")
 
 
 # ---------------------------------------------------------------- ambulância
@@ -396,7 +396,7 @@ def fig_potencial_acao():
         return -60
     for k, (tit, f, T, chips, fases) in enumerate((
             ("Célula do músculo ventricular", curva_v, 0.40,
-             [(0.105, -62, "Na⁺", "entra", NA), (0.115, -24, "Ca²⁺", "entra", CA), (0.235, -24, "K⁺", "sai", K), (0.365, -48, "K⁺", "sai", K)],
+             [(0.105, -62, "Na⁺", "entra", NA), (0.105, -24, "Ca²⁺", "entra", CA), (0.215, -30, "K⁺", "sai", K), (0.365, -48, "K⁺", "sai", K)],
              [(0.036, -40, "0"), (0.068, 34, "1"), (0.17, 17, "2"), (0.332, -22, "3"), (0.02, -76, "4")]),
             ("Célula do nó sinusal (marca-passo)", curva_n, 0.62,
              [(0.11, -72, "Na⁺", "entra", NA), (0.15, 6, "Ca²⁺", "entra", CA), (0.44, -8, "K⁺", "sai", K)],
