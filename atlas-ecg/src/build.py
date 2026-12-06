@@ -78,7 +78,7 @@ def assemble():
 
 def main():
     if "--no-figs" not in sys.argv:
-        for script in ("figures_ecg.py", "diagrams.py", "flows.py"):
+        for script in ("figures_ecg.py", "diagrams.py", "flows.py", "ilustracoes.py"):
             subprocess.run([sys.executable, os.path.join(HERE, script)], check=True)
     subprocess.run([sys.executable, os.path.join(HERE, "referencias.py")], check=True)
     doc, toc = assemble()
