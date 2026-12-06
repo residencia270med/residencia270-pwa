@@ -18,7 +18,7 @@ def stats():
         pages=pages, figures=len(re.findall(r"<figure", h)), tables=len(re.findall(r"<table", h)),
         boxes=len(re.findall(r'class="box ', h)), flows=sorted(set(re.findall(r"fig/(fluxo_\w+)\.svg", h))),
         cases=len(re.findall(r'class="case"', h)), chapters=len(re.findall(r'<span class="cn">Capítulo', h)),
-        svg=len(os.listdir(os.path.join(BUILD, "fig"))), val=val,
+        svg=len(os.listdir(os.path.join(BUILD, "fig"))), val=val, real=len(set(re.findall(r'fig/(real_\w+)\.svg', h))),
         nchk=sum(len(x["verificacoes"]) for x in val), ok=sum(v["ok"] for x in val for v in x["verificacoes"]))
 
 
@@ -29,7 +29,8 @@ def report(s):
     a("Versão: dezembro de 2026 · Atualização bibliográfica: até novembro de 2026\n")
     a("## 1. Síntese\n")
     a(f"- PDF final: **{s['pages']} páginas**, A4, sumário clicável (links internos com número de página) e marcadores (bookmarks) por parte, capítulo e seção.")
-    a(f"- **{s['chapters']} capítulos** em 11 partes + referências; **{s['figures']} figuras** no texto ({s['svg']} arquivos vetoriais SVG gerados); **{s['tables']} tabelas**; **{s['boxes']} quadros** padronizados (pontos-chave, alerta, erro frequente, raciocínio clínico, evidência).")
+    a(f"- **{s['chapters']} capítulos** em 11 partes + referências; **{s['figures']} figuras** no texto ({s['svg']} arquivos vetoriais SVG gerados); **{s['tables']} tabelas**; **{s['boxes']} quadros** padronizados (pontos-chave, alerta, erro frequente, raciocínio clínico, evidência, dica de plantão, analogia, laudo).")
+    a(f"- **{s['real']} ECGs reais** do PTB-XL (CC BY 4.0) como painéis C e exercícios; listas de figuras e tabelas, índice remissivo, pergunta-guia em 40 capítulos e remissões internas clicáveis.")
     a(f"- **{len(s['flows'])} fluxogramas** (mínimo exigido: 12); **{s['cases']} casos clínicos** com a estrutura completa (cenário, ECG, pergunta, raciocínio, diagnóstico, conduta, erro comum).")
     a(f"- Auditoria automática dos traçados: **{s['ok']}/{s['nchk']} verificações aprovadas** em {len(s['val'])} figuras com critérios mensuráveis.\n")
     a("## 2. Checklist do comando\n")
@@ -46,16 +47,20 @@ def report(s):
         ("Parte X — Casos clínicos de dificuldade crescente", "Concluído (16 casos, Caps. 41–43)"),
         ("Atlas de consulta rápida", "Concluído (Parte XI)"),
         ("≥ 12 fluxogramas obrigatórios", f"Concluído ({len(s['flows'])})"),
-        ("Padrão A (sem marcação) / B (anotado) / C (comparação)", "Concluído para os padrões principais; comparação (C) por painéis e tabelas comparativas"),
+        ("Padrão A (sem marcação) / B (anotado) / C (ECG real)", "Painel C com ECG real do PTB-XL em 14 padrões; sem registro adequado no PTB-XL: TV, hipercalemia, pericardite, repolarização precoce, Brugada (declarado no livro)"),
+        ("Revisão comparativa com o Manual de Eletrocardiografia Cardiopapers e o guia (2ª rodada)", "Concluída: só técnicas, formatos e lacunas de conteúdo, redigidos de forma original e conferidos na SBC 2022 e demais fontes; ver CHANGELOG"),
+        ("Exercícios com gabarito (Treine o olhar + Apêndice B)", "Concluído nas Partes III–VI (7 exercícios); Parte VII sem bloco de exercícios"),
+        ("Listas de figuras/tabelas, índice remissivo, pergunta-guia, remissões internas", "Concluído"),
+        ("Infográfico de abertura por Parte", "Não realizado nesta rodada"),
         ("Capa e contracapa MEDCORE (arte fornecida pelo autor), folha de rosto, sumário clicável, cabeçalhos, paginação, numeração de figuras/tabelas, quadros", "Concluído"),
-        ("Referências com DOI/URL e status de verificação", "Concluído (48 referências; arquivo separado MD/CSV)"),
+        ("Referências com DOI/URL e status de verificação", "Concluído (52 referências; arquivo separado MD/CSV)"),
         ("Código-fonte editável", "Concluído (pasta src/, reconstrução com `python3 src/build.py`)"),
     ]
     a("| Requisito | Situação |\n|---|---|")
     for k, v in items:
         a(f"| {k} | {v} |")
     a("\n## 3. Ilustrações\n")
-    a("Todos os traçados são **sintéticos**, gerados por um motor vetorcardiográfico próprio (dipolo 3D projetado nas derivações pelas leis de Einthoven e Goldberger), em papel padrão (25 mm/s, 10 mm/mV, calibração de 1 mV, layout 3×4 + DII longo). Cada figura traz o selo **SINTÉTICO** (ou **SINTÉTICO · AUDITADO** quando passou por verificação numérica) e diagramas anatômicos/conceituais trazem **ESQUEMÁTICO**. Não foram usadas imagens de terceiros — não há pendências de direitos autorais ou licenças.\n")
+    a("A maior parte dos traçados é **sintética**, gerada por um motor vetorcardiográfico próprio (dipolo 3D projetado nas derivações pelas leis de Einthoven e Goldberger), em papel padrão (25 mm/s, 10 mm/mV, calibração de 1 mV, layout 3×4 + DII longo). Cada figura traz o selo **SINTÉTICO** (ou **SINTÉTICO · AUDITADO** quando passou por verificação numérica) e diagramas anatômicos/conceituais trazem **ESQUEMÁTICO**. Os **ECGs reais** vêm do PTB-XL v1.0.3 (PhysioNet, CC BY 4.0), com atribuição no rodapé de cada traçado (nº do registro, licença e processamento aplicado: só correção da linha de base por mediana móvel) e selo **REAL · PTB-XL nº · CC BY 4.0**; cada um passa por três checagens automáticas (anotação do padrão = 100, FC medida × GE 12SL, medida 12SL que define o padrão). Nenhuma figura, traçado, texto ou analogia do material Cardiopapers foi reproduzido.\n")
     a("Fluxogramas: " + ", ".join(s["flows"]) + ".\n")
     a("### Auditoria automática por figura\n")
     a("| Figura | Critérios verificados | Resultado |\n|---|---|---|")
@@ -72,12 +77,19 @@ def report(s):
         "FA: ACC/AHA/ACCP/HRS 2023 e ESC 2024 (CHA₂DS₂-VA). Miocardite/pericardite: ESC 2025. Cardiomiopatias: ESC 2023, AHA/ACC 2024 (CMH), Pádua 2020 (CAVD).",
         "Todos os DOIs citados (47, em 45 referências) foram conferidos na API Crossref (autor, ano, volume); paginações não retornadas pela Crossref foram omitidas em vez de reproduzidas de memória.",
         "Uma menção a uma diretriz brasileira de FA de 2025 foi **removida** por não ter sido possível confirmar seus metadados (DOI).",
+        "**2ª rodada (dezembro de 2026)** — conferidos no texto integral da Diretriz SBC 2022: cores dos cabos e troca de eletrodos (2.1.2.x), filtros (2.1.1), ritmo sinusal (3.1.1–3.1.2), arritmia sinusal (3.2.3.1), sinais de SAD (6.1.2), Romhilt-Estes, Sokolow, Cornell, Peguero (6.1.4.x), SVD e critério de Seattle (6.1.5.x), extrassístoles (5.1.4.3.1), marca-passo (seção 14), ECG pediátrico (Tabela 13.2). Divergência interna da SBC sobre QTc pediátrico (440 × 460 ms) apresentada no texto, sem resolução arbitrária.",
+        "Novas referências: [49] PTB-XL, [50] PTB-XL+, [51] Goldberger 2000 (PhysioNet), [52] Bernstein 2002 (código NBG) — DOIs conferidos.",
+        "Correção de critério no relatório de contraste: a definição de Q patológica do MEDCORE (5ª DUIM, ≥ 40 ms e/ou ≥ 25% da R) foi mantida; nenhum critério foi rebaixado para o de outra fonte.",
         "Revisão de coerência figura × texto: legendas e casos reescritos quando o traçado não exibia claramente o que o texto afirmava (ex.: dissociação AV no caso 8).",
     ]:
         a(f"- {t}")
     a("\n## 5. Limitações\n")
     for t in [
-        "Traçados sintéticos são idealizados (sem ruído fisiológico, variabilidade morfológica e artefatos reais, exceto quando intencionais). Recomenda-se complementar com bancos de ECG reais de uso educacional (ex.: PTB-XL/PhysioNet).",
+        "Traçados sintéticos são idealizados; os painéis C do PTB-XL cobrem 14 padrões. Para TV, hipercalemia, pericardite, repolarização precoce e Brugada não foi encontrado registro do PTB-XL com anotação inequívoca, e não há painel C.",
+        "Comportamento do marca-passo sob ímã: omitido por falta de fonte verificada nesta rodada.",
+        "Não há correlação com imagem (eco, ressonância, cineangiografia) nas figuras.",
+        "Acesso ao Manual Cardiopapers: lido no Google Drive do usuário apenas para contraste; o arquivo não foi copiado para o repositório nem para o pacote.",
+        "Medidas automáticas GE 12SL citadas nas legendas reais são as publicadas no PTB-XL+; onde a medida própria divergiu da afirmação do laudo automático (baixa voltagem, exercício VI.1), o livro mostra os números e não endossa o laudo.",
         "Acesso integral a alguns documentos foi parcial (resumos, páginas oficiais, metadados). Não verificados: DOI/paginação da Parte 9 (SAV adulto) das diretrizes AHA 2025 (citada pela página oficial); DOIs das versões Eur Heart J e Circulation da Quinta Definição Universal; paginações de várias diretrizes publicadas em Circulation.",
         "Não foi identificada diretriz eletrocardiográfica da SBC posterior à de 2022; não foram identificadas novas diretrizes ACC/AHA/HRS/ESC de bradicardia, síncope, arritmias ventriculares ou canalopatias publicadas até novembro de 2026. Se publicadas após a data de corte, não estão contempladas.",
         "Percentuais de sensibilidade/especificidade citados são faixas aproximadas da literatura e variam conforme a população estudada.",

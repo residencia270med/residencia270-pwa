@@ -169,3 +169,14 @@ figure.real figcaption b:first-child{color:#1b5e20}
 .analog { background: #fff7ed; border-left: 1.3mm dashed #c2410c; } .analog .bt { color: #9a3412; }
 .analog p.small { font-size: 7.6pt; color: #7c5a44; font-style: italic; margin-top: 1.2mm; }
 h3.treine { break-before: page; }
+p.guia { margin: -1mm 0 3.2mm; padding: 1.8mm 3mm; background: #f6f8fb; border-radius: 1.2mm; font: italic 600 9.4pt/1.35 Inter; color: #1d3557; }
+p.guia span { display: block; font: normal 800 6.8pt Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: .5mm; }
+ul.lof { list-style: none; margin: 0; padding: 0; font-size: 7.6pt; line-height: 1.35; }
+ul.lof li { margin: 0 0 .7mm; break-inside: avoid; }
+ul.lof a { color: var(--ink); }
+ul.lof a::after { content: leader(dotted) " " target-counter(attr(href url), page); color: #7b8798; }
+.ix { columns: 2; column-gap: 8mm; font-size: 8pt; line-height: 1.35; }
+.ix p { margin: 0 0 .9mm; break-inside: avoid; text-align: left; }
+.ix a { color: #50607a; }
+.ix a::after { content: target-counter(attr(href url), page); }
+a.xref { color: inherit; text-decoration: underline dotted #9aa7b8; text-underline-offset: .5mm; }

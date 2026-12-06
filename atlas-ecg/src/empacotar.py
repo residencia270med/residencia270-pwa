@@ -11,8 +11,10 @@ with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
     for f in ("Medcore_Manual_de_Eletrocardiografia_Vol1.pdf", "Referencias_Medcore_ECG.md", "Referencias_Medcore_ECG.csv",
               "Relatorio_Qualidade_Medcore_ECG.md", "Relatorio_Qualidade_Medcore_ECG.pdf"):
         z.write(os.path.join(DIST, f), f"{TOP}/{f}")
+    z.write(os.path.join(ROOT, "docs", "CHANGELOG_VOL1_2a_RODADA.md"), f"{TOP}/CHANGELOG_VOL1_2a_RODADA.md")
     z.write(os.path.join(ROOT, "README.md"), f"{TOP}/fonte_editavel/README.md")
-    for base, sub in ((os.path.join(ROOT, "src"), "src"), (os.path.join(ROOT, "build", "fig"), "figuras_svg")):
+    for base, sub in ((os.path.join(ROOT, "src"), "src"), (os.path.join(ROOT, "build", "fig"), "figuras_svg"),
+                      (os.path.join(ROOT, "data", "ptbxl"), "data/ptbxl")):
         for dp, dn, fn in os.walk(base):
             dn[:] = [d for d in dn if d != "__pycache__"]
             for f in fn:

@@ -1,5 +1,7 @@
 # MEDCORE — Manual de Eletrocardiografia, Vol. I · Plano da 2ª rodada (para aprovação)
 
+> **Status (dez/2026): executado.** P1 completo; P2 completo com as exceções declaradas no CHANGELOG; P3 completo exceto infográficos por Parte. Ver `docs/CHANGELOG_VOL1_2a_RODADA.md`.
+
 Data: 05/12/2026 · Base: `01_AUDITORIA_COMPLETA` (auditoria MEDCORE × Cardiopapers), guia Cardiopapers anexado, minha re-auditoria do PDF atual (162 p.).
 
 ## 0. O que foi possível verificar

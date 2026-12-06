@@ -58,6 +58,12 @@ def assemble():
         return f'<{tag} id="{hid}"{dt}{attrs}>{inner}</{tag}>'
 
     body = re.sub(r"<(h1|h2|h3)((?:\s[^>]*)?)>(.*?)</\1>", add_id, body, flags=re.S)
+    import indice
+    body, nf, nt = indice.numerar(body)
+    body, ni = indice.indexar(body)
+    print(f"listas: {nf} figuras, {nt} tabelas; índice: {ni} termos")
+    body, nl = indice.linkar(body, toc)
+    print(f"remissões internas: {nl}")
     items = []
     for tag, hid, label in toc:
         if tag == "h3":
