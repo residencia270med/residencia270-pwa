@@ -78,7 +78,7 @@ def run(check, path):
                     dict(type="h", t0=tn0, t1=tn1, mv=base_at(s, "V1", p0 - 0.01) + 0.03, text=f"{fmt_ms(tdur)}", color="blue"),
                     dict(type="v", t=tmin, mv0=base_at(s, "V1", p0 - 0.01), mv1=base_at(s, "V1", p0 - 0.01) - depth / 10,
                          text=f"{fmt_mm(depth)}", color="blue"),
-                    dict(type="legend", text=f"Morris = {fmt_mm(depth)} × {fmt_ms(tdur)} = {morris:.3f} mm·s".replace(".", ",", 1), color="purple", y=2)]),
+                    dict(type="legend", text=f"Morris = {fmt_mm(depth)} × {fmt_ms(tdur)} = {morris:.3f} mm·s".replace(".", ",", 1), color="purple", y=2, bottom=True)]),
     ])
     check("lupa_sae", [(f"P em DII ≥ 120 ms (medido {pdur:.0f})", pdur >= 120),
                        (f"componente terminal de V1 ≥ 1 mm (medido {depth:.1f})", depth >= 1.0),
@@ -117,10 +117,11 @@ def run(check, path):
         for ld, tx in (("V1", txt1), ("V6", txt6)):
             bl = base_at(s, ld, q0 - 0.01)
             seg = s[1][ld][int(q0 * FS):int(q1 * FS)]
-            lo, hi = min(seg.min(), bl) - 0.25, max(seg.max(), bl) + 0.25
+            segw = s[1][ld][int((q0 - 0.06) * FS):int((q0 + 0.50) * FS)]
+            lo, hi = min(segw.min(), bl) - 0.45, max(seg.max(), bl) + 0.25
             z.append(dict(lead=ld, ctx_row=0 if ld == "V1" else 1, t0=q0 - 0.06, t1=q0 + 0.50, vmin=lo, vmax=hi, mag=3,
                           title=f"{ld} · {tx}",
-                          cotas=[dict(type="base", mv=bl), dict(type="h", t0=q0, t1=q1, mv=lo + 0.12, text=f"QRS = {fmt_ms(qrs)}", color="purple")]))
+                          cotas=[dict(type="base", mv=bl), dict(type="h", t0=q0, t1=q1, mv=lo + 0.10, text=f"QRS = {fmt_ms(qrs)}", color="purple")]))
         lupa(s, path(f"lupa_{nm}"), ctx=[("V1", 0, 6.4), ("V6", 0, 6.4)], zooms=z, footer=FOOT)
         items = [(f"QRS ≥ 120 ms (medido {qrs:.0f})", qrs >= 120)]
         if nm == "brd":
@@ -229,7 +230,7 @@ def run(check, path):
         return mo
     out = {}
     z = []
-    for k, (mo, ttl) in enumerate(((P.lbbb(), "BRE habitual"), (lbbb_exc(), "BRE + supra discordante excessivo"))):
+    for k, (mo, ttl) in enumerate(((P.lbbb(), "BRE típico"), (lbbb_exc(), "supra excessivo"))):
         b = sinus(7, hr=80, morph=mo, start=0.35)
         s = synth(7, b)
         bb = b[1]
@@ -547,7 +548,7 @@ def mesmo_paciente(check, path):
         cv.ax.plot(14 + (t[m] - 0.2) * v, yb + L["II"][m] * 10 * g, color=TRACE, lw=0.85, zorder=4)
         rr_mm = (b[2].t0 - b[1].t0) * v
         meas.append((g, v, r["leads"]["II"]["R"] * 10 * g, rr_mm))
-        cv.ax.text(width - 3, yb + 10 * g * 0.9 if g < 2 else yb + 13, f"R de DII = {r['leads']['II']['R']*10*g:.0f} mm · RR = {rr_mm:.0f} mm".replace(".", ","),
+        cv.ax.text(width - 3, yb - 8, f"R de DII = {r['leads']['II']['R']*10*g:.0f} mm · RR = {rr_mm:.0f} mm".replace(".", ","),
                    fontsize=6.0, ha="right", color="#c62828", fontweight="bold", zorder=7,
                    bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
         y -= h

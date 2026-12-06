@@ -93,7 +93,7 @@ def conduction():
 
 
 def action_potential():
-    fig, axs = plt.subplots(2, 1, figsize=(7, 4.6), sharex=True, gridspec_kw=dict(height_ratios=[1.25, 1], hspace=0.08))
+    fig, axs = plt.subplots(2, 1, figsize=(7, 4.6), sharex=True, gridspec_kw=dict(height_ratios=[1.25, 1], hspace=0.22))
     t = np.linspace(0, 0.6, 1200)
     ap = np.full_like(t, -88.0)
     up = (t >= 0.08)
@@ -108,8 +108,9 @@ def action_potential():
     for x, y, s in ((0.072, 10, "0"), (0.097, 22, "1"), (0.20, 8, "2"), (0.36, -40, "3"), (0.50, -82, "4")):
         ax.text(x, y, s, fontsize=10, fontweight="bold", color=NAVY, bbox=dict(boxstyle="circle,pad=0.2", fc="white", ec=NAVY, lw=0.8))
     ax.set_ylabel("mV", fontsize=8)
-    ax.set_ylim(-100, 45)
-    ax.text(0.52, 25, "Potencial de ação ventricular\n0: Na⁺ rápido (despolarização)\n1: repolarização precoce (Iₜₒ)\n2: platô (Ca²⁺ tipo L)\n3: repolarização (K⁺: I_Kr, I_Ks)\n4: repouso (I_K1)",
+    ax.set_ylim(-100, 120)
+    ax.set_yticks(range(-100, 41, 20))
+    ax.text(0.60, 118, "Potencial de ação ventricular\n0: sódio (Na⁺) entra rápido → despolariza\n1: um pouco de potássio (K⁺) sai\n2: platô — cálcio (Ca²⁺) entra, potássio sai\n3: potássio (K⁺) sai → repolariza\n4: repouso (potássio mantém o negativo)",
             fontsize=7, va="top", ha="right", color=NAVY)
     ax.tick_params(labelsize=7)
     ax.spines[["top", "right"]].set_visible(False)
@@ -120,10 +121,10 @@ def action_potential():
     ax.axvspan(0.08, 0.17, color=RED, alpha=0.08)
     ax.axvspan(0.17, 0.30, color=ORANGE, alpha=0.08)
     ax.axvspan(0.30, 0.45, color=GREEN, alpha=0.08)
-    ax.text(0.125, 1.05, "QRS ≈ fase 0", ha="center", fontsize=7, color=RED, fontweight="bold")
-    ax.text(0.235, 1.05, "ST ≈ fase 2", ha="center", fontsize=7, color=ORANGE, fontweight="bold")
-    ax.text(0.375, 1.05, "T ≈ fase 3", ha="center", fontsize=7, color=GREEN, fontweight="bold")
-    ax.set_ylim(-0.4, 1.3)
+    ax.text(0.125, -0.33, "QRS ≈ fase 0", ha="center", fontsize=7, color=RED, fontweight="bold")
+    ax.text(0.235, -0.33, "ST ≈ fase 2", ha="center", fontsize=7, color=ORANGE, fontweight="bold")
+    ax.text(0.375, -0.33, "T ≈ fase 3", ha="center", fontsize=7, color=GREEN, fontweight="bold")
+    ax.set_ylim(-0.42, 1.3)
     ax.set_xlabel("tempo (s)", fontsize=8)
     ax.set_ylabel("mV (DII)", fontsize=8)
     ax.tick_params(labelsize=7)
@@ -135,7 +136,7 @@ def einthoven():
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.6))
     for ax in axs:
         ax.set_xlim(-1.4, 1.4)
-        ax.set_ylim(-1.4, 1.25)
+        ax.set_ylim(-1.75, 1.25)
         ax.set_aspect("equal")
         ax.axis("off")
     RA, LA, LL = (-1, 0.75), (1, 0.75), (0, -1.05)
@@ -150,7 +151,7 @@ def einthoven():
     ax.text(-1.0, -0.45, "DII (+60°)\nPE(+) − BD(−)", ha="center", fontsize=7.5, color=BLUE, fontweight="bold")
     arrow(ax, (0.92, 0.6), (0.08, -0.9), GREEN)
     ax.text(1.0, -0.45, "DIII (+120°)\nPE(+) − BE(−)", ha="center", fontsize=7.5, color=GREEN, fontweight="bold")
-    ax.text(0, -1.38, "Lei de Einthoven: DII = DI + DIII", ha="center", fontsize=8, fontweight="bold")
+    ax.text(0, -1.62, "Lei de Einthoven: DII = DI + DIII", ha="center", fontsize=8, fontweight="bold")
     ax.set_title("Derivações bipolares (Einthoven)", fontsize=9, fontweight="bold", color=NAVY)
     ax = axs[1]
     ax.add_patch(Polygon([RA, LA, LL], closed=True, fc="#f7f7f7", ec="#b0b8c4", lw=0.8, ls="--"))
@@ -160,7 +161,7 @@ def einthoven():
         ax.text(p[0] + (0.35 if p[1] < 0 else 0), p[1] + (0.17 if p[1] > 0 else -0.12), s, ha="center", fontsize=8, fontweight="bold", color=col)
     ax.add_patch(Circle(c, 0.05, fc=GREY))
     ax.text(0.08, 0.02, "terminal central\n(referência)", fontsize=6.5, color=GREY)
-    ax.text(0, -1.38, "Goldberger: polo + no membro indicado", ha="center", fontsize=8, fontweight="bold")
+    ax.text(0, -1.62, "Goldberger: polo + no membro indicado", ha="center", fontsize=8, fontweight="bold")
     ax.set_title("Derivações aumentadas (unipolares)", fontsize=9, fontweight="bold", color=NAVY)
     save(fig, "einthoven")
 

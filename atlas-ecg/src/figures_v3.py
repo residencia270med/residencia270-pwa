@@ -315,7 +315,7 @@ def nivel0(check, path):
         amps[nm] = amp
         # mini-registro de cada observador
         x0, y0 = 92, 62 - k * 24
-        ax.text(x0 - 2, y0 + 7.5, f"Observador {nm}: {txt}", fontsize=6.3, color=col, fontweight="bold")
+        ax.text(x0 - 2, y0 + 11.5, f"Observador {nm}: {txt}", fontsize=6.3, color=col, fontweight="bold")
         xs = np.linspace(0, 40, 400)
         if abs(amp) > 0.2:
             ys = 9 * amp * np.exp(-((xs - 20) / 2.6) ** 2)

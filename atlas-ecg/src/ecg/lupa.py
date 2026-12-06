@@ -151,7 +151,8 @@ def lupa(sig, path, ctx, zooms, mag=12.0, ctx_row_h=30.0, footer=None, scale=1.0
                 ya = Y(c.get("mv", 0.0))
                 ax.plot([x0, x0 + w], [ya, ya], color=COL(c.get("color", "#455a64")), lw=0.9, ls=(0, (4, 2)), zorder=8)
                 if c.get("text"):
-                    ax.text(x0 + 1, ya + 0.8, c["text"], fontsize=6, color="#455a64", ha="left", va="bottom", zorder=12)
+                    ax.text(x0 + w - 1, ya - 0.9, c["text"], fontsize=6, color="#455a64", ha="right", va="top", zorder=12,
+                            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.9))
             elif kind == "line":
                 (ta, va), (tb, vb) = c["pts"]
                 ax.plot([X(ta), X(tb)], [Y(va), Y(vb)], color=col, lw=1.1, ls=c.get("ls", "-"), zorder=10)
@@ -163,7 +164,10 @@ def lupa(sig, path, ctx, zooms, mag=12.0, ctx_row_h=30.0, footer=None, scale=1.0
                     _lab(X(c["t"]) + c.get("dx", 0), Y(c["mv"]) + c.get("dy", 3), c["text"], col,
                            ha=c.get("ha", "center"), va="bottom" if c.get("dy", 3) >= 0 else "top")
             elif kind == "legend":
-                _lab(x0 + c.get("x", 2), y0 + h - c.get("y", 3), c["text"], col, ha="left", va="top", fs=6.5)
+                if c.get("bottom"):
+                    _lab(x0 + c.get("x", 2), y0 + c.get("y", 2), c["text"], col, ha="left", va="bottom", fs=6.5)
+                else:
+                    _lab(x0 + c.get("x", 2), y0 + h - c.get("y", 3), c["text"], col, ha="left", va="top", fs=6.5)
         x += w + gap
     if footer:
         ax.text(4, 2.2, footer, fontsize=6.4, color="#444", va="bottom")

@@ -45,6 +45,26 @@ def _cal(ax, x, y):
     ax.plot(xs, ys, color=TRACE, lw=0.9, zorder=3, solid_joinstyle="miter")
 
 
+
+def _place_label(xs, ys, x_off, y_base, wlab, forbid=()):
+    """Escolhe onde pôr o nome da derivação: sem traçado embaixo e fora das caixas de anotação (forbid, em mm)."""
+    melhor = (10 ** 9, x_off + 1.2, y_base + 9.0)
+    for cands in ((9.0, 10.5, 7.5), (11.8, 6.0), (-8.0, -10.0, -5.5)):
+        for dx in np.arange(1.2, 26.0, 1.0):
+            x0, x1 = x_off + dx - 0.6, x_off + dx + wlab + 0.6
+            mw = (xs >= x0) & (xs <= x1)
+            yw = ys[mw] if mw.any() else np.array([y_base])
+            for cand in cands:
+                lo, hi = y_base + cand - 1.9, y_base + cand + 1.9
+                nhit = int(((yw > lo) & (yw < hi)).sum())
+                if any(not (x1 < f[0] or x0 > f[2] or hi < f[1] or lo > f[3]) for f in forbid):
+                    nhit += 1000
+                if nhit == 0:
+                    return x_off + dx, y_base + cand
+                if nhit < melhor[0]:
+                    melhor = (nhit, x_off + dx, y_base + cand)
+    return melhor[1], melhor[2]
+
 class Canvas:
     """Coordenadas em mm. Mapeia (derivação, tempo, mV) -> (x, y)."""
 
@@ -68,9 +88,15 @@ class Canvas:
         if lead:
             self.panels.setdefault(lead, []).append((x_off, y_base, t0, t1))
             if label:
-                lx, ly = label_pos if label_pos else (x_off + 1.2, y_base + 7.5)
-                self.ax.text(lx, ly, lead, fontsize=7.2, fontweight="bold", color="#222", zorder=6,
-                             bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.75))
+                if label_pos:
+                    lx, ly = label_pos
+                else:
+                    wlab = 1.9 * len(lead) + 1.2
+                    lx, ly = _place_label(xs, ys, x_off, y_base, wlab)
+                tx = self.ax.text(lx, ly, lead, fontsize=7.2, fontweight="bold", color="#222", zorder=6, va="center",
+                                  bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.95))
+                if not label_pos:
+                    self.__dict__.setdefault("_labels", []).append((tx, xs, ys, x_off, y_base, 1.9 * len(lead) + 1.2))
 
     def xy(self, lead, t, mv=0.0, which=0):
         x_off, y_base, t0, t1 = self.panels[lead][which]
@@ -154,6 +180,22 @@ class Canvas:
                         fontweight="bold", zorder=9, bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=col, lw=0.6, alpha=0.92))
 
     def save(self, path):
+        labs = self.__dict__.get("_labels", [])
+        if labs:
+            self.fig.canvas.draw()
+            R = self.fig.canvas.get_renderer()
+            inv = self.ax.transData.inverted()
+            forbid = []
+            for t in self.ax.texts:
+                if t.get_zorder() >= 8 and t.get_text().strip():
+                    bb = t.get_window_extent(R)
+                    (a0, b0), (a1, b1) = inv.transform([[bb.x0, bb.y0], [bb.x1, bb.y1]])
+                    forbid.append((a0 - 0.5, b0 - 0.5, a1 + 0.5, b1 + 0.5))
+            for tx, xs, ys, x_off, y_base, wlab in labs:
+                lx, ly = tx.get_position()
+                x0, x1, lo, hi = lx - 0.6, lx + wlab + 0.6, ly - 1.9, ly + 1.9
+                if any(not (x1 < f[0] or x0 > f[2] or hi < f[1] or lo > f[3]) for f in forbid):
+                    tx.set_position(_place_label(xs, ys, x_off, y_base, wlab, forbid))
         self.fig.savefig(path, format=path.rsplit(".", 1)[-1], dpi=300)
         import os
         if os.environ.get("PREVIEW"):

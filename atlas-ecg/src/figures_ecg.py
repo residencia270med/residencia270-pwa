@@ -101,8 +101,8 @@ def fig_waves():
         {"type": "bracket", "lead": "II", "t0": on - 0.004, "t1": on + 0.088, "mv": -0.65, "text": "QRS", "color": "red"},
         {"type": "arrow", "lead": "II", "t": on + 0.091, "dy": -7, "dx": 7, "text": "Ponto J", "color": "purple", "mv": 0.0},
         {"type": "span", "lead": "II", "t0": on + 0.092, "t1": f["t_peak"] - 0.07, "lo": -0.15, "hi": 0.25, "text": "ST", "color": "orange", "alpha": 0.25},
-        {"type": "arrow", "lead": "II", "t": f["t_peak"] - 0.01, "dy": 10, "dx": -3, "text": "Onda T", "color": "green"},
-        {"type": "arrow", "lead": "II", "t": f["t_end"] + 0.075, "dy": 7, "dx": 9, "text": "Onda U", "color": "teal"},
+        {"type": "arrow", "lead": "II", "t": f["t_peak"] + 0.01, "dy": 8, "dx": 12, "text": "Onda T", "color": "green"},
+        {"type": "arrow", "lead": "II", "t": f["t_end"] + 0.075, "dy": 9, "dx": 16, "text": "Onda U", "color": "teal"},
         {"type": "bracket", "lead": "II", "t0": on, "t1": f["t_end"], "mv": -1.15, "text": "Intervalo QT", "color": "green"},
         {"type": "bracket", "lead": "II", "t0": b0.t0 + 0.04, "t1": b1.t0 + 0.04, "mv": 1.85, "text": "Intervalo RR (1,00 s → FC 60 bpm)", "color": "red"},
     ]
@@ -275,7 +275,7 @@ def fig_hypertrophy():
     tw("hve", P.lvh(), pmorph=P.sinus_p(scale_la=1.4, la_delay=0.03, dur_extra=0.01), anns_fn=lambda b, s: [
         {"type": "arrow", "lead": "V1", "t": cb(b, "V1").t0 + 0.05, "dy": -4, "dx": 9, "text": "S profunda", "color": "red"},
         {"type": "arrow", "lead": "V5", "t": cb(b, "V5").t0 + 0.045, "dy": 2, "dx": 9, "text": "R ampla", "color": "red"},
-        {"type": "arrow", "lead": "V6", "t": cb(b, "V6").t0 + 0.25, "dy": -6, "dx": 6, "text": "\"strain\": infra + T assimétrica", "color": "blue", "ha": "left"}],
+        {"type": "arrow", "lead": "V6", "t": cb(b, "V6").t0 + 0.25, "dy": -6, "dx": -4, "text": "\"strain\": infra + T assimétrica", "color": "blue", "ha": "right"}],
        checks_fn=lambda r: [(f"Sokolow-Lyon ≥ 35 mm (medido {r['sokolow_mm']:.0f})", r["sokolow_mm"] >= 35),
                             (f"Cornell > 28 mm (homem) (medido {r['cornell_mm']:.0f})", r["cornell_mm"] > 20),
                             ("T negativa em V6", r["leads"]["V6"]["t_min"] < -0.1)])
@@ -481,7 +481,7 @@ def fig_mimics():
                             ("infra de ST em aVR", r["leads"]["aVR"]["st60"] < -0.05)])
     tw("repolarizacao_precoce", P.early_repol(), hr=56,
        anns_fn=lambda b, s: [{"type": "arrow", "lead": "V4", "t": cb(b, "V4").t0 + 0.085, "dy": 6, "dx": 9, "text": "entalhe J", "color": "red"},
-                             {"type": "arrow", "lead": "II", "t": cb(b, "II").t0 + 0.085, "dy": 6, "dx": 9, "text": "J notch", "color": "red"}],
+                             {"type": "arrow", "lead": "II", "t": cb(b, "II").t0 + 0.085, "dy": 6, "dx": 9, "text": "entalhe J", "color": "red"}],
        checks_fn=lambda r: [("supra < 2 mm em V5–V6, côncavo", all(r["leads"][ld]["st60"] * 10 < 3 for ld in ("V5", "V6"))), ("FC < 60", r["hr"] < 60)])
 
 
@@ -660,7 +660,7 @@ def fig_tachy():
         else:
             beats.append(Beat(tq, normal(), x, tq - 0.16, sinus_p()))
         tq += x
-    rstrip("esv", beats, anns=[{"type": "arrow", "lead": "II", "t": beats[1].t0 + 0.05, "dy": -7, "dx": 10, "text": "ESV: QRS largo precoce sem P", "color": "red", "ha": "left"},
+    rstrip("esv", beats, anns=[{"type": "arrow", "lead": "II", "t": beats[1].t0 + 0.05, "dy": -2.5, "dx": 12, "text": "ESV: QRS largo precoce sem P", "color": "red", "ha": "left"},
                                {"type": "bracket", "lead": "II", "t0": beats[0].t0, "t1": beats[2].t0, "mv": 1.05, "text": "pausa compensatória (= 2 RR)", "color": "blue"}])
     rr = [0.85, 0.85, 0.52, 1.0, 0.85, 0.85, 0.52, 1.0, 0.85, 0.85]
     beats, tq = [], 0.5
@@ -760,7 +760,7 @@ def fig_others():
     t, Ls, _ = synth(10, b)
     twelve_lead((t, P.swap_la_ra(Ls)), path("troca_bracos"), footer="Troca de eletrodos dos braços (BE↔BD) · traçado sintético",
                 highlight=[{"lead": "I", "color": "red"}, {"lead": "aVR", "color": "red"}],
-                anns=[{"type": "arrow", "lead": "I", "t": cb(b, "I").p_onset + 0.05, "dy": -6, "dx": -6, "text": "P, QRS e T negativos em DI", "color": "red", "ha": "right"},
+                anns=[{"type": "arrow", "lead": "I", "t": cb(b, "I").p_onset + 0.05, "dy": -6, "dx": 4, "text": "P, QRS e T negativos em DI", "color": "red", "ha": "left"},
                       {"type": "arrow", "lead": "aVR", "t": cb(b, "aVR").t0 + 0.04, "dy": 3, "dx": 9, "text": "aVR positivo", "color": "red"}])
     b = sinus(10, hr=78)
     t, Ls, _ = synth(10, b)
