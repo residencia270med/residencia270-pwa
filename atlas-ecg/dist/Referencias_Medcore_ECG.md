@@ -1,6 +1,6 @@
 # Referências — MEDCORE Manual de Eletrocardiografia, Volume I
 
-Lista numerada na ordem de citação no atlas. Coluna *Verificação*: Crossref = DOI conferido na API Crossref; Site oficial = conferido na página da sociedade; Editora = livro conferido em catálogo.
+Lista numerada na ordem de citação no manual. Coluna *Verificação*: Crossref = DOI conferido na API Crossref; Site oficial = conferido na página da sociedade; Editora = livro conferido em catálogo.
 
 | Nº | Autores / Sociedade | Título | Fonte | Ano | DOI / URL | Verificação | Observações |
 |---|---|---|---|---|---|---|---|
@@ -52,3 +52,7 @@ Lista numerada na ordem de citação no atlas. Coluna *Verificação*: Crossref 
 | 46 | Goldberger AL, Goldberger ZD, Shvilkin A. (Livro) | Goldberger's Clinical Electrocardiography: A Simplified Approach. 10th ed. | Philadelphia: Elsevier; 2023. ISBN 978-0-323-82475-0 | 2023 |  | Editora |  |
 | 47 | Strauss DG, Schocken DD, et al. (Livro) | Marriott's Practical Electrocardiography. 13th ed. | Philadelphia: Wolters Kluwer; 2021. ISBN 978-1-4963-9745-4 | 2021 |  | Editora |  |
 | 48 | Ghorayeb N, Stein R, Daher DJ, et al. (SBC/SBMEE) | Atualização da Diretriz em Cardiologia do Esporte e do Exercício da Sociedade Brasileira de Cardiologia e da Sociedade Brasileira de Medicina do Exercício e Esporte – 2019 | Arq Bras Cardiol. 2019 | 2019 | 10.5935/abc.20190048 | Crossref | Volume/páginas não retornados pela Crossref; não reproduzidos. |
+| 49 | Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T. (PhysioNet) | PTB-XL, a large publicly available electrocardiography dataset (version 1.0.3) | PhysioNet. 2022 | 2022 | 10.13026/kfzx-aw45 | Site oficial | Licença CC BY 4.0 conferida na página do projeto. Fonte dos painéis C (ECG real). DOI DataCite (não Crossref). O artigo descritivo em Scientific Data não teve o DOI conferido e não é citado. |
+| 50 | Strodthoff N, Mehari T, Nagel C, et al. (PhysioNet) | PTB-XL+, a comprehensive electrocardiographic feature dataset | Sci Data. 2023;10:279 · PhysioNet, versão 1.0.1 (DOI 10.13026/g6h6-7g88) | 2023 | 10.1038/s41597-023-02153-8 | Crossref | Licença CC BY 4.0. Fonte das medidas automáticas (algoritmo GE 12SL) citadas nas legendas dos painéis C. |
+| 51 | Goldberger AL, Amaral LAN, Glass L, et al. (—) | PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals | Circulation. 2000;101(23):e215-e220 | 2000 | 10.1161/01.CIR.101.23.e215 | Crossref | Citação padrão exigida pela PhysioNet. |
+| 52 | Bernstein AD, Daubert JC, Fletcher RD, et al. (NASPE/BPEG) | The revised NASPE/BPEG generic code for antibradycardia, adaptive-rate, and multisite pacing | Pacing Clin Electrophysiol. 2002;25(2):260-264 | 2002 | 10.1046/j.1460-9592.2002.00260.x | Crossref | Código citado também pela SBC 2022 (ref. 180 da diretriz). |

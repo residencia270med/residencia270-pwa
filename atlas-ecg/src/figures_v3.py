@@ -285,3 +285,144 @@ def run(check, path):
     marcapasso(check, path)
     extrassistoles(check, path)
     pediatrico(check, path)
+    run_p2(check, path)
+
+
+# ------------------------------------------------------------------------------------------ P2: didática
+def nivel0(check, path):
+    """Três observadores olhando o mesmo vetor: o que cada um registra (esquema original)."""
+    import math
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, FancyArrowPatch
+    fig = plt.figure(figsize=(172 / 25.4, 78 / 25.4))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 172); ax.set_ylim(0, 78); ax.axis("off")
+    cx, cy, ang = 42, 39, 40.0
+    ax.add_patch(Circle((cx, cy), 13, fc="#fdecea", ec="#c62828", lw=1.0))
+    a = math.radians(ang)
+    ax.add_patch(FancyArrowPatch((cx - 11 * math.cos(a), cy - 11 * math.sin(a)), (cx + 11 * math.cos(a), cy + 11 * math.sin(a)),
+                                 arrowstyle="-|>", mutation_scale=12, lw=2.2, color="#c62828"))
+    ax.text(cx, cy - 17, "vetor (a onda de ativação)", ha="center", fontsize=6.5, color="#c62828", fontweight="bold")
+    obs = [("A", ang, "#1565c0", "vê o vetor vindo na sua direção"), ("B", ang + 180, "#ef6c00", "vê o vetor indo embora"),
+           ("C", ang + 90, "#2e7d32", "vê o vetor passar de lado")]
+    amps = {}
+    for k, (nm, th, col, txt) in enumerate(obs):
+        t = math.radians(th)
+        ox, oy = cx + 30 * math.cos(t), cy + 30 * math.sin(t)
+        ax.add_patch(Circle((ox, oy), 3.2, fc="white", ec=col, lw=1.4))
+        ax.text(ox, oy, nm, ha="center", va="center", fontsize=7, fontweight="bold", color=col)
+        ax.plot([cx + 14 * math.cos(t), ox - 3.4 * math.cos(t)], [cy + 14 * math.sin(t), oy - 3.4 * math.sin(t)], ls=":", color=col, lw=0.9)
+        amp = math.cos(math.radians(th - ang))
+        amps[nm] = amp
+        # mini-registro de cada observador
+        x0, y0 = 92, 62 - k * 24
+        ax.text(x0 - 2, y0 + 7.5, f"Observador {nm}: {txt}", fontsize=6.3, color=col, fontweight="bold")
+        xs = np.linspace(0, 40, 400)
+        if abs(amp) > 0.2:
+            ys = 9 * amp * np.exp(-((xs - 20) / 2.6) ** 2)
+        else:
+            ys = 5 * (np.exp(-((xs - 18) / 2.0) ** 2) - np.exp(-((xs - 23) / 2.0) ** 2))
+        ax.plot(x0 + xs, y0 + ys, color="#111", lw=1.1)
+        ax.plot([x0, x0 + 40], [y0, y0], color="#bbb", lw=0.5, zorder=0)
+        lab = "deflexão positiva" if amp > 0.2 else ("deflexão negativa" if amp < -0.2 else "pequena, isodifásica")
+        ax.text(x0 + 42, y0, lab, fontsize=6, va="center", color="#333")
+    ax.text(2, 3, "ESQUEMÁTICO · cada derivação é um observador em uma posição fixa", fontsize=5.8, color="#555")
+    fig.savefig(path("nivel0_observadores"), format="svg")
+    plt.close(fig)
+    check("nivel0_observadores", [("A (alinhado) registra positivo", amps["A"] > 0.9), ("B (oposto) registra negativo", amps["B"] < -0.9),
+                                  ("C (perpendicular) registra quase nada", abs(amps["C"]) < 0.05)])
+
+
+def cabos(check, path):
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, FancyBboxPatch
+    fig = plt.figure(figsize=(150 / 25.4, 92 / 25.4))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(-15, 135); ax.set_ylim(0, 92); ax.axis("off")
+    g = "#9aa5b1"
+    ax.add_patch(Circle((60, 80), 7, fc="#eef1f6", ec=g, lw=1.2))
+    ax.add_patch(FancyBboxPatch((45, 36), 30, 34, boxstyle="round,pad=1.5", fc="#eef1f6", ec=g, lw=1.2))
+    for xs, ys in [([46, 30, 24], [68, 52, 38]), ([74, 90, 96], [68, 52, 38]), ([52, 50, 48], [35, 20, 8]), ([68, 70, 72], [35, 20, 8])]:
+        ax.plot(xs, ys, color=g, lw=7, solid_capstyle="round", alpha=0.6)
+    # paciente de frente para o leitor: o braço direito do paciente fica à esquerda da figura
+    el = [("RA", "braço direito", "vermelho", "#d32f2f", 24, 38), ("LA", "braço esquerdo", "amarelo", "#f9a825", 96, 38),
+          ("LL", "perna esquerda", "verde", "#2e7d32", 72, 8), ("RL", "perna direita (referência)", "preto", "#111111", 48, 8)]
+    for code, nm, cor, hexc, x, y in el:
+        ax.add_patch(Circle((x, y), 3.6, fc=hexc, ec="white", lw=1.2, zorder=5))
+        ha = "right" if x < 60 else "left"
+        dx = -6 if x < 60 else 6
+        ax.text(x + dx, y + (3 if y > 20 else 0), f"{code} · {nm}\n{cor}", ha=ha, va="center", fontsize=6.4, fontweight="bold", color=hexc if cor != "amarelo" else "#b07800")
+    ax.text(60, 88.5, "paciente de frente para você", ha="center", fontsize=6, color="#555")
+    ax.text(-13, 1.5, "ESQUEMÁTICO · cores dos eletrodos periféricos segundo a SBC 2022 (item 2.1.2)", fontsize=5.6, color="#555")
+    fig.savefig(path("cabos_cores"), format="svg")
+    plt.close(fig)
+    check("cabos_cores", [("cores conforme SBC 2022: RA vermelho, LA amarelo, RL preto, LL verde", [e[2] for e in el] == ["vermelho", "amarelo", "verde", "preto"])])
+
+
+def arritmia_sinusal(check, path):
+    from ecg.engine import from_rr
+    rrs = [0.86 + 0.10 * (1 - np.cos(2 * np.pi * k / 7)) for k in range(14)]
+    b = [x for x in from_rr(rrs, normal(55), pr=0.16, pmorph=sinus_p(), start=0.4) if x.t0 < 9.8]
+    s = _sig(10, b)
+    pp = np.diff([x.p_onset for x in b])
+    i_min, i_max = int(np.argmin(pp)), int(np.argmax(pp))
+    strip(s, path("arritmia_sinusal_pp"), leads=("II",), row_h=30, footer=FT + " · variação fásica (respiratória)",
+          anns=[{"type": "bracket", "lead": "II", "t0": b[i_min].p_onset, "t1": b[i_min + 1].p_onset, "mv": -0.45, "text": f"PP {pp[i_min]*1000:.0f}", "color": "blue"},
+                {"type": "bracket", "lead": "II", "t0": b[i_max].p_onset, "t1": b[i_max + 1].p_onset, "mv": -0.45, "text": f"PP {pp[i_max]*1000:.0f}", "color": "red"}])
+    d = (pp.max() - pp.min()) * 1000
+    check("arritmia_sinusal_pp", [(f"variação do PP {d:.0f} ms, dentro de 160–220 ms (SBC 2022, 3.2.3.1)", 160 <= d <= 220),
+                                  ("P idêntica e PR constante em todos os batimentos", len({round(x.t0 - x.p_onset, 4) for x in b}) == 1),
+                                  (f"FC média {60/np.mean(pp):.0f} bpm em 50–99", 50 <= 60 / np.mean(pp) <= 99)])
+    return pp
+
+
+def q_patologica(check, path):
+    from ecg.lupa import lupa
+    from ecg.engine import FS
+    b = sinus(7, hr=75, morph=P.old_inferior_mi())
+    s = _sig(7, b)
+    bb = b[3]
+    on, off = qrs_bounds(bb)
+    res, z = {}, []
+    for ld in ("II", "aVF"):
+        v = s[1][ld]
+        base = float(np.median(v[int((on - 0.02) * FS):int((on - 0.005) * FS)]))
+        seg = v[int(on * FS):int(off * FS)] - base
+        i = 0
+        while i < len(seg) and seg[i] <= 0.005:
+            i += 1
+        qd, qa = i / FS, -seg[:i].min() * 10
+        R = seg.max() * 10
+        res[ld] = (qd * 1000, qa, R)
+        z.append(dict(lead=ld, t0=on - 0.06, t1=off + 0.05, title=ld, mag=2.5,
+                      vmin=base - qa / 10 - 0.25, vmax=base + R / 10 + 0.15,
+                      cotas=[dict(type="base", mv=base),
+                             dict(type="h", t0=on, t1=on + qd, mv=base - qa / 10 - 0.08, text=f"Q {qd*1000:.0f} ms", color="red"),
+                             dict(type="v", t=on + qd * 0.45, mv0=base, mv1=base - qa / 10, text=f"Q {qa:.1f} mm".replace(".", ","), color="red", side="left"),
+                             dict(type="v", t=on + qd + 0.012, mv0=base, mv1=base + R / 10, text=f"R {R:.1f} mm".replace(".", ","), color="blue")]))
+    lupa(s, path("lupa_q_patologica"), ctx=[("II", 0, 6.4), ("aVF", 0, 6.4)], zooms=z, footer=V2.FOOT, ctx_row_h=24)
+    ok = lambda ld: res[ld][1] >= 0.25 * res[ld][2] or res[ld][0] >= 40
+    check("lupa_q_patologica", [(f"{ld}: Q {res[ld][0]:.0f} ms, {res[ld][1]:.1f} mm = {100*res[ld][1]/res[ld][2]:.0f}% da R ({res[ld][2]:.1f} mm): ≥ 40 ms e/ou ≥ 25% da R (5ª DUIM)", ok(ld)) for ld in ("II", "aVF")])
+
+
+def ex_mobitz1(check, path):
+    nq = normal(55)
+    ps = [0.30 + 0.80 * k for k in range(12) if 0.30 + 0.80 * k < 9.5]
+    cyc = [0.16, 0.26, 0.31, None]
+    beats, atr, prs = [], [], []
+    for k, p in enumerate(ps):
+        pr = cyc[k % 4]
+        if pr is None:
+            atr.append(Atrial(p, sinus_p()))
+        else:
+            beats.append(Beat(p + pr, nq, 0.8, p, sinus_p())); prs.append(pr)
+    s = _sig(10, beats, atr)
+    strip(s, path("ex_mobitz1"), leads=("II",), row_h=30, footer=FT)
+    check("ex_mobitz1", [("PR progressivo (160 → 260 → 310 ms) até P bloqueada, depois reinicia", prs[:3] == [0.16, 0.26, 0.31] and len(atr) >= 2),
+                         ("PP constante (800 ms)", np.allclose(np.diff(ps), 0.8))])
+
+
+def run_p2(check, path):
+    nivel0(check, path)
+    cabos(check, path)
+    arritmia_sinusal(check, path)
+    q_patologica(check, path)
+    ex_mobitz1(check, path)

@@ -309,5 +309,150 @@
    "pax": null
   },
   "source_path": "records500/00000/00144_hr"
+ },
+ "ex_hve": {
+  "ecg_id": 273,
+  "file": "00273_hr",
+  "age": "85.0",
+  "sex": "1",
+  "scp_codes": {
+   "ISC_": 100.0,
+   "LVH": 100.0,
+   "VCLVH": 0.0,
+   "STD_": 0.0,
+   "SR": 0.0
+  },
+  "report": "sinus rhythm. left atrial enlargement. voltages are high in chest leads suggesting lvh. st segments are depressed and t waves inverted in i,    avl, v4,5,6. this may be due to lv strain or ischaemia.",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 99.0,
+   "pr": 140.0,
+   "qrs": 88.0,
+   "qt": 334.0,
+   "qtc": 428.0,
+   "ax": 12.0,
+   "pax": 73.0
+  },
+  "source_path": "records500/00000/00273_hr",
+  "uso": "exercício (Treine o olhar)"
+ },
+ "ex_bifasc": {
+  "ecg_id": 424,
+  "file": "00424_hr",
+  "age": "78.0",
+  "sex": "0",
+  "scp_codes": {
+   "CRBBB": 100.0,
+   "LAFB": 100.0,
+   "SR": 0.0
+  },
+  "report": "sinus rhythm. left axis deviation. left anterior fascicular block. right bundle branch block. bifascicular block. pr interval is normal.",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 72.0,
+   "pr": 166.0,
+   "qrs": 142.0,
+   "qt": 410.0,
+   "qtc": 448.0,
+   "ax": -67.0,
+   "pax": 21.0
+  },
+  "source_path": "records500/00000/00424_hr",
+  "uso": "exercício (Treine o olhar)"
+ },
+ "ex_iam": {
+  "ecg_id": 3076,
+  "file": "03076_hr",
+  "age": "69.0",
+  "sex": "0",
+  "scp_codes": {
+   "ASMI": 100.0,
+   "ALMI": 100.0,
+   "INVT": 0.0,
+   "SR": 0.0
+  },
+  "report": "sinus rhythm. st segments are elevated in v2,3. t waves are inverted in i, avl, v2-6. tiny r waves in v2, qs complexes in v3,4. consistent with anterior myocardial infarction of uncertain age.",
+  "infarction_stadium1": "Stadium I",
+  "gs12sl": {
+   "hr": 54.0,
+   "pr": 156.0,
+   "qrs": 98.0,
+   "qt": 480.0,
+   "qtc": 455.0,
+   "ax": 72.0,
+   "pax": 72.0
+  },
+  "source_path": "records500/03000/03076_hr",
+  "uso": "exercício (Treine o olhar)"
+ },
+ "ex_bavt": {
+  "ecg_id": 959,
+  "file": "00959_hr",
+  "age": "88.0",
+  "sex": "1",
+  "scp_codes": {
+   "ASMI": 15.0,
+   "IRBBB": 100.0,
+   "3AVB": 100.0,
+   "SR": 0.0
+  },
+  "report": "sinus rhythm, 98/min. with complete heart block and ventricular escape rate of 40/min. incomplete right bundle branch block. in view of syncope, permanent pacing should be considered.",
+  "infarction_stadium1": "unknown",
+  "gs12sl": {
+   "hr": 40.0,
+   "pr": null,
+   "qrs": 138.0,
+   "qt": 614.0,
+   "qtc": 500.0,
+   "ax": 3.0,
+   "pax": null
+  },
+  "source_path": "records500/00000/00959_hr",
+  "uso": "exercício (Treine o olhar)"
+ },
+ "ex_fa": {
+  "ecg_id": 12632,
+  "file": "12632_hr",
+  "age": "61.0",
+  "sex": "1",
+  "scp_codes": {
+   "AFIB": 100.0,
+   "LVOLT": 0.0
+  },
+  "report": "atrial fibrillation with rapid ventricular response. low limb lead voltage. otherwise normal ecg.",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 103.0,
+   "pr": null,
+   "qrs": 80.0,
+   "qt": 300.0,
+   "qtc": 393.0,
+   "ax": 21.0,
+   "pax": null
+  },
+  "source_path": "records500/12000/12632_hr",
+  "uso": "exercício (Treine o olhar)"
+ },
+ "ex_flutter": {
+  "ecg_id": 23,
+  "file": "00023_hr",
+  "age": "56.0",
+  "sex": "0",
+  "scp_codes": {
+   "AFLT": 100.0
+  },
+  "report": "2:1 Überleitung bei vorhofflattern,jetzt unter 3x1  cordichin + 1x1 novodigal 0,2 etwas langsamer hf von 140 auf 128,sonst unverÄndert.",
+  "infarction_stadium1": "",
+  "gs12sl": {
+   "hr": 128.0,
+   "pr": null,
+   "qrs": 84.0,
+   "qt": 236.0,
+   "qtc": 344.0,
+   "ax": -16.0,
+   "pax": 260.0
+  },
+  "source_path": "records500/00000/00023_hr",
+  "uso": "exercício (Treine o olhar)"
  }
 }

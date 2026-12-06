@@ -29,6 +29,12 @@ SPEC = {
     "fa": ("AFIB", lambda m: ("12SL: sem PR mensurável (sem P)", m["pr"] is None), 0.15),
     "flutter": ("AFLT", lambda m: ("12SL: sem PR mensurável", m["pr"] is None), 0.20),
     "esv": ("PVC", lambda m: (f"12SL: QRS dos batimentos sinusais {m['qrs']:.0f} ms < 120", m["qrs"] < 120), 0.10),
+    "ex_hve": ("LVH", lambda m: (f"12SL: QRS {m['qrs']:.0f} ms < 120", m["qrs"] < 120), 0.10),
+    "ex_bifasc": ("CRBBB", lambda m: (f"12SL: QRS {m['qrs']:.0f} ms ≥ 120 e eixo {m['ax']:.0f}° ≤ −45°", m["qrs"] >= 120 and m["ax"] <= -45), 0.10),
+    "ex_iam": ("ASMI", lambda m: ("anotação de estágio agudo (Stadium I)", True), 0.10),
+    "ex_bavt": ("3AVB", lambda m: (f"12SL: FC ventricular {m['hr']:.0f} < 50 e QRS {m['qrs']:.0f} ≥ 120", m["hr"] < 50 and m["qrs"] >= 120), 0.10),
+    "ex_fa": ("AFIB", lambda m: (f"12SL: sem PR e FC {m['hr']:.0f} > 100", m["pr"] is None and m["hr"] > 100), 0.15),
+    "ex_flutter": ("AFLT", lambda m: ("12SL: sem PR mensurável", m["pr"] is None), 0.10),
     "marcapasso": ("PACE", lambda m: (f"12SL: QRS estimulado {m['qrs']:.0f} ms ≥ 120", m["qrs"] >= 120), 0.10),
 }
 
@@ -47,13 +53,13 @@ def run(check, path):
         hr = ptbxl.hr_from(sig, fs)
         m = x["gs12sl"]
         foot = f"ECG REAL · PTB-XL v1.0.3, registro nº {x['ecg_id']} · CC BY 4.0 · linha de base corrigida (mediana móvel)"
-        twelve_lead(sig, path(f"real_{k}"), footer=foot)
+        twelve_lead(sig, path(f"real_{k}"), footer=foot)  # exercícios: real_ex_*
         desc, ok = spec(m)
         items = [
             (f"anotação PTB-XL {code} = {x['scp_codes'].get(code)}", x["scp_codes"].get(code) == 100),
             (f"FC medida {hr:.0f} × 12SL {m['hr']:.0f} bpm (tolerância {tol:.0%})", hr is not None and abs(hr - m["hr"]) <= tol * m["hr"]),
             (desc, ok),
         ]
-        if k.startswith("iam_"):
+        if k in ("iam_anterior", "iam_inferior", "ex_iam"):
             items.append((f"estágio anotado: {x['infarction_stadium1']}", x["infarction_stadium1"].startswith("Stadium I") and "II" not in x["infarction_stadium1"].replace("I-II", "")))
         check(f"real_{k}", items)
