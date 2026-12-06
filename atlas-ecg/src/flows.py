@@ -124,7 +124,7 @@ def main():
         ("peri", "warn", "Pericardite / miopericardite: ausculta, eco, troponina, PCR"),
         ("q4", "q", "Jovem, assintomático, entalhe J, supra < 2 mm, estável em ECGs seriados?"),
         ("rp", "ok", "Repolarização precoce provável (diagnóstico de exclusão)"),
-        ("ser", "red", "Dúvida persiste com sintomas: ECGs seriados a cada 15–30 min, comparar com prévio, troponina, eco à beira-leito, discutir com hemodinâmica"),
+        ("ser", "red", "Dúvida persiste com sintomas: ECGs seriados a cada 10–20 min, comparar com prévio, troponina, eco à beira-leito, discutir com hemodinâmica"),
     ], [("s", "q0"), ("q0", "q1", "sim"), ("q1", "stemi", "sim"), ("q1", "q2", "limítrofe/não"), ("q0", "q2", "não/incerto"),
         ("q2", "sg", "sim"), ("q2", "q3", "não"), ("q3", "peri", "sim"), ("q3", "q4", "não"), ("q4", "rp", "sim"), ("q4", "ser", "não"), ("sg", "ser")], width=30)
 
