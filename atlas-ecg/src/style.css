@@ -168,3 +168,4 @@ figure.real figcaption b:first-child{color:#1b5e20}
 .plantao .bt::before { content: "▶ "; }
 .analog { background: #fff7ed; border-left: 1.3mm dashed #c2410c; } .analog .bt { color: #9a3412; }
 .analog p.small { font-size: 7.6pt; color: #7c5a44; font-style: italic; margin-top: 1.2mm; }
+h3.treine { break-before: page; }
