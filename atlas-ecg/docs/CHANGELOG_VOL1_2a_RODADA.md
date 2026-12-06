@@ -42,6 +42,18 @@ Resultado: 162 → **229 páginas**; 44 capítulos; 202 figuras (todas numeradas
 | 3.2 | Infográfico-resumo por Parte — **não realizado** nesta rodada | — |
 | 3.3 | Lista de figuras (202), lista de tabelas (54 com título), índice remissivo (103 termos, primeira menção por capítulo), 40 remissões "Capítulo N" clicáveis; numeração das listas gerada pela mesma regra do CSS e conferida (ex.: Fig. 9.17) | este commit |
 
+## 3ª etapa — tom explicativo e ilustrações (pedido do leitor)
+
+| Mudança | Onde | Commit |
+|---|---|---|
+| Texto reescrito em tom explicativo, menos acadêmico: o mecanismo vem antes do critério (o que acontece na célula e no circuito), frases mais curtas, analogias marcadas como simplificação | Todo o livro (frente, Partes I–X, Apêndice B) | 52fb85b, 56be468, este commit |
+| Siglas evitadas no texto corrido e nos títulos (escritas por extenso); nas tabelas, figuras e laudos, onde o espaço é curto, ficam as siglas consagradas, todas explicadas numa lista de **47 siglas** na frente do livro | Todo o livro; "Como usar" | este commit |
+| Capítulo 1 refeito: ambulância na avenida (analogia original), cargas + e − na célula, potencial de ação com a entrada e a saída de cada íon em palavras, eletrofisiologia do sistema de condução (nó sinusal, átrios, nó AV, His e ramos, Purkinje, hierarquia de marca-passos) e um batimento passo a passo em 8 quadros | Cap. 1 | 52fb85b |
+| 7 ilustrações originais (`src/ilustracoes.py`): coração aberto com o sistema de condução; sequência de ativação com vetor e traçado; cargas na célula; ambulância e observadores; pessoa com eletrodos e triângulo de Einthoven; nomenclatura do QRS; potencial de ação com íons | Caps. 1, 2, 4 | 52fb85b, 56be468 |
+| Índice remissivo atualizado para achar os termos escritos por extenso (103 termos) | Índice | este commit |
+
+Nenhum critério, número, referência ou limiar foi alterado na reescrita: um verificador comparou, bloco a bloco, os números e as chamadas de referência do texto antigo com os do novo. As poucas diferenças apontadas eram de forma ("2 × RR" virou "dois ciclos"; "BAV 1º grau" virou "PR longo"), conferidas uma a uma. Resultado: **242 páginas**; 307/307 verificações automáticas aprovadas.
+
 ## Referências acrescentadas
 [49] PTB-XL v1.0.3 (PhysioNet, DOI 10.13026/kfzx-aw45) · [50] PTB-XL+ (Sci Data 2023;10:279) · [51] Goldberger 2000 (PhysioNet, Circulation) · [52] Bernstein 2002 (código NBG, PACE). Todos os DOIs conferidos.
 

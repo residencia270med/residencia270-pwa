@@ -4,8 +4,8 @@ Versão: dezembro de 2026 · Atualização bibliográfica: até novembro de 2026
 
 ## 1. Síntese
 
-- PDF final: **229 páginas**, A4, sumário clicável (links internos com número de página) e marcadores (bookmarks) por parte, capítulo e seção.
-- **44 capítulos** em 11 partes + referências; **202 figuras** no texto (219 arquivos vetoriais SVG gerados); **67 tabelas**; **84 quadros** padronizados (pontos-chave, alerta, erro frequente, raciocínio clínico, evidência, dica de plantão, analogia, laudo).
+- PDF final: **242 páginas**, A4, sumário clicável (links internos com número de página) e marcadores (bookmarks) por parte, capítulo e seção.
+- **44 capítulos** em 11 partes + referências; **208 figuras** no texto (226 arquivos vetoriais SVG gerados); **67 tabelas**; **85 quadros** padronizados (pontos-chave, alerta, erro frequente, raciocínio clínico, evidência, dica de plantão, analogia, laudo).
 - **20 ECGs reais** do PTB-XL (CC BY 4.0) como painéis C e exercícios; listas de figuras e tabelas, índice remissivo, pergunta-guia em 40 capítulos e remissões internas clicáveis.
 - **18 fluxogramas** (mínimo exigido: 12); **16 casos clínicos** com a estrutura completa (cenário, ECG, pergunta, raciocínio, diagnóstico, conduta, erro comum).
 - Auditoria automática dos traçados: **307/307 verificações aprovadas** em 124 figuras com critérios mensuráveis.
@@ -37,7 +37,7 @@ Versão: dezembro de 2026 · Atualização bibliográfica: até novembro de 2026
 
 ## 3. Ilustrações
 
-A maior parte dos traçados é **sintética**, gerada por um motor vetorcardiográfico próprio (dipolo 3D projetado nas derivações pelas leis de Einthoven e Goldberger), em papel padrão (25 mm/s, 10 mm/mV, calibração de 1 mV, layout 3×4 + DII longo). Cada figura traz o selo **SINTÉTICO** (ou **SINTÉTICO · AUDITADO** quando passou por verificação numérica) e diagramas anatômicos/conceituais trazem **ESQUEMÁTICO**. Os **ECGs reais** vêm do PTB-XL v1.0.3 (PhysioNet, CC BY 4.0), com atribuição no rodapé de cada traçado (nº do registro, licença e processamento aplicado: só correção da linha de base por mediana móvel) e selo **REAL · PTB-XL nº · CC BY 4.0**; cada um passa por três checagens automáticas (anotação do padrão = 100, FC medida × GE 12SL, medida 12SL que define o padrão). Nenhuma figura, traçado, texto ou analogia do material Cardiopapers foi reproduzido.
+A maior parte dos traçados é **sintética**, gerada por um motor vetorcardiográfico próprio (dipolo 3D projetado nas derivações pelas leis de Einthoven e Goldberger), em papel padrão (25 mm/s, 10 mm/mV, calibração de 1 mV, layout 3×4 + DII longo). Cada figura traz o selo **SINTÉTICO** (ou **SINTÉTICO · AUDITADO** quando passou por verificação numérica) e diagramas anatômicos/conceituais trazem **ESQUEMÁTICO**. Os **ECGs reais** vêm do PTB-XL v1.0.3 (PhysioNet, CC BY 4.0), com atribuição no rodapé de cada traçado (nº do registro, licença e processamento aplicado: só correção da linha de base por mediana móvel) e selo **REAL · PTB-XL nº · CC BY 4.0**; cada um passa por três checagens automáticas (anotação do padrão = 100, FC medida × GE 12SL, medida 12SL que define o padrão). Nenhuma figura, traçado, texto ou analogia do material Cardiopapers foi reproduzido. As 7 ilustrações anatômicas e didáticas do Capítulo 1 em diante (coração com o sistema de condução, sequência de ativação batimento a batimento, cargas na célula, analogia da ambulância, pessoa com as derivações, nomenclatura do QRS e potencial de ação com os íons) são desenhos vetoriais originais gerados por `src/ilustracoes.py`; seguem ideias didáticas comuns ao ensino de ECG, sem copiar nenhum desenho.
 
 Fluxogramas: fluxo_assintomatico, fluxo_bav, fluxo_bradi, fluxo_choque, fluxo_dor_toracica, fluxo_eixo, fluxo_infra_t, fluxo_leitura, fluxo_palpitacoes, fluxo_qrs_estreito, fluxo_qrs_largo, fluxo_qrs_largo_ritmo_sinusal, fluxo_qt, fluxo_regularidade, fluxo_sincope, fluxo_sintomas, fluxo_supra, fluxo_taqui_geral.
 
