@@ -1,6 +1,6 @@
 <section class="part"><div class="num">VII</div><div class="kicker">Parte VII</div>
 <h1>Outras condições com expressão eletrocardiográfica</h1>
-<div class="lead">Cardiomiopatias, doenças do pericárdio e do miocárdio, circulação pulmonar, canalopatias, distúrbios eletrolíticos, fármacos, temperatura, dispositivos e artefatos.
+<div class="lead">Cardiomiopatias, doenças do pericárdio e do miocárdio, circulação pulmonar, canalopatias, distúrbios eletrolíticos, fármacos e temperatura; marca-passo e CDI; troca de eletrodos e artefatos; ECG pediátrico normal.
 <ul><li>Achados específicos × sugestivos × inespecíficos</li><li>Quando o ECG muda a conduta imediata</li></ul></div></section>
 
 <h2><span class="cn">Capítulo 28</span>Cardiomiopatias e doenças do miocárdio e do pericárdio</h2>
@@ -93,11 +93,68 @@
 <h3>Hipotermia</h3>
 <figure class="ecg"><img src="fig/hipotermia_B.svg"><figcaption>Hipotermia: bradicardia sinusal, <b>onda J de Osborn</b> (deflexão positiva na junção QRS-ST, mais evidente em derivações inferiores e laterais, proporcional ao grau de hipotermia), intervalos prolongados e artefato de tremor. Abaixo de ~30 °C: FA lenta, BAV, FV e assistolia; manipulação suave e reaquecimento. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
 
-<h2><span class="cn">Capítulo 32</span>Marca-passo, troca de eletrodos e artefatos</h2>
-<h3>Marca-passo</h3>
+<h2><span class="cn">Capítulo 32</span>Marca-passo, ressincronizador e CDI</h2>
+<p class="intro">O ECG do portador de dispositivo cardíaco eletrônico implantável (DCEI) gira em torno de um artefato: a <b>espícula</b>, o registro do estímulo elétrico. Ele não diz qual aparelho o paciente tem (marca-passo, ressincronizador e CDI estimulam do mesmo jeito), mas mostra se a estimulação e a sensibilidade estão funcionando<sup class="r">[1]</sup>.</p>
+<h3>Tipos de dispositivo</h3>
+<table><caption>Dispositivos cardíacos eletrônicos implantáveis (adaptado da SBC 2022, Tab. 14.1)<sup class="r">[1]</sup></caption>
+<thead><tr><th>Dispositivo</th><th>O que faz</th><th>Indicação clássica</th></tr></thead>
+<tbody>
+<tr><td>Marca-passo convencional</td><td>Estimula átrio e/ou ventrículo</td><td>Bradiarritmias</td></tr>
+<tr><td>Ressincronizador (TRC)</td><td>Estimula átrio e os dois ventrículos</td><td>Insuficiência cardíaca refratária com BRE</td></tr>
+<tr><td>CDI</td><td>Estimula e trata taquiarritmias ventriculares (estimulação antitaquicardia, choque)</td><td>Prevenção de morte súbita</td></tr>
+<tr><td>CDI com ressincronizador</td><td>As duas funções</td><td>IC refratária com BRE e prevenção de morte súbita</td></tr>
+</tbody></table>
+<p>A espícula é grande na estimulação <b>unipolar</b> (o circuito vai da ponta do eletrodo à carcaça do gerador) e pequena, às vezes quase invisível, na <b>bipolar</b> (os dois polos ficam na ponta do eletrodo). Espícula invisível não é ausência de estimulação: procure o QRS largo “sem P” em ritmo regular e use o filtro de alta frequência do aparelho, se houver<sup class="r">[1]</sup>.</p>
+<h3>O código de cinco letras (NBG)</h3>
+<table><caption>Código genérico NASPE/BPEG revisado (2002)<sup class="r">[1,52]</sup></caption>
+<thead><tr><th>Posição</th><th>Significado</th><th>Letras</th></tr></thead>
+<tbody>
+<tr><td>I</td><td>Câmara estimulada</td><td>O nenhuma · A átrio · V ventrículo · D dupla (A + V)</td></tr>
+<tr><td>II</td><td>Câmara sentida</td><td>O · A · V · D</td></tr>
+<tr><td>III</td><td>Resposta ao evento sentido</td><td>O nenhuma · I inibe · T deflagra · D dupla (I + T)</td></tr>
+<tr><td>IV</td><td>Modulação de frequência</td><td>O nenhuma · R frequência variável pelo sensor</td></tr>
+<tr><td>V</td><td>Estimulação multissítio</td><td>O · A · V · D</td></tr>
+</tbody></table>
+<p>Na prática, as três primeiras letras descrevem o modo: <b>VVI</b> estimula o ventrículo, sente o ventrículo e se inibe quando há QRS próprio; <b>AAI</b> faz o mesmo no átrio; <b>DDD</b> estimula e sente as duas câmaras, inibe-se diante de eventos próprios e, ao sentir uma P, deflagra o ventrículo após o intervalo AV; <b>VDD</b> sente o átrio e estimula só o ventrículo. A letra R (VVIR, DDDR) indica que a frequência sobe com a atividade física, por um sensor.</p>
+<h3>Termos que o laudo usa</h3>
+<table><caption>Vocabulário mínimo (SBC 2022, item 14.1.1)<sup class="r">[1]</sup></caption>
+<tbody>
+<tr><td><b>Captura</b></td><td>Despolarização provocada pela espícula (P ou QRS logo após ela)</td></tr>
+<tr><td><b>Frequência básica</b></td><td>Frequência de estimulação sem interferência de batimentos próprios</td></tr>
+<tr><td><b>Intervalo AV (IAV)</b></td><td>Da P sentida ou estimulada até a espícula ventricular</td></tr>
+<tr><td><b>Sensibilidade</b></td><td>Capacidade de reconhecer a P ou o QRS próprios</td></tr>
+<tr><td><b>Inibição normal</b></td><td>Ausência de espícula porque o ritmo próprio está acima da frequência básica</td></tr>
+<tr><td><b>Limite máximo de frequência</b></td><td>Teto de estimulação (por sensor ou por rastreamento da P)</td></tr>
+</tbody></table>
+<h3>Os modos no traçado</h3>
+<figure class="ecg"><img src="fig/mp_aai.svg"><figcaption><b>AAI a 70/min.</b> Cada espícula atrial é seguida de P e, 200 ms depois, de QRS estreito conduzido pelo sistema normal. Serve a quem tem doença do nó sinusal com condução AV preservada. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
+<figure class="ecg"><img src="fig/mp_vvi.svg"><figcaption><b>VVI a 60/min: inibição e escape.</b> Enquanto o ritmo próprio está a 80/min, o marca-passo “vê” os QRS e não estimula (inibição normal, sem espículas). Quando o ritmo próprio para, a primeira espícula surge exatamente 1.000 ms após o último QRS sentido, e a estimulação segue a 60/min com QRS largo. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
+<figure class="ecg"><img src="fig/mp_vdd.svg"><figcaption><b>Átrio sentido, ventrículo estimulado (VDD, ou DDD rastreando a P).</b> Não há espícula atrial: a P é própria. Cada P é seguida de espícula ventricular após o intervalo AV programado (160 ms). A FC ventricular acompanha a sinusal. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
 <figure class="ecg"><img src="fig/mp_dupla_camara.svg"><figcaption>Marca-passo de dupla câmara (DDD) com estimulação atrial e ventricular: espícula atrial seguida de P, espícula ventricular seguida de QRS largo com morfologia de BRE (estimulação do ápice/septo do VD) e eixo superior. A estimulação do sistema de condução (His/ramo esquerdo) gera QRS mais estreitos. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
 <figure class="ecg real"><img src="fig/real_marcapasso.svg"><figcaption><b>C — ECG real.</b> Ritmo de marca-passo (anotação PTB-XL: <i>PACE</i>). Estimulação ventricular a 70/min: espícula seguida de QRS largo com eixo superior, padrão esperado na estimulação do ápice do VD. Medidas automáticas (GE 12SL, PTB-XL+): FC 70 bpm, QRS 184 ms, eixo do QRS -82°.<sup class="r">[49,50]</sup> <span class="tag real">REAL · PTB-XL nº 144 · CC BY 4.0</span></figcaption></figure>
+<h3>Ler o ECG do marca-passo em quatro perguntas</h3>
+<ol>
+<li><b>Há espículas?</b> Atriais, ventriculares ou ambas. Se não há, o ritmo próprio está inibindo o aparelho (normal, se a FC estiver acima da básica) ou há sensibilidade excessiva (anormal, se houver pausa).</li>
+<li><b>Cada espícula captura?</b> Espícula atrial seguida de P; ventricular, de QRS largo. Espícula sem resposta fora do período refratário é <b>perda de captura</b>.</li>
+<li><b>O aparelho sente o ritmo próprio?</b> Espículas que ignoram P ou QRS próprios, caindo no meio do ciclo, indicam <b>falha de sensibilidade</b>.</li>
+<li><b>As pausas respeitam a frequência básica?</b> Uma pausa maior que o intervalo básico, sem espícula, sugere <b>sensibilidade excessiva</b> (o aparelho “viu” algo que não era QRS).</li>
+</ol>
+<h3>Disfunções</h3>
+
 <figure class="ecg"><img src="fig/mp_falha_captura.svg"><figcaption>Falha de captura: espículas ventriculares não seguidas de QRS. Outras disfunções: falha de sensibilidade (undersensing — espículas em momentos inadequados, inclusive sobre a T), falha de estimulação (oversensing — pausas sem espículas), taquicardia mediada por marca-passo. Causas: deslocamento do eletrodo, aumento de limiar (hipercalemia, fármacos, IAM), fratura, bateria. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
+<figure class="ecg"><img src="fig/mp_undersensing.svg"><figcaption><b>Falha de sensibilidade (undersensing).</b> As espículas seguem a intervalo fixo de 1.000 ms, como se não houvesse ritmo próprio. Quando caem logo após um QRS próprio, sobre o ST ou a T, não capturam porque o ventrículo está refratário: isso não é perda de captura. Espícula sobre a T pode, raramente, desencadear arritmia ventricular. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
+<figure class="ecg"><img src="fig/mp_oversensing.svg"><figcaption><b>Sensibilidade excessiva (oversensing).</b> Durante o esforço do braço, miopotenciais são interpretados como QRS e o VVI se inibe: pausa de 3.100 ms, três vezes o intervalo básico, sem nenhuma espícula. Em dependentes do marca-passo, pode causar síncope. Outras fontes: interferência eletromagnética e onda T ampla<sup class="r">[1]</sup>. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
+<table><caption>Outros achados no ECG do portador de DCEI (SBC 2022, item 14.1.2)<sup class="r">[1]</sup></caption>
+<tbody>
+<tr><td><b>Fusão</b></td><td>Espícula e ativação própria simultâneas: QRS (ou P) com morfologia intermediária entre o estimulado e o próprio. É normal.</td></tr>
+<tr><td><b>Pseudofusão</b></td><td>Espícula sobre um QRS próprio, sem alterá-lo: o QRS é igual ao espontâneo. Também é normal.</td></tr>
+<tr><td><b>Taquicardia mediada pelo marca-passo</b></td><td>Só em DCEI atrioventriculares: P retrógrada sentida → estímulo ventricular → nova P retrógrada; o aparelho é o ramo anterógrado do circuito.</td></tr>
+<tr><td><b>Taquicardia conduzida pelo marca-passo</b></td><td>Arritmia atrial (FA, flutter) sentida pelo canal atrial e “copiada” no ventrículo em frequência alta, até o limite máximo.</td></tr>
+</tbody></table>
+<div class="box think"><span class="bt">Raciocínio clínico aplicado</span><p>Diante de disfunção, pergunte primeiro se o paciente depende do marca-passo e se está estável. Depois, peça avaliação do serviço de estimulação (telemetria); o ECG sugere o problema, a interrogação do aparelho confirma. Isquemia aguda em ritmo de marca-passo tem critérios próprios (Capítulo 16). Na TRC, a morfologia do QRS depende da posição dos eletrodos: compare com o ECG de referência do paciente.</p></div>
+<h2><span class="cn">Capítulo 33</span>Troca de eletrodos e artefatos</h2>
+<p class="intro">Antes de interpretar um achado estranho, confira se o traçado é confiável: eletrodo no lugar errado e artefato simulam doença com frequência.</p>
+
 <h3>Troca de eletrodos</h3>
 <figure class="ecg"><img src="fig/troca_bracos.svg"><figcaption>Inversão dos eletrodos dos braços (LA ↔ RA): DI invertido (P, QRS e T negativos), aVR “positivo” e trocas DII ↔ DIII e aVR ↔ aVL; precordiais normais. Diferencial com dextrocardia, em que a progressão de R nas precordiais também está invertida. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
 <figure><img src="fig/troca_eletrodos_lado_a_lado.svg"><figcaption><b>Troca LA ↔ RA, lado a lado com o correto</b> (mesmo paciente). DI inverte (P, QRS e T negativos); DII e DIII trocam de lugar; aVR e aVL trocam; aVF não muda, nem as precordiais. Se as precordiais também estiverem “ao contrário”, pense em dextrocardia. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
@@ -111,4 +168,50 @@
 <h3>Artefatos</h3>
 <figure><img src="fig/artefatos.svg"><figcaption>Artefatos comuns: tremor muscular (alta frequência irregular, simula FA/flutter), interferência elétrica de 60 Hz (oscilação fina regular), linha de base oscilante (respiração/movimento), artefato de movimento simulando TV (procure QRS normais “marchando” através do “artefato” no ritmo). <span class="tag">SINTÉTICO</span></figcaption></figure>
 <div class="box pitfall"><span class="bt">Artefato que vira “TV”</span><p>Antes de cardioverter uma “TV” em paciente consciente e com pulso normal, confira: há QRS normais visíveis no meio do traçado, no ritmo basal? O monitor mostra outra derivação limpa? O paciente estava escovando dentes, tremendo ou em fisioterapia? Pseudotaquicardias por artefato já motivaram procedimentos desnecessários.</p></div>
-<div class="refs"><b>Referências da Parte VII:</b> [13] ESC 2022 AV/MSC; [27] Macfarlane 2015; [28] Antzelevitch 2016; [29] Priori 2013; [32] ESC 2023 cardiomiopatias; [33] AHA/ACC 2024 CMH; [34] Marcus 2010; [35] Corrado 2020; [36] ESC 2025 miocardite/pericardite; [37] ESC 2019 TEP; [38] ESC/ERS 2022 HP; [40] Sharma 2017.</div>
+
+<h2><span class="cn">Capítulo 34</span>ECG pediátrico normal</h2>
+<p class="intro">O ECG da criança segue os mesmos passos do adulto, mas os valores normais mudam com a idade. O recém-nascido nasce com predomínio do ventrículo direito, herança da circulação fetal; ao fim do primeiro mês os ventrículos se equiparam e, depois, o esquerdo passa a predominar. Só por volta dos 2–3 anos o traçado começa a se parecer com o do adulto<sup class="r">[1]</sup>.</p>
+<div class="box pitfall"><span class="bt">Erro frequente</span><p>Aplicar critérios de adulto em criança. Eixo de +120° no recém-nascido, R dominante em V1 no lactente e T negativa de V1 a V3 no escolar são <b>normais para a idade</b>. A leitura automática do eletrocardiógrafo tem acurácia questionável em pediatria e não deve ser usada como laudo<sup class="r">[1]</sup>.</p></div>
+<h3>Técnica</h3>
+<p>Registre as 12 derivações e acrescente V3R e V4R quando houver suspeita de sobrecarga das câmaras direitas. Artefatos são comuns: eletrodos grandes para o tórax pequeno, deformidades torácicas e movimento. Em neonatos e lactentes, use o segmento <b>TP</b> como linha de base para medir o ST<sup class="r">[1]</sup>.</p>
+<h3>Valores normais por idade</h3>
+<div class="tkeep"><table class="ped"><caption>Valores normais por faixa etária (limites inferior–superior), reproduzidos da SBC 2022, Tab. 13.2<sup class="r">[1]</sup></caption>
+<thead><tr><th>Idade</th><th>FC (bpm)</th><th>P (mV)</th><th>PR em DII (ms)</th><th>QRS (ms)</th><th>Eixo do QRS (°)</th></tr></thead>
+<tbody>
+<tr><td>0–1 dia</td><td>94–155</td><td>0,01–0,28</td><td>80–200</td><td>20–100</td><td>59–189</td></tr>
+<tr><td>1–3 dias</td><td>91–158</td><td>0,03–0,28</td><td>80–140</td><td>20–70</td><td>64–197</td></tr>
+<tr><td>3–7 dias</td><td>90–166</td><td>0,07–0,29</td><td>70–150</td><td>20–70</td><td>76–191</td></tr>
+<tr><td>7–30 dias</td><td>106–182</td><td>0,07–0,30</td><td>70–140</td><td>20–80</td><td>70–160</td></tr>
+<tr><td>1–3 meses</td><td>120–179</td><td>0,07–0,26</td><td>70–130</td><td>20–80</td><td>30–115</td></tr>
+<tr><td>3–6 meses</td><td>105–185</td><td>0,04–0,27</td><td>70–150</td><td>20–80</td><td>7–105</td></tr>
+<tr><td>6–12 meses</td><td>108–169</td><td>0,06–0,25</td><td>70–160</td><td>30–80</td><td>6–98</td></tr>
+<tr><td>1–3 anos</td><td>89–152</td><td>0,07–0,25</td><td>80–150</td><td>30–80</td><td>7–102</td></tr>
+<tr><td>3–5 anos</td><td>73–137</td><td>0,03–0,25</td><td>80–160</td><td>30–70</td><td>6–104</td></tr>
+<tr><td>5–8 anos</td><td>65–133</td><td>0,04–0,25</td><td>90–160</td><td>30–80</td><td>10–139</td></tr>
+<tr><td>8–12 anos</td><td>62–160*</td><td>0,03–0,25</td><td>90–170</td><td>40–90</td><td>6–116</td></tr>
+<tr><td>12–16 anos</td><td>60–120</td><td>0,03–0,25</td><td>90–180</td><td>40–90</td><td>9–128</td></tr>
+</tbody></table></div>
+<p class="src">Os dados derivam em grande parte do estudo canadense de Davignon et al., como informa a diretriz; a SBC ressalta que não está claro se podem ser extrapolados para crianças brasileiras. *Valor como impresso na diretriz; a fonte original não foi consultada nesta edição.</p>
+<h3>O que é normal e muda com a idade</h3>
+<ul>
+<li><b>FC e ritmo:</b> a FC sobe do nascimento até o 1º–2º mês e cai progressivamente até valores de adulto por volta dos 12 anos. Arritmia sinusal respiratória é frequente; ritmo juncional ocorre em até um terço das crianças normais, sobretudo no sono<sup class="r">[1]</sup>.</li>
+<li><b>Condução AV:</b> BAV de 1º grau e de 2º grau tipo I aparecem em cerca de 10% das crianças e até 20% dos adolescentes normais, mais no sono. BAV tipo II, avançado e total são, em geral, patológicos; o BAV total congênito isolado (≈ 1:20.000 nascidos vivos) associa-se a anticorpos maternos anti-Ro/SSA e anti-La/SSB<sup class="r">[1]</sup>.</li>
+<li><b>Eixo e dominância:</b> nos primeiros dias o eixo do QRS fica entre ≈ +55° e +200°, refletindo o predomínio do VD; aos 6 meses está perto de +65°. A R de V1 cresce no 1º mês e depois diminui; deve ser &lt; 18 mm no 1º ano e &lt; 10 mm depois. Até os 6 meses a R de V1 é maior que a de V6; entre 6 e 12 meses se igualam<sup class="r">[1]</sup>.</li>
+<li><b>Ondas Q:</b> podem ser profundas nas inferiores e laterais (ativação septal), com duração ≤ 30 ms. <b>Q em V1 é sempre patológica</b><sup class="r">[1]</sup>.</li>
+<li><b>Onda T:</b> positiva em V1 ao nascer; negativa em V1 ao fim da 1ª semana. Entre 7 dias e 7 anos, T positiva em V1 sugere sobrecarga de VD. A T pode ficar negativa de V1 a V4 (padrão juvenil) até os 12–14 anos<sup class="r">[1]</sup>.</li>
+<li><b>ST e U:</b> supra de até 3 mm nas precordiais direitas é achado normal, sobretudo após 1 ano; onda U pode ser proeminente<sup class="r">[1]</sup>.</li>
+</ul>
+<figure class="ecg"><img src="fig/ped_lactente.svg"><figcaption><b>Lactente de 3 semanas, ECG normal para a idade.</b> FC 150 bpm, PR ≈ 105 ms, QRS ≈ 60 ms, eixo ≈ +100°, R dominante em V1 (R &gt; S, R &lt; 18 mm) e T negativa em V1. Em um adulto, eixo à direita com R ampla em V1 sugeriria sobrecarga de VD; aqui é o esperado. Valores conferidos com a faixa de 7–30 dias da Tab. 13.2. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
+<figure class="ecg"><img src="fig/ped_escolar.svg"><figcaption><b>Criança de 6 anos: padrão juvenil.</b> FC 95 bpm, PR ≈ 130 ms, QRS ≈ 70 ms, eixo ≈ +70°, T negativa de V1 a V3/V4 e positiva em V5–V6. Normal até os 12–14 anos; a persistência depois dessa idade é variante do normal em 1–3% e merece investigação<sup class="r">[1]</sup>. Valores conferidos com a faixa de 5–8 anos. <span class="tag">SINTÉTICO · AUDITADO</span></figcaption></figure>
+<h3>Intervalo QT na criança</h3>
+<p>Meça o QT em DII, V5 e V6 e use o maior; em arritmia sinusal importante, faça a média de vários ciclos. Não inclua a U bem separada da T; se houver fusão ou U ampla (&gt; 50% da T), use a técnica da tangente. O QTc sobe fisiologicamente por volta dos 2 meses (média ≈ 410 ms) e volta aos valores da 1ª semana aos 6 meses<sup class="r">[1]</sup>.</p>
+<div class="box evid"><span class="bt">Evidência e diretrizes</span><p>A SBC 2022 traz dois limites para o QTc pediátrico: até <b>440 ms</b> (percentil 97,5) no capítulo de crianças e até <b>460 ms</b> no capítulo de repolarização. Este manual registra a divergência em vez de escolher um número: QTc entre 440 e 460 ms em criança pede repetição do traçado, revisão de fármacos e eletrólitos e, conforme o contexto, avaliação especializada<sup class="r">[1]</sup>.</p></div>
+<h3>Sobrecargas e situs</h3>
+<table><caption>Pistas de sobrecarga e de posição cardíaca na criança (SBC 2022, item 13)<sup class="r">[1]</sup></caption>
+<tbody>
+<tr><td><b>Sobrecarga de VD</b></td><td>T positiva em V1 após a 1ª semana; R aumentada em V1 e S em V6. QR em V1 sugere sobrecarga de pressão; rSR′, de volume.</td></tr>
+<tr><td><b>Sobrecarga de VE</b></td><td>Acurácia limitada. Ajudam: S aumentada em V1, R aumentada em V6, alterações da T em V5–V6.</td></tr>
+<tr><td><b>Biventricular</b></td><td>Complexos amplos e isodifásicos nas precordiais médias (Katz-Wachtel); R + S &gt; 60 mm em V4 é bastante específico.</td></tr>
+<tr><td><b>Situs inversus</b></td><td>P negativa em DI e V6. Diferenciais: troca de eletrodos dos braços e ritmo atrial esquerdo.</td></tr>
+</tbody></table>
+<div class="refs"><b>Referências da Parte VII:</b> [13] ESC 2022 AV/MSC; [27] Macfarlane 2015; [28] Antzelevitch 2016; [29] Priori 2013; [32] ESC 2023 cardiomiopatias; [33] AHA/ACC 2024 CMH; [34] Marcus 2010; [35] Corrado 2020; [36] ESC 2025 miocardite/pericardite; [37] ESC 2019 TEP; [38] ESC/ERS 2022 HP; [40] Sharma 2017; [52] Bernstein 2002 (código NBG).</div>

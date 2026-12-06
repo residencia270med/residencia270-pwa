@@ -63,6 +63,7 @@ REFS = [
     (50, "Strodthoff N, Mehari T, Nagel C, et al.", "PTB-XL+, a comprehensive electrocardiographic feature dataset", "Sci Data. 2023;10:279 · PhysioNet, versão 1.0.1 (DOI 10.13026/g6h6-7g88)", "PhysioNet", 2023, "10.1038/s41597-023-02153-8", "https://physionet.org/content/ptb-xl-plus/1.0.1/", "Crossref",
      "Licença CC BY 4.0. Fonte das medidas automáticas (algoritmo GE 12SL) citadas nas legendas dos painéis C."),
     (51, "Goldberger AL, Amaral LAN, Glass L, et al.", "PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals", "Circulation. 2000;101(23):e215-e220", "—", 2000, "10.1161/01.CIR.101.23.e215", "", "Crossref", "Citação padrão exigida pela PhysioNet."),
+    (52, "Bernstein AD, Daubert JC, Fletcher RD, et al.", "The revised NASPE/BPEG generic code for antibradycardia, adaptive-rate, and multisite pacing", "Pacing Clin Electrophysiol. 2002;25(2):260-264", "NASPE/BPEG", 2002, "10.1046/j.1460-9592.2002.00260.x", "", "Crossref", "Código citado também pela SBC 2022 (ref. 180 da diretriz)."),
 ]
 
 
