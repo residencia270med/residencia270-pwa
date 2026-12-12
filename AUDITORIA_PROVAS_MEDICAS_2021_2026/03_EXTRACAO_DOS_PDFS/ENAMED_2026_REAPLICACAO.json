@@ -1,0 +1,1627 @@
+[
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 1,
+  "paginas": [
+   3
+  ],
+  "enunciado": "Homem de 66 anos, com hipertensão arterial sistêmica bem controlada, comparece à Unidade de Pronto Atendimento com\npalpitações de início súbito há cerca de 2 horas. Nega outros sintomas. O exame físico revela PA 128 × 78 mmHg, FC 135 bpm e\nSatO2 98% em ar ambiente. O ECG mostra o seguinte resultado:\n[FIGURA]\nQual é a conduta adequada nesse caso?",
+  "alternativas": {
+   "A": "Implantar marca-passo temporário.",
+   "B": "Proceder à cardioversão elétrica.",
+   "C": "Realizar ecocardiograma transesofágico.",
+   "D": "Iniciar anticoagulação plena."
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 2,
+  "paginas": [
+   3
+  ],
+  "enunciado": "A equipe de fisioterapia de uma maternidade chama o médico plantonista para reavaliar um neonato de 28 semanas de idade\ngestacional, nascido há 1 hora via parto vaginal, com peso adequado. O recém-nascido foi reanimado, intubado e colocado\nem ventilação mecânica. A fisioterapeuta informa que, após atendimento e ajustes do ventilador, o recém-nascido permanece\nnecessitando de FiO2 de 50% para manter SatO2 92%. A radiografia de tórax evidencia infiltrado reticular em vidro moído.\nQual é a conduta preconizada em relação ao uso de surfactante para esse recém-nascido?",
+  "alternativas": {
+   "A": "Administrar surfactante exógeno por via endotraqueal e mantê-lo em ventilação mecânica.",
+   "B": "Manter observação e reservar surfactante, se houver necessidade de ventilação de alta frequência.",
+   "C": "Administrar surfactante exógeno por via inalatória e transicionar para ventilação não invasiva com CPAP.",
+   "D": "Aumentar a FiO2 para 60% e administrar surfactante, se necessário."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 3,
+  "paginas": [
+   3,
+   4
+  ],
+  "enunciado": "Homem de 76 anos, sem comorbidades, encontra-se no 4º dia de pós-operatório de colectomia subtotal por neoplasia\nobstrutiva. Evoluiu com náuseas persistentes, distensão abdominal e sonolência. Ao exame: PA 95 × 60 mmHg;\nFC 118 bpm; mucosas secas e redução do turgor cutâneo, sem sinais de irritação peritoneal. Desde a cirurgia, está em uso de\nsonda nasogástrica, com débito entre 700 e 1.000 mL/dia.\nConsiderando-se a clínica do paciente, que alteração acidobásica e hidroeletrolítica se espera identificar?",
+  "alternativas": {
+   "A": "Acidose respiratória hipercalêmica.",
+   "B": "Alcalose respiratória hipoclorêmica.",
+   "C": "Alcalose metabólica hipocalêmica.",
+   "D": "Acidose metabólica hiperclorêmica. ÁREA LIVRE CADERNO 01 Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 4,
+  "paginas": [
+   4
+  ],
+  "enunciado": "Mulher de 51 anos é atendida em Unidade Básica de Saúde\ncom queixa de ondas de calor, principalmente no tronco e\nna face, acompanhadas de sudorese, vertigem, palpitações,\ncefaleia e insônia. Refere que essas crises acontecem por volta\nde 6 a 8 vezes por dia, especialmente à noite. A paciente relata,\nainda, irritabilidade, diminuição da libido, esquecimento e\nansiedade. Sua última menstruação foi há 14 meses. Tem\nhipertensão, controlada com enalapril e hidroclorotiazida, e\ndiabetes mellitus, tratado com dieta e exercícios. Sem outros\nsintomas, comorbidades ou cirurgias prévias. Ao exame físico,\napresenta PA 130 x 80 mmHg, FC 86 bpm e IMC 30,4 kg/m2.\nSem outras alterações. Exames recentes: mamografia com\nBI-RADS 2 bilateralmente, citopatológico de colo uterino\nnegativo para células malignas.\nQual é o tratamento indicado para controlar os sintomas\ndessa paciente?",
+  "alternativas": {
+   "A": "Etinilestradiol 0,020 mg e drospirenona 3 mg via oral, 24 comprimidos por mês.",
+   "B": "Valerato de estradiol 2 mg via oral, 1 comprimido por dia.",
+   "C": "Fluoxetina 20 mg via oral, 1 comprimido por dia.",
+   "D": "17 β-estradiol gel percutâneo 0,5 mg, diário; e progesterona micronizada 200 mg via oral, 12 comprimidos por mês."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 5,
+  "paginas": [
+   4
+  ],
+  "enunciado": "Menino de 9 anos é atendido em Unidade Básica de Saúde\ncom quadro clínico sugestivo de dengue. Apresenta febre há\n4 dias, que cessou nas últimas 12 horas. A mãe relata que a\ncriança ficou muito sonolenta e parou de urinar. Ao exame\nfísico, o paciente encontra-se letárgico, com extremidades\nfrias e pálidas, tempo de enchimento capilar de 4 segundos,\npulso radial filiforme e rápido. A pressão arterial não pôde ser\naferida com precisão.\nQual é a prescrição imediata de acordo com a classificação\nfuncional do caso?",
+  "alternativas": {
+   "A": "20 mL/kg de solução de Cloreto de Sódio 0,9%, via endovenosa, em até 20 minutos.",
+   "B": "10 mL/kg de solução de Cloreto de Sódio 0,9%, via parenteral, em 60 minutos.",
+   "C": "10 mL/kg de sais de reidratação oral, via sonda nasogástrica, em 90 minutos.",
+   "D": "20 mL/kg de sais de reidratação oral, via oral, em 120 minutos. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 6,
+  "paginas": [
+   4
+  ],
+  "enunciado": "A equipe multiprofissional de determinada Unidade Básica\nde Saúde realiza uma análise do perfil das mulheres que\nfazem acompanhamento médico no território. Os dados do\nSISAB e do e-SUS revelam que 37% das mulheres com idade\nentre 45 e 59 anos relataram queixas moderadas a graves,\ncomo insônia, irritabilidade, fogachos e sintomas urogenitais;\ndessas mulheres, 68% têm diagnóstico de hipertensão e 32%\nsão diabéticas.\nConsiderando-se esse contexto e as políticas públicas\nbrasileiras, quais estratégias devem ser aplicadas?",
+  "alternativas": {
+   "A": "Estruturar fluxos para a Rede de Atenção Psicossocial e orientar o rastreio de outras comorbidades.",
+   "B": "Referenciar os casos com múltiplas comorbidades para a Rede Alyne e propiciar matriciamento dos casos.",
+   "C": "Ampliar a abordagem multiprofissional das comorbidades e realizar ações educativas no território.",
+   "D": "Articular cuidado com a rede intersetorial e abordar as interseccionalidades das mulheres."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 7,
+  "paginas": [
+   4,
+   5
+  ],
+  "enunciado": "Mulher de 38 anos, professora universitária, é atendida no\nambulatório de clínica médica queixando-se de ganho de\npeso de 6 kg em 2 meses. Durante a consulta, relata que\nsempre foi altamente produtiva do ponto de vista acadêmico\ne profissional, mas refere dificuldade de se concentrar no\ntrabalho, hipersonia, fadiga, desânimo e sentimento constante\nde tristeza, com início há 3 meses. Exames laboratoriais, como\nhemograma, dosagem sérica de TSH e bioquímica sérica, sem\nalterações.\nConsiderando-se a principal hipótese diagnóstica, qual é a\nprimeira linha de tratamento farmacológica indicada nesse\ncaso?",
+  "alternativas": {
+   "A": "Topiramato.",
+   "B": "Fluoxetina.",
+   "C": "Lisdexanfetamina.",
+   "D": "Amitriptilina. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 8,
+  "paginas": [
+   5
+  ],
+  "enunciado": "Homem de 66 anos, com doença renal crônica estágio G4,\ncreatinina basal 2,4 mg/dL, diabetes mellitus e insuficiência\ncardíaca, é levado à emergência pelo SAMU com quadro de\nfebre baixa, inapetência, diarreia e vômitos há 3 dias. Faz uso\nde enalapril 20 mg/dia, carvedilol 25 mg/dia, furosemida\n40 mg/dia, dapagliflozina 10 mg/dia, insulina glargina\n30 UI/dia e atorvastatina 40 mg/dia. Na admissão, apresenta\nPA 92 × 58 mmHg, FC 112 bpm, FR 22 ipm e temperatura\naxilar 37,8 °C. Exame físico: perfusão lentificada; desidratado\n(2+/4+); sonolento, mas responsivo. Os exames laboratoriais\nmostram os seguintes resultados:\nExame\nResultado\nValor de referência\nCreatinina sérica\n3,90 mg/dL\n0,70 a 1,20 mg/dL\npH (gasometria arterial)\n7,33\n7,35 a 7,45\nBicarbonato (HC03\n– )\n18 mEq/L\n22 a 26 mEq/L\nGlicemia\n132 mg/dL\n70 a 99 mg/dL\nCorpos cetônicos (sangue)\nPositivo\nNegativo\nLactato\n1,8 mmol/L\naté 2,0 mmol/L\nPotássio\n4,9 mEq/L\n3,5 a 5,1 mEq/L\nQual é o manejo em relação ao uso da dapagliflozina nesse\ncaso?",
+  "alternativas": {
+   "A": "Descontinuar definitivamente.",
+   "B": "Reduzir a dose.",
+   "C": "Manter prescrição habitual.",
+   "D": "Suspender temporariamente."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 9,
+  "paginas": [
+   5
+  ],
+  "enunciado": "Uma criança de 10 meses é levada a uma Unidade Básica\nde Saúde para atendimento. A mãe relata que a criança\napresentou picos de temperatura de 39 a 40 °C, por 3 dias,\nsem foco aparente, mantendo bom estado geral. No 4º dia,\na febre cessou, mas surgiu exantema maculopapular róseo,\npredominantemente em tronco, com discreta disseminação\npara pescoço e membros. Ao exame físico, a criança apresenta-\nse afebril, ativa e sem sinais de gravidade.\nAlém do acompanhamento clínico, a conduta indicada nessa\nsituação é",
+  "alternativas": {
+   "A": "realizar notificação do caso.",
+   "B": "orientar tratamento sintomático.",
+   "C": "solicitar detecção de antígenos virais.",
+   "D": "indicar isolamento domiciliar. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 10,
+  "paginas": [
+   5
+  ],
+  "enunciado": "Homem, 30 anos, sofreu trauma contuso de alto impacto, em\nregião pélvica, ao andar de bicicleta. No exame físico inicial\nno serviço de emergência, apresentou Glasgow 15, múltiplas\nescoriações pelo corpo, hematoma escrotal bilateral,\nbexiga palpável e dolorosa à palpação, além de sangue vivo\nem pequena quantidade no meato uretral. Apresenta-se\nhemodinamicamente estável.\nQual o procedimento para o quadro clínico apresentado?",
+  "alternativas": {
+   "A": "Cistostomia por punção.",
+   "B": "Uretrorrafia de urgência.",
+   "C": "Laparotomia exploradora.",
+   "D": "Sondagem uretral."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 11,
+  "paginas": [
+   5
+  ],
+  "enunciado": "I\nMulher de 32 anos, sem comorbidades, comparece ao\nserviço de urgência com dor pélvica intensa, de início\nsúbito há 6 horas, acompanhada de sangramento vaginal\nde pequena quantidade. A paciente relata ser sexualmente\nativa, não usar método contraceptivo e ter histórico de ciclos\nmenstruais irregulares. A data da última menstruação foi há\n90 dias. Ao exame: afebril, FC 84 bpm, PA 110 x 70 mmHg,\nabdome doloroso à palpação de andar inferior, sem sinais\nde irritação peritoneal, colo uterino fechado, ausência de\nsangramento ativo. Exames complementares revelaram:\nβ-HCG 2.500 mUI/mL. Ultrassonografia transvaginal: útero\nde dimensões normais, linha endometrial de 8 mm, e\nimagem arredondada em anexo direito, paraovariana, com\nhalo hiperecogênico, medindo aproximadamente 2,5 cm de\ndiâmetro, com pequena quantidade de líquido livre em pelve.\nO diagnóstico provável dessa paciente é",
+  "alternativas": {
+   "A": "ameaça de aborto.",
+   "B": "aborto incompleto.",
+   "C": "gestação anembrionada.",
+   "D": "gestação ectópica."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 12,
+  "paginas": [
+   5,
+   6
+  ],
+  "enunciado": "Mulher de 52 anos, com diabetes mellitus tipo 2 há 6 anos,\ncom seguimento regular em Unidade Básica de Saúde, em\nuso de metformina na dose máxima tolerada, comparece\na uma consulta de rotina. Está sem queixas. Refere padrão\nalimentar irregular e atividade física esporádica. Apresenta\nIMC 32 kg/m², PA 140 x 80 mmHg, glicemia de jejum\n170 mg/dL, HbA1c 8,2%, taxa de filtração glomerular\n46 mL/min/1,73m2 e perfil lipídico normal.\nAlém do reforço de medidas não farmacológicas e da\nmanutenção da prescrição de metformina, qual é a opção\nterapêutica nesse caso?",
+  "alternativas": {
+   "A": "Gliclazida.",
+   "B": "Pioglitazona.",
+   "C": "Dapaglifozina.",
+   "D": "Insulina NPH. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 13,
+  "paginas": [
+   6
+  ],
+  "enunciado": "Durante visita domiciliar em determinada comunidade rural,\na agente comunitária de saúde de uma equipe da Estratégia\nde Saúde da Família identifica que uma adolescente de 17\nanos realizou um teste de gravidez há 2 meses, cujo resultado\nfoi positivo, mas não fez pré-natal até o momento. A jovem\nrefere corrimento vaginal e desconforto em baixo-ventre.\nQuais são as ações necessárias para o manejo da adolescente\nnesse caso?",
+  "alternativas": {
+   "A": "Acolhê-la na unidade de saúde, registrar a gestação no e-SUS, realizar os exames de rotina e encaminhá-la ao ambulatório especializado.",
+   "B": "Solicitar transporte sanitário e encaminhá-la à maternidade de referência para avaliação clínica.",
+   "C": "Encaminhá-la ao pré-natal de alto risco, além de garantir investigação diagnóstica e acompanhamento multiprofissional.",
+   "D": "Iniciar pré-natal, registrar a gestação no e-SUS e garantir acompanhamento multidisciplinar na atenção primária."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 14,
+  "paginas": [
+   6
+  ],
+  "enunciado": "Homem de 35 anos, com diagnóstico de esquizofrenia há\n15 anos e histórico de múltiplas internações psiquiátricas, é\nlevado pela mãe à Unidade Básica de Saúde. A mãe relata que\no paciente perdeu o vínculo com os serviços especializados\nda rede e que, há dois meses, passou a recusar tratamento\ne suspendeu as medicações. Ao exame psíquico, apresenta\nhigiene preservada, mas vestimentas inadequadas para o\nclima; pensamento com curso lentificado e presença de\ndelírios de autorreferência; relato de “vozes sussurradas”;\nafeto embotado; déficit leve de atenção e memória\noperacional. O paciente não apresenta risco iminente de auto\nou heteroagressividade.\nNesse momento, o paciente deve ser encaminhado\nprioritariamente a qual dos serviços de saúde da Rede de\nAtenção Psicossocial?",
+  "alternativas": {
+   "A": "Leito de saúde mental em hospital geral.",
+   "B": "Unidade de Pronto Atendimento.",
+   "C": "Centro de Atenção Psicossocial.",
+   "D": "Comunidade Terapêutica. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 15,
+  "paginas": [
+   6
+  ],
+  "enunciado": "Mulher de 74 anos, durante visita domiciliar, queixa-se de\ndesconforto abdominal difuso, associado a constipação e\nnáuseas. É acompanhada em quimioterapia paliativa devido a\num câncer de pâncreas e está em uso de morfina 10 mg via oral\na cada 4 h, com bom controle das dores abdominais, porém\ncom piora da constipação, mantendo eliminação de flatos. O\nexame físico revela: paciente emagrecida, vígil e orientada; PA\n125 x 75 mmHg; FC 82 bpm; FR 16 irpm; temperatura axilar\n36,4 °C; abdome distendido, ruídos hidroaéreos diminuídos,\nsem sinais de irritação peritoneal.\nQual é o manejo nesse caso?",
+  "alternativas": {
+   "A": "Manter a morfina e introduzir laxativo por via oral.",
+   "B": "Reduzir a dose da morfina e aguardar a resolução da constipação.",
+   "C": "Substituir a morfina por tramadol e prescrever supositórios de glicerina.",
+   "D": "Substituir a morfina por dipirona e introduzir fibras solúveis."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 16,
+  "paginas": [
+   6
+  ],
+  "enunciado": "Uma criança de 3 anos é levada a uma Unidade Básica de\nSaúde para atendimento médico, com quadro de cianose\nperioral leve, que se intensifica durante choro ou esforço físico\ne melhora na posição de cócoras, segundo relato da mãe.\nQual é a principal hipótese diagnóstica nesse caso?",
+  "alternativas": {
+   "A": "Transposição de grandes artérias.",
+   "B": "Estenose aórtica valvar.",
+   "C": "Tetralogia de Fallot.",
+   "D": "Anomalia de Ebstein."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 17,
+  "paginas": [
+   6,
+   7
+  ],
+  "enunciado": "Homem de 28 anos, vítima de ferimento por arma branca\nem hemitórax direito, é admitido em serviço hospitalar de\nemergência após ser encontrado em via pública. O exame\nfísico revela: paciente em regular estado geral, hidratado,\nacianótico, taquipneico; fácies de dor aos movimentos\ninspiratórios; FC 108 bpm; PA 110 x 70 mmHg; ferimento\nperfurocortante, de cerca de 5 cm de extensão, em região de\nterceiro espaço intercostal direito em linha hemiclavicular;\nà ausculta pulmonar, redução de murmúrio vesicular em\nhemitórax direito e presença de ruídos crepitantes.\nA conduta indicada para esse paciente no momento é realizar",
+  "alternativas": {
+   "A": "drenagem torácica pelo local do ferimento.",
+   "B": "curativo oclusivo com fixação total do ferimento.",
+   "C": "drenagem torácica simples no quinto espaço intercostal.",
+   "D": "curativo oclusivo com fixação em três lados. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 18,
+  "paginas": [
+   7
+  ],
+  "enunciado": "Mulher de 58 anos, menopausada, comparece a um\nambulatório com mamografia de rotina classificada como\ncategoria BI-RADS 0 (zero). Relata controle bianual desde\nos 50 anos, sem alterações prévias. Tem como antecedente\numa prima com história de câncer de mama. Nega terapia\nhormonal no climatério. Não apresenta alteração detectável\nao exame físico.\nNesse caso, a conduta adequada é solicitar",
+  "alternativas": {
+   "A": "mamografia de controle em 6 meses.",
+   "B": "ultrassonografia mamária.",
+   "C": "ressonância magnética mamária.",
+   "D": "mamografia de rotina em 2 anos."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 19,
+  "paginas": [
+   7
+  ],
+  "enunciado": "Homem de 28 anos, trabalhador rural em Mato Grosso do\nSul, é atendido em Unidade Básica de Saúde por apresentar,\nhá 60 dias, febre baixa contínua, associada a inapetência,\nadinamia e perda de peso. Achados do exame físico: paciente\nhipocorado (2+/4+); fígado a 2 cm do rebordo costal direito;\ne esplenomegalia. Ausência de sangramentos. Após 10 dias, o\npaciente retorna com os resultados dos exames apresentados\nna tabela.\nExame\nResultado\nValor de referência\nHematócrito\n24%\n40 a 50%\nHemoglobina\n9,6 mg/dL\n13,2 a 16,7 mg/dL\nLeucócitos\n3.500/mm³\n4.450 a 10.950/mm³\nPlaquetas\n170.000/mm³\n150.000 a 450.000/mm³\nVelocidade de\n55 mm/h\naté 15 mm/h\nhemossedimentação\nTGO\n65 U/L\naté 41 U/L\nTGP\n80 U/L\naté 40 U/L\nMorfologia de hemácias normocíticas e normocrômicas. Presença\nde Hipergamaglobulinemia policlonal.\nQual é a principal hipótese diagnóstica nesse caso?",
+  "alternativas": {
+   "A": "Leishmaniose visceral.",
+   "B": "Malária.",
+   "C": "Mononucleose.",
+   "D": "Esquistossomose. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 20,
+  "paginas": [
+   7
+  ],
+  "enunciado": "Em 2025, houve mudança dos critérios de pré-hipertensão\ndas Diretrizes Brasileiras de Hipertensão Arterial (DBHA), em\nrelação a 2020. O quadro a seguir detalha essas alterações.\nCritérios de pré-hipertensão das DBHA referentes a 2020 e 2025\nPAS (mmHg)\nPAD (mmHg)\nDBHA 2020\n130 a 139\ne(ou)\n85 a 89\nDBHA 2025\n120 a 139\ne(ou)\n80 a 89\nA mudança dos critérios aumentou qual característica do\nteste diagnóstico?",
+  "alternativas": {
+   "A": "Sensibilidade.",
+   "B": "Especificidade.",
+   "C": "Falso-negativo.",
+   "D": "Valor preditivo positivo."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 21,
+  "paginas": [
+   7
+  ],
+  "enunciado": "Mulher de 21 anos é atendida em consulta médica em\nUnidade Básica de Saúde, demonstrando sinais de ansiedade\ne preocupação com uma possível gravidez indesejada,\nfalando baixo e mostrando-se evidentemente constrangida.\nApós o médico reforçar que o atendimento é sigiloso e que\nestá ali para ajudá-la, a paciente conta que, durante o ato\nsexual, cerca de 16 horas atrás, percebeu que o rapaz retirou\no preservativo sem seu consentimento.\nAlém da profilaxia pós-exposição e da contracepção de\nemergência, qual é a conduta no momento do atendimento?",
+  "alternativas": {
+   "A": "Investigar a ausência da proteção durante o sexo.",
+   "B": "Notificar o caso como violência interpessoal.",
+   "C": "Encaminhar a paciente para exame de corpo de delito.",
+   "D": "Prescrever benzodiazepínico."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 22,
+  "paginas": [
+   7,
+   8
+  ],
+  "enunciado": "Homem de 62 anos, tabagista, com diagnóstico prévio de\nhipertensão arterial e dislipidemia, comparece à consulta\nambulatorial com queixa de dor precordial desencadeada por\nesforços moderados e aliviada com repouso. Atualmente, está\nem uso de losartana 50 mg de 12/12h, atenolol 25 mg uma\nvez ao dia e sinvastatina 20 mg uma vez ao dia. Ao exame\nfísico, apresenta PA 150 x 90 mmHg, sem outros achados. O\nperfil lipídico revela LDL 190 mg/dL e o ECG mostra sobrecarga\nventricular esquerda.\nPara o manejo desse paciente, qual exame deve ser solicitado?",
+  "alternativas": {
+   "A": "Teste ergométrico.",
+   "B": "Cineangiocoronariografia.",
+   "C": "Cintilografia miocárdica de perfusão.",
+   "D": "Ecocardiograma transtorácico. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 23,
+  "paginas": [
+   8
+  ],
+  "enunciado": "Em uma comunidade com alto índice de diarreia aguda em lactentes, uma equipe de Unidade de Saúde da Família, em reunião\ncom lideranças locais, decide planejar uma ação de intervenção coletiva de base populacional.\nNesse caso, a ação com maior impacto na redução da incidência desse agravo é",
+  "alternativas": {
+   "A": "distribuição de envelopes de sais de reidratação oral para todas as famílias com lactentes com quadro de diarreia.",
+   "B": "promoção de campanha educativa para as mães quanto à importância de se fazer terapia de reidratação oral em domicílio.",
+   "C": "realização de palestras em unidades de saúde a respeito do uso racional de antibióticos por pacientes com diarreia.",
+   "D": "conscientização das mães sobre o aleitamento materno exclusivo até os 6 meses, com a manutenção do aleitamento após a introdução alimentar."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 24,
+  "paginas": [
+   8
+  ],
+  "enunciado": "Menino de 6 anos, acompanhado pela mãe, é atendido em emergência de trauma por ter sofrido queda de patinete há 6 horas,\ntendo evoluído com aumento de volume e dor em região supracondiliana de braço esquerdo e impossibilidade de mexer o\ncotovelo. À inspeção, são identificados aumento de volume e aparente deformidade em topografia de cotovelo esquerdo, com\ndor à palpação da região do úmero distal. Pulsos radial e ulnar diminuídos à esquerda. É realizada radiografia de cotovelo em AP\ne perfil, cujas imagens são mostradas a seguir.\nRadiografia de cotovelo esquerdo\n[FIGURA]\nQual é a conduta indicada para esse paciente?",
+  "alternativas": {
+   "A": "Redução incruenta com colocação de tala axilopalmar.",
+   "B": "Imobilização com tala gessada em posição de Velpeau.",
+   "C": "Tração no antebraço e colocação de fixador externo.",
+   "D": "Fasciotomia em antebraço e redução cirúrgica da fratura."
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 25,
+  "paginas": [
+   8,
+   9
+  ],
+  "enunciado": "Mulher de 28 anos, sem comorbidades, comparece a uma Unidade Básica de Saúde com queixa de lesão genital indolor, que\nsurgiu há cerca de 3 semanas. Nega leucorreia, febre, mal-estar ou exantema cutâneo. Tem histórico de múltiplos parceiros\nsexuais. Ao exame físico: úlcera única com base endurecida, fundo limpo, localizada em grande lábio direito, com adenomegalia\npróxima à lesão, não supurativa.\nConsiderando-se a principal hipótese diagnóstica, qual tratamento é recomendado a essa paciente?",
+  "alternativas": {
+   "A": "Ceftriaxona 500 mg, intramuscular, dose única.",
+   "B": "Azitromicina 1 g, por via oral, dose única.",
+   "C": "Benzilpenicilina benzatina 2,4 MUI, intramuscular, dose única.",
+   "D": "Doxiciclina 100 mg 12/12 horas, por via oral, por 21 dias. ÁREA LIVRE CADERNO 01 Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 26,
+  "paginas": [
+   9
+  ],
+  "enunciado": "Homem de 26 anos comparece a uma Unidade Básica de Saúde\ncom queixa de febre de 39 °C há 3 dias, dores musculares\nde pequena intensidade; dores articulares de moderada\nintensidade, associadas a edema articular e aparecimento de\nexantema, o que o tem impedido de trabalhar e até mesmo\nde caminhar nesses 3 dias.\nQual é o diagnóstico provável nesse caso?",
+  "alternativas": {
+   "A": "Dengue.",
+   "B": "Zika.",
+   "C": "Chikungunya.",
+   "D": "Leptospirose."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 27,
+  "paginas": [
+   9
+  ],
+  "enunciado": "No quadro a seguir, são apresentados os valores de\nprevalência da doença de Chagas em 4 municípios brasileiros,\nem determinado ano.\nPrevalência da doença de Chagas por município, em\ndeterminado ano\nNúmero absoluto\nPrevalência\nPopulação total\nMunicípio\nde casos\n(%)\ndo município\n1.500\n3,0\n50.000\n2,0\n45.000\n1.625\n2,5\n65.000\n1,8\n48.000\nConsiderando-se que o teste sorológico ELISA utilizado nesse\ncaso apresenta sensibilidade e especificidade constantes em\ntodos os municípios, em qual deles o valor preditivo negativo\né maior para um indivíduo assintomático com resultado\nnegativo?",
+  "alternativas": {
+   "A": "1.",
+   "B": "2.",
+   "C": "3.",
+   "D": "4. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 28,
+  "paginas": [
+   9
+  ],
+  "enunciado": "Estudante universitário de 19 anos é atendido em Unidade\nBásica de Saúde com queixa de tristeza persistente há cerca\nde 1 mês. De acordo com seu relato, tem apresentado humor\nrebaixado, perda de interesse nas aulas e atividades sociais,\nfadiga constante, insônia de manutenção e diminuição do\napetite nesse período. A mãe, que o acompanha, menciona\nque o filho “não está rendendo nos estudos”, que o isolamento\nsocial é notável e que o quadro está “atrapalhando muito\na vida dele”. Na história pregressa do paciente, consta que,\nhá aproximadamente 3 meses, ele passou por um período\nde 5 dias em que estava “excessivamente bem, com energia\nincomum e necessidade de sono reduzida, falando muito,\nmais sociável e iniciando vários projetos simultaneamente”.\nEsses sintomas eram perceptíveis por amigos e familiares,\nmas não causaram acentuado prejuízo social ou funcional.\nNão há histórico de sintomas psicóticos.\nQual é a principal hipótese diagnóstica nesse caso?",
+  "alternativas": {
+   "A": "Transtorno depressivo maior.",
+   "B": "Transtorno ciclotímico.",
+   "C": "Transtorno afetivo bipolar.",
+   "D": "Transtorno depressivo misto."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 29,
+  "paginas": [
+   9,
+   10
+  ],
+  "enunciado": "Mulher de 23 anos comparece ao ambulatório de\ngastroenterologia de hospital de atenção secundária devido a\ndor abdominal crônica, diarreia com episódios de sangramento\ne emagrecimento significativo. A paciente é tabagista e não\nfaz uso de medicações. Nega outras doenças. IMC 16,8 kg/m2.\nAo exame físico: hipocorada (1+/4+), acianótica, anictérica e\nafebril; abdome escavado, flácido, com peristalse aumentada\ne massa palpável em fossa ilíaca direita; presença de fístula\nperianal. Observa-se lesão cutânea com aspecto de pioderma\ngangrenoso no membro inferior direito.\nQual é o diagnóstico provável nesse caso?",
+  "alternativas": {
+   "A": "Doença de Crohn.",
+   "B": "Retocolite ulcerativa.",
+   "C": "Neoplasia de cólon.",
+   "D": "Tuberculose intestinal. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 30,
+  "paginas": [
+   10
+  ],
+  "enunciado": "Lactente previamente hígido, de 8 meses, em aleitamento\nmaterno complementado com fórmula infantil e introdução\nadequada de alimentos, é levado a uma Unidade de Pronto\nAtendimento com quadro de diarreia líquida iniciado há\n2 dias, com 6 a 8 evacuações/dia, sem sangue ou muco,\nacompanhado de vômitos esporádicos, mas com boa\naceitação de líquidos e temperatura axilar de 38,2 °C. No\nmomento da consulta, encontra-se ativo, com boa perfusão\nperiférica, e apresenta choro com lágrimas, mucosa úmida,\ntempo de enchimento capilar < 2 segundos e fontanela plana.\nAlém da administração de zinco, a conduta inicial para o caso\né",
+  "alternativas": {
+   "A": "prescrição de azitromicina.",
+   "B": "indicação de hidratação venosa.",
+   "C": "indicação de solução de reidratação oral.",
+   "D": "prescrição de albendazol."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 31,
+  "paginas": [
+   10
+  ],
+  "enunciado": "Mulher de 19 anos, previamente saudável, é levada a uma\nUnidade de Pronto Atendimento (UPA) após ter sofrido\nqueda da própria altura, com traumatismo craniano e perda\nde consciência. A paciente chega à UPA com Glasgow 13 e\né submetida à radiografia de crânio, que revela ausência de\nfraturas. Na sequência, é encaminhada para serviço de trauma\nde referência, porém, durante o trajeto, duas horas após o\ntrauma, evolui com rebaixamento do nível de consciência.\nApós avaliação inicial no serviço de trauma, a paciente é\nsubmetida à tomografia de crânio, a qual é exibida a seguir.\n[FIGURA]\nQual é a conduta imediata nesse caso?",
+  "alternativas": {
+   "A": "Aspiração de hematoma subdural agudo.",
+   "B": "Drenagem de hematoma extradural.",
+   "C": "Observação e suporte clínico em UTI.",
+   "D": "Monitorização invasiva da pressão intracraniana. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 32,
+  "paginas": [
+   10
+  ],
+  "enunciado": "Mulher de 25 anos, casada, primigesta, IG 8 semanas e 4\ndias, comparece a uma Unidade Básica de Saúde devido\na sangramento vaginal volumoso iniciado nesta manhã\ne dor pélvica de moderada intensidade. Ao exame físico,\nencontra-se hemodinamicamente estável, com abdome\ndoloroso à palpação, sem sinais de irritação peritoneal.\nAo exame ginecológico, observa-se colo uterino dilatado,\ncom sangramento ativo, sem eliminação de produtos da\nconcepção.\nQual é o diagnóstico principal nesse caso?",
+  "alternativas": {
+   "A": "Ameaça de abortamento.",
+   "B": "Abortamento inevitável.",
+   "C": "Abortamento completo.",
+   "D": "Abortamento retido."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 33,
+  "paginas": [
+   10
+  ],
+  "enunciado": "Homem de 23 anos, previamente hígido, procura atendimento\nem Unidade Básica de Saúde relatando que, há cerca de duas\nhoras, foi mordido por um gato de rua, que fugiu em seguida.\nA mordida resultou em ferimentos com pequenas lacerações\nnos dedos da mão. O paciente nega episódios anteriores de\nagressões desse tipo. Na cidade, no ano anterior, houve a\nconfirmação de raiva em felinos.\nAlém da higienização da ferida e dos cuidados necessários\npara evitar suturas no ferimento, a conduta adequada nesse\ncaso é",
+  "alternativas": {
+   "A": "vacina antirrábica e soro antirrábico.",
+   "B": "vacina antirrábica e imunoglobulina.",
+   "C": "imunoglobulina antirrábica e soro antirrábico.",
+   "D": "vacina antirrábica e contraindicação de soro antirrábico."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 34,
+  "paginas": [
+   10,
+   11
+  ],
+  "enunciado": "Em um município de médio porte, a ocorrência de chuvas\nintensas desencadeou o aumento dos casos de doenças de\ntransmissão hídrica e alimentar (DTHA). As regiões periféricas\nforam as mais afetadas: pessoas ficaram desalojadas e foram\nremanejadas para abrigos temporários; e grande parte dos\nimóveis ficou sem abastecimento de energia e água potável.\nAs equipes de saúde mantiveram os atendimentos de rotina,\nporém houve um aumento significativo dos casos de doenças\ndiarreicas agudas que chegam ao serviço de saúde como\ndemanda espontânea.\nNesse contexto de alerta dos serviços de saúde, o setor\nde vigilância epidemiológica do Ministério da Saúde deve,\nprioritariamente,",
+  "alternativas": {
+   "A": "promover articulação com a Secretaria de Saúde local para estabelecimento de fluxos de informação entre as esferas.",
+   "B": "ordenar a suspensão de consultas de rotina para garantir o atendimento na modalidade de acesso avançado dos usuários afetados.",
+   "C": "recomendar o uso de Hipoclorito de Sódio a 2,5% para desinfecção das superfícies nos abrigos temporários das populações.",
+   "D": "disponibilizar laboratórios móveis para análise qualitativa da água destinada ao consumo humano. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 35,
+  "paginas": [
+   11
+  ],
+  "enunciado": "Homem de 28 anos é levado por sua mãe à emergência de um\nhospital após ser encontrado inconsciente em sua residência.\nO rapaz estava em casa, sob vigilância de familiares, por\napresentar transtorno depressivo maior com pensamentos\nde morte. Após realização de protocolo de ressuscitação,\nsem sucesso, foi constatado óbito. Na recepção do hospital,\nos pais e os irmãos aguardam informações, preocupados e\nimpacientes, e interpelam o médico assim que ele surge.\nDiante dessa situação, ao comunicar o óbito aos familiares, o\nmédico deve",
+  "alternativas": {
+   "A": "levar todos a um local reservado; demonstrar empatia pelas recordações apresentadas; e oferecer-lhes a prescrição de benzodiazepínico, frente ao alto risco de desenvolvimento de sintomas ansiosos durante período de luto.",
+   "B": "dialogar cuidadosa e honestamente com os familiares o quanto antes, na recepção; validar o sentimento de culpa que eles possam ter; e tranquilizá-los sobre os alertas que o rapaz pode ter emitido e passaram despercebidos pela família.",
+   "C": "manter comunicação acolhedora na primeira oportunidade, na recepção; demonstrar empatia pelo sentimento de tristeza que possam ter; e comunicar o óbito, fornecendo detalhes de todo o prontuário e histórico pregressos, para diminuir o sofrimento da família.",
+   "D": "disponibilizar local reservado para o diálogo; explorar o que os familiares sabem sobre a situação, acolhendo as emoções que surgirem; e ofertar encaminhamento a serviços de saúde, em caso de sofrimento psíquico decorrente do luto."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 36,
+  "paginas": [
+   11
+  ],
+  "enunciado": "Homem de 27 anos comparece à consulta em Unidade\nBásica de Saúde com queixa de mal-estar, diminuição do\napetite, inchaço em tornozelos e edema periorbital à noite,\niniciados há 1 semana. Refere astenia e urina espumosa. Nega\nantecedentes pessoais e familiares de hipertensão, diabetes\nmellitus e doença renal. Ao exame físico: PA 180 x 110 mmHg;\nedema em ambos os tornozelos, com cacifo presente. Durante\na consulta, são solicitados exames complementares e agenda-\nse retorno em duas semanas. Após 15 dias, o paciente retorna\ncom os resultados dos exames: urina tipo I sem hematúria\nmicroscópica, com proteína 3+; bioquímica sérica com\ntriglicerídeos, colesterol total e LDL elevados; eletroforese\nde proteínas com níveis de albumina séricos diminuídos;\nultrassonografia de abdome com imagem sugestiva de ascite.\nQual é o diagnóstico provável desse paciente?",
+  "alternativas": {
+   "A": "Síndrome nefrítica.",
+   "B": "Síndrome nefrótica.",
+   "C": "Nefropatia secundária à hipertensão.",
+   "D": "Necrose tubular aguda. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 37,
+  "paginas": [
+   11
+  ],
+  "enunciado": "Lactente de 2 meses, previamente hígido, foi encontrado sem\nvida pelos pais, na mesma cama em que dormia com eles. Os\npais não têm histórico de comorbidades. A análise completa\npost-mortem e a revisão detalhada das circunstâncias do óbito\nnão detectaram nenhum sinal patológico interno ou externo\nque justificasse o ocorrido.\nNo que diz respeito a epidemiologia e fisiopatologia, nessa\nsituação, a causa do óbito é compatível com",
+  "alternativas": {
+   "A": "depressão respiratória por broncoaspiração.",
+   "B": "síndrome da morte súbita do lactente.",
+   "C": "falência das vias aéreas por asfixia mecânica.",
+   "D": "síndrome do QT longo devido a cardiopatia congênita."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 38,
+  "paginas": [
+   11,
+   12
+  ],
+  "enunciado": "Homem de 35 anos, com 70 kg, vítima de queimadura durante\nrealização de churrasco em família, é levado para atendimento\nde emergência. O médico que o avalia inicialmente identifica\náreas de queimaduras avermelhadas, edemaciadas, e bolhas\nem tronco anterior, membros superiores anterior e posterior\nbilateral (inclusive palma da mão direita e dedos) e face\nanterior do membro inferior direito.\nQual é a forma correta de administração de ringer lactato\nneste paciente?",
+  "alternativas": {
+   "A": "5.040 mL em 8 horas.",
+   "B": "9.450 mL em 24 horas.",
+   "C": "6.300 mL em 24 horas.",
+   "D": "2.520 mL em 8 horas. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 39,
+  "paginas": [
+   12
+  ],
+  "enunciado": "Uma gestante de 25 anos, primigesta, sem comorbidades e\nassintomática, com idade gestacional de 41 semanas e 5 dias,\ndatada pela primeira ultrassonografia feita na 9ª semana,\nencontra-se internada na maternidade de um hospital. O pré-\nnatal foi realizado de forma adequada e sem intercorrências.\nDurante a avaliação clínica e obstétrica, foram obtidos os\nseguintes dados:\nAvaliação\nResultado\nPressão Arterial\n110 x 60 mmHg\nBatimentos cardíacos fetais\n140 bpm\nMovimentação fetal\nPresente\nFundo uterino\nCompatível com a idade gestacional\nAtividade uterina\nAusente\nFeto em situação longitudinal, com\nEstática fetal\ndorso à direita e apresentação\ncefálica\nSem evidência de perda de líquido\nExame especular\namniótico\nColo uterino posterior, firme,\nToque vaginal\nfechado, com apagamento de 30%\nCardiotocografia com padrão\nPerfil biofísico fetal\nreativo; volume de líquido\nsimplificado\namniótico normal\nQual é a conduta para esse caso clínico?",
+  "alternativas": {
+   "A": "Expectante.",
+   "B": "Amniotomia.",
+   "C": "Maturação cervical.",
+   "D": "Cesariana eletiva. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 40,
+  "paginas": [
+   12
+  ],
+  "enunciado": "Mulher de 40 anos, professora do ensino fundamental,\nprocura Unidade Básica de Saúde para mostrar os resultados\nde exames realizados por conta própria em função de tristeza\napós perda do marido há três semanas. Não apresenta outros\nsintomas, e o exame físico está inalterado. Nega uso de\nmedicamentos e de suplementos. Os resultados dos exames\nsão os seguintes:\nExame\nResultado\nValor de referência\nTSH\n7,10 mUI/L\n0,60 a 4,48 mUI/L\nT4 livre\n1,20 ng/dL\n0,92 a 1,68 ng/dL\nAnti-TPO\n14 UI/mL\naté 34 UI/mL\nQual é a conduta adequada nesse caso?",
+  "alternativas": {
+   "A": "Introdução de levotiroxina.",
+   "B": "Investigação da tireoide por imagem.",
+   "C": "Reavaliação clínica periódica.",
+   "D": "Prescrição de sertralina."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 41,
+  "paginas": [
+   12,
+   13
+  ],
+  "enunciado": "Uma paciente de 29 anos é avaliada em ambulatório de\nreferência devido a fadiga persistente, fenômeno de Raynaud\ne artralgias migratórias nas mãos. Durante o exame físico,\nobservam-se edema de mãos e discreta rigidez matinal.\nNão há rash cutâneo, mas a paciente refere episódios\nde dificuldade para engolir sólidos. Exames laboratoriais\nmostram hemoglobina normal, PCR moderadamente elevada\ne painel de autoanticorpos com os seguintes resultados:\nExame\nResultado\nPositivo, padrão nuclear\nFator antinuclear (FAN)\npontilhado grosso (1:1280)\nAnti-RNP\nPositivo, em altos títulos\nAnti-DNA nativo\nNegativo\nAnti-Sm\nNegativo\nAnti-Scl-70\nNegativo\nAnti-Jo-1\nNegativo\nNesse caso, o diagnóstico provável é",
+  "alternativas": {
+   "A": "polimiosite.",
+   "B": "esclerose sistêmica.",
+   "C": "lúpus eritematoso sistêmico.",
+   "D": "doença mista do tecido conjuntivo. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 42,
+  "paginas": [
+   13
+  ],
+  "enunciado": "Menino de 15 meses, em aleitamento materno até 4 meses,\né atendido em Unidade Básica de Saúde para consulta de\nrotina. Ao exame físico, apresenta palidez cutânea. Os exames\nlaboratoriais revelaram os seguintes resultados:\nValor de\nExame\nResultado\nreferência\nHemoglobina\n8,1 g/dL\n10,5 a 14,2 g/dL\nVolume Corpuscular Médio\n66 fL\n75 a 87 fL\nConcentração de Hemoglobina\n29 g/dL\n30 a 33 g/dL\nCorpuscular Média\nAmplitude de Distribuição dos\n18,5%\n11,5 a 15%\nEritrócitos*\n150.000 a\nPlaquetas\n402.000/mm3\n450.00/mm3\nFerritina\n9 ng/L\n40 a 300 ng/mL\nEletroforese Hemoglobina A2\n3,0%\n< 3,5%\n*RDW, Red Cell Distribution Width\nNesse caso, os diagnósticos diferenciais incluem",
+  "alternativas": {
+   "A": "deficiência de ferro e de ácido fólico, além de anemia falciforme.",
+   "B": "deficiência de ferro e de B12, além de anemia de doença crônica.",
+   "C": "deficiência de ferro, talassemias e anemia sideroblástica.",
+   "D": "traço falcêmico, esferocitose hereditária e anemia ferropriva. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 43,
+  "paginas": [
+   13
+  ],
+  "enunciado": "Homem de 60 anos, passageiro no banco traseiro de um\nautomóvel, usando cinto de segurança de três pontos,\nenvolve-se em uma colisão frontal. É admitido em pronto-\nsocorro com dor em escoriação oblíqua em face anterior do\ntórax, com murmúrio vesicular presente bilateral e simétrico.\nEvolui com dificuldade respiratória discreta, FR 28 irpm,\nPA 110 x 60 mmHg, turgência jugular a 30°, abafamento de\nbulhas cardíacas e pulso paradoxal.\nQual é o principal diagnóstico nesse caso?",
+  "alternativas": {
+   "A": "Contusão miocárdica.",
+   "B": "Pneumotórax hipertensivo.",
+   "C": "Tamponamento cardíaco.",
+   "D": "Rotura de aorta ascendente."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 44,
+  "paginas": [
+   13,
+   14
+  ],
+  "enunciado": "Uma mulher de 21 anos, submetida, há 4 meses, à remoção\ncirúrgica de dois condilomas acuminados na vulva, comparece\nà consulta em ambulatório de atenção secundária. Seus\nexames não identificaram lesões na vagina nem no colo\nuterino (citologia oncótica e colposcopia normais). O exame\nanatomopatológico revelou neoplasia epitelial de baixo\ngrau nos condilomas. Não foram encontradas novas lesões\ncondilomatosas, mas foram identificadas poucas áreas\nacetobrancas esparsas na vulva após a administração de ácido\nacético.\nNesse caso, qual é a conduta indicada?",
+  "alternativas": {
+   "A": "Realizar seguimento clínico periódico.",
+   "B": "Solicitar genotipagem de vírus.",
+   "C": "Realizar biópsia das lesões.",
+   "D": "Prescrever podofilotoxina. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 45,
+  "paginas": [
+   14
+  ],
+  "enunciado": "Gestante de 22 anos, com 24 semanas de gestação, avaliada\nem Unidade Básica de Saúde, vem apresentando febre de\n38 °C há 3 dias, acompanhada de tosse, coriza, odinofagia,\ninapetência e anosmia. Nega outras queixas ou comorbidades.\nMora com o marido e um filho de 1 ano de idade, ambos\nassintomáticos. Ao exame físico: paciente corada e hidratada;\nFR 18 irpm; FC 92 bpm; PA 110 x 60 mmHg; SatO2 98% em ar\nambiente; sem alterações à ausculta cardíaca e respiratória.\nBatimentos cardíacos fetais de 148 bpm e altura uterina de\n22 cm. Realizou testes para vírus respiratórios, com resultado\npositivo para influenza A.\nAlém de orientação para sinais de gravidade, isolamento\ndomiciliar, notificação e monitoramento por teleconsulta,\nquais condutas são indicadas para o caso?",
+  "alternativas": {
+   "A": "Prescrever oseltamivir para a gestante como tratamento e observar surgimento de sintomas gripais na criança.",
+   "B": "Prescrever sintomáticos para a gestante e quimioprofilaxia com oseltamivir para criança.",
+   "C": "Prescrever oseltamivir para a gestante como tratamento e quimioprofilaxia para a criança.",
+   "D": "Prescrever sintomáticos para a gestante e observar surgimento de sintomas gripais na criança. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 46,
+  "paginas": [
+   14
+  ],
+  "enunciado": "Homem de 45 anos comparece a uma Unidade de Pronto\nAtendimento com queixa de dor torácica em queimação,\nretroesternal, com duração aproximada de 2 horas. É\nhipertenso controlado com uso de enalapril 10 mg ao\ndia, sem outras comorbidades. Relata piora da dor após\nalimentação volumosa e ao se deitar, com alívio parcial\nquando se senta. Nega irradiação para membros superiores,\ndispneia, sudorese, náuseas, vômitos ou síncope. À\nadmissão, o paciente encontra-se hemodinamicamente\nestável, com sinais vitais dentro da normalidade. O exame\nfísico não evidencia alterações relevantes. São realizados\neletrocardiogramas e dosagens de troponina de forma\nseriada, sem alterações.\nQual exame deve ser realizado para confirmação do\ndiagnóstico provável nesse caso?",
+  "alternativas": {
+   "A": "Tomografia de tórax sem contraste.",
+   "B": "Ecocardiograma com estresse farmacológico.",
+   "C": "pHmetria esofagiana de 24 horas.",
+   "D": "Angiotomografia de artérias pulmonares."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 47,
+  "paginas": [
+   14,
+   15
+  ],
+  "enunciado": "Uma criança de 6 anos é levada a uma Unidade Básica de\nSaúde para consulta por apresentar quadro, iniciado há 3\nanos, de evacuações infrequentes (uma vez por semana)\ne fezes endurecidas, além de escapes fecais involuntários\niniciados há 6 meses. Segundo relato da mãe, a criança tem\nhistórico de comportamento retentivo e dor ao evacuar. Ao\nexame físico, observa-se sigmoide palpável.\nQual é a conduta terapêutica de primeira linha nesse caso?",
+  "alternativas": {
+   "A": "Óleo mineral via oral, associado a acompanhamento multiprofissional e dieta rica em fibras insolúveis e líquidos.",
+   "B": "Lactulose e clisteres com enema fosfatado, para desimpactação fecal e manutenção do hábito intestinal regular.",
+   "C": "Polietilenoglicol 4000, para desimpactação fecal e manutenção do hábito intestinal regular, associado a treinamento intestinal e dieta rica em fibras e líquidos.",
+   "D": "Lavagem intestinal, com indicação de dieta isenta de resíduos e encaminhamento para posterior avaliação pediátrica. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 48,
+  "paginas": [
+   15
+  ],
+  "enunciado": "Homem de 18 anos sofre um acidente ao andar de bicicleta\nsegurando-se na traseira de um caminhão, sendo projetado a\nseis metros de distância. É atendido pelo SAMU, apresentando\nGlasgow 8, cianose de extremidades, respiração ruidosa,\nmúltiplas lesões faciais com sangramento e equimose\nperiorbitária bilateral. É feita uma tentativa de laringoscopia,\nsem sucesso. Paciente evolui para quadro de apneia.\nNesse caso, qual é o procedimento imediato para garantir\nacesso à via aérea?",
+  "alternativas": {
+   "A": "Cricotireoidostomia por punção.",
+   "B": "Traqueostomia de emergência.",
+   "C": "Máscara laríngea.",
+   "D": "Intubação nasotraqueal."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 49,
+  "paginas": [
+   15
+  ],
+  "enunciado": "Mulher de 24 anos busca atendimento em Unidade de\nPronto Atendimento com história de dor pélvica, tipo cólica,\niniciada há 7 dias, que evoluiu para dor constante há 1 dia.\nA última menstruação foi há 20 dias. O exame físico revelou\ntemperatura axilar 36,8 °C, abdome com ruídos hidroaéreos\npresentes e dor à palpação profunda, com descompressão\nnegativa. O exame ginecológico mostrou colo uterino com\naspecto normal e, ao toque vaginal, massa em fossa ilíaca\nesquerda, moderadamente dolorosa e móvel. Hemograma\ncom leucocitose discreta, sem desvio. Exame de urina rotina\nnormal. β-HCG quantitativo negativo. A ultrassonografia\nrevelou imagem heterogênea em topografia de anexo\nesquerdo, com sombra acústica e ausência de fluxo ao\nDoppler.\nQual é a conduta indicada nesse caso?",
+  "alternativas": {
+   "A": "Iniciar antibioticoterapia de largo espectro.",
+   "B": "Solicitar aspiração do cisto guiada por ultrassonografia.",
+   "C": "Realizar punção de fundo de saco posterior.",
+   "D": "Indicar laparoscopia exploradora."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 50,
+  "paginas": [
+   15
+  ],
+  "enunciado": "Em reunião de Equipe de Saúde da Família, uma agente\ncomunitária de saúde informa que, na creche localizada em\nsua microárea, ocorreram vinte casos de diarreia no último\nmês.\nQual é a abordagem inicial no plano de enfrentamento dessa\nsituação?",
+  "alternativas": {
+   "A": "Convocar todas as crianças e profissionais da creche para consulta na Unidade Básica de Saúde e solicitar exames de fezes.",
+   "B": "Realizar reuniões com a creche sobre a importância da hidratação oral e medidas de prevenção e controle adequadas.",
+   "C": "Visitar a creche para investigar os casos suspeitos e notificar o surto de doença diarreica à Vigilância em Saúde do Município.",
+   "D": "Solicitar o fechamento da creche até que haja limpeza e desinfecção de todos os ambientes e utensílios com solução de hipoclorito. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 51,
+  "paginas": [
+   15
+  ],
+  "enunciado": "Uma adolescente de 17 anos, estudante do terceiro ano do\nensino médio, procura uma Unidade Básica de Saúde com\nqueixa de aumento de apetite e de peso nos últimos meses.\nRelata que está ingerindo quantidades maiores de alimentos\nnas refeições principais e também fora delas e que, mais de\numa vez por semana, precisa induzir vômito, por se sentir\nmal quanto ao excesso de comida ingerida. Refere que\npassou a ir diariamente à academia e que faz uso, por conta\nprópria, de laxantes, com diarreias frequentes, e furosemida.\nAfirma que tem se sentido muito preocupada com várias\nquestões e com problemas em casa, além de estar nervosa\nem razão da proximidade das provas do vestibular. Refere,\nainda, ter crises de ansiedade, vontade súbita de chorar,\nirritabilidade, dificuldade de socialização e cansaço. O exame\nrevela antropometria com altura 1,69 m, peso 62,8 kg,\nIMC 22 kg/m2, mucosas desidratadas 2+/4+.\nQual distúrbio eletrolítico mais provavelmente se associa ao\nquadro apresentado?",
+  "alternativas": {
+   "A": "Hiponatremia.",
+   "B": "Hipocalemia.",
+   "C": "Hipernatremia.",
+   "D": "Hipercalemia."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 52,
+  "paginas": [
+   15,
+   16
+  ],
+  "enunciado": "Menino de 7 anos, previamente hígido, é levado ao pronto\natendimento com história de coriza e espirros há 2 dias.\nIniciou febre há 24 horas, associada a náusea e astenia. Seu\nirmão mais novo apresentou quadro semelhante na semana\nanterior. Temperatura axilar: 38,9 °C. Exame físico: hiperemia\ntonsilar bilateral. Ausculta cardíaca: sopro sistólico 2+/4+,\naudível na borda esternal esquerda média, que reduz de\nintensidade com a manobra de valsava e a posição ortostática.\nAusência de outras alterações.\nEm relação ao sopro cardíaco, a conduta indicada nesse caso\né",
+  "alternativas": {
+   "A": "realizar eletrocardiografia.",
+   "B": "solicitar ecocardiografia.",
+   "C": "acompanhar o paciente ambulatorialmente.",
+   "D": "encaminhar o paciente à cardiologia pediátrica. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 53,
+  "paginas": [
+   16
+  ],
+  "enunciado": "Homem de 50 anos é atendido em emergência com quadro de dispneia, tosse produtiva e dor torácica à direita há 4 dias, com\npiora progressiva. Relata história pregressa de diabetes e hipertensão arterial compensados. Nega tabagismo. O exame físico\nrevela paciente hemodinamicamente estável; descorado; 2+/4+; FR 24 irpm; à ausculta pulmonar, murmúrio vesicular abolido no\nterço inferior do hemitórax direito. É realizada radiografia de tórax, cujas imagens são apresentadas a seguir:\n[FIGURA]\nQual é a conduta inicial nesse caso?",
+  "alternativas": {
+   "A": "Toracocentese com agulha.",
+   "B": "Drenagem pleural em selo d’água.",
+   "C": "Videotoracoscopia.",
+   "D": "Biópsia pleural com agulha."
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 54,
+  "paginas": [
+   16
+  ],
+  "enunciado": "Mulher procura atendimento no 12º dia pós-parto normal por apresentar febre de 40 °C e dor na mama esquerda. O exame físico\nrevela aumento de temperatura, hiperemia e aumento do volume no quadrante medial superior da mama. Não foi evidenciada\nárea de amolecimento nem ponto de flutuação. O exame ultrassonográfico mostra área delimitada medindo 4 cm de conteúdo\nlíquido espesso na região.\nQual é o manejo adequado para esse caso?",
+  "alternativas": {
+   "A": "Realizar drenagem cirúrgica com colocação de dreno.",
+   "B": "Puncionar área com agulha grossa para esvaziamento do abscesso.",
+   "C": "Prescrever compressa aquecida até drenagem espontânea do abscesso.",
+   "D": "Orientar a suspensão da amamentação até resolução do quadro."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 55,
+  "paginas": [
+   16,
+   17
+  ],
+  "enunciado": "Menino de 3 anos é levado pela mãe para consulta em uma Unidade Básica de Saúde. Foi acompanhado regularmente até 1\nano de idade e, após esse período, como nunca esteve doente, não foi mais levado para atendimento. A situação vacinal está\nadequada até os 12 meses, sem novas vacinas desde então. O município está monitorando casos crescentes de varicela na região.\nConsiderando-se o aumento de casos de varicela nesse município, qual é a orientação em relação ao esquema vacinal da criança?",
+  "alternativas": {
+   "A": "Primeira dose nesta consulta e dose de reforço em 30 dias.",
+   "B": "Dose de reforço aos 5 anos.",
+   "C": "Primeira dose nesta consulta e dose de reforço aos 4 anos.",
+   "D": "Manutenção do esquema vacinal atual. ÁREA LIVRE CADERNO 01 Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 56,
+  "paginas": [
+   17
+  ],
+  "enunciado": "Determinada equipe de Saúde da Família está em treinamento\nde atualização a respeito de vacinação. Uma das técnicas de\nenfermagem dessa equipe solicita esclarecimentos sobre a\nvacina contra o papilomavírus humano em dose única.\nCom base nas recomendações do Ministério da Saúde e\nSociedade Brasileira de Imunização acerca dessa vacina, qual\nevidência subsidia o esquema em dose única?",
+  "alternativas": {
+   "A": "A vacinação de meninos confere proteção individual, com baixa contribuição para a imunidade de grupo.",
+   "B": "A vacina promove maior adesão com aumento da cobertura, sem interferir na imunidade de rebanho.",
+   "C": "A vacinação precoce aumenta a cobertura vacinal, o que elimina a incidência de verrugas genitais.",
+   "D": "A vacina em dose única confere imunidade semelhante a duas ou três doses em adolescentes saudáveis."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 57,
+  "paginas": [
+   17
+  ],
+  "enunciado": "Criança de 4 anos é internada em enfermaria para\ninvestigação de hematúria. Durante diferentes atendimentos\nem Unidades de Pronto Atendimento (UPA), a mãe informava,\ncom linguajar técnico e conhecimento médico incomum,\ndiversos sintomas, alguns deles pouco compatíveis entre si.\nExame físico sem alterações. Os exames de urina realizados\nanteriormente nas UPAs resultaram positivo para grande\nquantidade de hemácias; outros exames laboratoriais e de\nimagem estão sem alterações. Durante internação, observa-\nse que, nas amostras de urina colhidas pela equipe de saúde,\nnão se evidencia hematúria, o que motivou maior vigilância\nda mãe. Após alguns dias vigilante, a equipe de enfermagem\nobserva que a mãe furou o próprio dedo e deixou cair sangue\nna urina coletada da criança.\nQual é a principal hipótese diagnóstica no caso?",
+  "alternativas": {
+   "A": "Transtorno de sintomas somáticos.",
+   "B": "Transtorno factício imposto a outro.",
+   "C": "Transtorno dissociativo do cuidador.",
+   "D": "Transtorno de simulação. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 58,
+  "paginas": [
+   17
+  ],
+  "enunciado": "Homem de 65 anos procura atendimento pela quarta vez em\numa Unidade Básica de Saúde, em razão de quadro, iniciado\nhá 4 meses, de febre e emagrecimento, seguido por dorsalgia.\nHá duas semanas, começou a apresentar formigamentos e\nperda de força nos membros inferiores. Refere incontinência\nurinária e constipação nos últimos dias. Não houve definição\ndiagnóstica em consultas anteriores. Ao exame, o paciente\napresenta-se emagrecido, com mucosas descoradas e\nincapacitado de deambular; hemodinamicamente estável,\ncom sopro cardíaco em foco diastólico aórtico 3+/6+; dor\nintensa à palpação dos processos espinhosos de T9 e T10;\nforça nos membros inferiores simétrica, 2+/5+; reflexos\nAquileu e patelar ausentes; sensibilidade dolorosa diminuída\nabaixo do dermátomo T12 bilateral e simetricamente; e\nsensibilidade vibratória preservada bilateralmente.\nO quadro clínico apresentado é compatível com lesão do\nneurônio motor",
+  "alternativas": {
+   "A": "superior por mielorradiculopatia esquistossomótica.",
+   "B": "superior por êmbolo séptico cerebral secundário a endocardite subaguda.",
+   "C": "inferior da tabes dorsalis na sífilis terciária.",
+   "D": "inferior por tuberculose óssea e compressão medular."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 59,
+  "paginas": [
+   17,
+   18
+  ],
+  "enunciado": "Durante visita de rotina a determinada creche local, uma\nequipe de saúde da família é informada sobre um surto, em\nvárias crianças da creche, de lesões cutâneas com as mesmas\ncaracterísticas, em tronco e axilas, conforme a imagem a\nseguir:\n[FIGURA]\nNesse caso, a conduta indicada é",
+  "alternativas": {
+   "A": "expectante, sem afastar da creche as crianças acometidas.",
+   "B": "prescrição de aciclovir tópico, sem afastar da creche as crianças acometidas.",
+   "C": "remoção de lesões, afastando-se da creche as crianças acometidas.",
+   "D": "expectante, afastando-se da creche as crianças acometidas até a remissão das lesões. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 60,
+  "paginas": [
+   18
+  ],
+  "enunciado": "Adolescente de 14 anos é atendido em Unidade de Pronto\nAtendimento (UPA) com relato de dor súbita e persistente, de\nforte intensidade, na região escrotal, à esquerda, com início\nhá 12 horas. É encaminhado ao serviço de referência, onde é\natendido 6 horas após o atendimento inicial na UPA. O exame\nfísico revela elevação do testículo esquerdo, que estava\naumentado de tamanho e fixo, em relação ao testículo direito.\nNesse momento, a conduta indicada é",
+  "alternativas": {
+   "A": "analgesia com opiáceo e antibioticoterapia.",
+   "B": "ultrassonografia de testículo com Doppler e orquidopexia.",
+   "C": "anti-inflamatório e observação hospitalar.",
+   "D": "exploração cirúrgica e orquiectomia."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 61,
+  "paginas": [
+   18
+  ],
+  "enunciado": "Mulher de 54 anos, na menopausa há 6 anos, queixa-se\nde saída de secreção pelo mamilo direito. O exame físico\nmostra: mamas simétricas, sem abaulamentos ou retrações\nà inspeção estática e dinâmica, com linfonodos axilares e\nsupraclaviculares não palpáveis; nódulo subareolar direito,\npouco móvel, endurecido, indolor, de 2 x 2 cm; e presença de\nderrame papilar sanguinolento uniductal à expressão.\nNesse caso, o exame complementar que deve ser realizado é",
+  "alternativas": {
+   "A": "ultrassonografia.",
+   "B": "ressonância magnética.",
+   "C": "biópsia.",
+   "D": "citologia."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 62,
+  "paginas": [
+   18
+  ],
+  "enunciado": "Menina de 4 anos, pertencente à comunidade indígena\nYanomami, localizada em área de ocupação ilegal de\ngarimpos, é atendida na Unidade do Distrito Sanitário Especial\nIndígena com quadro de irritabilidade, agitação, atraso do\ndesenvolvimento neuropsicomotor, redução de fluência\nverbal, dormência e perda de sensibilidade nos pés. A criança\niniciou acompanhamento na Unidade há 2 anos e não há\nregistro em prontuário de exames prévios, nem do teste do\npezinho.\nNo caso clínico apresentado, o diagnóstico provável é",
+  "alternativas": {
+   "A": "desnutrição crônica.",
+   "B": "intoxicação por mercúrio.",
+   "C": "hipotireoidismo.",
+   "D": "deficiência de B12. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 63,
+  "paginas": [
+   18
+  ],
+  "enunciado": "Em Unidade Básica de Saúde localizada às margens de rodovia\nmovimentada e polo industrial, observou-se aumento de\n300% de atendimentos de crises respiratórias de sibilância no\núltimo mês, fora do período sazonal para vírus respiratórios.\nNesse caso, a equipe multiprofissional deve, prioritariamente,",
+  "alternativas": {
+   "A": "realizar notificação compulsória dos casos à Secretaria Estadual de Saúde.",
+   "B": "articular ações intersetoriais de vigilância ambiental e mitigação da exposição.",
+   "C": "ampliar a oferta de consultas médicas e distribuição de broncodilatadores.",
+   "D": "iniciar campanha de vacinação contra influenza e pneumococo no território."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 64,
+  "paginas": [
+   18
+  ],
+  "enunciado": "Estudante universitário de 20 anos busca Unidade Básica de\nSaúde com relato de que, nos últimos 40 dias, apresentou\n3 episódios de dor no peito, falta de ar, sudorese profusa,\nsensação de estar fora do próprio corpo e medo de morrer.\nInforma que tais sintomas foram autolimitados, mas que,\nmesmo assim, buscou atendimento de emergência, tendo\nrealizado exames complementares, cujo resultados estavam\ndentro dos padrões de normalidade. Ele afirma temer ir a\ncertos locais e novamente ter um “acesso de loucura”, o que\nvem impactando sua rotina. Nega histórico de doenças ou uso\nde medicamentos. Nega outros sintomas.\nQual a principal hipótese diagnóstica nesse caso?",
+  "alternativas": {
+   "A": "Transtorno de Sintomas Somáticos.",
+   "B": "Transtorno de Pânico.",
+   "C": "Transtorno de Ansiedade Generalizada.",
+   "D": "Transtorno de Ansiedade de Doença."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 65,
+  "paginas": [
+   18,
+   19
+  ],
+  "enunciado": "Homem de 50 anos, motorista de ônibus, comparece à\nconsulta em Unidade Básica de Saúde para solicitar prescrição\nde morfina para tratamento de dor lombar. No atendimento,\no médico verifica registro de prescrições de codeína e\nparacetamol por vários meses, seguidas de tramadol nos\núltimos 2 meses. Considera a hipótese de dependência\nquímica. Exame físico: paciente orientado no tempo e no\nespaço; PA 120 x 80 mmHg; FC 80 bpm; sem outras alterações.\nNessa situação, o médico tem o dever de",
+  "alternativas": {
+   "A": "informar os familiares do paciente sobre seu quadro.",
+   "B": "manter o sigilo a respeito do caso.",
+   "C": "comunicar a situação ao empregador do paciente.",
+   "D": "notificar as autoridades policiais. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 66,
+  "paginas": [
+   19
+  ],
+  "enunciado": "Lactente de 2 meses é levado para consulta de rotina em\numa Unidade Básica de Saúde. Está em aleitamento materno\nexclusivo e há queixa de regurgitações e vômitos frequentes\napós as mamadas. A mãe questiona se o leite materno está\nsendo insuficiente para saciar a criança. Exame: bom estado\ngeral; sem sinais de desidratação ou desconforto respiratório;\nganho ponderal médio de 33 gramas/dia.\nA conduta adequada nesse caso é",
+  "alternativas": {
+   "A": "orientar a mãe a complementar a amamentação com fórmula infantil e agendar retorno em 15 dias.",
+   "B": "prescrever medicamento antirrefluxo e orientar a mãe a observar a resposta ao tratamento.",
+   "C": "orientar a mãe sobre posicionamento adequado durante e após as mamadas e agendar retorno para acompanhamento.",
+   "D": "indicar o uso de fórmula antirrefluxo e encaminhar a criança para gastroenterologia pediátrica."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 67,
+  "paginas": [
+   19
+  ],
+  "enunciado": "Homem de 67 anos, cirrótico, Child-Pugh B, é atendido\nem um pronto-socorro com quadro de hematêmese\nvolumosa iniciada há 2 horas. Na admissão, apresenta\nPA 80 x 50 mmHg e FC 124 bpm. Após reposição volêmica e\ntransfusão de duas unidades de hemoconcentrado, ocorre\nestabilização hemodinâmica. No momento, o paciente está\nconfuso, com sinais clínicos de encefalopatia hepática grau\nI.\nQual é a conduta nesse momento?",
+  "alternativas": {
+   "A": "Iniciar inibidor da bomba de prótons intravenoso.",
+   "B": "Encaminhar para cirurgia de descompressão portal.",
+   "C": "Realizar ligadura elástica endoscópica.",
+   "D": "Indicar shunt portossistêmico intra-hepático transjugular."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 68,
+  "paginas": [
+   19
+  ],
+  "enunciado": "Primigesta com 14 semanas e 2 dias de idade gestacional,\npela data da última menstruação e pela ultrassonografia,\ncom sorologias IgG e IgM reagentes para toxoplasmose,\nfoi encaminhada por uma Unidade Básica de Saúde a\natendimento especializado para avaliação e realização de pré-\nnatal. A paciente relata estar assintomática.\nConforme recomendações do Ministério da Saúde do Brasil,\nqual conduta deve ser adotada nesse momento?",
+  "alternativas": {
+   "A": "Iniciar espiramicina e solicitar teste de avidez para IgG.",
+   "B": "Prescrever pirimetamina, sulfadiazina e ácido folínico.",
+   "C": "Indicar amniocentese para pesquisa de DNA do toxoplasma.",
+   "D": "Tratar com espiramicina associada ao ácido folínico. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 69,
+  "paginas": [
+   19
+  ],
+  "enunciado": "Homem de 32 anos, pardo, jangadeiro, residente no\nAmazonas, sem histórico de viagens recentes para fora\ndo estado, deu entrada em uma Unidade de Pronto\nAtendimento com história de dor abdominal no hipocôndrio\ndireito, icterícia, febre, calafrios e rebaixamento do nível\nde consciência. Os exames laboratoriais de admissão\nmostraram hiperbilirrubinemia 45 mg/dL (VR: 0,2 a\n1,1 mg/dL), acidose metabólica grave, trombocitopenia,\ncreatinina 5,8 mg/dL (VR: 0,63 a 1,06 mg/dL) e leucocitose\ncom desvio até metamielócitos. O escore APACHE II foi 37.\nConsiderando-se a principal hipótese diagnóstica para o\nquadro, que exame deve ser realizado para a confirmação\ndiagnóstica?",
+  "alternativas": {
+   "A": "PCR em tempo real.",
+   "B": "Gota espessa.",
+   "C": "Sorologias.",
+   "D": "Esfregaço delgado."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 70,
+  "paginas": [
+   19
+  ],
+  "enunciado": "A Secretaria de Saúde de um município de médio porte\nlocalizado em polo industrial de confecções identificou que\nmais de 300 costureiras da cidade apresentam, de forma\nrecorrente, queixa de zumbidos e hipoacusia.\nNessa situação, cabe à gestão municipal de saúde",
+  "alternativas": {
+   "A": "orientar a equipe da atenção primária a encaminhar as costureiras para o Instituto Nacional de Seguridade Social.",
+   "B": "acionar o Conselho Municipal de Saúde para que fiscalize as condições de trabalho nas empresas.",
+   "C": "suspender as atividades das empresas até haver comprovação de nexo causal entre a exposição a ruídos e os sintomas apresentados pelas costureiras.",
+   "D": "apoiar o Centro de Referência em Saúde do Trabalhador na investigação e no acompanhamento dos casos."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 71,
+  "paginas": [
+   19,
+   20
+  ],
+  "enunciado": "Homem de 82 anos, acompanhado de familiares, chega a\numa Unidade de Pronto Atendimento com relato de agitação\npsicomotora, confusão mental, discurso incompreensível,\nflutuação do nível de consciência, dificuldade marcante de\nmanter a atenção e inversão do ciclo sono-vigília, com início\nhá 24 horas. Há 3 anos, está em acompanhamento para\nquadro de perda de memória progressiva, mantendo relativa\nautonomia.\nQual é a principal hipótese diagnóstica nesse caso?",
+  "alternativas": {
+   "A": "Doença de Alzheimer avançada.",
+   "B": "Demência com Corpos de Lewy.",
+   "C": "Esquizofrenia de início tardio.",
+   "D": "Estado de delirium. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 72,
+  "paginas": [
+   20
+  ],
+  "enunciado": "Mulher de 54 anos, em tratamento regular de hipotireoidismo\npor tireoidite de Hashimoto, com uso de levotiroxina 75 mcg\nhá 10 anos, retorna a uma Unidade Básica de Saúde com\nqueixas de astenia e fadiga intensas. Ao exame físico, mostra-\nse hipocorada (3+/4+), ictérica (2+/4+) e afebril. Exame\nneurológico mostra hiperreflexia patelar bilateral (3+/4+) e\nredução importante da sensibilidade vibratória nos membros\ninferiores, não sendo detectadas outras anormalidades\nobjetivas. Endoscopia digestiva alta evidencia atrofia de\npregueado mucoso no corpo e fundo gástricos. Biópsia mostra\ngastrite crônica atrófica de fundo gástrico. Os resultados dos\núltimos exames de controle hormonal são os seguintes:\nExame\nResultado\nValor de referência\nTSH\n3,2 mUI/L\n0,60 a 4,48 mUI/L\nT4 livre\n1,2 ng/dL\n0,92 a 1,68 ng/dL\nSão solicitados novos exames, cujos resultados se encontram\na seguir:\nExame*\nResultado\nValor de referência\nHemoglobina\n6,2 g/dL\n12,0 a 15,1 g/dL\nHematócrito\n23 %\n40 a 50 %\nVolume corpuscular médio\n114 fL\n75 a 87 fL\nLeucócitos**\n2.500/mm3\n4.450 a 10.950/mm3\n150.000 a\nPlaquetas\n72.000/mm3\n450.000/mm3\nBilirrubina total\n3,3 mg/dL\naté 1,2 mg/dL\nBilirrubina indireta\n3,2 mg/dL\naté 0,8 mg/dL\n*TGO, TGP, GGT, fosfatase alcalina, proteínas totais e frações e\nRazão Normalizada Internacional normais.\n**contagem diferencial de leucócitos dentro da normalidade.\nQual é a hipótese diagnóstica provável nesse caso?",
+  "alternativas": {
+   "A": "Anemia perniciosa.",
+   "B": "Anemia de doença crônica.",
+   "C": "Síndrome colestática.",
+   "D": "Síndrome mielodisplásica. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 73,
+  "paginas": [
+   20
+  ],
+  "enunciado": "Lactente de 11 meses é levado à Unidade de Pronto\nAtendimento com história de febre (39,5 °C) há 4 dias,\nacompanhada de tosse seca persistente, coriza e conjuntivite.\nSegundo relato da mãe, há 24 horas, surgiram lesões\nhiperemiadas retroauriculares, com progressão para a face e\ntronco. Exame físico: exantema maculopapular morbiliforme\nem face, região cervical posterior, tórax, membros superiores\ne inferiores. Hiperemia conjuntival importante e fotofobia.\nImunização: recebeu vacinas de rotina até os 9 meses.\nA principal hipótese diagnóstica para o caso é",
+  "alternativas": {
+   "A": "sarampo.",
+   "B": "varicela.",
+   "C": "dengue.",
+   "D": "rubéola."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 74,
+  "paginas": [
+   20,
+   21
+  ],
+  "enunciado": "Homem de 72 anos é admitido na emergência de um\nhospital de pequeno porte com quadro de dor abdominal\nque, há 4 dias, se localizava no quadrante inferior esquerdo,\nmas hoje se tornou difusa. Relata febre não aferida e que\nestá sem evacuar desde o início da dor, apesar de flatular.\nO exame físico revela: distensão abdominal; dor intensa à\npalpação no quadrante inferior esquerdo do abdome, com\ndescompressão brusca positiva; temperatura axilar de\n37,9 °C; PA 135 x 85 mmHg; FC 122 bpm. Realiza-se exame\nradiológico, cuja imagem é apresentada a seguir:\n[FIGURA]\nO diagnóstico provável nesse caso é abdome agudo",
+  "alternativas": {
+   "A": "isquêmico e perfurativo.",
+   "B": "obstrutivo e inflamatório.",
+   "C": "obstrutivo e isquêmico.",
+   "D": "inflamatório e perfurativo. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 75,
+  "paginas": [
+   21
+  ],
+  "enunciado": "Uma gestante com IG de 37 semanas é atendida na\nemergência de um hospital com relato de dores abdominais\nem cólicas de forte intensidade há meia hora, de início\nsúbito, que progrediu para dor contínua. Nega movimentos\nfetais desde então e relata mal-estar, náuseas e sensação de\nesvaecimento. Evoluiu com sangramento vaginal de pequena\na moderada intensidade. Ao exame, apresenta PA 160 x 110\nmmHg, pulso taquicárdico e útero com atividade contrátil\nintensa sem variação do tônus. No exame especular, verifica-\nse sangramento através do orifício externo do colo uterino; e,\nao toque, colo apagado 50% e sem dilatação do canal cervical.\nAusculta fetal de 90 bpm.\nNesse caso clínico, qual é o diagnóstico principal?",
+  "alternativas": {
+   "A": "Descolamento prematuro de placenta.",
+   "B": "Placenta prévia.",
+   "C": "Rotura uterina.",
+   "D": "Rotura de seio marginal."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 76,
+  "paginas": [
+   21
+  ],
+  "enunciado": "Um médico de família acaba de assumir equipe em\ncomunidade periférica de município de grande porte, com\naltos índices de violência e vulnerabilidade social. Devido à\nforte pressão assistencial na Unidade Básica de Saúde (UBS),\nele decide iniciar seu planejamento pela priorização de\nações emergenciais e realização de uma estimativa rápida no\nterritório.\nQue tipo de metodologias e estratégias esse médico deve\nutilizar para realizar essa estimativa?",
+  "alternativas": {
+   "A": "Dados epidemiológicos gerais disponíveis em sistemas de informação em saúde nacionais com foco na avaliação dos indicadores de saúde da região.",
+   "B": "Dados qualitativos de fontes primárias, como observação, documentos e informantes-chave da comunidade, e dados epidemiológicos locais.",
+   "C": "Entrevistas individuais por amostragem com os moradores da região e coleta de dados do censo do IBGE.",
+   "D": "Análise dos prontuários para verificar diagnósticos registrados em consulta médica dos pacientes do território atendidos na UBS. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 77,
+  "paginas": [
+   21
+  ],
+  "enunciado": "Durante o período sazonal de chuvas, uma Unidade Básica de\nSaúde enfrenta um aumento expressivo de casos de dengue\nem seu território, que possui 10.000 habitantes. Ao consolidar\nos dados do mês de março, a equipe de vigilância registrou\n500 casos confirmados da doença e 1 óbito.\nQual é o valor da taxa de letalidade nesse território?",
+  "alternativas": {
+   "A": "0,4%.",
+   "B": "0,1%.",
+   "C": "0,2%.",
+   "D": "0,5%."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 78,
+  "paginas": [
+   21
+  ],
+  "enunciado": "Homem de 45 anos procura atendimento em Unidade\nBásica de Saúde por apresentar diminuição da libido e\ndisfunção sexual masculina. Nega problemas pessoais e\nno relacionamento afetivo. Nos últimos meses, iniciou\nuso de bupropiona, para interrupção do tabagismo;\namitriptilina, como profilaxia de enxaqueca; atorvastatina,\npara dislipidemia; e anlodipina, para hipertensão arterial\nsistêmica.\nNessa situação, qual dos fármacos em uso está associado às\nqueixas principais do paciente?",
+  "alternativas": {
+   "A": "Amitriptilina.",
+   "B": "Anlodipina.",
+   "C": "Atorvastatina.",
+   "D": "Bupropiona."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 79,
+  "paginas": [
+   21,
+   22
+  ],
+  "enunciado": "Um jovem de 18 anos chega ao pronto-socorro sonolento, com\ndor abdominal e náuseas. Na admissão, apresenta glicemia de\n450 mg/dL (VR: 70 a 99 mg/dL). Ao exame físico, encontra-se\ndesidratado, taquicárdico, hipotenso e com hálito cetônico.\nPara confirmar a hipótese diagnóstica provável, o médico\nsolicita gasometria arterial, além de pesquisa bioquímica na\nurina, considerando-se os seguintes valores de referência.\nExame\nValor de referência\npH\n7,35 a 7,45\nPaCO2\n35 a 45 mmHg\nHC03\n22 a 26 mmol/L\n–\nQuais são os resultados esperados para a gasometria arterial\ndesse paciente?",
+  "alternativas": {
+   "A": "pH 7,46; PaCO2 44,2 mmHg; e HC03 –  30,6 mmol/L.",
+   "B": "pH 7,28; PaCO2 68,1 mmHg; e HC03 –  28,2 mmol/L.",
+   "C": "pH 7,42; PaCO2 35,0 mmHg; e HC03 –  22,6 mmol/L.",
+   "D": "pH 7,16; PaCO2 18,2 mmHg; e HC03 –   10,0 mmol/L. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 80,
+  "paginas": [
+   22
+  ],
+  "enunciado": "Adolescente de 11 anos, previamente hígido, é encaminhado\npara serviço ambulatorial de referência após apresentar\nvalores repetidos de PA em torno de 150 x 90 mmHg. Relata\ncefaleia ocasional, sem outros sintomas. No atendimento:\nPA 148 x 88 mmHg, em membros superiores, e\n116 x 72 mmHg, em membros inferiores; FC 80 bpm;\nFR 24 irpm. Exame físico: bom estado geral; ausculta\ncardíaca e respiratória sem alterações; palpação abdominal\nnormal; pulsos radiais amplos e pulsos femorais diminuídos.\nA investigação inicial indicada para o caso é",
+  "alternativas": {
+   "A": "ecocardiograma bidimensional.",
+   "B": "ultrassonografia renal com Doppler.",
+   "C": "dosagem de metanefrinas séricas.",
+   "D": "relação aldosterona/renina plasmática."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 81,
+  "paginas": [
+   22
+  ],
+  "enunciado": "Homem de 20 anos, açougueiro, sofreu trauma com\namputação do 1º quirodáctilo esquerdo devido a acidente\ncom faca durante o trabalho. Seus colegas localizaram o dedo\namputado e o colocaram dentro de um vidro seco. O paciente\nfoi, então, conduzido para a Unidade Básica de Saúde mais\npróxima, onde o médico plantonista acionou o SAMU para\ndeslocamento do paciente para serviço de referência.\nQual é a conduta a ser realizada pelo médico enquanto\naguarda a transferência?",
+  "alternativas": {
+   "A": "Acondicionar o dedo em saco plástico com soro fisiológico e antibiótico e mantê-lo em gelo.",
+   "B": "Envolver o dedo em gaze estéril com solução salina e mantê-lo dentro de recipiente com gelo.",
+   "C": "Lavar o dedo com solução salina estéril e mantê-lo em recipiente de vidro dentro de geladeira.",
+   "D": "Colocar o dedo em saco plástico estéril e acondicioná-lo em freezer a –10 °C. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 82,
+  "paginas": [
+   22
+  ],
+  "enunciado": "Mulher de 40 anos, nuligesta, comparece a consulta em\nUnidade Básica de Saúde em razão de estar tentando\nengravidar há um ano e meio, sem sucesso. Relata que tem\nparceiro único regular há 10 anos e que fazia uso de DIU até\ndecidir engravidar. Possui ciclos menstruais regulares, sem\ncomorbidades.\nQual é a conduta inicial nesse caso?",
+  "alternativas": {
+   "A": "Encaminhar o casal para avaliação especializada.",
+   "B": "Contraindicar a gestação, devido à idade avançada.",
+   "C": "Prescrever ácido fólico e reavaliar em 6 meses.",
+   "D": "Iniciar tratamento com hormônios."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 83,
+  "paginas": [
+   22
+  ],
+  "enunciado": "Mulher de 30 anos, com idade gestacional de 27 semanas, em\nconsulta de rotina de pré-natal, apresenta teste de tolerância\noral a glicose 75g (TOTG) no valor de 190 mg/dL após uma\nhora.\nQual é a conduta inicial nesse caso?",
+  "alternativas": {
+   "A": "Repetir o teste de tolerância a glicose.",
+   "B": "Implementar mudança de estilo de vida.",
+   "C": "Solicitar hemoglobina glicada.",
+   "D": "Iniciar insulinoterapia."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 84,
+  "paginas": [
+   22,
+   23
+  ],
+  "enunciado": "Um beneficiário de plano de saúde privado com cobertura\nhospitalar e ambulatorial é submetido a laparotomia em\ncaráter de emergência no Sistema Único de Saúde (SUS) por\nobstrução intestinal.\nCom relação à sistemática de ressarcimento referente a\natendimentos prestados no SUS a beneficiários de planos de\nsaúde, a qual se insere na lógica de regulação do setor de saúde\nsuplementar, é correto afirmar que, no caso apresentado, a\nidentificação do beneficiário para fins de ressarcimento ao\nSUS é de responsabilidade",
+  "alternativas": {
+   "A": "da operadora do plano de saúde contratado pelo beneficiário, independentemente da complexidade do atendimento.",
+   "B": "do Ministério da Saúde, independentemente da cobertura contratual pelo plano de saúde.",
+   "C": "da Agência Nacional de Saúde Suplementar, estando condicionada à cobertura contratual pelo plano de saúde.",
+   "D": "do Conselho Nacional de Saúde, estando condicionada à complexidade do atendimento. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 85,
+  "paginas": [
+   23
+  ],
+  "enunciado": "Homem de 22 anos comparece a uma Unidade Básica\nde Saúde com quadro de intensa ansiedade, agitação\npsicomotora e sensação de “não estar no próprio corpo”.\nRelata ter sido vítima de episódio de violência verbal e física\nmotivada por homofobia, há 4 meses, na saída de uma festa\ne que, desde então, teve piora progressiva do funcionamento\nemocional e social, com intenso medo e pensamentos de\nque não deve confiar mais nas pessoas. Refere que não tem\nconseguido mais sair de casa, mesmo acompanhado. Queixa-\nse de apresentar pesadelos frequentes, com conteúdo ou\nsentimento relacionados às agressões. No acolhimento, o\npaciente encontra-se angustiado, com discurso coerente,\nporém permeado por medo intenso. Nega ideação suicida\nativa no momento, mas relata pensamentos recorrentes\nde “querer desaparecer”. Nega uso de álcool, substâncias\npsicoativas ou medicações.\nQual é a principal classe medicamentosa indicada para o\ntratamento farmacológico a longo prazo desse paciente?",
+  "alternativas": {
+   "A": "Benzodiazepínico.",
+   "B": "Antipsicótico atípico.",
+   "C": "Estabilizador de humor.",
+   "D": "Inibidor seletivo de recaptação de serotonina."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 86,
+  "paginas": [
+   23
+  ],
+  "enunciado": "Homem de 56 anos é levado a uma Unidade de Pronto\nAtendimento devido a dispneia, aumento da expectoração\ne sonolência. Sinais vitais: PA 130 x 90 mmHg; FC 114 bpm;\nFR 28 irpm; temperatura axilar 36,9 °C; SpO2 87% em ar\nambiente. O exame físico revela: dedos da mão esquerda\namarelados pelo uso de cigarro; diâmetro anteroposterior do\ntórax aumentado; à ausculta, roncos difusos com alguns sibilos\nexpiratórios bilaterais. O paciente apresenta dificuldade no\nuso de dispositivos inalatórios.\nNesse caso, qual é a conduta imediata?",
+  "alternativas": {
+   "A": "Prescrever N-acetilcisteína 600 mg via oral 2 vezes ao dia.",
+   "B": "Manter SpO2 entre 95% e 98% com oxigênio suplementar.",
+   "C": "Nebulizar com salbutamol 2,5 mg em 3 mL de solução de NaCl 0,9%.",
+   "D": "Iniciar salmeterol associado a fluticasona com espaçador. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 87,
+  "paginas": [
+   23
+  ],
+  "enunciado": "Menina de 9 anos, sem doenças prévias, é levada a uma\nUnidade Básica de Saúde por apresentar dor abdominal\nintensa, recorrente, iniciada há cerca de 3 semanas. A dor\nocorre em crises súbitas, com duração de minutos a uma hora,\no que causa inquietação e busca por posição antálgica, com\nmelhora espontânea. Refere aumento da frequência urinária,\nurina avermelhada em duas ocasiões, “como chá escuro”,\nsem odor alterado, e “ardência” leve ao final da micção.\nNega febre, vômitos ou diarreia. O apetite está preservado.\nExame físico: bom estado geral; hidratada; afebril. Abdome\nsem reação de defesa, mas com dor à palpação profunda em\nflanco direito. Punho percussão positivo à direita.\nA causa mais frequentemente associada ao diagnóstico\nprincipal é",
+  "alternativas": {
+   "A": "cistinúria.",
+   "B": "hipocitratúria.",
+   "C": "acidose tubular renal.",
+   "D": "hipercalciúria idiopática."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 88,
+  "paginas": [
+   23
+  ],
+  "enunciado": "Mulher de 18 anos é atendida no pronto-socorro de um\nhospital de referência terciário após trauma automobilístico\ncom colisão frontal em alta velocidade, há 90 minutos. Foi\nadmitida com colar cervical e prancha rígida, apresentando\nestabilidade hemodinâmica e Glasgow 15. Após avaliação por\nimagem, o único achado foi fratura de processo transverso\nde C4. Na avaliação secundária, foi notado hematoma cervical\nem expansão à esquerda, sendo indicada exploração cirúrgica.\nQual é a estrutura vascular mais provável de ter sido acometida\nnesse caso?",
+  "alternativas": {
+   "A": "Veia jugular interna.",
+   "B": "Artéria carótida comum.",
+   "C": "Veia subclávia.",
+   "D": "Artéria vertebral."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 89,
+  "paginas": [
+   23,
+   24
+  ],
+  "enunciado": "Uma mulher, com parto vaginal anterior, está em trabalho\nde parto há mais de 8 horas. Teve rotura de membranas\nespontânea há 3 horas e recebeu analgesia peridural há\naproximadamente 40 minutos. Refere estar cansada, mas\ncom dor bem tolerável no momento. Na avaliação obstétrica,\npercebe-se dinâmica uterina adequada (4 contrações fortes de\n35 segundos em 10 minutos) e os batimentos cardíacos fetais\napresentam pouca variabilidade e importantes desacelerações\napós as contrações, retornando lentamente para a linha de\nbase. Ao toque, observa-se colo completamente dilatado,\nfeto em plano +2 de DeLee, em apresentação occipitopúbica.\nConsiderando-se a situação fetal, qual é a conduta imediata a\nser adotada após consentimento da parturiente?",
+  "alternativas": {
+   "A": "Realizar cesariana.",
+   "B": "Prescrever ocitocina.",
+   "C": "Realizar manobra de Kristeller.",
+   "D": "Indicar parto instrumentalizado. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 90,
+  "paginas": [
+   24
+  ],
+  "enunciado": "Mulher de 61 anos, em acompanhamento com psiquiatra particular, apresenta quadro de depressão há cerca de 8 anos.\nÉ cadastrada pela equipe da Estratégia Saúde da Família (ESF) há 12 anos. Pelo genograma da família, observa-se que a\npaciente perdeu dois filhos, possui problemas no relacionamento conjugal e enfrenta dificuldades relacionadas à renda. A\npaciente geralmente falta às consultas agendadas pela equipe, por isso não há registros de tratamentos da depressão nem\nde encaminhamento para outros níveis de atenção da rede de cuidado.\nNesse caso, qual atributo de atenção primária deve ser priorizado pela ESF?",
+  "alternativas": {
+   "A": "Acesso.",
+   "B": "Competência cultural.",
+   "C": "Orientação comunitária.",
+   "D": "Longitudinalidade."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 91,
+  "paginas": [
+   24,
+   25
+  ],
+  "enunciado": "Homem de 55 anos, piloto da aviação civil, procura unidade de emergência de hospital de grande porte com queixa de palpitações\ne mal-estar geral. Apresenta FC 160 bpm, apesar de encontrar-se hemodinamicamente estável, sem congestão pulmonar ou\nbaixo débito. O ECG inicial revela a presença de taquiarritmia regular de complexos QRS estreitos. Após tratamento adequado, é\nrevertida a arritmia cardíaca e o paciente é submetido a novo ECG, o qual revela os seguintes resultados:\n[FIGURA]\nQual foi a provável arritmia apresentada pelo paciente?",
+  "alternativas": {
+   "A": "Taquicardia ventricular idiopática.",
+   "B": "Taquicardia supraventricular antidrômica.",
+   "C": "Síndrome de Wolf-Parkinson-White.",
+   "D": "Fibrilação atrial paroxística. ÁREA LIVRE CADERNO 01 Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 92,
+  "paginas": [
+   25
+  ],
+  "enunciado": "Durante visita domiciliar solicitada por agente comunitário\nde saúde em uma área de Unidade Básica de Saúde (UBS),\na equipe avalia uma família cujo filho de 14 anos vem\napresentando isolamento social – sai de casa apenas\npara ir à escola –, além de queda no rendimento escolar e\nirritabilidade. A mãe está desempregada e o pai, preso. A mãe\nrelata que tem um bom relacionamento com o filho e que ele\npassa a maior parte do tempo usando celular. Em conversa\nreservada com a equipe, o adolescente mostra-se pouco\ncomunicativo e desesperançoso; afirma já ter pensado em se\nmatar, embora não apresente ideação suicida atual. Exame\nfísico sem alterações.\nQual é a conduta inicial nesse caso?",
+  "alternativas": {
+   "A": "Construir rede de proteção ao suicídio para o adolescente e solicitar avaliação neuropsicológica.",
+   "B": "Encaminhar ao Centro de Atenção Psicossocial e realizar a notificação de violência interpessoal e/ou autoprovocada.",
+   "C": "Manter acompanhamento com a equipe da UBS e pactuar com o adolescente a comunicação da ideação suicida à mãe.",
+   "D": "Regular para internação breve em leito hospitalar e solicitar relatório escolar detalhado."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 93,
+  "paginas": [
+   25
+  ],
+  "enunciado": "Homem de 35 anos, politraumatizado após acidente\nautomobilístico, recebeu atendimento primário em hospital\nde referência em trauma 1 hora após o ocorrido. Ao exame\ninicial, apresentava-se alerta e confuso, com palidez\ncutaneomucosa, pulsos periféricos filiformes e simétricos,\ntempo de enchimento capilar de 4 segundos, múltiplas\nescoriações, abdome doloroso em hipocôndrio esquerdo\ncom hematoma local de 15 cm. FC 130 bpm, FR 25 irpm,\nPA 80 x 50 mmHg. Ultrassom FAST positivo no espaço de\nMorrison. Após as medidas iniciais, manteve sinais vitais\ninalterados.\nQual achado indica a transfusão de hemoderivados nesse\ncaso?",
+  "alternativas": {
+   "A": "Hematoma.",
+   "B": "Ultrassom FAST positivo.",
+   "C": "Confusão mental.",
+   "D": "Hipotensão. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 94,
+  "paginas": [
+   25
+  ],
+  "enunciado": "Uma mulher de 30 anos comparece a uma Unidade Básica\nde Saúde com relato de que, há 9 meses, parou de usar\nanticoncepcional oral combinado e não voltou a menstruar\naté o momento. Fez uso desse método contraceptivo por\n10 anos. Observou aumento de pelos no corpo. O exame\nginecológico apresenta-se normal. O exame físico revela:\nIMC 27 kg/m2; PA 110 x 72 mmHg; cintura abdominal 80 cm;\nacne e hirsutismo moderado. Os exames complementares\nmostram os seguintes resultados:\nExame\nResultado\nValor de referência\nTSH\n2,50 mUI/L\n0,60 a 4,48 mUI/L\nFSH\n6 mUI/mL\n2 a 30 mUI/mL\nProlactina\n18 ng/mL\n2,8 a 29,2 ng/mL\nβ-HCG\nNegativo\n-\nQual é a causa da amenorreia nesse caso?",
+  "alternativas": {
+   "A": "Insuficiência ovariana prematura.",
+   "B": "Hipogonadismo hipogonadotrófico.",
+   "C": "Uso prolongado do anticoncepcional.",
+   "D": "Anovulação crônica hiperandrogênica."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 95,
+  "paginas": [
+   25,
+   26
+  ],
+  "enunciado": "Criança de 5 anos, abrigada em uma unidade de acolhimento\ninstitucional com seus irmãos, de 7 e 2 anos, é levada a uma\nUnidade Básica de Saúde em razão de apresentar muito\nprurido no corpo, principalmente nas mãos e na porção\ninferior do abdome. O responsável refere que a criança tem\nalergias na pele desde muito pequena, mas que o prurido e\nas lesões atuais estão diferentes, tendo iniciado há cerca de\n20 dias. Segundo relato, o prurido piora muito à noite, após\no banho. Outras crianças do abrigo também apresentam\nprurido, mas sem as lesões. Ao exame, a paciente apresenta\npequenas pápulas eritematosas entre os dedos e no abdome.\nConsiderando-se a principal hipótese diagnóstica, além da\ninvestigação de contactantes, qual é o medicamento tópico\nindicado?",
+  "alternativas": {
+   "A": "Permetrina.",
+   "B": "Cetoconazol.",
+   "C": "Hidrocortisona.",
+   "D": "Permanganato de Potássio. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 96,
+  "paginas": [
+   26
+  ],
+  "enunciado": "Homem de 53 anos, com história de situação de rua, é levado\na uma Unidade de Pronto Atendimento pelo SAMU por ter\napresentado, cerca de 4 horas antes do atendimento, crise\nconvulsiva tônico-clônica generalizada. Ao exame clínico, o\npaciente apresenta-se desnutrido, um pouco confuso, com\ndificuldade na marcha, diplopia e nistagmo.\nQual é a principal hipótese diagnóstica nesse caso?",
+  "alternativas": {
+   "A": "Síndrome de abstinência alcoólica.",
+   "B": "Acidente vascular encefálico de cerebelo.",
+   "C": "Crise convulsiva epiléptica.",
+   "D": "Encefalopatia secundária à deficiência de vitamina B1."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 97,
+  "paginas": [
+   26
+  ],
+  "enunciado": "Menina de 5 anos, previamente hígida e com vacinação\ncompleta, é levada para a Unidade Básica de Saúde por ter\nmantido contato domiciliar com a mãe, recém-diagnosticada\ncom tuberculose. A criança está assintomática. Radiografia de\ntórax sem alterações e teste de liberação de interferon-gama\n(IGRA) reagente.\nAlém da notificação, a conduta adequada para essa criança é",
+  "alternativas": {
+   "A": "repetir o IGRA em oito semanas e, se reagente, iniciar profilaxia para tuberculose.",
+   "B": "iniciar tratamento para infecção latente e investigar outros comunicantes.",
+   "C": "realizar teste tuberculínico e, se reagente, iniciar isoniazida ou rifampicina.",
+   "D": "iniciar tratamento para tuberculose ativa e solicitar culturas após o término."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 98,
+  "paginas": [
+   26
+  ],
+  "enunciado": "Homem de 20 anos foi admitido em centro cirúrgico\npara realização de nefrolitotomia em rim direito. Quando\no cirurgião chegou à sala operatória, o paciente estava\nanestesiado e foi posicionado em decúbito lateral direito.\nForam realizadas antissepsia e aposição de campos cirúrgicos.\nAntes da incisão, a enfermeira-chefe, que estava atendendo\numa intercorrência, apareceu para realizar o protocolo de\ncirurgia segura. Houve, no entanto, divergência a respeito\nde qual lado do paciente deveria ser operado. Diante disso,\no cirurgião desparamentou-se e retirou-se do local para\nrevisar os exames de imagem pré-operatórios. Constatado o\nequívoco quanto à posição, o paciente foi reposicionado para\na cirurgia, que ocorreu sem intercorrências. O pós-operatório\nnão teve complicações e o paciente recebeu alta hospitalar\nno quarto dia.\nConsiderando-se a Classificação Internacional de Segurança\ndo Paciente da Organização Mundial da Saúde, essa situação\ncaracteriza-se como",
+  "alternativas": {
+   "A": "dano leve.",
+   "B": "evento adverso.",
+   "C": "circunstância notificável.",
+   "D": "erro médico. ÁREA LIVRE CADERNO 01"
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 99,
+  "paginas": [
+   26
+  ],
+  "enunciado": "Uma adolescente de 15 anos é levada a uma Unidade Básica\nde Saúde pelos colegas de escola, os quais relatam que a\namiga foi vítima de violência sexual, cometida por pessoa\ndesconhecida, há 3 horas. O exame ginecológico revela\nescoriações e hematomas em órgão genital externo; a vagina\npossui sangue coletado; e não há sangramento ativo na vagina\nnem no colo do útero.\nDepois do acolhimento humanizado, do atendimento em\nambiente reservado com a equipe multiprofissional e das\ndevidas providências de cuidado em saúde, segundo Nota\nTécnica do Ministério da Saúde, a notificação compulsória\ndeverá ser realizada pelo",
+  "alternativas": {
+   "A": "médico que prestou atendimento após receber o boletim de ocorrência.",
+   "B": "profissional de saúde que prestou o primeiro cuidado.",
+   "C": "gerente da unidade de saúde, desde que haja autorização dos responsáveis legais.",
+   "D": "perito que prestou atendimento à paciente após confirmação da violência."
+  },
+  "alternativas_ok": true,
+  "tem_figura": false
+ },
+ {
+  "exame_id": "ENAMED_2026_REAPLICACAO",
+  "numero": 100,
+  "paginas": [
+   26,
+   27,
+   28
+  ],
+  "enunciado": "Mulher de 52 anos comparece a uma Unidade Básica de\nSaúde referindo desejo de interromper seu tabagismo, após\nter tomado ciência do falecimento de seu tio por neoplasia\npulmonar. Relata carga tabágica estimada em 47 maços/ano e\nfalhas em tentativas anteriores de parar de fumar, mostrando\npreocupação quanto a sua capacidade de alcançar este\nobjetivo.\nConsiderando-se o arsenal terapêutico disponível no Sistema\nÚnico de Saúde, além da participação em grupos de cessação\nde tabagismo, qual prescrição farmacológica está indicada\npara essa paciente?",
+  "alternativas": {
+   "A": "Buspirona.",
+   "B": "Vareniclina.",
+   "C": "Bupropiona.",
+   "D": "Clonazepam. ÁREA LIVRE Enamed 2026 – Reaplicação [[FIGURA/IMAGEM]]"
+  },
+  "alternativas_ok": true,
+  "tem_figura": true
+ }
+]

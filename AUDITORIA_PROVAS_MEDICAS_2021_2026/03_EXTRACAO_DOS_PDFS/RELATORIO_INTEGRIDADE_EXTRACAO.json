@@ -1,0 +1,132 @@
+[
+ {
+  "id": "ENARE_2021-2022",
+  "paginas_pdf": 30,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 4,
+  "problemas": []
+ },
+ {
+  "id": "ENARE_2022-2023",
+  "paginas_pdf": 24,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 3,
+  "problemas": []
+ },
+ {
+  "id": "ENARE_2023-2024",
+  "paginas_pdf": 28,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 4,
+  "problemas": []
+ },
+ {
+  "id": "ENARE_2024-2025",
+  "paginas_pdf": 19,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 1,
+  "problemas": []
+ },
+ {
+  "id": "ENAMED_2025",
+  "paginas_pdf": 28,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 25,
+  "problemas": []
+ },
+ {
+  "id": "ENAMED_2026",
+  "paginas_pdf": 28,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 27,
+  "problemas": []
+ },
+ {
+  "id": "ENAMED_2026_REAPLICACAO",
+  "paginas_pdf": 28,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 28,
+  "problemas": []
+ },
+ {
+  "id": "REVALIDA_2022-1",
+  "paginas_pdf": 28,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 54,
+  "com_figura": 0,
+  "problemas": [
+   "Texto por OCR (fonte sem Unicode); alternativas sem marcador legível preservadas em bloco bruto: [3, 4, 8, 10, 11, 14, 16, 19, 21, 23, 26, 30, 33, 36, 37, 39, 40, 43, 44, 45, 47, 48, 49, 53, 54, 55, 57, 58, 60, 61, 64, 69, 70, 72, 73, 79, 80, 82, 88, 89, 91, 92, 94, 96, 98, 100]"
+  ]
+ },
+ {
+  "id": "REVALIDA_2022-2",
+  "paginas_pdf": 24,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 100,
+  "problemas": []
+ },
+ {
+  "id": "REVALIDA_2023-1",
+  "paginas_pdf": 27,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 100,
+  "problemas": []
+ },
+ {
+  "id": "REVALIDA_2023-2",
+  "paginas_pdf": 29,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 100,
+  "problemas": []
+ },
+ {
+  "id": "REVALIDA_2024-1",
+  "paginas_pdf": 28,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 100,
+  "problemas": []
+ },
+ {
+  "id": "REVALIDA_2024-2",
+  "paginas_pdf": 29,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 100,
+  "problemas": []
+ },
+ {
+  "id": "REVALIDA_2025-1",
+  "paginas_pdf": 26,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 100,
+  "problemas": []
+ },
+ {
+  "id": "REVALIDA_2025-2",
+  "paginas_pdf": 28,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 24,
+  "problemas": []
+ },
+ {
+  "id": "REVALIDA_2026-1",
+  "paginas_pdf": 28,
+  "questoes_extraidas": 100,
+  "alternativas_ok": 100,
+  "com_figura": 27,
+  "problemas": []
+ }
+]
