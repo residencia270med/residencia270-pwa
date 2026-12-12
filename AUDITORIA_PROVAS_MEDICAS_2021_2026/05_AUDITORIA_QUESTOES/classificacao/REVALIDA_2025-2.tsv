@@ -1,0 +1,100 @@
+1|CM|Cardiologia|Hipertensão arterial sistêmica|HAS resistente: 4ª droga espironolactona (benefício prognóstico)|CD|A|I|HAS resistente
+2|PED|Nefrologia pediátrica|Tubulopatias|Acidose tubular renal / síndrome de Fanconi: distúrbio ácido-básico|FS|I|A|Tubulopatia com raquitismo
+3|CIR|Trauma|Trauma cranioencefálico|TCE leve com perda de consciência: TC de crânio/coluna e observação|EM|A|I|TCE leve
+4|GO|Ginecologia geral|Endometriose|Endometriose: diagnóstico clínico (dismenorreia/dispareunia)|DX|I|B|Endometriose
+5|CM|Dermatologia|Micoses profundas|Esporotricose: diagnóstico e tratamento (itraconazol)|DX|I|I|Esporotricose
+6|PREV|Atenção Primária à Saúde|Níveis de atenção e prevenção|Níveis de atenção x níveis de prevenção (secundário/secundário)|FS|A|I|
+7|CM|Psiquiatria|Efeitos adversos de antipsicóticos|Distonia aguda: biperideno IM|EM|A|I|Distonia aguda por haloperidol
+8|CM|Reumatologia|Artrite reumatoide|AR: diagnóstico, FR e metotrexato|DX|I|I|Artrite reumatoide
+9|PED|Emergências pediátricas|Sepse|Choque séptico pediátrico: definições (neutropenia febril)|PG|I|A|Choque séptico em criança com LLA
+10|CIR|Cirurgia geral|Hérnias da parede abdominal|Hérnia femoral encarcerada em idosa|DX|I|I|Hérnia femoral encarcerada
+11|GO|Obstetrícia|Sífilis na gestação|Seguimento sorológico (VDRL) após tratamento na gestação|CD|A|I|Sífilis gestacional
+12|PREV|Atenção Primária à Saúde|Rastreamento no adulto|Rastreamento do homem 52 anos tabagista (lipídios, glicemia, CCR, ISTs)|PR|A|I|
+13|PREV|Saúde do trabalhador|Intoxicação por agrotóxicos|Conduta na APS: notificação Sinan, atestado e matriciamento VISAT|GS|A|I|Intoxicação aguda por agrotóxicos
+14|PED|Saúde mental infantil|Transtornos do comportamento disruptivo|Transtorno de oposição desafiante: diagnóstico|DX|I|B|TOD
+15|CM|Nefrologia|Síndromes glomerulares|Síndrome nefrótica: critérios definidores (proteinúria e albumina)|IE|I|I|Síndrome nefrótica
+16|PED|Puericultura|Crescimento|Curvas específicas para síndrome de Down|CD|M|B|Síndrome de Down
+17|CIR|Trauma|Trauma torácico|Pneumotórax hipertensivo no APH: descompressão torácica|EM|A|I|Pneumotórax hipertensivo
+18|GO|Ginecologia endócrina|Amenorreia primária|Insensibilidade androgênica (46XY)|DX|I|A|Síndrome de insensibilidade androgênica
+19|CM|Cardiologia|Hipertensão arterial sistêmica|HAS no idoso muito idoso: metas e conduta expectante|CD|A|I|PA limítrofe em idosa de 82 anos
+20|PREV|Atenção Primária à Saúde|Prevenção combinada do HIV|PEP seguida de PrEP em população-chave|PR|A|I|Exposição sexual de risco
+21|CM|Psiquiatria|Transtornos alimentares|Anorexia nervosa grave: critérios de internação clínica|PG|A|I|Anorexia nervosa
+22|CM|Neurologia|Doença de Parkinson|Parkinson: tratamento inicial levodopa/carbidopa|CD|A|B|Doença de Parkinson
+23|PED|Violência na infância e adolescência|Maus-tratos|Notificação ao Conselho Tutelar: sinais de violência|ET|A|I|Violência física contra adolescente
+24|CIR|Cirurgia geral|Abdome agudo inflamatório|Apendicite aguda em mulher jovem: USG e parecer cirúrgico|EX|A|I|Apendicite aguda
+25|GO|Obstetrícia|Diabetes na gestação|DMG no puerpério: suspender insulina|CD|M|B|DMG insulinizada
+26|CM|Infectologia|Arboviroses|Dengue: estadiamento (grupo C) e manejo|PG|A|I|Dengue com sinais de alarme
+27|PREV|Atenção Primária à Saúde|Lombalgia na APS|Lombalgia aguda inespecífica: orientação e analgesia, sem imagem|CD|A|B|Lombalgia mecânica
+28|PREV|Saúde mental na APS|Legislação em saúde mental|Internação involuntária (Lei 10.216)|ET|M|I|
+29|CM|Neurologia|Acidente vascular cerebral|AVCi: contraindicações à trombólise (>1/3 ACM)|CD|A|A|AVC isquêmico
+30|CIR|Cirurgia pediátrica|Fimose|Indicação cirúrgica: balanopostites recorrentes com fibrose|CD|A|I|Fimose patológica
+31|CIR|Cirurgia oncológica|Neoplasia de pâncreas/periampular|Icterícia obstrutiva com vesícula palpável (Courvoisier): TC|EX|A|I|Neoplasia periampular
+32|GO|Obstetrícia|Síndromes hipertensivas da gestação|HAS crônica na gestação: metildopa, AAS e cálcio|CD|A|I|HAS crônica gestacional
+33|PREV|Atenção Primária à Saúde|Tuberculose|Retorno após abandono: TRM-TB, cultura e reinício do esquema básico|CD|A|A|TB retratamento
+34|PREV|Epidemiologia|Testes diagnósticos|Sensibilidade/especificidade e prevalência: falsos-positivos|EP|I|I|
+35|PREV|Saúde mental na APS|Sofrimento psíquico na APS|Acolhimento e acompanhamento longitudinal pela equipe|CD|A|I|Sofrimento mental comum
+36|CM|Geriatria|Quedas no idoso|Hipotensão ortostática por polifarmácia: desprescrição|CD|A|I|Hipotensão ortostática
+37|PED|Reumatologia pediátrica|Febre reumática|Febre reumática: agente e tratamento (penicilina benzatina)|DX|I|I|Febre reumática aguda
+38|CIR|Cirurgia geral|Pancreatite|Pancreatite crônica: diagnóstico clínico/laboratorial|DX|I|I|Pancreatite crônica
+39|GO|Obstetrícia|Gestação prolongada|41 semanas: vigilância fetal e indução até 41s6d|CD|A|I|Gestação pós-termo
+40|PREV|Atenção Primária à Saúde|Malária|Quimioprofilaxia em área endêmica (não indicada de rotina)|PR|A|I|
+41|CM|Endocrinologia|Diabetes mellitus|Cetoacidose diabética: diagnóstico e hidratação inicial|EM|A|I|Cetoacidose diabética
+42|PED|Neonatologia|Sepse neonatal|Choque séptico neonatal (onfalite): fluidos, antibiótico, vasoativo|EM|A|A|Choque distributivo neonatal
+43|CIR|Cirurgia geral|Diverticulite|Diverticulite complicada com abscesso: drenagem percutânea|CD|A|I|Diverticulite Hinchey II
+44|GO|Obstetrícia|Assistência ao parto|Dequitação: manejo ativo do 3º período (tração controlada)|CD|A|I|Terceiro período do parto
+45|PREV|Atenção Primária à Saúde|Tuberculose|Busca ativa em população privada de liberdade|GS|A|I|Sintomático respiratório no sistema prisional
+46|CM|Reumatologia|Espondiloartrites|Espondilite anquilosante: diagnóstico (HLA-B27, lombalgia inflamatória)|DX|I|B|Espondilite anquilosante
+47|PED|Imunizações|Calendário vacinal do adolescente|Vacinas aos 12 anos: HPV, meningo ACWY, febre amarela|PR|M|I|
+48|CM|Pneumologia|Derrame pleural|Derrame pleural: USG e toracocentese diagnóstica|EX|A|I|Derrame pleural
+49|GO|Ginecologia geral|Anticoncepção|Critérios de elegibilidade OMS: LES/trombose com SUA → DIU-LNG|CD|A|I|LES com trombose
+50|CM|Endocrinologia|Diabetes mellitus|DM2 descompensado: insulinização bedtime NPH|CD|A|I|DM2 descompensado
+51|CM|Pneumologia|Derrame pleural|Semiologia do derrame pleural (macicez, FTV reduzido)|DX|I|B|Derrame pleural
+52|PED|Pneumologia pediátrica|Pneumonias na infância|Pneumonia atípica: quadro e radiografia|DX|I|I|Pneumonia atípica
+53|CIR|Trauma|Trauma raquimedular|Nível sensitivo da lesão medular (umbigo = T10)|FS|I|I|Lesão medular torácica
+54|GO|Obstetrícia|Infecções na gestação|Toxoplasmose: IgM+/IgG- → espiramicina e repetir sorologia|CD|A|I|Toxoplasmose gestacional
+55|PED|Infectologia pediátrica|Doenças exantemáticas|Doença mão-pé-boca: orientação|CD|A|I|Doença mão-pé-boca
+56|PREV|Atenção Primária à Saúde|Saúde de populações específicas|Saúde indígena: diagnóstico situacional e controle social|GS|A|I|
+57|GO|Obstetrícia|Puerpério|Depressão pós-parto: antidepressivo e acompanhamento|CD|A|I|Depressão pós-parto
+58|CM|Cardiologia|Arritmias|Fibrilação atrial de alta resposta estável: betabloqueador|IE|I|I|Fibrilação atrial
+59|PED|Nefrologia pediátrica|Infecção do trato urinário|ITU na infância: cintilografia DMSA para cicatriz renal|EX|A|I|ITU febril
+60|CIR|Trauma|Trauma torácico|Pneumotórax hipertensivo no APH: descompressão com agulha no 5º EIC|EM|A|I|Pneumotórax hipertensivo
+61|GO|Obstetrícia|Hemorragia pós-parto|Atonia uterina: massagem bimanual e uterotônicos|EM|A|I|Hemorragia pós-parto
+62|CM|Neurologia|Cefaleias|Migrânea: triptano na crise e MEV|CD|A|I|Migrânea
+63|PREV|Atenção Primária à Saúde|Sistemas de informação em saúde|Sala de situação e controle social|GS|A|I|
+64|CM|Psiquiatria|Transtornos por uso de substâncias|Dependência de benzodiazepínico: retirada gradual|CD|A|I|Uso crônico de benzodiazepínico
+65|CM|Infectologia|Sepse|Pielonefrite com sepse: volume, culturas e antibiótico precoce|EM|A|I|Pielonefrite aguda com sepse
+66|PED|Puericultura|Aleitamento materno|Fissura mamilar: manter AME e corrigir pega|CD|A|B|Trauma mamilar
+67|CIR|Coloproctologia|Doenças orificiais|Fissura anal: diagnóstico (plicoma sentinela)|DX|I|B|Fissura anal
+68|GO|Ginecologia oncológica|Rastreamento do câncer de colo|ASC-US (<25 anos): repetir em 3 anos|CD|M|I|ASC-US
+69|GO|Ginecologia geral|Anticoncepção|DIU de cobre: inserção em qualquer fase do ciclo|CD|M|I|
+70|PREV|Políticas de saúde e SUS|Saúde suplementar|Médico da APS em operadora: gestor do cuidado|GS|A|I|
+71|CM|Psiquiatria|Transtornos ansiosos|Transtorno de pânico: BZD na crise e ISRS a longo prazo|CD|A|I|Transtorno de pânico
+72|CIR|Cirurgia geral|Colangite aguda|Choque séptico refratário a volume: noradrenalina|EM|A|I|Colangite com choque séptico
+73|PED|Gastroenterologia pediátrica|Diarreia aguda|Plano B com vômitos persistentes: gastróclise|CD|A|I|Desidratação
+74|CIR|Trauma|Trauma cranioencefálico|TCE leve (Glasgow 13): sutura e transferência para centro de trauma|EM|A|I|TCE leve com ferimento de couro cabeludo
+75|GO|Ginecologia geral|Doenças benignas da vulva|Cisto de Bartholin: cirurgia se sintomático|DX|I|B|Cisto de Bartholin
+76|CIR|Ortopedia|Lombalgia|Espondilólise/fratura de estresse: cintilografia óssea|EX|A|A|Espondilólise
+77|PREV|Epidemiologia|Medidas de associação|Risco relativo <1 em coorte: fator protetor|EP|I|I|
+78|CM|Neurologia|Encefalopatias carenciais|Encefalopatia de Wernicke: tiamina IV imediata|EM|A|I|Encefalopatia de Wernicke
+79|CIR|Cirurgia geral|Pancreatite|Pancreatite crônica alcoólica: abstinência, analgesia e pancreatina|CD|A|I|Pancreatite crônica
+80|PED|Toxicologia pediátrica|Intoxicações exógenas|Intoxicação por salicilato: carvão ativado|EM|A|I|Intoxicação por AAS
+81|CM|Dermatologia|Câncer de pele|Melanoma: critérios ABCDE|DX|I|B|Melanoma
+82|GO|Ginecologia geral|Sangramento uterino anormal|SUA na adolescência: anovulação, sem exames|CD|A|I|SUA anovulatório da adolescente
+83|PREV|Vigilância em saúde|Doença diarreica aguda|Cólera: suspeita em surto com desidratação grave|DX|I|I|Cólera
+84|PREV|Ética e legislação médica|Bioética|Princípio da autonomia|ET|M|B|
+85|PED|Puericultura|Desenvolvimento neuropsicomotor|Rastreamento de TEA (M-CHAT): idades|PR|M|I|TEA
+86|CM|Hematologia|Doença falciforme|Confirmação: eletroforese de hemoglobina (HbS)|EX|A|I|Doença falciforme
+87|PED|Emergências pediátricas|Desidratação e choque|Choque hipovolêmico no lactente: volume de expansão|EM|A|A|Choque hipovolêmico
+88|CIR|Urologia|Câncer de pênis|Lesão verrucosa na glande: biópsia|EX|A|I|Carcinoma de pênis
+89|PREV|Ética e legislação médica|Aborto legal|Interrupção da gestação por malformação não anencefálica: não permitida|ET|M|I|Microcefalia/malformação fetal
+90|PREV|Ética e legislação médica|Sigilo médico|Sigilo na consulta da adolescente|ET|A|B|
+91|PED|Pneumologia pediátrica|Pneumonias na infância|Pneumonia viral (VSR): agente provável|DX|I|I|Pneumonia viral
+92|PED|Neonatologia|Infecções cutâneas do RN|Impetigo bolhoso neonatal: mupirocina|CD|A|I|Impetigo bolhoso
+93|CIR|Urologia|Trauma urológico|Trauma de uretra posterior (fratura de pelve): cistostomia|EM|A|I|Lesão de uretra posterior
+94|GO|Obstetrícia|Hemorragias da primeira metade da gestação|Ameaça de aborto em Rh negativo: imunoglobulina anti-D|CD|A|I|Ameaça de abortamento Rh-
+95|PED|Infectologia pediátrica|Febre sem sinais localizatórios|Febre sem foco em criança maior: antitérmico e orientação|CD|A|I|Febre aguda
+96|CIR|Cirurgia oncológica|Câncer gástrico|Sinais de alarme na dispepsia: EDA|EX|A|I|Câncer gástrico
+97|PED|Hematologia pediátrica|Doença falciforme|Síndrome torácica aguda: internação, analgesia e antibiótico|EM|A|I|Síndrome torácica aguda
+98|CIR|Coloproctologia|Constipação e fecaloma|Fecaloma no idoso acamado com opioide|DX|I|I|Fecaloma
+99|PED|Adolescência|Puberdade|Puberdade normal: menarca próxima|CD|A|B|Desenvolvimento puberal normal
+100|PED|Dermatologia pediátrica|Ectoparasitoses|Tungíase: retirada e orientação|DX|I|B|Tungíase

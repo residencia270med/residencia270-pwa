@@ -1,0 +1,100 @@
+1|CM|Pneumologia|Pneumonia adquirida na comunidade|PAC no idoso: critérios de gravidade (CURB-65/confusão) e local de tratamento|PG|A|I|PAC grave em idoso
+2|PED|Emergências pediátricas|Obstrução de via aérea superior na infância|Epiglotite aguda: reconhecimento clínico|DX|I|B|Epiglotite aguda
+3|GO|Obstetrícia|Trauma na gestação|Atendimento pré-hospitalar à gestante: deslocamento manual do útero (compressão aortocava)|EM|A|I|Trauma em gestante
+4|GO|Ginecologia geral|Endometriose|Endometriose profunda: exame de imagem inicial (USG transvaginal)|EX|A|I|Endometriose profunda
+5|CM|Infectologia|Arboviroses|Dengue: confirmação laboratorial conforme dia de doença (IgM após 6º dia)|EX|A|I|Dengue com sinais de alarme
+6|PREV|Atenção Primária à Saúde|Saúde ambiental e mudanças climáticas|Ondas de calor: plano de intervenção territorial na APS|GS|A|I|
+7|PREV|Saúde mental na APS|Depressão na adolescência|Manejo na APS: abordagem familiar e acompanhamento multidisciplinar|CD|A|I|Episódio depressivo leve em adolescente
+8|CM|Cardiologia|Síndrome coronariana aguda|Dor torácica: protocolo de troponina ultrassensível (0/1 h)|CD|A|I|Suspeita de SCA sem supra
+9|PED|Pneumologia pediátrica|Asma|Crise asmática grave: sulfato de magnésio após tratamento inicial|EM|A|I|Crise de asma grave
+10|CIR|Cirurgia geral|Infecção de sítio cirúrgico|ISC incisional superficial pós-hernioplastia: abertura/exploração da ferida|CD|A|I|Infecção de ferida operatória
+11|GO|Obstetrícia|Hemorragias da segunda metade da gestação|Descolamento prematuro de placenta: interrupção pela via mais rápida|EM|A|I|DPP
+12|PREV|Atenção Primária à Saúde|Tuberculose|Abandono de tratamento em população de rua: reinício na UBS de acolhimento (PTS)|GS|A|I|TB pulmonar com abandono
+13|PREV|Atenção Primária à Saúde|Gestão do cuidado na APS|Planejamento: identificação de falhas no cuidado e fluxo de informação (hipertensão)|GS|A|I|
+14|CM|Psiquiatria|Transtornos alimentares|Bulimia nervosa: critérios diagnósticos|DX|I|I|Bulimia nervosa
+15|CM|Infectologia|Doença de Chagas|Cardiopatia chagásica crônica: confirmação sorológica (IgG por 2 métodos)|EX|A|I|Doença de Chagas crônica
+16|PED|Infectologia pediátrica|Doenças exantemáticas|Exantema súbito (roséola): HHV-6|DX|I|B|Exantema súbito
+17|CIR|Cirurgia digestiva|Colecistite aguda|Colecistite aguda litiásica: colecistectomia precoce|CD|A|B|Colecistite aguda
+18|GO|Obstetrícia|Gravidez ectópica|Ectópica íntegra com β-hCG em queda: conduta expectante|CD|A|I|Gravidez tubária
+19|PREV|Atenção Primária à Saúde|Promoção da saúde e alimentação|Guia Alimentar para a População Brasileira: alimentos in natura e habilidades culinárias|PR|A|B|
+20|PREV|Saúde do trabalhador|Intoxicação ocupacional|Intoxicação por chumbo: notificação no SINAN e comunicação à VISAT/CEREST|GS|A|I|Saturnismo
+21|CM|Psiquiatria|Transtorno bipolar|Psicopatologia da mania: humor hipertímico, taquipsiquismo, taquilalia|FS|I|B|Episódio maníaco
+22|CM|Endocrinologia|Diabetes mellitus|Emergências hiperglicêmicas: hiperglicemia sem CAD/EHH|IE|I|I|Hiperglicemia não crítica
+23|PED|Hematologia pediátrica|Anemia ferropriva|Anemia ferropriva no lactente: ferro em dose terapêutica|CD|A|B|Anemia ferropriva
+24|CIR|Cirurgia geral|Pós-operatório|Íleo adinâmico pós-operatório: conduta conservadora|CD|A|I|Íleo paralítico pós-operatório
+25|GO|Ginecologia geral|Doença inflamatória pélvica|DIP: esquema ambulatorial (ceftriaxona + doxiciclina + metronidazol)|CD|A|B|DIP
+26|PREV|Atenção Primária à Saúde|HIV/IST|PrEP: modalidade e seguimento (questão anulada)|PR|A|I|
+27|PREV|Bioestatística|Testes diagnósticos|Razão de verossimilhança positiva: cálculo e interpretação|EP|A|A|
+28|CM|Psiquiatria|Transtornos de personalidade|Transtorno de personalidade borderline|DX|I|B|TP borderline
+29|CM|Cardiologia|Arritmias|Fibrilação atrial estável: anticoagulação (ECG)|IE|I|I|Fibrilação atrial
+30|PED|Cardiologia pediátrica|Sopros cardíacos|Sopro inocente: características semiológicas|DX|I|B|Sopro inocente
+31|CIR|Anestesiologia|Anestésicos locais|Intoxicação sistêmica por anestésico local|DX|I|I|LAST
+32|GO|Obstetrícia|Diabetes gestacional|TOTG 75 g alterado: monitorização glicêmica capilar|CD|A|B|DMG
+33|PED|Puericultura|Dislipidemia na infância|Rastreamento lipídico com história familiar|PR|A|I|
+34|PREV|Epidemiologia|Medidas de frequência|Prevalência × incidência × duração (HIV)|EP|I|I|
+35|PREV|Saúde mental na APS|Desastres e crise|Primeiros cuidados psicológicos após desastre|CD|A|B|Reação aguda ao estresse
+36|CM|Hematologia|Doença falciforme|Crise vaso-oclusiva: analgesia com morfina|EM|A|B|Crise álgica falciforme
+37|CIR|Trauma|Queimaduras|Reposição volêmica (Parkland) em criança|CD|A|A|Grande queimado pediátrico
+38|CIR|Trauma|Trauma torácico|Hemotórax: drenagem torácica|EM|A|B|Hemotórax
+39|GO|Obstetrícia|Pré-natal|HIV na gestação: comunicação do diagnóstico e acolhimento|ET|A|B|HIV na gestação
+40|CM|Cardiologia|Síndrome coronariana aguda|Suspeita de SCA na UBS sem ECG: AAS mastigado|EM|A|I|SCA (equivalente anginoso)
+41|CM|Emergências clínicas|Anafilaxia|Anafilaxia refratária em usuário de betabloqueador: glucagon|EM|A|A|Anafilaxia
+42|PED|Pneumologia pediátrica|Bronquiolite viral aguda|Bronquiolite grave em lactente de risco: suporte|CD|A|I|Bronquiolite
+43|CIR|Ortopedia e traumatologia|Lombalgia/hérnia discal|Síndrome da cauda equina: urgência cirúrgica|EM|A|B|Síndrome da cauda equina
+44|GO|Obstetrícia|Infecções na gestação|Toxoplasmose: interpretação sorológica (IgG+ IgM−)|IE|I|B|Imunidade para toxoplasmose
+45|PED|Imunizações|Hesitação vacinal|Tríplice viral e TEA: comunicação com os pais|ET|A|B|
+46|CM|Cardiologia|Dor torácica|Dor torácica aguda: ECG e marcadores de necrose|EX|A|B|
+47|PED|Psiquiatria infantil|Transtornos alimentares|Transtorno alimentar restritivo/evitativo (TARE/ARFID)|DX|I|I|TARE
+48|CIR|Ortopedia e traumatologia|Fraturas expostas|Fratura exposta de clavícula: imobilização no APH|EM|A|I|Fratura exposta com lesão nervosa
+49|GO|Planejamento reprodutivo|Esterilização cirúrgica|Lei do Planejamento Familiar: aconselhamento sobre métodos|ET|A|B|
+50|PREV|Rastreamento|Câncer colorretal|Rastreamento com parente de 1º grau: colonoscopia 10 anos antes do caso índice|PR|A|I|
+51|CM|Toxicologia|Intoxicações exógenas|Síndrome colinérgica: organofosforados|DX|I|B|Intoxicação por organofosforado
+52|PED|Dermatologia pediátrica|Piodermites|Impetigo não bolhoso: diagnóstico clínico (imagem)|DX|I|B|Impetigo
+53|PED|Cirurgia pediátrica|Malformações do trato digestivo|Atresia de esôfago: polidrâmnio, sialorreia, sonda que não progride|IE|I|B|Atresia de esôfago
+54|GO|Obstetrícia|Prematuridade|Colo curto com prematuridade prévia: progesterona vaginal|CD|A|I|Colo uterino curto
+55|CM|Endocrinologia|Diabetes mellitus|Neuropatia diabética dolorosa: amitriptilina (1ª linha)|CD|A|I|Polineuropatia diabética
+56|PREV|Epidemiologia|Desenhos de estudo|Identificação de estudo caso-controle|EP|I|I|
+57|PREV|Saúde mental na APS|Saúde indígena|Suicídio em comunidade indígena: abordagem culturalmente sensível|ET|A|I|
+58|CM|Gastroenterologia|Cirrose hepática e complicações|Ascite nova: paracentese diagnóstica|CD|A|B|Ascite em cirrótico
+59|PED|Hematologia pediátrica|Leucemias|Leucemia linfoblástica aguda: pancitopenia com blastos|DX|I|B|LLA
+60|PED|Emergências pediátricas|Trauma pediátrico|Via aérea na criança: particularidades anatômicas (anulada)|FS|M|I|
+61|GO|Oncologia ginecológica|Rastreamento do câncer do colo uterino|DNA-HPV oncogênico positivo (não 16/18): citologia reflexa|PR|A|I|
+62|PREV|Políticas públicas|Financiamento da APS|Indicadores de qualidade do cofinanciamento federal (gestação/puerpério)|GS|M|I|
+63|PREV|Bioestatística|Testes diagnósticos|Mudança de ponto de corte: sensibilidade × falsos positivos|EP|I|I|
+64|PREV|Saúde mental na APS|Rede de Atenção Psicossocial|Pontos de atenção da RAPS (esquizofrenia + álcool)|GS|A|I|
+65|CM|Dermatologia|Dermatofitoses|Tinea corporis: antifúngico tópico|CD|A|B|Tinea corporis
+66|PED|Neurologia pediátrica|Crise febril|Crise febril simples: orientação e seguimento ambulatorial|CD|A|B|Crise febril simples
+67|CIR|Trauma|Trauma pélvico|Fratura de pelve instável com hipotensão: estabilização (questão excluída do cálculo)|EM|A|A|Fratura de pelve
+68|CM|Reumatologia|Osteoporose|PCDT osteoporose: bisfosfonato inicial|CD|A|B|Osteoporose com fratura
+69|PREV|Atenção Primária à Saúde|Violência|Violência doméstica contra a mulher: plano terapêutico, rede de apoio e notificação|GS|A|I|Violência por parceiro íntimo
+70|PREV|Medicina de Família e Comunidade|Abordagem familiar e comunitária|Idosa com hipoglicemias: articulação do cuidado com a comunidade|GS|A|I|
+71|PREV|Saúde mental na APS|Transtornos por uso de substâncias|Crack: redução de danos|CD|A|B|
+72|PED|Infectologia pediátrica|Mononucleose infecciosa|EBV: faringite + exantema (após antitérmico/amoxicilina)|DX|I|I|Mononucleose
+73|PED|Imunizações|Calendário vacinal|Corticoide em dose imunossupressora: adiar vacinas vivas (tetraviral)|PR|A|I|
+74|CIR|Urologia|Câncer de próstata|PSA elevado: relação PSA livre/total|EX|A|I|Investigação de PSA alterado
+75|GO|Ginecologia geral|Massas anexiais|Cisto de corpo lúteo (USG com padrão de anel)|IE|I|I|Cisto lúteo
+76|PED|Psiquiatria infantil|TDAH|Metilfenidato sem rastreio cardiológico de rotina|CD|A|I|TDAH
+77|PREV|Vigilância em saúde|Desastres|Vigilância epidemiológica em desastres: etapas (redução de risco)|GS|M|I|
+78|CM|Nefrologia|Distúrbios hidroeletrolíticos|Hiponatremia por ISRS (SIADH) no idoso|EX|A|I|Hiponatremia
+79|PREV|Atenção Primária à Saúde|Tuberculose|Seguimento do tratamento: consulta mensal|CD|M|B|Tuberculose pulmonar
+80|PREV|Vigilância em saúde|Hepatites virais|Surto de hepatite A: acionar Vigilância Sanitária (água) (excluída do cálculo)|GS|A|I|Surto de hepatite A
+81|CIR|Cirurgia digestiva|Complicações pós-operatórias|Abscesso hepático/coleção pós-CPRE: drenagem percutânea|CD|A|A|Abscesso hepático piogênico
+82|GO|Obstetrícia|Anemia na gestação|Anemia ferropriva grave pós-bypass: ferro parenteral|CD|A|I|Anemia ferropriva na gestação
+83|PREV|Políticas públicas|Medicamentos no SUS|Cannabis medicinal: ausência de evidência e de incorporação no SUS|ET|A|I|
+84|PREV|Ética médica|Saúde do adolescente|Sigilo e autonomia: contracepção (LARC) na adolescente|ET|A|I|
+85|PREV|Saúde mental na APS|Rede de Atenção Psicossocial|Esquizofrenia em situação de rua: RAPS e cuidado intersetorial|GS|A|I|
+86|CM|Infectologia|Esquistossomose|Esquistossomose hepatoesplênica: exame parasitológico de fezes|EX|A|I|Esquistossomose hepatoesplênica
+87|PREV|Ética médica|Saúde do adolescente|Sigilo: orientação sexual (preservar) × autolesão (revelar)|ET|A|I|
+88|PREV|Ética médica|Declaração de óbito|Preenchimento da DO: sequência causa terminal → básica|ET|A|A|
+89|GO|Oncologia ginecológica|Lesões vulvares|Lesão vulvar crônica refratária: biópsia|EX|A|B|Suspeita de neoplasia vulvar
+90|CM|Pneumologia|Pneumonia adquirida na comunidade|PAC leve: tratamento ambulatorial oral|CD|A|B|PAC
+91|PED|Psiquiatria infantil|Transtorno do espectro autista|Crise de desregulação comportamental × crise epiléptica|DX|I|I|
+92|PED|Infectologia pediátrica|Coqueluche|Confirmação por PCR de swab de nasofaringe|EX|A|B|Coqueluche
+93|PREV|Ética médica|Responsabilidade profissional|Modalidades de culpa: negligência|ET|M|B|
+94|GO|Endocrinologia ginecológica|Amenorreia|Amenorreia primária com caracteres sexuais: anomalia mülleriana|DX|I|I|Agenesia mülleriana
+95|PREV|Saúde mental na APS|Transtornos por uso de substâncias|Uso nocivo de álcool + luto: intervenção breve na UBS|CD|A|I|
+96|CM|Endocrinologia|Tireoide|Hipertireoidismo (Graves): metimazol + betabloqueador|CD|A|B|Hipertireoidismo
+97|PED|Oncologia pediátrica|Tumores abdominais|Neuroblastoma × Wilms|DX|I|I|Neuroblastoma
+98|PED|Cirurgia pediátrica|Hérnia inguinal|Hérnia inguinal na criança: cirurgia eletiva|CD|A|B|Hérnia inguinal
+99|GO|Obstetrícia|Aloimunização Rh|Coombs indireto positivo: pré-natal de alto risco|CD|A|I|Aloimunização Rh
+100|PREV|Saúde ambiental|Saúde ambiental e mudanças climáticas|Onda de calor: manejo individual e vigilância coletiva de idosos|GS|A|I|Exaustão pelo calor
