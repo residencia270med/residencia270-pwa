@@ -454,7 +454,9 @@ function cardTema(t, d, anexo) {
     ${anexo != null ? `<details class="q"><summary>▸ Subtemas (${t.sub.length})</summary>${listaSubtemas(t, true)}</details>` : listaSubtemas(t, true)}
     <div class="acts"><button class="act" onclick="abrirFoco(${t.id})">▶ Foco</button><button class="act ${nota ? 'on' : ''}" onclick="abrirNotas(${t.id})">📝 ${nota ? 'Anotações' : 'Anotar'}</button>${!feito && noPlano && anexo == null ? `<button class="act" onclick="adiar(${t.id})">⏭ Adiar</button>` : ''}</div>
     <div class="chk"><input type="checkbox" id="e${t.id}" ${feito ? 'checked' : ''} onchange="marcarEstudo(${t.id},'${d}')"><label for="e${t.id}">${feito ? 'Estudado em ' + fmtShort(feito) : 'Marcar tema como estudado'}</label>
-    ${feito ? `<div class="dom" title="Como ficou o tema?">${[1, 2, 3].map(v => `<button class="${S.dom[t.id] === v ? 'on' : ''}" onclick="dominio(${t.id},${v})">${['😟', '🙂', '😎'][v - 1]}</button>`).join('')}</div>` : ''}</div></div>`;
+    </div>${feito ? `<div class="domb"><div class="small"><b>Como ficou este tema?</b> <span class="muted">${S.dom[t.id] ? '' : 'Toque numa carinha.'}</span></div>
+      <div class="dom">${[[1, '😟', 'Difícil'], [2, '🙂', 'Razoável'], [3, '😎', 'Dominei']].map(([v, e, l]) => `<button class="${S.dom[t.id] === v ? 'on' : ''}" onclick="dominio(${t.id},${v})"><span>${e}</span>${l}</button>`).join('')}</div>
+      <div class="tiny muted">${S.dom[t.id] === 1 ? '😟 Ganha uma revisão extra 3 dias depois e entra em “Temas para reforçar” (aba Progresso).' : 'Se marcar 😟 Difícil, o tema ganha uma revisão extra 3 dias depois.'}</div></div>` : ''}</div>`;
 }
 function cardRev(r) {
   const t = T[r.id], k = r.id + '|' + r.int, feito = S.rev[k], atraso = diff(r.due, hoje());
@@ -671,7 +673,7 @@ function renderPerf() {
       ${PROVAS_COMPLETAS.map(p => { const r = S.pc[p.id] || {}, x = S.plano && S.plano.dias.find(x => x.itens.some(i => i.k === 'pc' && i.id === p.id));
         return `<div class="tema"><span class="small">${r.data ? '✅' : x ? '📅' : '·'} ${esc(p.rot)}</span><span class="small ${r.data ? '' : 'muted'}">${r.data ? (r.ac != null ? `<b>${r.ac}/100</b>` : 'feita') + ' · ' + fmtShort(r.data) : x ? fmtShort(x.d) : 'fora do roteiro'}</span></div>`; }).join('')}</div>
     ${topFoco.length ? `<div class="card"><h2>🎯 Onde você mais focou</h2>${topFoco.map(([id, m]) => `<div class="tema"><span class="small">${areaDot(T[id].a)}${esc(T[id].t)}</span><b class="small">${hm(m)}</b></div>`).join('')}</div>` : ''}
-    <div class="card"><h2>😟 Temas para reforçar</h2><p class="small muted">Temas que você marcou com 😟. Eles ganham uma revisão extra 3 dias depois.</p>
+    <div class="card"><h2>😟 Temas para reforçar</h2><p class="small muted">Depois de marcar um tema como estudado (tela Hoje), aparece “Como ficou este tema?”. Os que você marcar com 😟 Difícil aparecem aqui e ganham uma revisão extra 3 dias depois.</p>
       ${dom1.map(t => `<div class="tema"><span class="small">${areaDot(t.a)}${esc(t.t)}</span><span class="pill ${t.p}">${t.p}</span></div>`).join('') || '<p class="small muted">Nenhum ainda.</p>'}</div>
     ${Object.keys(S.notas).length ? `<div class="card"><h2>📝 Suas anotações</h2>${Object.keys(S.notas).map(id => `<div class="tema"><span class="small">${areaDot(T[id].a)}${esc(T[id].t)}</span><button class="btn sm" onclick="abrirNotas(${id})">Abrir</button></div>`).join('')}</div>` : ''}
     ${S.plano && S.plano.naoCouberam.length ? `<div class="card"><h2>⚠️ Não couberam</h2><p class="small">${S.plano.naoCouberam.length} temas não couberam nas horas disponíveis: ${S.plano.naoCouberam.slice(0, 30).map(id => esc(T[id].t)).join(', ')}${S.plano.naoCouberam.length > 30 ? '…' : ''}</p></div>` : ''}
@@ -840,7 +842,7 @@ function aplicaTema() {
 // ---------------- ações ----------------
 function marcarEstudo(id, d) {
   if (S.estudo[id]) { delete S.estudo[id]; delete S.dom[id]; } else S.estudo[id] = d && d <= hoje() ? d : hoje();
-  salvar(); rerender(); toast(S.estudo[id] ? 'Tema estudado. Revisões agendadas 🔁' : 'Desmarcado');
+  salvar(); rerender(); toast(S.estudo[id] ? 'Tema estudado ✅ Agora diga como ficou: 😟 🙂 😎' : 'Desmarcado');
 }
 function marcarSub(k) {
   if (S.sub[k]) delete S.sub[k]; else S.sub[k] = hoje();
@@ -848,7 +850,7 @@ function marcarSub(k) {
   if (!S.estudo[id] && t.sub.every((_, i) => S.sub[id + '|' + i])) { S.estudo[id] = S.dia && S.dia <= hoje() ? S.dia : hoje(); toast('Todos os subtemas feitos: tema concluído ✅'); }
   salvar(); rerender();
 }
-function dominio(id, v) { S.dom[id] = v; salvar(); rerender(); }
+function dominio(id, v) { if (S.dom[id] === v) delete S.dom[id]; else S.dom[id] = v; salvar(); rerender(); if (S.dom[id] === 1) toast('😟 Revisão extra marcada para daqui a 3 dias'); }
 function marcarRev(k) { if (S.rev[k]) delete S.rev[k]; else S.rev[k] = hoje(); salvar(); rerender(); }
 function marcarRF(id) { if (S.rf[id]) delete S.rf[id]; else S.rf[id] = hoje(); salvar(); rerender(); }
 function mudaDia(n) { const d = add(S.dia || hoje(), n); if (S.plano && (d < S.plano.ini || d > S.plano.fim)) return; S.dia = d; gravarLocal(); renderHoje(); scrollTo(0, 0); }
