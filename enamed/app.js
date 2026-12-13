@@ -181,7 +181,7 @@ function cartaoConta() {
 // tela de entrada: o app só abre depois de entrar na conta
 function portao() {
   const g = document.getElementById('gate'), fora = !conta || conta.expirou;
-  document.body.classList.toggle('bloq', fora);
+  document.documentElement.classList.toggle('bloq', fora);
   if (!fora) { g.innerHTML = ''; return; }
   if (document.getElementById('cconta')) return;   // já está na tela (não apaga o que foi digitado)
   g.innerHTML = `<div class="gbox" id="cconta"><div class="logo glogo">🩺</div><h1>Cronograma ENAMED</h1>

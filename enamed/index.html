@@ -11,6 +11,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>
+// antes de desenhar qualquer coisa: decide se mostra a tela de entrada e aplica o tema (evita "piscar" a tela antiga)
+(function () { var d = document.documentElement;
+  try { var c = JSON.parse(localStorage.getItem('cronograma-enamed-conta') || 'null'); if (!c || c.expirou) d.classList.add('bloq'); } catch (e) { d.classList.add('bloq'); }
+  try { var v = (JSON.parse(localStorage.getItem('cronograma-enamed-v1') || '{}').visual) || 'auto';
+    var claro = v === 'claro' || (v === 'auto' && matchMedia('(prefers-color-scheme: light)').matches); d.dataset.theme = claro ? 'claro' : 'escuro'; } catch (e) { }
+})();
+</script>
 <title>Cronograma ENAMED</title>
 <style>
 :root{--bg:#0a0f1c;--bg2:#0f1626;--card:rgba(22,31,52,.78);--card-solid:#161f34;--card2:#1c2742;--line:rgba(148,170,210,.14);--line2:rgba(148,170,210,.24);
@@ -102,7 +110,8 @@ input[type=date]{-webkit-appearance:none;appearance:none}
 .note{background:color-mix(in srgb,#3d8bff 12%,transparent);border:1px solid color-mix(in srgb,#3d8bff 30%,transparent);border-radius:14px;padding:11px 12px;font-size:12.5px}
 .warn{background:color-mix(in srgb,#ffb454 12%,transparent);border-color:color-mix(in srgb,#ffb454 35%,transparent)}
 #gate{position:fixed;inset:0;z-index:60;background:radial-gradient(1200px 600px at 50% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),var(--bg);overflow:auto;display:none;padding:calc(var(--safe-t) + 24px) 18px calc(var(--safe-b) + 24px)}
-body.bloq #gate{display:block}body.bloq{overflow:hidden}body.bloq nav.tabs,body.bloq .fpill{display:none}
+html.bloq #gate{display:block}html.bloq body{overflow:hidden}html.bloq header,html.bloq main,html.bloq nav.tabs,html.bloq .fpill{visibility:hidden}
+#gate .gsplash{text-align:center;margin-top:16vh}
 #gate .gbox{max-width:420px;margin:6vh auto 0}#gate .glogo{width:72px;height:72px;border-radius:22px;font-size:36px;margin:0 auto 14px}#gate h1{text-align:center;margin:0;font-size:26px}#gate .gsub{text-align:center;color:var(--muted);margin:6px 0 22px;font-size:14px}
 #gate input{margin-bottom:12px}#gate .btn{width:100%;margin-top:8px;padding:13px}#gate .gl{display:flex;gap:8px}#gate .gl .btn{flex:1}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + var(--safe-b));background:var(--card-solid);border:1px solid var(--acc);color:var(--text);padding:10px 15px;border-radius:14px;display:none;z-index:80;font-size:13px;max-width:90vw;box-shadow:var(--shadow)}
@@ -138,7 +147,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 6px
   <section id="perf" class="hidden"></section>
   <section id="cfg" class="hidden"></section>
 </main>
-<div id="gate"></div>
+<div id="gate"><div class="gsplash"><div class="logo glogo">🩺</div><h1>Cronograma ENAMED</h1></div></div>
 <div class="veil" id="veil" onclick="fecharSheet()"></div>
 <div class="sheet" id="sheet"></div>
 <button class="fpill" id="fpill" onclick="abrirFoco()"></button>
