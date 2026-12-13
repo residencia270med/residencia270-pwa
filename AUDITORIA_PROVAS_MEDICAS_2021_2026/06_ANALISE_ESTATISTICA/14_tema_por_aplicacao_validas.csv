@@ -1,0 +1,465 @@
+﻿tema,ENARE_2021-2022,ENARE_2022-2023,ENARE_2023-2024,ENARE_2024-2025,REVALIDA_2022-1,REVALIDA_2022-2,REVALIDA_2023-1,REVALIDA_2023-2,REVALIDA_2024-1,REVALIDA_2024-2,REVALIDA_2025-1,REVALIDA_2025-2,ENAMED_2025,REVALIDA_2026-1,ENAMED_2026
+AVC,1,1,0,0,0,1,0,0,0,0,0,1,1,0,0
+Abdome agudo,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Abdome agudo inflamatório,0,0,0,0,0,0,0,0,1,0,1,1,1,0,0
+Abdome agudo na infância,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0
+Abdome agudo perfurativo,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Abdome agudo vascular,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0
+Abordagem centrada na pessoa,2,0,2,0,1,0,0,0,0,0,0,0,0,0,0
+Abordagem comportamental,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Abordagem familiar,0,0,0,2,0,0,0,1,0,0,0,0,0,0,1
+Aborto legal,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0
+Abscesso pulmonar,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+Acidente com material biológico,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Acidente de trabalho,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0
+Acidentes por animais peçonhentos,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Afecções palpebrais,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0
+Afogamento,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Aleitamento materno,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0
+Alergia alimentar,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Alimentação no primeiro ano,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0
+Aloimunização Rh,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1
+Alterações oculares no lactente,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+Amenorreias,1,1,0,0,0,0,1,0,1,1,0,1,1,0,1
+Anafilaxia,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1
+Anemia na gestação,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Anemias,0,1,0,1,1,0,1,0,0,0,2,0,1,0,1
+Anestesia,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+Anestesia local,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1
+Anticoagulação,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Anticoncepção,0,0,1,0,2,1,1,1,1,1,1,2,3,2,0
+Antimicrobianos,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Apendicite aguda,0,1,2,1,0,0,0,0,0,0,0,0,0,0,0
+Apneia obstrutiva do sono,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Arboviroses,0,1,1,0,0,2,0,1,0,1,1,1,1,2,1
+Arboviroses na infância,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+Arritmias,2,1,1,1,0,1,1,1,1,1,1,1,0,0,1
+Artrite reumatoide,1,1,0,0,0,0,0,0,0,0,1,1,1,0,0
+Artrite séptica,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Artrites,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Asma,1,0,0,1,1,0,1,0,0,0,1,0,1,0,1
+Assistência ao RN em sala de parto,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Assistência ao parto,2,0,0,0,0,0,2,0,1,2,0,1,1,2,0
+Atendimento ao adolescente,2,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Atendimento inicial ao politraumatizado (ATLS),0,0,0,0,0,0,0,0,0,0,2,0,0,0,0
+Atendimento pré-hospitalar,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+"Autonomia, consentimento e recusa terapêutica",0,1,0,0,0,0,0,0,1,0,2,0,0,1,0
+Avaliação geriátrica ampla,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0
+Baixa estatura,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0
+Biossegurança,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Bioética,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0
+Botulismo,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Bronquiolite,0,1,1,0,0,1,0,0,1,0,0,0,0,1,1
+Cardiopatias congênitas,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0
+Cardiopatias congênitas no adulto,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0
+Catarata congênita,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Caxumba,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Cefaleias,1,0,0,0,0,0,1,0,1,0,0,1,1,1,0
+Cesariana e via de parto,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0
+Cetoacidose diabética,1,0,1,0,1,0,0,0,1,0,0,0,1,1,0
+Choque hemorrágico,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Cicatrização,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Cirrose hepática,0,0,2,0,0,0,0,1,0,0,0,0,0,1,1
+Cirurgia bariátrica,1,1,0,0,0,0,0,2,0,1,0,0,0,0,0
+Climatério,1,0,0,1,0,0,0,2,1,1,1,0,0,1,0
+Colangite,0,0,1,1,1,0,0,1,0,0,0,1,0,0,0
+Colecistite aguda,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1
+Colelitíase,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Colestase neonatal,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Complicações da colecistectomia,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Complicações da intubação,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Complicações da tireoidectomia,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Complicações de acesso venoso central,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0
+Complicações pós-operatórias,0,0,1,1,0,0,0,1,0,2,2,0,0,2,2
+Comunicação de diagnóstico e más notícias,2,0,2,0,0,0,0,0,0,0,1,0,0,0,0
+Conceitos epidemiológicos,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Constipação e fecaloma,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+Constipação intestinal,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Controle de vetores,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0
+Controle social,0,0,0,0,1,0,1,1,0,1,0,0,0,0,0
+Coqueluche,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1
+Corpo estranho,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Covid-19,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0
+Covid-19 na infância,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0
+Crescimento,0,0,0,0,1,0,1,0,1,0,0,1,1,0,0
+Crise febril,0,0,0,0,0,1,0,0,1,0,0,0,1,0,1
+Cuidados paliativos,1,0,0,1,1,0,0,0,0,0,2,0,0,0,0
+Câncer colorretal,1,1,1,0,1,1,0,0,0,1,0,0,0,0,0
+Câncer de boca,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Câncer de endométrio,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+Câncer de esôfago,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0
+Câncer de mama,0,1,0,1,0,1,0,1,0,0,1,0,0,0,0
+Câncer de ovário,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+Câncer de pele,0,1,0,0,0,0,0,1,0,0,1,1,0,0,0
+Câncer de próstata,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1
+Câncer de pulmão,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0
+Câncer de pâncreas,0,1,0,0,2,0,0,0,0,0,0,1,1,0,0
+Câncer de pênis,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+Câncer de tireoide,1,1,2,0,1,0,0,0,0,0,0,0,0,0,0
+Câncer gástrico,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+DPOC,0,1,0,0,0,0,0,0,0,0,2,0,0,0,0
+Declaração de óbito,1,0,0,0,0,0,0,0,0,1,1,0,1,0,1
+Deficiência intelectual,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Deficiências de micronutrientes,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Deformidades da coluna,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0
+Delirium,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+Demências,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Depressão,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0
+Depressão na adolescência,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Dermatite atópica,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+Dermatite seborreica,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Dermatoses neonatais,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0
+Dermatoses ocupacionais,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+Dermatozoonoses,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Derrame pleural,0,0,1,0,0,2,1,0,0,0,0,2,1,0,0
+Derrame pleural na infância,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Desastres,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+Desconforto respiratório do RN,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0
+Desenhos de estudo,0,1,1,0,0,0,0,0,1,0,1,0,1,1,1
+Desenvolvimento neuropsicomotor,0,0,0,0,0,0,0,1,1,0,1,0,1,0,0
+Desidratação,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0
+Determinantes sociais da saúde,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0
+Diabetes mellitus,0,1,1,2,0,0,0,2,0,1,0,2,2,1,2
+Diabetes mellitus tipo 1,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0
+Diabetes na gestação,1,1,0,0,2,0,1,0,0,1,0,1,1,0,1
+Diagnóstico de gravidez,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Diarreia aguda,0,0,1,0,0,0,0,0,0,1,0,1,0,1,0
+Difteria,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Direitos da gestante,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Dislipidemias,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+Distocias,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Distúrbios da diferenciação sexual,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Distúrbios do sono,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Distúrbios gastrointestinais funcionais,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Distúrbios hidroeletrolíticos,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1
+Distúrbios miccionais,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Distúrbios ácido-base,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Diverticulite,0,0,1,1,0,1,1,0,1,0,0,0,1,0,0
+Doação de órgãos,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Doença arterial periférica,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Doença de Chagas,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Doença de Hirschsprung,0,0,0,1,1,0,0,1,1,0,0,0,0,1,0
+Doença de Kawasaki,0,1,0,0,1,0,0,0,1,0,0,0,0,0,0
+Doença de Parkinson,0,0,1,0,0,1,1,0,0,0,0,1,1,0,0
+Doença diarreica aguda,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0
+Doença do refluxo gastroesofágico,1,0,0,0,0,1,0,1,0,0,1,0,0,0,0
+Doença falciforme,0,0,1,0,1,0,0,0,0,1,0,2,0,0,1
+Doença inflamatória intestinal,0,1,1,1,0,1,0,0,2,1,0,0,0,0,0
+Doença inflamatória pélvica,0,1,1,0,1,0,0,0,1,0,0,0,0,1,1
+Doença renal crônica,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0
+Doença trofoblástica gestacional,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+Doenças benignas da mama,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Doenças da adrenal,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Doenças da tireoide na gestação,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+Doenças das vias biliares,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Doenças de notificação compulsória,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Doenças desmielinizantes,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Doenças do esôfago,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0
+Doenças do pericárdio,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+Doenças exantemáticas,0,0,1,2,0,1,0,0,0,0,1,0,0,1,1
+Doenças orificiais,0,0,0,1,0,1,1,1,0,0,0,1,1,0,0
+Doenças pulmonares intersticiais,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Dor,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Dor torácica,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Ectoparasitoses,0,1,0,0,0,0,0,0,1,2,0,1,0,0,0
+Educação em saúde,0,0,0,0,1,2,0,0,0,0,0,0,0,0,0
+Emergências hipertensivas,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0
+Emergências psiquiátricas,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Encefalopatias carenciais,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0
+Endocardite infecciosa,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Endometriose,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1
+Entorse de tornozelo,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Enurese,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Epilepsias,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Epistaxe,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Esclerose sistêmica,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Escroto agudo,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Espondiloartrites,0,0,1,1,0,0,0,0,0,0,1,1,1,0,0
+Esquistossomose,0,0,0,1,1,0,0,0,1,0,1,0,0,0,1
+Esquizofrenia e psicoses,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0
+Estado de mal epiléptico,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Estenose hipertrófica de piloro,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0
+Esterilização,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1
+Estática fetal,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Eventos paroxísticos não epilépticos,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Exame físico do recém-nascido,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Exercício profissional e CEM,0,0,2,0,0,0,1,0,0,0,1,0,0,0,1
+Faringoamigdalites,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0
+Farmacodermias,0,0,0,1,0,1,0,1,1,0,0,0,0,1,0
+Farmacologia cardiovascular,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Febre amarela,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0
+Febre reumática,0,1,0,0,0,0,0,0,0,0,0,1,1,0,0
+Febre sem sinais localizatórios,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0
+Feridas,0,1,1,0,2,0,0,0,0,0,0,0,0,0,0
+Fibromialgia,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0
+Fibrose cística,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Fimose,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0
+Fisiologia da gestação,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Fisiologia menstrual,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Fraturas do membro superior,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Fraturas expostas,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1
+Fístulas urogenitais,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Gamopatias monoclonais,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Gestação após cirurgia bariátrica,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+Gestação gemelar,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Gestação prolongada,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0
+Glaucoma,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Gota,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+HIV na gestação,0,1,0,0,1,0,0,0,0,0,0,0,0,1,0
+HIV/aids,0,0,1,1,1,0,0,0,0,0,0,0,0,1,0
+Hanseníase,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0
+Helicobacter pylori,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Hemorragia digestiva alta,0,0,0,0,1,0,1,0,0,1,0,0,0,0,0
+Hemorragia pós-parto,0,0,1,1,0,1,1,1,0,0,0,1,0,1,0
+Hemorragias da primeira metade da gestação,0,0,0,2,1,0,2,0,1,1,2,1,0,1,1
+Hemorragias da segunda metade da gestação,1,0,0,0,0,0,0,0,0,0,1,0,1,0,1
+Hemoterapia,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Hemotransfusão,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Hepatites virais,0,0,0,1,2,0,0,0,0,0,0,0,0,0,0
+Hepatopatias autoimunes,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Hepatopatias metabólicas,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Herpes-zóster,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Hiperbilirrubinemias,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Hiperparatireoidismo,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Hiperplasia adrenal congênita,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Hiperplasia prostática benigna,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0
+Hiperprolactinemia,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Hipertensão arterial sistêmica,0,1,1,3,0,0,0,0,0,0,1,2,2,1,0
+Hipertensão intracraniana,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+Hipertireoidismo,0,0,0,0,1,0,1,1,1,0,0,0,0,1,0
+Hipertrofia adenoamigdaliana,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Hipoglicemia neonatal,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Hipotireoidismo,0,1,0,0,0,0,0,0,0,1,0,0,0,1,1
+Hérnia inguinal na infância,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1
+Hérnias da parede abdominal,1,1,0,1,0,1,0,1,0,0,0,1,0,1,0
+IST/HIV na APS,0,0,0,0,0,0,0,1,0,0,1,1,2,0,0
+Iatrogenia e polifarmácia,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Icterícia neonatal,0,0,0,1,0,1,1,1,0,2,0,0,0,0,0
+Icterícia obstrutiva,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0
+Imunizações,1,1,2,2,2,1,0,1,3,1,3,1,2,0,2
+Incontinência urinária,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+Indicadores de saúde,1,1,0,0,0,0,0,0,0,1,0,0,0,1,1
+Indução do parto,1,2,0,0,0,0,0,0,0,1,0,0,0,0,0
+Infecção de sítio cirúrgico,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1
+Infecção do trato urinário,0,0,0,0,1,0,2,0,1,1,0,1,0,1,0
+Infecção hospitalar,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Infecção urinária na gestação,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0
+Infecções bacterianas de pele,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+Infecções congênitas,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0
+Infecções cutâneas do RN,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+Infecções na gestação,1,0,1,2,1,1,2,2,2,1,1,1,0,0,1
+Infecções osteoarticulares,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+Infecções sexualmente transmissíveis,1,1,2,2,1,0,0,0,0,2,0,0,0,1,0
+Infertilidade,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Influenza,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Ingestão de cáusticos,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Insuficiência cardíaca,2,1,0,0,0,0,0,0,0,0,0,0,0,1,0
+Insuficiência ovariana prematura,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Insuficiência respiratória,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Insuficiência venosa crônica,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Interpretação de dados epidemiológicos,1,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+Intoxicações exógenas,2,0,0,0,0,2,1,1,0,1,0,1,1,2,1
+Intoxicações ocupacionais,0,2,0,0,0,0,1,0,1,0,0,1,1,0,1
+Invaginação intestinal,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Laringotraqueíte (crupe),1,0,0,0,0,0,1,0,1,0,0,0,0,0,0
+Legislação do SUS,2,0,0,0,0,0,0,0,0,1,0,0,0,1,0
+Legislação em saúde mental,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0
+Leishmaniose tegumentar,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Leptospirose,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0
+Lesão por pressão,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Lesão renal aguda,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0
+Lesões precursoras do colo,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0
+Lesões tendíneas,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Lesões vulvares,0,0,2,0,0,1,1,0,1,0,0,1,0,0,1
+Leucemias,0,0,1,1,0,0,0,0,0,0,1,0,0,0,1
+Linfadenopatias,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Linfomas,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+Litíase urinária,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0
+Lombalgia,0,0,0,1,0,0,0,0,0,1,0,1,0,0,1
+Lombalgia na APS,0,0,0,0,0,0,0,2,0,0,1,1,1,0,0
+Líquido amniótico,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Lúpus eritematoso sistêmico,0,1,0,1,1,0,0,0,0,1,0,0,0,0,0
+Malformações do trato digestivo,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1
+Malária,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0
+Marcadores tumorais,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Massas anexiais,0,0,0,2,1,1,0,1,1,0,1,0,0,0,1
+Massas cervicais,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Mastite e abscesso mamário,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0
+Medicamentos no SUS,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Medicina baseada em evidências,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Medidas de associação,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+Melanoma,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0
+Meningites,0,0,1,0,0,0,2,0,0,0,0,0,0,1,0
+Metástases ósseas,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Micoses profundas,0,0,0,0,0,1,0,0,0,0,0,1,1,1,0
+Micoses superficiais,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1
+Mieloma múltiplo,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Mielopatias,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Miomatose uterina,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Miopatias inflamatórias,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Monoartrite aguda,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Mononucleose,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1
+Mortalidade infantil,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Mortalidade materna,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0
+Mpox,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Neuropatias e radiculopatias,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Neutropenia febril,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Nutrição em cirurgia,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Níveis de prevenção,2,0,0,0,0,0,0,0,0,1,0,1,1,0,0
+Nódulo de tireoide,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0
+Nódulo pulmonar,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+Obesidade infantil,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0
+Obstrução de via aérea superior na infância,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Obstrução intestinal,1,0,2,2,0,2,0,0,0,0,0,0,0,0,0
+Organização e atributos da APS,0,1,0,0,0,0,1,0,0,1,0,0,0,0,2
+Ortopedia pediátrica,1,0,0,1,0,0,1,0,0,0,0,0,0,1,0
+Osteomielite,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Osteoporose,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1
+Otite média aguda,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Otites e complicações,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Pancreatite,0,0,1,1,0,0,1,1,1,0,1,2,1,0,0
+Parada cardiorrespiratória,1,1,1,0,0,0,0,0,1,1,0,0,0,0,0
+Parada cardiorrespiratória pediátrica,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Paralisia facial,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Parasitoses intestinais,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Parto operatório,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Perda de peso neonatal,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+Planejamento em saúde,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Pneumoconioses,0,1,0,0,1,0,0,1,0,1,0,0,0,0,0
+Pneumonia adquirida na comunidade,0,0,2,0,1,0,1,0,1,0,0,0,0,0,2
+Pneumonia na infância,1,1,0,0,1,0,0,0,0,0,1,2,0,1,0
+Polineuropatias,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+Porfirias,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Prematuridade,0,0,0,0,0,1,1,1,0,1,1,0,1,0,1
+Prevenção de acidentes,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+Princípios do SUS,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0
+Procedimentos,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0
+Projeto terapêutico singular,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0
+Promoção da saúde,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Promoção da saúde e alimentação,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Prontuário e documentos médicos,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Práticas integrativas,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0
+Pré-natal,0,1,1,1,3,0,0,2,1,1,0,0,0,0,1
+Pré-operatório,1,1,1,0,0,0,0,0,1,1,1,0,0,1,0
+Psicofármacos,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0
+Puberdade,0,0,0,1,1,0,0,1,0,0,0,1,0,0,0
+Puberdade precoce,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0
+Puerpério,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0
+Pé diabético,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+Púrpuras,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0
+Púrpuras e plaquetopenias,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Qualidade em saúde,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Quedas no idoso,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0
+Queimaduras,1,0,0,1,1,1,1,0,0,2,0,0,0,1,1
+Raiva,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0
+Rastreamento do câncer colorretal,0,0,0,0,0,0,1,0,0,0,1,0,0,0,1
+Rastreamento do câncer de colo,1,0,0,1,2,1,2,1,1,1,0,1,2,2,1
+Rastreamento do câncer de mama,0,0,1,0,1,0,0,1,2,0,1,0,0,1,0
+Rastreamento do câncer de próstata,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0
+Rastreamento no adulto,1,1,0,0,0,0,1,0,0,0,0,1,1,0,0
+Reanimação neonatal,1,0,0,0,1,0,1,0,0,0,0,0,1,0,0
+Rede de Atenção Psicossocial,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+Redes de atenção à saúde,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Registro clínico,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Restrição de crescimento fetal,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0
+Retalhos e enxertos,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Riquetsioses (febre maculosa),0,0,1,0,0,0,1,0,0,0,0,0,0,0,0
+Rotura prematura de membranas,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0
+Rotura uterina,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Sangramento pós-menopausa,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0
+Sangramento uterino anormal,1,0,0,1,2,1,0,1,1,2,1,1,0,1,0
+Saúde ambiental e mudanças climáticas,1,0,0,0,0,0,0,0,0,0,1,0,0,0,2
+Saúde da criança na APS,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Saúde da mulher no climatério,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Saúde da população LGBTQIA+,0,0,0,0,0,0,1,0,0,0,0,0,1,2,0
+Saúde da população privada de liberdade,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+Saúde da população rural,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Saúde de populações específicas,0,0,0,0,0,0,0,0,2,0,2,1,1,0,0
+Saúde do adolescente,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+Saúde indígena,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1
+Saúde mental na APS,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0
+Saúde suplementar,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0
+Segurança do paciente,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0
+Sepse,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0
+Sepse neonatal,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0
+Sexualidade feminina,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+Sigilo médico,0,0,2,0,0,2,0,1,0,0,0,1,0,0,0
+Sistemas de informação em saúde,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+Sistemas de saúde comparados,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Sobrecarga do cuidador,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Sopros cardíacos,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1
+Suicídio,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Surtos e emergências em saúde pública,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0
+Sífilis,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+Sífilis congênita,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0
+Sífilis na gestação,0,0,0,0,0,2,2,0,1,0,0,0,0,1,0
+Síndrome da cauda equina,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Síndrome de Down,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+Síndrome de Turner,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Síndrome do intestino irritável,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+Síndrome dos ovários policísticos,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0
+Síndrome hemolítico-urêmica,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0
+Síndromes coronarianas agudas,0,1,1,0,1,0,0,0,1,0,0,0,1,1,2
+Síndromes disabsortivas,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Síndromes glomerulares,0,1,0,0,0,2,0,1,0,1,0,1,1,0,0
+Síndromes hipertensivas da gestação,1,2,1,1,1,1,1,1,1,1,2,1,1,0,0
+Síndromes neurocutâneas,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Síndromes respiratórias,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+TDAH,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1
+Tabagismo,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0
+Tabagismo na APS,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0
+Telessaúde,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+Terapia renal substitutiva,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+Territorialização,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+Testes diagnósticos,1,1,0,0,0,0,0,0,1,0,1,1,1,0,2
+Tireoidites,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Trabalho em equipe,0,0,1,0,0,0,0,0,0,0,0,0,0,2,0
+Transferência de pacientes,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Transtorno bipolar,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Transtorno do espectro autista,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1
+Transtorno obsessivo-compulsivo,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+Transtornos alimentares,0,1,0,0,0,0,1,0,1,0,0,1,1,0,2
+Transtornos ansiosos,0,0,0,0,1,1,0,1,0,0,0,1,0,0,0
+Transtornos de aprendizagem,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0
+Transtornos de personalidade,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+Transtornos do comportamento disruptivo,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0
+Transtornos por uso de substâncias,1,0,1,0,0,0,0,0,1,1,1,1,1,0,2
+Transtornos psiquiátricos no puerpério,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Trauma abdominal,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0
+Trauma cranioencefálico,0,2,0,0,1,0,0,0,0,1,0,2,2,0,0
+Trauma na gestação,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+Trauma pediátrico,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+Trauma pélvico,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Trauma raquimedular,0,0,0,0,0,0,1,1,1,1,0,1,0,0,0
+Trauma torácico,0,0,0,1,0,0,1,0,1,1,1,2,1,1,1
+Trauma urológico,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0
+Triagem neonatal,0,0,0,0,1,1,0,0,1,0,1,0,0,0,0
+Tromboembolismo venoso,0,0,0,0,0,1,0,0,0,0,0,0,0,2,0
+Trombofilias,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0
+Trombofilias na gestação,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0
+Tuberculose,0,0,0,1,2,0,0,1,1,1,1,2,2,0,1
+Tuberculose na infância,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0
+Tubulopatias,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
+Tumores de bexiga,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0
+Tumores de testículo,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0
+Tumores genitais na infância,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Tumores hepáticos benignos,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Tumores neuroendócrinos,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Tumores renais,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Tumores sólidos da infância,1,1,0,0,1,1,0,0,0,0,0,0,0,0,1
+Tumores ósseos,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+Tétano,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+Urgências oftalmológicas,0,0,0,0,1,0,0,1,1,0,1,0,1,0,0
+Valvopatias,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+Vasculites,1,1,0,1,0,0,0,1,1,0,1,0,0,0,0
+Ventilação mecânica,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+Via aérea no trauma,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0
+Videolaparoscopia,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+Vigilância em saúde do trabalhador,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Violência contra a mulher,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1
+Violência contra a pessoa idosa,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0
+Violência contra criança e adolescente,1,0,0,1,0,0,1,1,0,0,1,1,1,0,0
+Violência sexual,0,0,0,1,0,0,0,0,0,2,0,0,0,0,0
+Vitalidade fetal,1,0,0,0,0,0,0,1,1,0,1,0,0,0,0
+Vulvovaginites,1,2,1,1,1,1,1,1,0,0,1,0,1,1,0
+Íleo meconial,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0

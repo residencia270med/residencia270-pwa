@@ -1,0 +1,271 @@
+﻿recorte,rank,tema,n,denominador,pct
+ENARE,1,Imunizações,6,390,1.5
+ENARE,2,Infecções sexualmente transmissíveis,6,390,1.5
+ENARE,3,Obstrução intestinal,5,390,1.3
+ENARE,4,Arritmias,5,390,1.3
+ENARE,5,Síndromes hipertensivas da gestação,5,390,1.3
+ENARE,6,Vulvovaginites,5,390,1.3
+ENARE,7,Hipertensão arterial sistêmica,5,390,1.3
+ENARE,8,Câncer de tireoide,4,390,1.0
+ENARE,9,Comunicação de diagnóstico e más notícias,4,390,1.0
+ENARE,10,Melanoma,4,390,1.0
+ENARE,11,Infecções na gestação,4,390,1.0
+ENARE,12,Abordagem centrada na pessoa,4,390,1.0
+ENARE,13,Diabetes mellitus,4,390,1.0
+ENARE,14,Apendicite aguda,4,390,1.0
+ENARE,15,Pré-operatório,3,390,0.8
+ENARE,16,Anestesia,3,390,0.8
+ENARE,17,Hérnias da parede abdominal,3,390,0.8
+ENARE,18,Câncer colorretal,3,390,0.8
+ENARE,19,Insuficiência cardíaca,3,390,0.8
+ENARE,20,Vasculites,3,390,0.8
+ENARE,21,Parada cardiorrespiratória,3,390,0.8
+ENARE,22,Indução do parto,3,390,0.8
+ENARE,23,Doença trofoblástica gestacional,3,390,0.8
+ENARE,24,Doença inflamatória intestinal,3,390,0.8
+ENARE,25,Pré-natal,3,390,0.8
+ENARE,26,Doenças exantemáticas,3,390,0.8
+ENARE,27,Cicatrização,2,390,0.5
+ENARE,28,Ortopedia pediátrica,2,390,0.5
+ENARE,29,Cirurgia bariátrica,2,390,0.5
+ENARE,30,Queimaduras,2,390,0.5
+ENARE,31,Hemoterapia,2,390,0.5
+ENARE,32,Cuidados paliativos,2,390,0.5
+ENARE,33,Cardiopatias congênitas no adulto,2,390,0.5
+ENARE,34,AVC,2,390,0.5
+ENARE,35,Dor,2,390,0.5
+ENARE,36,Intoxicações exógenas,2,390,0.5
+ENARE,37,Asma,2,390,0.5
+ENARE,38,Transtornos por uso de substâncias,2,390,0.5
+ENARE,39,Artrite reumatoide,2,390,0.5
+ENARE,40,Antimicrobianos,2,390,0.5
+ENAMED,1,Diabetes mellitus,4,184,2.2
+ENAMED,2,Imunizações,4,184,2.2
+ENAMED,3,Transtornos alimentares,3,184,1.6
+ENAMED,4,Tuberculose,3,184,1.6
+ENAMED,5,Testes diagnósticos,3,184,1.6
+ENAMED,6,Anticoncepção,3,184,1.6
+ENAMED,7,Rastreamento do câncer de colo,3,184,1.6
+ENAMED,8,Transtornos por uso de substâncias,3,184,1.6
+ENAMED,9,Síndromes coronarianas agudas,3,184,1.6
+ENAMED,10,Hipertensão arterial sistêmica,2,184,1.1
+ENAMED,11,Trauma cranioencefálico,2,184,1.1
+ENAMED,12,Endometriose,2,184,1.1
+ENAMED,13,Intoxicações ocupacionais,2,184,1.1
+ENAMED,14,Trauma torácico,2,184,1.1
+ENAMED,15,Amenorreias,2,184,1.1
+ENAMED,16,IST/HIV na APS,2,184,1.1
+ENAMED,17,Diabetes na gestação,2,184,1.1
+ENAMED,18,Arboviroses,2,184,1.1
+ENAMED,19,TDAH,2,184,1.1
+ENAMED,20,Declaração de óbito,2,184,1.1
+ENAMED,21,Desenhos de estudo,2,184,1.1
+ENAMED,22,Crise febril,2,184,1.1
+ENAMED,23,Prematuridade,2,184,1.1
+ENAMED,24,Intoxicações exógenas,2,184,1.1
+ENAMED,25,Hemorragias da segunda metade da gestação,2,184,1.1
+ENAMED,26,Asma,2,184,1.1
+ENAMED,27,Anemias,2,184,1.1
+ENAMED,28,Pneumonia adquirida na comunidade,2,184,1.1
+ENAMED,29,Saúde ambiental e mudanças climáticas,2,184,1.1
+ENAMED,30,Organização e atributos da APS,2,184,1.1
+ENAMED,31,Complicações pós-operatórias,2,184,1.1
+ENAMED,32,Desastres,2,184,1.1
+ENAMED,33,Rede de Atenção Psicossocial,2,184,1.1
+ENAMED,34,Saúde do adolescente,2,184,1.1
+ENAMED,35,Micoses profundas,1,184,0.5
+ENAMED,36,Níveis de prevenção,1,184,0.5
+ENAMED,37,Artrite reumatoide,1,184,0.5
+ENAMED,38,Rastreamento no adulto,1,184,0.5
+ENAMED,39,Transtornos do comportamento disruptivo,1,184,0.5
+ENAMED,40,Síndromes glomerulares,1,184,0.5
+REVALIDA,1,Imunizações,12,839,1.4
+REVALIDA,2,Anticoncepção,12,839,1.4
+REVALIDA,3,Infecções na gestação,11,839,1.3
+REVALIDA,4,Rastreamento do câncer de colo,11,839,1.3
+REVALIDA,5,Sangramento uterino anormal,10,839,1.2
+REVALIDA,6,Hemorragias da primeira metade da gestação,9,839,1.1
+REVALIDA,7,Síndromes hipertensivas da gestação,9,839,1.1
+REVALIDA,8,Tuberculose,8,839,1.0
+REVALIDA,9,Arboviroses,8,839,1.0
+REVALIDA,10,Intoxicações exógenas,8,839,1.0
+REVALIDA,11,Assistência ao parto,8,839,1.0
+REVALIDA,12,Pré-natal,7,839,0.8
+REVALIDA,13,Infecção do trato urinário,7,839,0.8
+REVALIDA,14,Arritmias,7,839,0.8
+REVALIDA,15,Trauma torácico,7,839,0.8
+REVALIDA,16,Complicações pós-operatórias,7,839,0.8
+REVALIDA,17,Rastreamento do câncer de mama,6,839,0.7
+REVALIDA,18,Queimaduras,6,839,0.7
+REVALIDA,19,Vulvovaginites,6,839,0.7
+REVALIDA,20,Sífilis na gestação,6,839,0.7
+REVALIDA,21,Pancreatite,6,839,0.7
+REVALIDA,22,Climatério,6,839,0.7
+REVALIDA,23,Diabetes mellitus,6,839,0.7
+REVALIDA,24,Diabetes na gestação,5,839,0.6
+REVALIDA,25,Pneumonia na infância,5,839,0.6
+REVALIDA,26,Massas anexiais,5,839,0.6
+REVALIDA,27,Hipertireoidismo,5,839,0.6
+REVALIDA,28,Hemorragia pós-parto,5,839,0.6
+REVALIDA,29,Derrame pleural,5,839,0.6
+REVALIDA,30,Prematuridade,5,839,0.6
+REVALIDA,31,Icterícia neonatal,5,839,0.6
+REVALIDA,32,Síndromes glomerulares,5,839,0.6
+REVALIDA,33,Trauma raquimedular,5,839,0.6
+REVALIDA,34,Trauma urológico,5,839,0.6
+REVALIDA,35,Saúde de populações específicas,5,839,0.6
+REVALIDA,36,Controle social,4,839,0.5
+REVALIDA,37,Doença falciforme,4,839,0.5
+REVALIDA,38,Crescimento,4,839,0.5
+REVALIDA,39,Anemias,4,839,0.5
+REVALIDA,40,Urgências oftalmológicas,4,839,0.5
+Clínica Médica,1,Arritmias,13,340,3.8
+Clínica Médica,2,Diabetes mellitus,12,340,3.5
+Clínica Médica,3,Hipertensão arterial sistêmica,9,340,2.6
+Clínica Médica,4,Arboviroses,9,340,2.6
+Clínica Médica,5,Síndromes coronarianas agudas,8,340,2.4
+Clínica Médica,6,Transtornos por uso de substâncias,7,340,2.1
+Clínica Médica,7,Doença inflamatória intestinal,7,340,2.1
+Clínica Médica,8,Pneumonia adquirida na comunidade,7,340,2.1
+Clínica Médica,9,Intoxicações exógenas,6,340,1.8
+Clínica Médica,10,Derrame pleural,6,340,1.8
+Clínica Médica,11,Parada cardiorrespiratória,5,340,1.5
+Clínica Médica,12,Farmacodermias,5,340,1.5
+Clínica Médica,13,Cefaleias,5,340,1.5
+Clínica Médica,14,Urgências oftalmológicas,5,340,1.5
+Clínica Médica,15,Hipertireoidismo,5,340,1.5
+Clínica Médica,16,Cuidados paliativos,4,340,1.2
+Clínica Médica,17,AVC,4,340,1.2
+Clínica Médica,18,Insuficiência cardíaca,4,340,1.2
+Clínica Médica,19,Artrite reumatoide,4,340,1.2
+Clínica Médica,20,Hipotireoidismo,4,340,1.2
+Clínica Médica,21,Lúpus eritematoso sistêmico,4,340,1.2
+Clínica Médica,22,Câncer de pele,4,340,1.2
+Clínica Médica,23,Cirrose hepática,4,340,1.2
+Clínica Médica,24,Doença de Parkinson,4,340,1.2
+Clínica Médica,25,Espondiloartrites,4,340,1.2
+Clínica Médica,26,HIV/aids,4,340,1.2
+Clínica Médica,27,Síndromes glomerulares,4,340,1.2
+Clínica Médica,28,Transtornos alimentares,4,340,1.2
+Clínica Médica,29,Transtornos ansiosos,4,340,1.2
+Clínica Médica,30,Doença do refluxo gastroesofágico,3,340,0.9
+Cirurgia,1,Complicações pós-operatórias,11,229,4.8
+Cirurgia,2,Trauma torácico,9,229,3.9
+Cirurgia,3,Queimaduras,8,229,3.5
+Cirurgia,4,Pancreatite,8,229,3.5
+Cirurgia,5,Pré-operatório,7,229,3.1
+Cirurgia,6,Obstrução intestinal,7,229,3.1
+Cirurgia,7,Trauma cranioencefálico,7,229,3.1
+Cirurgia,8,Hérnias da parede abdominal,6,229,2.6
+Cirurgia,9,Câncer colorretal,6,229,2.6
+Cirurgia,10,Diverticulite,6,229,2.6
+Cirurgia,11,Doenças orificiais,6,229,2.6
+Cirurgia,12,Cirurgia bariátrica,5,229,2.2
+Cirurgia,13,Câncer de tireoide,5,229,2.2
+Cirurgia,14,Colangite,5,229,2.2
+Cirurgia,15,Trauma raquimedular,5,229,2.2
+Cirurgia,16,Trauma urológico,5,229,2.2
+Cirurgia,17,Melanoma,4,229,1.7
+Cirurgia,18,Feridas,4,229,1.7
+Cirurgia,19,Câncer de pâncreas,4,229,1.7
+Cirurgia,20,Tumores de testículo,4,229,1.7
+Cirurgia,21,Anestesia,3,229,1.3
+Cirurgia,22,Ortopedia pediátrica,3,229,1.3
+Cirurgia,23,Câncer de esôfago,3,229,1.3
+Cirurgia,24,Litíase urinária,3,229,1.3
+Cirurgia,25,Apendicite aguda,3,229,1.3
+Cirurgia,26,Trauma abdominal,3,229,1.3
+Cirurgia,27,Abdome agudo inflamatório,3,229,1.3
+Cirurgia,28,Icterícia obstrutiva,3,229,1.3
+Cirurgia,29,Anestesia local,3,229,1.3
+Cirurgia,30,Procedimentos,3,229,1.3
+Ginecologia e Obstetrícia,1,Infecções na gestação,16,286,5.6
+Ginecologia e Obstetrícia,2,Rastreamento do câncer de colo,16,286,5.6
+Ginecologia e Obstetrícia,3,Anticoncepção,15,286,5.2
+Ginecologia e Obstetrícia,4,Síndromes hipertensivas da gestação,14,286,4.9
+Ginecologia e Obstetrícia,5,Sangramento uterino anormal,12,286,4.2
+Ginecologia e Obstetrícia,6,Vulvovaginites,12,286,4.2
+Ginecologia e Obstetrícia,7,Hemorragias da primeira metade da gestação,12,286,4.2
+Ginecologia e Obstetrícia,8,Pré-natal,11,286,3.8
+Ginecologia e Obstetrícia,9,Assistência ao parto,10,286,3.5
+Ginecologia e Obstetrícia,10,Infecções sexualmente transmissíveis,8,286,2.8
+Ginecologia e Obstetrícia,11,Climatério,8,286,2.8
+Ginecologia e Obstetrícia,12,Diabetes na gestação,8,286,2.8
+Ginecologia e Obstetrícia,13,Massas anexiais,8,286,2.8
+Ginecologia e Obstetrícia,14,Amenorreias,7,286,2.4
+Ginecologia e Obstetrícia,15,Lesões vulvares,7,286,2.4
+Ginecologia e Obstetrícia,16,Rastreamento do câncer de mama,7,286,2.4
+Ginecologia e Obstetrícia,17,Hemorragia pós-parto,7,286,2.4
+Ginecologia e Obstetrícia,18,Prematuridade,7,286,2.4
+Ginecologia e Obstetrícia,19,Doença inflamatória pélvica,6,286,2.1
+Ginecologia e Obstetrícia,20,Sífilis na gestação,6,286,2.1
+Ginecologia e Obstetrícia,21,Câncer de mama,5,286,1.7
+Ginecologia e Obstetrícia,22,Vitalidade fetal,4,286,1.4
+Ginecologia e Obstetrícia,23,Indução do parto,4,286,1.4
+Ginecologia e Obstetrícia,24,Hemorragias da segunda metade da gestação,4,286,1.4
+Ginecologia e Obstetrícia,25,Doença trofoblástica gestacional,3,286,1.0
+Ginecologia e Obstetrícia,26,HIV na gestação,3,286,1.0
+Ginecologia e Obstetrícia,27,Restrição de crescimento fetal,3,286,1.0
+Ginecologia e Obstetrícia,28,Trombofilias na gestação,3,286,1.0
+Ginecologia e Obstetrícia,29,Endometriose,3,286,1.0
+Ginecologia e Obstetrícia,30,Sangramento pós-menopausa,3,286,1.0
+Pediatria,1,Imunizações,16,262,6.1
+Pediatria,2,Pneumonia na infância,7,262,2.7
+Pediatria,3,Cetoacidose diabética,6,262,2.3
+Pediatria,4,Intoxicações exógenas,6,262,2.3
+Pediatria,5,Bronquiolite,6,262,2.3
+Pediatria,6,Doenças exantemáticas,6,262,2.3
+Pediatria,7,Icterícia neonatal,6,262,2.3
+Pediatria,8,Violência contra criança e adolescente,5,262,1.9
+Pediatria,9,Tumores sólidos da infância,5,262,1.9
+Pediatria,10,Anemias,5,262,1.9
+Pediatria,11,Reanimação neonatal,4,262,1.5
+Pediatria,12,Ectoparasitoses,4,262,1.5
+Pediatria,13,Vasculites,4,262,1.5
+Pediatria,14,Diarreia aguda,4,262,1.5
+Pediatria,15,Doença falciforme,4,262,1.5
+Pediatria,16,Aleitamento materno,4,262,1.5
+Pediatria,17,Leucemias,4,262,1.5
+Pediatria,18,Puberdade,4,262,1.5
+Pediatria,19,Crescimento,4,262,1.5
+Pediatria,20,Desenvolvimento neuropsicomotor,4,262,1.5
+Pediatria,21,Crise febril,4,262,1.5
+Pediatria,22,Asma,4,262,1.5
+Pediatria,23,Triagem neonatal,4,262,1.5
+Pediatria,24,Laringotraqueíte (crupe),3,262,1.1
+Pediatria,25,Doença de Kawasaki,3,262,1.1
+Pediatria,26,Infecções congênitas,3,262,1.1
+Pediatria,27,Sopros cardíacos,3,262,1.1
+Pediatria,28,Baixa estatura,3,262,1.1
+Pediatria,29,Obesidade infantil,3,262,1.1
+Pediatria,30,Transtorno do espectro autista,3,262,1.1
+Preventiva,1,Tuberculose,10,250,4.0
+Preventiva,2,Testes diagnósticos,7,250,2.8
+Preventiva,3,Desenhos de estudo,7,250,2.8
+Preventiva,4,Intoxicações ocupacionais,6,250,2.4
+Preventiva,5,Sigilo médico,6,250,2.4
+Preventiva,6,Saúde de populações específicas,6,250,2.4
+Preventiva,7,Indicadores de saúde,5,250,2.0
+Preventiva,8,Abordagem centrada na pessoa,5,250,2.0
+Preventiva,9,Declaração de óbito,5,250,2.0
+Preventiva,10,"Autonomia, consentimento e recusa terapêutica",5,250,2.0
+Preventiva,11,Organização e atributos da APS,5,250,2.0
+Preventiva,12,Exercício profissional e CEM,5,250,2.0
+Preventiva,13,Imunizações,5,250,2.0
+Preventiva,14,Legislação do SUS,4,250,1.6
+Preventiva,15,Níveis de prevenção,4,250,1.6
+Preventiva,16,Saúde ambiental e mudanças climáticas,4,250,1.6
+Preventiva,17,Princípios do SUS,4,250,1.6
+Preventiva,18,Rastreamento no adulto,4,250,1.6
+Preventiva,19,Pneumoconioses,4,250,1.6
+Preventiva,20,Abordagem familiar,4,250,1.6
+Preventiva,21,IST/HIV na APS,4,250,1.6
+Preventiva,22,Lombalgia na APS,4,250,1.6
+Preventiva,23,Saúde da população LGBTQIA+,4,250,1.6
+Preventiva,24,Controle social,4,250,1.6
+Preventiva,25,Comunicação de diagnóstico e más notícias,3,250,1.2
+Preventiva,26,Atendimento ao adolescente,3,250,1.2
+Preventiva,27,Interpretação de dados epidemiológicos,3,250,1.2
+Preventiva,28,Bioética,3,250,1.2
+Preventiva,29,Determinantes sociais da saúde,3,250,1.2
+Preventiva,30,Rastreamento do câncer de próstata,3,250,1.2

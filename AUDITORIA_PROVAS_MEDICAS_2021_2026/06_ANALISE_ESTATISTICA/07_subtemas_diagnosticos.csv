@@ -1,0 +1,705 @@
+﻿diagnostico,area,tema,n,n_provas,provas,pct_unicas
+Cetoacidose diabética,PED,Cetoacidose diabética,8,7,ENAMED 2025; ENARE 2021/2022; ENARE 2022/2023; ENARE 2023/2024; Revalida 2023/2; Revalida 2024/1; Revalida 2026/1,0.6
+Sangramento uterino anormal,GO,Sangramento uterino anormal,6,5,Revalida 2022/1; Revalida 2023/2; Revalida 2024/1; Revalida 2024/2; Revalida 2025/1,0.4
+Bronquiolite viral aguda,PED,Bronquiolite,5,5,ENARE 2022/2023; ENARE 2023/2024; Revalida 2022/2; Revalida 2024/1; Revalida 2026/1,0.4
+Doença de Hirschsprung,PED,Doença de Hirschsprung,5,5,ENARE 2024/2025; Revalida 2022/1; Revalida 2023/2; Revalida 2024/1; Revalida 2026/1,0.4
+Melanoma,CM,Câncer de pele,5,5,ENARE 2021/2022; ENARE 2024/2025; Revalida 2023/2; Revalida 2025/1; Revalida 2025/2,0.4
+Síndrome climatérica,GO,Climatério,5,5,ENARE 2021/2022; Revalida 2023/2; Revalida 2024/1; Revalida 2024/2; Revalida 2026/1,0.4
+Apendicite aguda,CIR,Abdome agudo inflamatório,5,4,ENAMED 2025; ENARE 2022/2023; Revalida 2024/1; Revalida 2025/1,0.4
+Dengue,CM,Arboviroses,5,4,ENARE 2022/2023; Revalida 2022/2; Revalida 2024/2; Revalida 2025/1,0.4
+Sangramento pós-menopausa,GO,Câncer de endométrio,5,4,ENARE 2022/2023; ENARE 2023/2024; Revalida 2024/1; Revalida 2025/1,0.4
+Sífilis gestacional,GO,Sífilis na gestação,5,4,Revalida 2022/2; Revalida 2023/1; Revalida 2024/1; Revalida 2026/1,0.4
+Artrite reumatoide,CM,Artrite reumatoide,4,4,ENAMED 2025; ENARE 2021/2022; ENARE 2022/2023; Revalida 2025/1,0.3
+Chikungunya,CM,Arboviroses,4,4,ENAMED 2025; Revalida 2022/2; Revalida 2023/2; Revalida 2026/1,0.3
+Colangite aguda,CIR,Colangite,4,4,ENARE 2023/2024; ENARE 2024/2025; Revalida 2022/1; Revalida 2023/2,0.3
+Doença de Parkinson,CM,Doença de Parkinson,4,4,ENAMED 2025; ENARE 2023/2024; Revalida 2022/2; Revalida 2023/1,0.3
+Doença inflamatória pélvica,GO,Doença inflamatória pélvica,4,4,ENARE 2022/2023; ENARE 2023/2024; Revalida 2022/1; Revalida 2024/1,0.3
+Exantema súbito,PED,Doenças exantemáticas,4,4,ENAMED 2026; ENARE 2023/2024; ENARE 2024/2025; Revalida 2025/1,0.3
+Hérnia inguinal,CIR,Hérnia inguinal na infância,4,4,ENAMED 2026; ENARE 2021/2022; ENARE 2024/2025; Revalida 2022/2,0.3
+LSIL,GO,Rastreamento do câncer de colo,4,4,ENAMED 2025; Revalida 2022/1; Revalida 2023/2; Revalida 2024/1,0.3
+Lúpus eritematoso sistêmico,CM,Lúpus eritematoso sistêmico,4,4,ENARE 2024/2025; Revalida 2022/1; Revalida 2023/2; Revalida 2024/2,0.3
+Pancreatite crônica,CIR,Pancreatite,4,4,ENAMED 2025; Revalida 2024/1; Revalida 2025/1; Revalida 2025/2,0.3
+Pré-eclâmpsia,GO,Síndromes hipertensivas da gestação,4,4,Revalida 2022/2; Revalida 2024/1; Revalida 2024/2; Revalida 2025/1,0.3
+Queimadura química ocular,CM,Urgências oftalmológicas,4,4,ENAMED 2025; Revalida 2023/2; Revalida 2024/1; Revalida 2024/2,0.3
+Síndrome de Down,PED,Crescimento,4,4,ENAMED 2025; Revalida 2023/1; Revalida 2024/1; Revalida 2024/2,0.3
+Vasculite por IgA,PED,Vasculites,4,4,ENARE 2022/2023; Revalida 2023/2; Revalida 2024/1; Revalida 2025/1,0.3
+Tuberculose pulmonar,PREV,Tuberculose,4,3,ENAMED 2026; Revalida 2022/1; Revalida 2023/2,0.3
+ASC-US,GO,Rastreamento do câncer de colo,3,3,ENARE 2021/2022; Revalida 2024/2; Revalida 2025/2,0.2
+Anemia ferropriva,PED,Anemias,3,3,ENAMED 2025; ENAMED 2026; Revalida 2025/1,0.2
+Anorexia nervosa,CM,Transtornos alimentares,3,3,ENAMED 2025; Revalida 2023/1; Revalida 2024/1,0.2
+Arterite de células gigantes,CM,Vasculites,3,3,ENAMED 2025; ENARE 2021/2022; ENARE 2024/2025,0.2
+Atraso do desenvolvimento,PED,Desenvolvimento neuropsicomotor,3,3,Revalida 2023/2; Revalida 2024/1; Revalida 2025/1,0.2
+Candidíase vulvovaginal,GO,Vulvovaginites,3,3,ENAMED 2025; ENARE 2023/2024; Revalida 2023/2,0.2
+Cistite aguda,CM,Infecção do trato urinário,3,3,Revalida 2022/1; Revalida 2023/1; Revalida 2024/1,0.2
+Coledocolitíase,CIR,Icterícia obstrutiva,3,3,ENAMED 2025; Revalida 2024/1; Revalida 2025/1,0.2
+Delirium tremens,CM,Transtornos por uso de substâncias,3,3,ENARE 2021/2022; ENARE 2023/2024; Revalida 2025/1,0.2
+Derrame pleural,CM,Derrame pleural,3,3,ENAMED 2025; Revalida 2022/2; Revalida 2025/2,0.2
+Doença de Graves,CM,Hipertireoidismo,3,3,Revalida 2022/1; Revalida 2023/2; Revalida 2024/1,0.2
+Doença de Kawasaki,PED,Doença de Kawasaki,3,3,ENARE 2022/2023; Revalida 2022/1; Revalida 2024/1,0.2
+Doença falciforme,PED,Doença falciforme,3,3,ENARE 2023/2024; Revalida 2022/1; Revalida 2025/2,0.2
+Fibromialgia,CM,Fibromialgia,3,3,Revalida 2022/2; Revalida 2023/1; Revalida 2024/2,0.2
+Fissura anal,CIR,Doenças orificiais,3,3,ENAMED 2025; Revalida 2023/2; Revalida 2025/2,0.2
+Grande queimado,CIR,Queimaduras,3,3,ENARE 2021/2022; ENARE 2024/2025; Revalida 2026/1,0.2
+Hemorragia pós-parto,GO,Hemorragia pós-parto,3,3,ENARE 2023/2024; Revalida 2023/2; Revalida 2025/2,0.2
+Herpes genital,GO,Infecções sexualmente transmissíveis,3,3,ENARE 2023/2024; ENARE 2024/2025; Revalida 2022/1,0.2
+Intoxicação por organofosforado,CM,Intoxicações exógenas,3,3,ENAMED 2026; ENARE 2022/2023; Revalida 2023/2,0.2
+Leptospirose,CM,Leptospirose,3,3,ENARE 2024/2025; Revalida 2023/2; Revalida 2024/1,0.2
+Lombalgia mecânica,PREV,Lombalgia na APS,3,3,ENAMED 2025; Revalida 2023/2; Revalida 2025/1,0.2
+Pneumotórax hipertensivo,CIR,Trauma torácico,3,3,ENAMED 2025; Revalida 2024/2; Revalida 2025/2,0.2
+Pré-eclâmpsia grave,GO,Síndromes hipertensivas da gestação,3,3,ENARE 2021/2022; ENARE 2023/2024; Revalida 2023/2,0.2
+Puberdade precoce central,PED,Puberdade precoce,3,3,ENARE 2024/2025; Revalida 2025/1; Revalida 2026/1,0.2
+Pólipo endometrial,GO,Sangramento uterino anormal,3,3,ENARE 2024/2025; Revalida 2022/2; Revalida 2026/1,0.2
+Queimadura elétrica,CIR,Queimaduras,3,3,Revalida 2022/1; Revalida 2022/2; Revalida 2023/1,0.2
+Retocolite ulcerativa,CM,Doença inflamatória intestinal,3,3,Revalida 2022/2; Revalida 2024/1; Revalida 2024/2,0.2
+Risco de parto prematuro,GO,Prematuridade,3,3,ENAMED 2025; Revalida 2024/2; Revalida 2025/1,0.2
+Sífilis,PREV,IST/HIV na APS,3,3,Revalida 2023/2; Revalida 2024/2; Revalida 2025/1,0.2
+TDAH,PED,TDAH,3,3,ENAMED 2025; ENAMED 2026; Revalida 2024/2,0.2
+Tabagismo,CM,Tabagismo,3,3,ENARE 2024/2025; Revalida 2025/1; Revalida 2026/1,0.2
+Tamponamento cardíaco,CIR,Trauma torácico,3,3,ENARE 2024/2025; Revalida 2023/1; Revalida 2024/1,0.2
+Tricomoníase,GO,Vulvovaginites,3,3,ENARE 2021/2022; Revalida 2022/1; Revalida 2026/1,0.2
+Tumor de testículo,CIR,Tumores de testículo,3,3,Revalida 2022/2; Revalida 2023/1; Revalida 2024/1,0.2
+Tungíase,PED,Ectoparasitoses,3,3,Revalida 2024/1; Revalida 2024/2; Revalida 2025/2,0.2
+Vaginose bacteriana,GO,Vulvovaginites,3,3,ENARE 2022/2023; ENARE 2024/2025; Revalida 2025/1,0.2
+Gestação ectópica,GO,Hemorragias da primeira metade da gestação,3,2,Revalida 2023/1; Revalida 2025/1,0.2
+HAS,CM,Hipertensão arterial sistêmica,3,2,ENARE 2024/2025; Revalida 2026/1,0.2
+Violência sexual,PREV,Violência sexual,3,2,ENARE 2024/2025; Revalida 2024/2,0.2
+AGC,GO,Rastreamento do câncer de colo,2,2,Revalida 2022/2; Revalida 2026/1,0.1
+AVC isquêmico agudo,CM,AVC,2,2,ENARE 2022/2023; Revalida 2022/2,0.1
+Abscesso anorretal,CIR,Doenças orificiais,2,2,Revalida 2022/2; Revalida 2023/1,0.1
+Abscesso pulmonar,CM,Abscesso pulmonar,2,2,Revalida 2023/2; Revalida 2024/1,0.1
+Aloimunização Rh,GO,Aloimunização Rh,2,2,ENAMED 2026; Revalida 2025/1,0.1
+Anemia megaloblástica,CM,Anemias,2,2,ENARE 2024/2025; Revalida 2023/1,0.1
+Artrite séptica,CM,Artrite séptica,2,2,Revalida 2022/1; Revalida 2023/2,0.1
+Asbestose,PREV,Pneumoconioses,2,2,Revalida 2023/2; Revalida 2024/2,0.1
+Asma,CM,Asma,2,2,ENARE 2021/2022; ENARE 2024/2025,0.1
+Atresia de esôfago,PED,Malformações do trato digestivo,2,2,ENAMED 2026; Revalida 2025/1,0.1
+Baixa estatura familiar,PED,Baixa estatura,2,2,ENAMED 2025; Revalida 2022/2,0.1
+Calázio,CM,Afecções palpebrais,2,2,Revalida 2022/2; Revalida 2023/1,0.1
+Cancro mole,GO,IST/HIV na APS,2,2,ENAMED 2025; ENARE 2021/2022,0.1
+Carcinoma de pênis,CIR,Câncer de pênis,2,2,Revalida 2024/1; Revalida 2025/2,0.1
+Colecistite aguda,CIR,Colecistite aguda,2,2,ENAMED 2026; Revalida 2023/1,0.1
+Convulsão febril simples,PED,Crise febril,2,2,ENAMED 2025; Revalida 2024/1,0.1
+Coqueluche,PED,Coqueluche,2,2,ENAMED 2026; ENARE 2024/2025,0.1
+Crise de asma grave,PED,Asma,2,2,ENAMED 2025; ENAMED 2026,0.1
+Câncer de esôfago avançado,CIR,Câncer de esôfago,2,2,Revalida 2022/2; Revalida 2023/1,0.1
+Cólera,PREV,Doença diarreica aguda,2,2,Revalida 2024/2; Revalida 2025/2,0.1
+DRGE,CM,Doença do refluxo gastroesofágico,2,2,ENARE 2021/2022; Revalida 2023/2,0.1
+Delirium,CM,Delirium,2,2,Revalida 2022/2; Revalida 2026/1,0.1
+Demência avançada,CM,Cuidados paliativos,2,2,ENARE 2021/2022; ENARE 2024/2025,0.1
+Dengue com sinais de alarme,CM,Arboviroses,2,2,ENAMED 2025; ENAMED 2026,0.1
+Dengue na gestação,GO,Infecções na gestação,2,2,ENARE 2024/2025; Revalida 2025/1,0.1
+Descolamento prematuro de placenta,GO,Hemorragias da segunda metade da gestação,2,2,ENAMED 2025; Revalida 2025/1,0.1
+Desenvolvimento puberal normal,PED,Puberdade,2,2,Revalida 2023/2; Revalida 2025/2,0.1
+Desidratação,PED,Desidratação,2,2,ENARE 2024/2025; Revalida 2025/2,0.1
+Diarreia aguda,PED,Diarreia aguda,2,2,Revalida 2024/2; Revalida 2026/1,0.1
+Diverticulite Hinchey II,CIR,Diverticulite,2,2,ENARE 2024/2025; Revalida 2022/2,0.1
+Doença de Crohn,CM,Doença inflamatória intestinal,2,2,ENARE 2024/2025; Revalida 2024/1,0.1
+Doença renal do diabetes,CM,Diabetes mellitus,2,2,Revalida 2023/2; Revalida 2026/1,0.1
+Empiema pleural,CM,Derrame pleural,2,2,ENARE 2023/2024; Revalida 2023/1,0.1
+Encefalopatia hipertensiva,CM,Emergências hipertensivas,2,2,Revalida 2023/2; Revalida 2024/1,0.1
+Endocardite infecciosa,CM,Endocardite infecciosa,2,2,ENARE 2021/2022; Revalida 2025/1,0.1
+Endometriose profunda,GO,Endometriose,2,2,ENAMED 2026; Revalida 2024/2,0.1
+Eritema tóxico,PED,Dermatoses neonatais,2,2,Revalida 2022/2; Revalida 2024/1,0.1
+Espondilite anquilosante,CM,Espondiloartrites,2,2,ENAMED 2025; ENARE 2024/2025,0.1
+Esporotricose,CM,Micoses profundas,2,2,ENAMED 2025; Revalida 2022/2,0.1
+Esquistossomose,PREV,Esquistossomose,2,2,Revalida 2022/1; Revalida 2025/1,0.1
+Esquistossomose hepatoesplênica,CM,Esquistossomose,2,2,ENAMED 2026; Revalida 2024/1,0.1
+Faringoamigdalite estreptocócica,PED,Faringoamigdalites,2,2,ENARE 2023/2024; Revalida 2024/2,0.1
+Farmacodermia,CM,Farmacodermias,2,2,Revalida 2024/1; Revalida 2026/1,0.1
+Febre maculosa,CM,Riquetsioses (febre maculosa),2,2,ENARE 2023/2024; Revalida 2023/1,0.1
+Fibrilação atrial,CM,Arritmias,2,2,ENAMED 2026; Revalida 2025/2,0.1
+Fimose patológica,CIR,Fimose,2,2,ENAMED 2025; Revalida 2023/2,0.1
+Gravidez ectópica rota,GO,Hemorragias da primeira metade da gestação,2,2,ENARE 2024/2025; Revalida 2022/1,0.1
+HAS crônica gestacional,GO,Síndromes hipertensivas da gestação,2,2,ENAMED 2025; Revalida 2025/1,0.1
+HIV gestacional,GO,HIV na gestação,2,2,Revalida 2022/1; Revalida 2026/1,0.1
+HPB,CIR,Hiperplasia prostática benigna,2,2,ENARE 2022/2023; Revalida 2025/1,0.1
+HSIL,GO,Rastreamento do câncer de colo,2,2,ENARE 2024/2025; Revalida 2023/1,0.1
+Hemotórax,CIR,Trauma torácico,2,2,ENAMED 2026; Revalida 2025/1,0.1
+Hepatite C crônica,CM,Hepatites virais,2,2,ENARE 2024/2025; Revalida 2022/1,0.1
+Hipertireoidismo,CM,Hipertireoidismo,2,2,ENAMED 2026; Revalida 2023/1,0.1
+Hipotireoidismo gestacional,GO,Doenças da tireoide na gestação,2,2,Revalida 2024/1; Revalida 2024/2,0.1
+Hérnia inguinal indireta,CIR,Hérnia inguinal na infância,2,2,Revalida 2022/1; Revalida 2026/1,0.1
+Icterícia neonatal,PED,Icterícia neonatal,2,2,ENARE 2024/2025; Revalida 2022/2,0.1
+Infecção de ferida operatória,CIR,Infecção de sítio cirúrgico,2,2,ENAMED 2026; Revalida 2022/1,0.1
+Intoxicação por opioide,CM,Intoxicações exógenas,2,2,ENARE 2021/2022; Revalida 2026/1,0.1
+LLA,PED,Leucemias,2,2,ENAMED 2026; Revalida 2025/1,0.1
+Laceração perineal,GO,Assistência ao parto,2,2,ENARE 2021/2022; Revalida 2026/1,0.1
+Lesão medular torácica,CIR,Trauma raquimedular,2,2,Revalida 2024/1; Revalida 2025/2,0.1
+Lesão renal aguda pré-renal,CM,Desidratação,2,2,Revalida 2022/1; Revalida 2026/1,0.1
+Migrânea com aura,CM,Cefaleias,2,2,ENARE 2021/2022; Revalida 2024/1,0.1
+Mononucleose,PED,Mononucleose,2,2,ENAMED 2026; Revalida 2024/2,0.1
+Neuroblastoma,PED,Tumores sólidos da infância,2,2,ENAMED 2026; Revalida 2022/2,0.1
+Obesidade grave,CIR,Cirurgia bariátrica,2,2,ENARE 2021/2022; Revalida 2023/2,0.1
+Obesidade infantil,PED,Obesidade infantil,2,2,ENARE 2023/2024; Revalida 2025/1,0.1
+Osteomielite,CIR,Infecções osteoarticulares,2,2,ENARE 2021/2022; Revalida 2024/1,0.1
+Osteoporose,CM,Osteoporose,2,2,ENARE 2023/2024; Revalida 2025/1,0.1
+PAC,CM,Pneumonia adquirida na comunidade,2,2,ENAMED 2026; Revalida 2024/1,0.1
+PTI,PED,Púrpuras,2,2,Revalida 2022/1; Revalida 2026/1,0.1
+Pneumonia adquirida na comunidade,CM,Pneumonia adquirida na comunidade,2,2,ENARE 2021/2022; ENARE 2023/2024,0.1
+Pneumonia adquirida na comunidade grave,PED,Pneumonia na infância,2,2,Revalida 2022/1; Revalida 2026/1,0.1
+Restrição de crescimento fetal,GO,Restrição de crescimento fetal,2,2,Revalida 2022/2; Revalida 2024/2,0.1
+SIM-P,PED,Covid-19 na infância,2,2,Revalida 2022/1; Revalida 2026/1,0.1
+SOP,GO,Síndrome dos ovários policísticos,2,2,ENARE 2024/2025; Revalida 2022/2,0.1
+Silicose,PREV,Pneumoconioses,2,2,ENARE 2022/2023; Revalida 2022/1,0.1
+Surto de escabiose,PREV,Surtos e emergências em saúde pública,2,2,ENAMED 2025; Revalida 2025/1,0.1
+Sífilis congênita,PED,Infecções congênitas,2,2,Revalida 2022/1; Revalida 2024/1,0.1
+Síndrome HELLP,GO,Síndromes hipertensivas da gestação,2,2,ENARE 2022/2023; ENARE 2024/2025,0.1
+Síndrome da cauda equina,CIR,Lombalgia,2,2,ENAMED 2026; Revalida 2024/2,0.1
+Síndrome de Eisenmenger,CM,Cardiopatias congênitas no adulto,2,2,ENARE 2021/2022; ENARE 2022/2023,0.1
+Síndrome do intestino irritável,CM,Síndrome do intestino irritável,2,2,Revalida 2023/2; Revalida 2024/1,0.1
+Síndrome dos ovários policísticos,GO,Amenorreias,2,2,Revalida 2023/1; Revalida 2024/1,0.1
+Síndrome nefrótica,CM,Síndromes glomerulares,2,2,ENAMED 2025; Revalida 2022/2,0.1
+TCE grave,CIR,Trauma cranioencefálico,2,2,ENARE 2022/2023; Revalida 2024/2,0.1
+TCE leve,CIR,Trauma cranioencefálico,2,2,ENAMED 2025; Revalida 2022/1,0.1
+Taquicardia instável,CM,Arritmias,2,2,ENARE 2021/2022; ENARE 2022/2023,0.1
+Taquipneia transitória do RN,PED,Desconforto respiratório do RN,2,2,Revalida 2022/2; Revalida 2023/2,0.1
+Tinea corporis,CM,Micoses superficiais,2,2,ENAMED 2026; Revalida 2022/1,0.1
+Torção anexial,GO,Massas anexiais,2,2,ENARE 2024/2025; Revalida 2022/2,0.1
+Toxoplasmose gestacional,GO,Infecções na gestação,2,2,Revalida 2024/1; Revalida 2025/2,0.1
+Transtorno de pânico,CM,Transtornos ansiosos,2,2,Revalida 2022/1; Revalida 2025/2,0.1
+Trauma de uretra,CIR,Trauma urológico,2,2,Revalida 2023/2; Revalida 2024/1,0.1
+Trauma em gestante,CIR,Trauma na gestação,2,2,ENAMED 2026; Revalida 2026/1,0.1
+Trombose venosa profunda,CM,Tromboembolismo venoso,2,2,Revalida 2022/2; Revalida 2026/1,0.1
+Tumor de Wilms,PED,Tumores sólidos da infância,2,2,ENARE 2021/2022; Revalida 2022/1,0.1
+Uso nocivo de álcool,CM,Transtornos por uso de substâncias,2,2,Revalida 2024/1; Revalida 2024/2,0.1
+Violência por parceiro íntimo,PREV,Violência contra a mulher,2,2,ENAMED 2026; Revalida 2023/1,0.1
+Cirrose hepática,CIR,Cirrose hepática,2,1,ENARE 2023/2024,0.1
+Insuficiência cardíaca,CM,Insuficiência cardíaca,2,1,Revalida 2026/1,0.1
+APLV,PED,Alergia alimentar,1,1,ENARE 2023/2024,0.1
+ASC-H,GO,Rastreamento do câncer de colo,1,1,ENAMED 2025,0.1
+AVC isquêmico,CM,AVC,1,1,ENAMED 2025,0.1
+Abdome agudo obstrutivo,PREV,"Autonomia, consentimento e recusa terapêutica",1,1,ENARE 2022/2023,0.1
+Abortamento em evolução,GO,Hemorragias da primeira metade da gestação,1,1,Revalida 2024/1,0.1
+Abortamento incompleto,GO,Hemorragias da primeira metade da gestação,1,1,ENARE 2024/2025,0.1
+Abortamento inevitável,GO,Hemorragias da primeira metade da gestação,1,1,Revalida 2024/2,0.1
+Abscesso hepático piogênico,CIR,Complicações pós-operatórias,1,1,ENAMED 2026,0.1
+Abscesso mamário puerperal,GO,Mastite e abscesso mamário,1,1,Revalida 2025/1,0.1
+Abscesso tubo-ovariano,GO,Doença inflamatória pélvica,1,1,Revalida 2026/1,0.1
+Abuso sexual infantil,PED,Violência contra criança e adolescente,1,1,Revalida 2023/1,0.1
+Acidente apílico,PED,Acidentes por animais peçonhentos,1,1,ENARE 2021/2022,0.1
+Acidose mista,PED,Distúrbios ácido-base,1,1,Revalida 2023/1,0.1
+Adenocarcinoma de pâncreas,CIR,Câncer de pâncreas,1,1,Revalida 2022/1,0.1
+Adenoma tubuloviloso,CIR,Câncer colorretal,1,1,Revalida 2022/2,0.1
+Adenomiose,GO,Sangramento uterino anormal,1,1,ENARE 2021/2022,0.1
+Afogamento,PED,Afogamento,1,1,ENARE 2022/2023,0.1
+Agenesia mülleriana,GO,Amenorreias,1,1,ENAMED 2026,0.1
+Agitação psicomotora,CM,Emergências psiquiátricas,1,1,Revalida 2026/1,0.1
+Agressão por animal de produção,PREV,Raiva,1,1,Revalida 2025/1,0.1
+Agressão por gato,PREV,Raiva,1,1,ENAMED 2025,0.1
+Alteração da FCF intraparto,GO,Vitalidade fetal,1,1,Revalida 2025/1,0.1
+Alto risco para pré-eclâmpsia,GO,Síndromes hipertensivas da gestação,1,1,Revalida 2023/1,0.1
+Ameaça de abortamento,GO,Hemorragias da primeira metade da gestação,1,1,Revalida 2025/1,0.1
+Ameaça de abortamento Rh-,GO,Hemorragias da primeira metade da gestação,1,1,Revalida 2025/2,0.1
+Amenorreia primária,GO,Amenorreias,1,1,Revalida 2024/2,0.1
+Amputação traumática com choque,CIR,Atendimento inicial ao politraumatizado (ATLS),1,1,Revalida 2025/1,0.1
+Anafilaxia,CM,Anafilaxia,1,1,ENAMED 2026,0.1
+Anafilaxia por picada de abelha,PED,Anafilaxia,1,1,ENARE 2023/2024,0.1
+Anemia carencial,PED,Anemias,1,1,Revalida 2025/1,0.1
+Anemia de doença crônica,CM,Anemias,1,1,ENARE 2022/2023,0.1
+Anemia ferropriva na gestação,GO,Anemia na gestação,1,1,ENAMED 2026,0.1
+Anemia fetal por parvovírus,GO,Infecções na gestação,1,1,ENARE 2024/2025,0.1
+Antecedente de parto prematuro,GO,Prematuridade,1,1,Revalida 2022/2,0.1
+Apendicite na gestante,CIR,Apendicite aguda,1,1,ENARE 2023/2024,0.1
+Apendicite perfurada,CIR,Apendicite aguda,1,1,ENARE 2024/2025,0.1
+Apneia neonatal,PED,Reanimação neonatal,1,1,Revalida 2023/1,0.1
+Ascite cirrótica,CM,Cirrose hepática,1,1,Revalida 2026/1,0.1
+Ascite em cirrótico,CM,Cirrose hepática,1,1,ENAMED 2026,0.1
+Asma exacerbada,CM,Asma,1,1,Revalida 2022/1,0.1
+Asma persistente,PED,Asma,1,1,Revalida 2025/1,0.1
+Atresia biliar,PED,Colestase neonatal,1,1,Revalida 2025/1,0.1
+Bexiga hiperativa,GO,Incontinência urinária,1,1,ENARE 2022/2023,0.1
+Blefarite,CM,Afecções palpebrais,1,1,Revalida 2022/2,0.1
+Bloqueio atrioventricular,CM,Arritmias,1,1,Revalida 2025/1,0.1
+Bloqueio atrioventricular total,CM,Arritmias,1,1,Revalida 2022/2,0.1
+Botulismo,CM,Botulismo,1,1,ENARE 2024/2025,0.1
+Bronquiolite,PED,Bronquiolite,1,1,ENAMED 2026,0.1
+Bulimia nervosa,CM,Transtornos alimentares,1,1,ENAMED 2026,0.1
+Candidíase vulvovaginal recorrente,GO,Vulvovaginites,1,1,Revalida 2022/2,0.1
+Carcinoma basocelular,CM,Câncer de pele,1,1,ENARE 2022/2023,0.1
+Carcinoma de bexiga,CIR,Tumores de bexiga,1,1,Revalida 2022/2,0.1
+Carcinoma de células renais,CIR,Tumores renais,1,1,Revalida 2024/2,0.1
+Carcinoma epidermoide de boca,CIR,Câncer de boca,1,1,ENARE 2024/2025,0.1
+Carcinoma urotelial de bexiga,CIR,Tumores de bexiga,1,1,Revalida 2024/1,0.1
+Cefaleia com sinal de alarme,CM,Cefaleias,1,1,Revalida 2023/1,0.1
+Ceratoconjuntivite actínica,CM,Urgências oftalmológicas,1,1,Revalida 2022/1,0.1
+Cervicite gonocócica,GO,Infecções sexualmente transmissíveis,1,1,Revalida 2024/2,0.1
+Choque distributivo neonatal,PED,Sepse neonatal,1,1,ENAMED 2025,0.1
+Choque hemorrágico,CIR,Choque hemorrágico,1,1,ENARE 2024/2025,0.1
+Cisto de Bartholin,GO,Lesões vulvares,1,1,Revalida 2025/2,0.1
+Cisto do ducto tireoglosso,CIR,Massas cervicais,1,1,Revalida 2025/1,0.1
+Cisto hemorrágico,GO,Massas anexiais,1,1,Revalida 2023/2,0.1
+Cisto lúteo,GO,Massas anexiais,1,1,ENAMED 2026,0.1
+Cisto mamário,GO,Doenças benignas da mama,1,1,Revalida 2024/2,0.1
+Cisto ovariano funcional,GO,Massas anexiais,1,1,Revalida 2025/1,0.1
+Climatério com dislipidemia,GO,Climatério,1,1,Revalida 2023/2,0.1
+Colangite biliar primária,CM,Hepatopatias autoimunes,1,1,ENARE 2024/2025,0.1
+Colangite com choque séptico,CIR,Colangite,1,1,Revalida 2025/2,0.1
+Colangite esclerosante primária,CM,Doenças das vias biliares,1,1,ENAMED 2025,0.1
+Colelitíase,CIR,Cirurgia bariátrica,1,1,Revalida 2024/2,0.1
+Colo uterino curto,GO,Prematuridade,1,1,ENAMED 2026,0.1
+Colonização por bactéria multirresistente,CM,Infecção hospitalar,1,1,Revalida 2022/1,0.1
+Colonização por estreptococo B,GO,Infecções na gestação,1,1,Revalida 2024/1,0.1
+Complicação osteoarticular pós-trauma,CIR,Infecções osteoarticulares,1,1,Revalida 2024/2,0.1
+Compressão medular,CM,Mielopatias,1,1,Revalida 2024/2,0.1
+Comunicação interatrial,CM,Cardiopatias congênitas no adulto,1,1,Revalida 2024/1,0.1
+Comunicação interventricular,PED,Cardiopatias congênitas,1,1,ENARE 2023/2024,0.1
+Constipação funcional,PED,Constipação intestinal,1,1,Revalida 2025/1,0.1
+Convulsão febril,PED,Crise febril,1,1,Revalida 2022/2,0.1
+Corpo estranho nasal,PED,Corpo estranho,1,1,Revalida 2025/1,0.1
+Crise de asma moderada/grave,PED,Asma,1,1,Revalida 2023/1,0.1
+Crise febril simples,PED,Crise febril,1,1,ENAMED 2026,0.1
+Crise álgica falciforme,CM,Doença falciforme,1,1,ENAMED 2026,0.1
+Crupe viral,PED,Laringotraqueíte (crupe),1,1,ENARE 2021/2022,0.1
+Câncer de cólon direito,CIR,Câncer colorretal,1,1,Revalida 2022/1,0.1
+Câncer de esôfago obstrutivo,CIR,Câncer de esôfago,1,1,ENARE 2022/2023,0.1
+Câncer de mama,GO,Câncer de mama,1,1,Revalida 2022/2,0.1
+Câncer de próstata,PREV,Comunicação de diagnóstico e más notícias,1,1,ENARE 2021/2022,0.1
+Câncer de pâncreas,CIR,Câncer de pâncreas,1,1,Revalida 2022/1,0.1
+Câncer de testículo,CIR,Tumores de testículo,1,1,Revalida 2023/2,0.1
+Câncer de tireoide,CIR,Câncer de tireoide,1,1,Revalida 2022/1,0.1
+Câncer de vulva,GO,Lesões vulvares,1,1,Revalida 2022/2,0.1
+Câncer gástrico,CIR,Câncer gástrico,1,1,Revalida 2025/2,0.1
+DIP,GO,Doença inflamatória pélvica,1,1,ENAMED 2026,0.1
+DM2 com doença renal,CM,Diabetes mellitus,1,1,Revalida 2024/2,0.1
+DM2 descompensado,CM,Diabetes mellitus,1,1,ENAMED 2025,0.1
+DMG,GO,Diabetes na gestação,1,1,ENAMED 2026,0.1
+DMG insulinizada,GO,Diabetes na gestação,1,1,ENAMED 2025,0.1
+DPOC,CM,DPOC,1,1,Revalida 2025/1,0.1
+DPOC exacerbado,CM,DPOC,1,1,ENARE 2022/2023,0.1
+DPP,GO,Hemorragias da segunda metade da gestação,1,1,ENAMED 2026,0.1
+DRESS,CM,Farmacodermias,1,1,ENARE 2024/2025,0.1
+DRGE refratária,CM,Doença do refluxo gastroesofágico,1,1,Revalida 2022/2,0.1
+Deficiência de G6PD,PED,Icterícia neonatal,1,1,Revalida 2024/2,0.1
+Deficiência de vitamina A,PED,Deficiências de micronutrientes,1,1,Revalida 2024/2,0.1
+Demência vascular,CM,Demências,1,1,Revalida 2026/1,0.1
+Dengue grupo C,CM,Arboviroses,1,1,Revalida 2026/1,0.1
+Depressão grave com psicose,CM,Depressão,1,1,Revalida 2022/2,0.1
+Depressão pós-parto,GO,Puerpério,1,1,Revalida 2025/2,0.1
+Dermatite atópica,PED,Dermatite atópica,1,1,Revalida 2024/1,0.1
+Dermatite de contato,PREV,Dermatoses ocupacionais,1,1,Revalida 2022/2,0.1
+Dermatite seborreica,PED,Dermatite seborreica,1,1,Revalida 2023/1,0.1
+Dermatomiosite,CM,Miopatias inflamatórias,1,1,ENARE 2021/2022,0.1
+Dermatose ocupacional,PREV,Dermatoses ocupacionais,1,1,Revalida 2023/1,0.1
+Derrame pleural parapneumônico,CM,Derrame pleural,1,1,Revalida 2022/2,0.1
+Derrame pleural transudativo,CM,Derrame pleural,1,1,ENARE 2023/2024,0.1
+Desconforto respiratório neonatal,PED,Desconforto respiratório do RN,1,1,Revalida 2024/1,0.1
+Desidratação grave,PED,Desidratação,1,1,Revalida 2023/2,0.1
+Diabetes descompensado,PREV,Trabalho em equipe,1,1,Revalida 2026/1,0.1
+Diabetes diagnosticado na gestação,GO,Diabetes na gestação,1,1,Revalida 2022/1,0.1
+Diabetes gestacional,GO,Diabetes na gestação,1,1,Revalida 2024/2,0.1
+Diabetes mellitus,CM,Diabetes mellitus,1,1,ENARE 2024/2025,0.1
+Diabetes mellitus gestacional,GO,Diabetes na gestação,1,1,Revalida 2022/1,0.1
+Diabetes tipo 1,PED,Diabetes mellitus tipo 1,1,1,Revalida 2023/1,0.1
+Diarreia aguda em surto,PREV,Doença diarreica aguda,1,1,Revalida 2024/1,0.1
+Difteria,PREV,Difteria,1,1,ENARE 2024/2025,0.1
+Dislipidemia,CM,Dislipidemias,1,1,Revalida 2022/2,0.1
+Displasia do desenvolvimento do quadril,PED,Exame físico do recém-nascido,1,1,ENARE 2023/2024,0.1
+Distocia de ombro,GO,Distocias,1,1,Revalida 2026/1,0.1
+Distúrbio de diferenciação sexual,PED,Distúrbios da diferenciação sexual,1,1,Revalida 2024/2,0.1
+Diverticulite aguda,CIR,Diverticulite,1,1,ENAMED 2025,0.1
+Diverticulite complicada,CIR,Diverticulite,1,1,Revalida 2024/1,0.1
+Diverticulite perfurada,CIR,Diverticulite,1,1,Revalida 2023/1,0.1
+Doença de Alzheimer,PREV,"Autonomia, consentimento e recusa terapêutica",1,1,Revalida 2026/1,0.1
+Doença de Chagas crônica,CM,Doença de Chagas,1,1,ENAMED 2026,0.1
+Doença de Legg-Calvé-Perthes,CIR,Ortopedia pediátrica,1,1,Revalida 2026/1,0.1
+Doença de Wilson,CM,Hepatopatias metabólicas,1,1,ENARE 2024/2025,0.1
+Doença hemolítica do RN,PED,Icterícia neonatal,1,1,Revalida 2024/2,0.1
+Doença renal crônica,CM,Doença renal crônica,1,1,Revalida 2022/2,0.1
+Doença renal crônica estágio 4,CM,Doença renal crônica,1,1,ENARE 2023/2024,0.1
+Dumping,CIR,Complicações pós-operatórias,1,1,ENARE 2024/2025,0.1
+Dumping precoce,CIR,Complicações pós-operatórias,1,1,ENARE 2023/2024,0.1
+Edema cerebral na cetoacidose,PED,Cetoacidose diabética,1,1,Revalida 2022/1,0.1
+Embolia gasosa,CIR,Complicações de acesso venoso central,1,1,Revalida 2023/1,0.1
+Emergência hipertensiva,CM,Emergências hipertensivas,1,1,Revalida 2024/2,0.1
+Encefalopatia de Wernicke,CM,Encefalopatias carenciais,1,1,Revalida 2025/2,0.1
+Endometriose,GO,Endometriose,1,1,ENAMED 2025,0.1
+Entorse de tornozelo,CIR,Entorse de tornozelo,1,1,Revalida 2022/1,0.1
+Enurese,PED,Enurese,1,1,ENARE 2021/2022,0.1
+Enxaqueca com aura,GO,Anticoncepção,1,1,ENAMED 2025,0.1
+Epifisiólise,CIR,Ortopedia pediátrica,1,1,Revalida 2023/1,0.1
+Epiglotite aguda,PED,Obstrução de via aérea superior na infância,1,1,ENAMED 2026,0.1
+Epilepsia mioclônica juvenil,PED,Epilepsias,1,1,ENARE 2023/2024,0.1
+Epistaxe anterior,CIR,Epistaxe,1,1,Revalida 2026/1,0.1
+Episódio depressivo,CM,Depressão,1,1,Revalida 2024/1,0.1
+Episódio depressivo leve em adolescente,PREV,Depressão na adolescência,1,1,ENAMED 2026,0.1
+Episódio maníaco,CM,Transtorno bipolar,1,1,ENAMED 2026,0.1
+Escabiose,PED,Ectoparasitoses,1,1,ENARE 2022/2023,0.1
+Esclerose sistêmica,CM,Esclerose sistêmica,1,1,Revalida 2023/1,0.1
+Esclerose tuberosa,PED,Síndromes neurocutâneas,1,1,ENAMED 2025,0.1
+Escoliose,CIR,Deformidades da coluna,1,1,Revalida 2023/2,0.1
+Escoliose idiopática,CIR,Deformidades da coluna,1,1,Revalida 2022/2,0.1
+Esofagite eosinofílica,CM,Doenças do esôfago,1,1,ENARE 2024/2025,0.1
+Espessamento endometrial por tamoxifeno,GO,Sangramento pós-menopausa,1,1,Revalida 2025/1,0.1
+Espondiloartrite axial,CM,Espondiloartrites,1,1,Revalida 2025/1,0.1
+Espondilólise,CIR,Lombalgia,1,1,Revalida 2025/2,0.1
+Esquizofrenia,PREV,Saúde mental na APS,1,1,Revalida 2023/1,0.1
+Estado de mal epiléptico,PED,Estado de mal epiléptico,1,1,Revalida 2022/1,0.1
+Estenose de artéria renal,CM,Hipertensão arterial sistêmica,1,1,ENARE 2024/2025,0.1
+Estenose hipertrófica de piloro,CIR,Estenose hipertrófica de piloro,1,1,Revalida 2022/2,0.1
+Estenose hipertrófica do piloro,PED,Estenose hipertrófica de piloro,1,1,Revalida 2024/1,0.1
+Estenose mitral,CM,Valvopatias,1,1,ENARE 2022/2023,0.1
+Estenose péptica de esôfago,CIR,Doença do refluxo gastroesofágico,1,1,Revalida 2025/1,0.1
+Exacerbação de DPOC,CM,DPOC,1,1,Revalida 2025/1,0.1
+Exaustão pelo calor,PREV,Saúde ambiental e mudanças climáticas,1,1,ENAMED 2026,0.1
+Exposição sexual de risco,PREV,IST/HIV na APS,1,1,ENAMED 2025,0.1
+Febre aguda,PED,Febre sem sinais localizatórios,1,1,Revalida 2025/2,0.1
+Febre amarela,PREV,Febre amarela,1,1,Revalida 2023/2,0.1
+Febre na gestação,GO,Infecções na gestação,1,1,Revalida 2023/2,0.1
+Febre pós-operatória,CIR,Complicações pós-operatórias,1,1,Revalida 2024/2,0.1
+Febre reumática aguda,PED,Febre reumática,1,1,ENAMED 2025,0.1
+Fecaloma,CIR,Constipação e fecaloma,1,1,Revalida 2025/2,0.1
+Feocromocitoma,CM,Doenças da adrenal,1,1,Revalida 2024/2,0.1
+Ferimento corto-contuso,CIR,Feridas,1,1,ENARE 2023/2024,0.1
+Ferimento cortocontuso,CIR,Feridas,1,1,Revalida 2022/1,0.1
+Fibrilação atrial com instabilidade,CM,Arritmias,1,1,Revalida 2024/2,0.1
+Fibrilação atrial instável,CM,Arritmias,1,1,ENARE 2023/2024,0.1
+Fibrilação atrial valvar,CM,Arritmias,1,1,ENARE 2024/2025,0.1
+Fibrose cística,PED,Fibrose cística,1,1,ENARE 2021/2022,0.1
+Filho de mãe diabética,PED,Hipoglicemia neonatal,1,1,Revalida 2024/2,0.1
+Fim de vida,CM,Cuidados paliativos,1,1,Revalida 2025/1,0.1
+Flutter atrial,CM,Arritmias,1,1,Revalida 2024/1,0.1
+Fratura de pelve,CIR,Trauma pélvico,1,1,Revalida 2026/1,0.1
+Fratura de úmero,CIR,Fraturas do membro superior,1,1,ENARE 2024/2025,0.1
+Fratura em galho verde,CIR,Ortopedia pediátrica,1,1,ENARE 2021/2022,0.1
+Fratura exposta com lesão nervosa,CIR,Fraturas expostas,1,1,ENAMED 2026,0.1
+Fratura exposta de tíbia,CIR,Fraturas expostas,1,1,ENARE 2022/2023,0.1
+Furunculose,CM,Infecções bacterianas de pele,1,1,Revalida 2026/1,0.1
+Fístula pancreática,CIR,Complicações pós-operatórias,1,1,Revalida 2024/2,0.1
+Fístula ureterovaginal,CIR,Fístulas urogenitais,1,1,Revalida 2023/2,0.1
+GNPE,PED,Síndromes glomerulares,1,1,ENARE 2022/2023,0.1
+Gastropatia erosiva por AINE,CM,Hemorragia digestiva alta,1,1,Revalida 2023/1,0.1
+Gestação de termo tardio,GO,Gestação prolongada,1,1,Revalida 2024/1,0.1
+Gestação pós-termo,GO,Gestação prolongada,1,1,ENAMED 2025,0.1
+Gestação pós-termo com cesárea prévia,GO,Indução do parto,1,1,ENARE 2022/2023,0.1
+Glaucoma de ângulo fechado,CM,Glaucoma,1,1,Revalida 2023/2,0.1
+Gota,CM,Gota,1,1,ENARE 2022/2023,0.1
+Grande queimado pediátrico,CIR,Queimaduras,1,1,ENAMED 2026,0.1
+Gravidez ectópica,GO,Hemorragias da primeira metade da gestação,1,1,Revalida 2026/1,0.1
+Gravidez tubária,GO,Hemorragias da primeira metade da gestação,1,1,ENAMED 2026,0.1
+H. pylori refratário,CM,Helicobacter pylori,1,1,Revalida 2025/1,0.1
+HAS com nefropatia,CM,Hipertensão arterial sistêmica,1,1,Revalida 2025/1,0.1
+HAS e tabagismo,PREV,Projeto terapêutico singular,1,1,Revalida 2022/1,0.1
+HAS resistente,CM,Hipertensão arterial sistêmica,1,1,ENAMED 2025,0.1
+HIV na gestação,GO,Pré-natal,1,1,ENAMED 2026,0.1
+Hematoma epidural,CIR,Trauma cranioencefálico,1,1,ENARE 2022/2023,0.1
+Hematoma epidural agudo,CIR,Trauma cranioencefálico,1,1,ENAMED 2025,0.1
+Hemoperitônio,CIR,Trauma abdominal,1,1,Revalida 2026/1,0.1
+Hemorragia pós-parto por atonia,GO,Hemorragia pós-parto,1,1,Revalida 2023/1,0.1
+Hemorragia pós-parto por restos placentários,GO,Hemorragia pós-parto,1,1,Revalida 2022/2,0.1
+Hemotórax maciço,CIR,Trauma torácico,1,1,Revalida 2024/1,0.1
+Hepatite aguda viral,CM,Hepatites virais,1,1,Revalida 2022/1,0.1
+Herpes-zóster disseminado,CM,Herpes-zóster,1,1,ENARE 2024/2025,0.1
+Hidradenite supurativa,GO,Lesões vulvares,1,1,Revalida 2023/1,0.1
+Hidrargirismo,PREV,Intoxicações ocupacionais,1,1,ENARE 2022/2023,0.1
+Hiperbilirrubinemia neonatal grave,PED,Icterícia neonatal,1,1,Revalida 2023/2,0.1
+Hipercalemia,CM,Hipertensão arterial sistêmica,1,1,ENARE 2023/2024,0.1
+Hiperglicemia não crítica,CM,Diabetes mellitus,1,1,ENAMED 2026,0.1
+Hiperparatireoidismo primário,CM,Hiperparatireoidismo,1,1,Revalida 2023/1,0.1
+Hiperplasia endometrial,GO,Sangramento pós-menopausa,1,1,ENAMED 2025,0.1
+Hiperplasia nodular focal,CIR,Tumores hepáticos benignos,1,1,ENARE 2024/2025,0.1
+Hipertensão arterial crônica,GO,Síndromes hipertensivas da gestação,1,1,ENARE 2022/2023,0.1
+Hipertensão arterial crônica na gestação,GO,Síndromes hipertensivas da gestação,1,1,Revalida 2022/1,0.1
+Hipertensão gestacional,GO,Indução do parto,1,1,Revalida 2024/2,0.1
+Hipertensão intracraniana,CM,Hipertensão intracraniana,1,1,Revalida 2024/1,0.1
+Hipertrofia de adenoide,PED,Hipertrofia adenoamigdaliana,1,1,Revalida 2026/1,0.1
+Hipocalcemia na pancreatite,CIR,Pancreatite,1,1,Revalida 2023/2,0.1
+Hiponatremia,CM,Distúrbios hidroeletrolíticos,1,1,ENAMED 2026,0.1
+Hipoparatireoidismo pós-operatório,CIR,Câncer de tireoide,1,1,ENARE 2023/2024,0.1
+Hipotensão medicamentosa,CM,Quedas no idoso,1,1,Revalida 2022/2,0.1
+Hipotensão ortostática,CM,Quedas no idoso,1,1,ENAMED 2025,0.1
+Hipotireoidismo,CM,Hipotireoidismo,1,1,Revalida 2024/2,0.1
+Hérnia diafragmática congênita,PED,Reanimação neonatal,1,1,ENAMED 2025,0.1
+Hérnia femoral encarcerada,CIR,Hérnias da parede abdominal,1,1,Revalida 2022/2,0.1
+Hérnia incisional,CIR,Hérnias da parede abdominal,1,1,Revalida 2023/2,0.1
+IAM com supra de ST,CM,Síndromes coronarianas agudas,1,1,ENARE 2022/2023,0.1
+IAM de ventrículo direito,CM,Síndromes coronarianas agudas,1,1,Revalida 2022/1,0.1
+IAM sem supra,CM,Síndromes coronarianas agudas,1,1,ENAMED 2025,0.1
+IC descompensada,CM,Insuficiência cardíaca,1,1,ENARE 2021/2022,0.1
+ICFEr,CM,Insuficiência cardíaca,1,1,ENARE 2021/2022,0.1
+ITU febril,PED,Infecção do trato urinário,1,1,Revalida 2025/2,0.1
+ITU neonatal,PED,Infecção do trato urinário,1,1,Revalida 2024/2,0.1
+ITU por Pseudomonas,CM,Antimicrobianos,1,1,ENARE 2021/2022,0.1
+ITU recorrente,PED,Infecção do trato urinário,1,1,Revalida 2023/1,0.1
+ITU recorrente na gestação,GO,Infecção urinária na gestação,1,1,ENARE 2022/2023,0.1
+Icterícia neonatal hemolítica,PED,Icterícia neonatal,1,1,Revalida 2023/1,0.1
+Impetigo,PED,Infecções bacterianas de pele,1,1,ENAMED 2026,0.1
+Impetigo bolhoso,PED,Infecções cutâneas do RN,1,1,Revalida 2025/2,0.1
+Imunidade para toxoplasmose,GO,Infecções na gestação,1,1,ENAMED 2026,0.1
+Infecção bacteriana grave,PED,Febre sem sinais localizatórios,1,1,Revalida 2023/2,0.1
+Infecção intra-abdominal,CIR,Complicações pós-operatórias,1,1,Revalida 2023/2,0.1
+Infertilidade,GO,Infertilidade,1,1,Revalida 2022/1,0.1
+Influenza com pneumonia,CM,Influenza,1,1,Revalida 2025/1,0.1
+Ingestão cáustica,PED,Intoxicações exógenas,1,1,Revalida 2023/1,0.1
+Insuficiência ovariana prematura,GO,Insuficiência ovariana prematura,1,1,Revalida 2023/1,0.1
+Insuficiência ovariana pós-quimioterapia,GO,Climatério,1,1,ENARE 2024/2025,0.1
+Insulinoma,CIR,Tumores neuroendócrinos,1,1,ENARE 2021/2022,0.1
+Intoxicação aguda por agrotóxicos,PREV,Intoxicações ocupacionais,1,1,ENAMED 2025,0.1
+Intoxicação mercurial,PREV,Intoxicações ocupacionais,1,1,Revalida 2023/1,0.1
+Intoxicação por AAS,PED,Intoxicações exógenas,1,1,Revalida 2025/2,0.1
+Intoxicação por chumbo,PREV,Intoxicações ocupacionais,1,1,Revalida 2024/1,0.1
+Intoxicação por clonazepam,CM,Intoxicações exógenas,1,1,ENAMED 2025,0.1
+Intoxicação por dexclorfeniramina,PED,Intoxicações exógenas,1,1,Revalida 2022/2,0.1
+Intoxicação por haloperidol,PED,Intoxicações exógenas,1,1,Revalida 2022/2,0.1
+Intoxicação por lítio,CM,Intoxicações exógenas,1,1,Revalida 2026/1,0.1
+Intoxicação por paracetamol,PED,Intoxicações exógenas,1,1,Revalida 2024/2,0.1
+Intoxicação por vasoconstritor nasal,PED,Intoxicações exógenas,1,1,ENARE 2021/2022,0.1
+Intubação seletiva,CIR,Via aérea no trauma,1,1,Revalida 2023/1,0.1
+Invaginação intestinal,PED,Invaginação intestinal,1,1,Revalida 2023/1,0.1
+Investigação de PSA alterado,CIR,Câncer de próstata,1,1,ENAMED 2026,0.1
+Isquemia mesentérica,CIR,Abdome agudo vascular,1,1,Revalida 2024/2,0.1
+Isquemia mesentérica aguda,CIR,Abdome agudo vascular,1,1,Revalida 2023/2,0.1
+LAST,CIR,Anestesia local,1,1,ENAMED 2026,0.1
+LES com trombose,GO,Anticoncepção,1,1,ENAMED 2025,0.1
+Laringotraqueobronquite,PED,Laringotraqueíte (crupe),1,1,Revalida 2024/1,0.1
+Laringotraqueíte viral,PED,Laringotraqueíte (crupe),1,1,Revalida 2023/1,0.1
+Larva migrans,CM,Dermatozoonoses,1,1,Revalida 2026/1,0.1
+Larva migrans cutânea,PED,Ectoparasitoses,1,1,Revalida 2024/2,0.1
+Leishmaniose tegumentar,CM,Leishmaniose tegumentar,1,1,Revalida 2023/2,0.1
+Lesão arterial por PAF,CIR,Atendimento pré-hospitalar,1,1,ENAMED 2025,0.1
+Lesão cáustica de esôfago,CIR,Ingestão de cáusticos,1,1,Revalida 2026/1,0.1
+Lesão de bexiga e ureter por PAF,CIR,Trauma urológico,1,1,Revalida 2024/2,0.1
+Lesão de uretra,CIR,Trauma urológico,1,1,Revalida 2025/1,0.1
+Lesão de uretra posterior,CIR,Trauma urológico,1,1,Revalida 2025/2,0.1
+Lesão do laríngeo recorrente,CIR,Complicações da tireoidectomia,1,1,ENAMED 2025,0.1
+Lesão esplênica,CIR,Trauma abdominal,1,1,ENARE 2024/2025,0.1
+Lesão hepática,CIR,Trauma abdominal,1,1,Revalida 2022/1,0.1
+Lesão iatrogênica da via biliar,CIR,Complicações da colecistectomia,1,1,Revalida 2023/1,0.1
+Lesão medular lombar,CIR,Trauma raquimedular,1,1,Revalida 2024/2,0.1
+Lesão melanocítica suspeita,CIR,Melanoma,1,1,ENARE 2023/2024,0.1
+Lesão pigmentada suspeita,CIR,Melanoma,1,1,ENARE 2022/2023,0.1
+Lesão por pressão,CM,Lesão por pressão,1,1,Revalida 2026/1,0.1
+Lesão suspeita de mama,GO,Rastreamento do câncer de mama,1,1,Revalida 2026/1,0.1
+Lesão tendínea da mão,CIR,Lesões tendíneas,1,1,Revalida 2024/2,0.1
+Lesão traumática de aorta,CIR,Trauma torácico,1,1,Revalida 2026/1,0.1
+Leucemia,PREV,Atendimento ao adolescente,1,1,ENARE 2021/2022,0.1
+Leucemia aguda,PED,Leucemias,1,1,ENARE 2024/2025,0.1
+Linfogranuloma venéreo,GO,Infecções sexualmente transmissíveis,1,1,Revalida 2026/1,0.1
+Linfoma,CM,Linfomas,1,1,Revalida 2022/2,0.1
+Linfoma de Hodgkin,PED,Linfomas,1,1,Revalida 2023/1,0.1
+Litíase renal,CIR,Litíase urinária,1,1,Revalida 2024/2,0.1
+Lombalgia com déficit neurológico,PREV,Lombalgia na APS,1,1,Revalida 2023/2,0.1
+Lombalgia com sinais de alarme,CM,Lombalgia,1,1,ENARE 2024/2025,0.1
+Lombalgia com sinal de alarme,CM,Lombalgia,1,1,Revalida 2024/2,0.1
+Líquen escleroso,GO,Lesões vulvares,1,1,ENARE 2023/2024,0.1
+Malária,CM,Malária,1,1,Revalida 2024/2,0.1
+Massa anexial suspeita,GO,Massas anexiais,1,1,Revalida 2022/1,0.1
+Mastite puerperal,GO,Mastite e abscesso mamário,1,1,Revalida 2024/1,0.1
+Mastoidite aguda,CIR,Otites e complicações,1,1,Revalida 2024/2,0.1
+Megaesôfago chagásico,CM,Doenças do esôfago,1,1,Revalida 2024/2,0.1
+Melanoma metastático terminal,CM,Cuidados paliativos,1,1,Revalida 2022/1,0.1
+Meningite,CM,Meningites,1,1,Revalida 2023/1,0.1
+Meningite bacteriana,PED,Meningites,1,1,Revalida 2026/1,0.1
+Meningite tuberculosa,CM,Meningites,1,1,Revalida 2023/1,0.1
+Menopausa cirúrgica,GO,Climatério,1,1,Revalida 2025/1,0.1
+Metástase óssea,CM,Metástases ósseas,1,1,Revalida 2023/2,0.1
+Microcalcificações suspeitas,GO,Rastreamento do câncer de mama,1,1,Revalida 2024/1,0.1
+Microcefalia/malformação fetal,PREV,Aborto legal,1,1,Revalida 2025/2,0.1
+Mieloma múltiplo,CM,Mieloma múltiplo,1,1,Revalida 2023/2,0.1
+Migrânea,CM,Cefaleias,1,1,Revalida 2025/2,0.1
+Migrânea crônica,CM,Cefaleias,1,1,Revalida 2026/1,0.1
+Miomatose uterina,GO,Miomatose uterina,1,1,Revalida 2023/1,0.1
+Mola hidatiforme completa,GO,Doença trofoblástica gestacional,1,1,ENARE 2022/2023,0.1
+Monoartrite aguda,CM,Monoartrite aguda,1,1,Revalida 2026/1,0.1
+Mononucleose infecciosa,PED,Mononucleose,1,1,Revalida 2023/2,0.1
+Mpox,PREV,Mpox,1,1,ENARE 2024/2025,0.1
+Mutação MTHFR,GO,Trombofilias na gestação,1,1,Revalida 2023/1,0.1
+NIC 3,GO,Lesões precursoras do colo,1,1,Revalida 2025/1,0.1
+NIC de alto grau,GO,Lesões precursoras do colo,1,1,Revalida 2022/1,0.1
+Nefrite lúpica,CM,Síndromes glomerulares,1,1,Revalida 2023/2,0.1
+Nefropatia membranosa,CM,Síndromes glomerulares,1,1,Revalida 2022/2,0.1
+Nefropatia por IgA,CM,Síndromes glomerulares,1,1,Revalida 2024/2,0.1
+Neoplasia de vulva suspeita,GO,Lesões vulvares,1,1,Revalida 2024/1,0.1
+Neoplasia periampular,CIR,Câncer de pâncreas,1,1,ENAMED 2025,0.1
+Neoplasia pulmonar com derrame pleural,CM,Câncer de pulmão,1,1,Revalida 2022/2,0.1
+Neoplasia trofoblástica gestacional,GO,Doença trofoblástica gestacional,1,1,ENARE 2021/2022,0.1
+Neurocriptococose/criptococoma,CM,Micoses profundas,1,1,Revalida 2026/1,0.1
+Neutropenia febril,PED,Neutropenia febril,1,1,Revalida 2023/2,0.1
+Nistagmo,PED,Alterações oculares no lactente,1,1,Revalida 2024/1,0.1
+Nódulo mamário gestacional,GO,Câncer de mama,1,1,Revalida 2025/1,0.1
+Nódulo mamário palpável,GO,Câncer de mama,1,1,Revalida 2023/2,0.1
+Nódulo pulmonar benigno,CM,Nódulo pulmonar,1,1,Revalida 2024/1,0.1
+Nódulo pulmonar suspeito,CM,Nódulo pulmonar,1,1,Revalida 2024/2,0.1
+Nódulo tireoidiano,CM,Nódulo de tireoide,1,1,Revalida 2022/1,0.1
+Nódulo tireoidiano benigno,CM,Nódulo de tireoide,1,1,Revalida 2022/2,0.1
+Nódulo tireoidiano suspeito,CIR,Nódulo de tireoide,1,1,Revalida 2023/1,0.1
+Obesidade com resistência insulínica,PED,Obesidade infantil,1,1,ENAMED 2025,0.1
+Obesidade grau I,CIR,Cirurgia bariátrica,1,1,ENARE 2022/2023,0.1
+Obesidade grau III com SUA,GO,Anticoncepção,1,1,ENAMED 2025,0.1
+Obstrução de delgado,CIR,Obstrução intestinal,1,1,ENARE 2021/2022,0.1
+Obstrução intestinal,CIR,Obstrução intestinal,1,1,ENARE 2024/2025,0.1
+Obstrução intestinal baixa,CIR,Obstrução intestinal,1,1,Revalida 2022/2,0.1
+Obstrução intestinal por bridas,CIR,Obstrução intestinal,1,1,ENARE 2023/2024,0.1
+Obstrução por áscaris,PED,Parasitoses intestinais,1,1,Revalida 2022/1,0.1
+Onicocriptose,CIR,Procedimentos,1,1,Revalida 2022/1,0.1
+Osgood-Schlatter,PED,Ortopedia pediátrica,1,1,ENARE 2024/2025,0.1
+Osteoporose com fratura,CM,Osteoporose,1,1,ENAMED 2026,0.1
+Osteossarcoma,CIR,Tumores ósseos,1,1,Revalida 2024/2,0.1
+PA limítrofe em idosa de 82 anos,CM,Hipertensão arterial sistêmica,1,1,ENAMED 2025,0.1
+PAC com derrame parapneumônico,CM,Pneumonia adquirida na comunidade,1,1,Revalida 2023/1,0.1
+PAC grave em idoso,CM,Pneumonia adquirida na comunidade,1,1,ENAMED 2026,0.1
+PAF,CIR,Câncer colorretal,1,1,ENARE 2022/2023,0.1
+PBE,CM,Cirrose hepática,1,1,Revalida 2023/2,0.1
+PCR,CM,Parada cardiorrespiratória,1,1,ENARE 2021/2022,0.1
+PCR extra-hospitalar,CM,Parada cardiorrespiratória,1,1,Revalida 2024/1,0.1
+PCR pediátrica,PED,Parada cardiorrespiratória pediátrica,1,1,Revalida 2023/1,0.1
+PCR por pneumotórax hipertensivo,CM,Parada cardiorrespiratória,1,1,Revalida 2024/2,0.1
+Pancreatite aguda,CIR,Pancreatite,1,1,Revalida 2023/1,0.1
+Pancreatite urliana,PED,Caxumba,1,1,Revalida 2022/1,0.1
+Paralisia facial periférica,CM,Paralisia facial,1,1,ENARE 2023/2024,0.1
+Perda de fôlego cianótica,PED,Eventos paroxísticos não epilépticos,1,1,ENARE 2022/2023,0.1
+Perfuração ocular,CM,Urgências oftalmológicas,1,1,Revalida 2025/1,0.1
+Peritonite associada à CAPD,CM,Doença renal crônica,1,1,Revalida 2023/1,0.1
+Pielonefrite aguda com sepse,CM,Sepse,1,1,Revalida 2025/2,0.1
+Pielonefrite aguda grave,CM,Infecção do trato urinário,1,1,Revalida 2026/1,0.1
+Pielonefrite com sepse,CM,Sepse,1,1,ENAMED 2025,0.1
+Pielonefrite obstrutiva,CIR,Litíase urinária,1,1,Revalida 2023/2,0.1
+Pionefrose/obstrução ureteral infectada,CIR,Litíase urinária,1,1,ENARE 2022/2023,0.1
+Placenta prévia,GO,Hemorragias da segunda metade da gestação,1,1,ENARE 2021/2022,0.1
+Pneumocistose,CM,HIV/aids,1,1,ENARE 2023/2024,0.1
+Pneumonia atípica,PED,Pneumonia na infância,1,1,Revalida 2025/2,0.1
+Pneumonia com derrame pleural,CM,Pneumonia adquirida na comunidade,1,1,Revalida 2022/1,0.1
+Pneumonia complicada,PED,Pneumonia na infância,1,1,ENARE 2022/2023,0.1
+Pneumonia em criança indígena,PREV,Saúde de populações específicas,1,1,Revalida 2024/1,0.1
+Pneumonia em organização,CM,Doenças pulmonares intersticiais,1,1,ENARE 2024/2025,0.1
+Pneumonia grave,PED,Pneumonia na infância,1,1,Revalida 2025/1,0.1
+Pneumonia viral,PED,Pneumonia na infância,1,1,Revalida 2025/2,0.1
+Pneumotórax iatrogênico,CIR,Complicações de acesso venoso central,1,1,Revalida 2023/1,0.1
+Polidrâmnio,GO,Líquido amniótico,1,1,ENARE 2024/2025,0.1
+Polineuropatia diabética,CM,Diabetes mellitus,1,1,ENAMED 2026,0.1
+Politrauma,CIR,Atendimento inicial ao politraumatizado (ATLS),1,1,Revalida 2025/1,0.1
+Porfiria cutânea tardia,CM,Porfirias,1,1,ENARE 2024/2025,0.1
+Prevenção de VSR,PED,Imunizações,1,1,Revalida 2025/1,0.1
+Prevenção de sepse neonatal por EGB,GO,Infecções na gestação,1,1,Revalida 2023/2,0.1
+Primeiro episódio psicótico,CM,Esquizofrenia e psicoses,1,1,ENAMED 2025,0.1
+Prostatite bacteriana,CM,Antimicrobianos,1,1,ENARE 2022/2023,0.1
+Pseudo-obstrução colônica,CIR,Obstrução intestinal,1,1,ENARE 2024/2025,0.1
+Pseudocisto pancreático,CIR,Pancreatite,1,1,ENARE 2023/2024,0.1
+Punção arterial inadvertida,CIR,Procedimentos,1,1,Revalida 2022/2,0.1
+Pé diabético neuropático,CIR,Pé diabético,1,1,Revalida 2024/1,0.1
+Púrpura trombocitopênica imune,CM,Púrpuras e plaquetopenias,1,1,Revalida 2023/1,0.1
+Queimadura acidental,PED,Prevenção de acidentes,1,1,Revalida 2023/1,0.1
+Queimadura de 2º grau extensa,CIR,Queimaduras,1,1,Revalida 2024/2,0.1
+Queloide,CIR,Cicatrização,1,1,ENARE 2021/2022,0.1
+RCF seletiva,GO,Gestação gemelar,1,1,ENARE 2024/2025,0.1
+RPMO pré-termo,GO,Rotura prematura de membranas,1,1,ENAMED 2025,0.1
+Rabdomiossarcoma embrionário de vagina,GO,Tumores genitais na infância,1,1,ENARE 2024/2025,0.1
+Rabdomiólise com LRA,CM,Lesão renal aguda,1,1,Revalida 2023/1,0.1
+Radiculopatia lombar,CM,Neuropatias e radiculopatias,1,1,Revalida 2024/2,0.1
+Rastreio de DMG,GO,Diabetes na gestação,1,1,Revalida 2023/1,0.1
+Reação aguda ao estresse,PREV,Desastres,1,1,ENAMED 2026,0.1
+Reação anafilactoide à hemodiálise,CM,Terapia renal substitutiva,1,1,Revalida 2022/2,0.1
+Reação hansênica tipo 2,CM,Hanseníase,1,1,Revalida 2024/1,0.1
+Reação transfusional,PED,Hemotransfusão,1,1,Revalida 2024/2,0.1
+Rotura de membranas,GO,Rotura prematura de membranas,1,1,Revalida 2023/2,0.1
+Rotura uterina,GO,Rotura uterina,1,1,Revalida 2026/1,0.1
+Rubéola,PREV,Doenças exantemáticas,1,1,ENARE 2024/2025,0.1
+Rubéola congênita,PED,Infecções congênitas,1,1,ENARE 2022/2023,0.1
+SCA,CM,Síndromes coronarianas agudas,1,1,Revalida 2024/1,0.1
+SCA (equivalente anginoso),CM,Síndromes coronarianas agudas,1,1,ENAMED 2026,0.1
+SCA sem supradesnivelamento de ST,CM,Síndromes coronarianas agudas,1,1,Revalida 2026/1,0.1
+SIADH paraneoplásica,CM,Distúrbios hidroeletrolíticos,1,1,Revalida 2024/2,0.1
+SIBO,CM,Síndromes disabsortivas,1,1,ENAMED 2025,0.1
+SIRI,CM,HIV/aids,1,1,ENARE 2024/2025,0.1
+SUA anovulatório da adolescente,GO,Sangramento uterino anormal,1,1,Revalida 2025/2,0.1
+Sangramento anovulatório,GO,Sangramento uterino anormal,1,1,Revalida 2022/1,0.1
+Sarampo,PED,Doenças exantemáticas,1,1,Revalida 2026/1,0.1
+Sarcoma de Kaposi,PREV,Sigilo médico,1,1,ENARE 2023/2024,0.1
+Saturnismo,PREV,Intoxicações ocupacionais,1,1,ENAMED 2026,0.1
+Sepse em idoso acamado,CM,Sepse,1,1,Revalida 2023/1,0.1
+Sepse neonatal por EGB,GO,Infecções na gestação,1,1,Revalida 2023/1,0.1
+Sintomático respiratório,PREV,Tuberculose,1,1,Revalida 2024/2,0.1
+Sintomático respiratório no sistema prisional,PREV,Tuberculose,1,1,ENAMED 2025,0.1
+Sobrepeso infantil,PED,Crescimento,1,1,Revalida 2024/1,0.1
+Sofrimento fetal no expulsivo,GO,Assistência ao parto,1,1,Revalida 2024/1,0.1
+Sofrimento mental comum,PREV,Saúde mental na APS,1,1,ENAMED 2025,0.1
+Sopro inocente,PED,Sopros cardíacos,1,1,ENAMED 2026,0.1
+Suboclusão por bridas,CIR,Obstrução intestinal,1,1,Revalida 2022/2,0.1
+Suspeita de SCA sem supra,CM,Síndromes coronarianas agudas,1,1,ENAMED 2026,0.1
+Suspeita de TB pulmonar infantil,PED,Tuberculose na infância,1,1,Revalida 2025/1,0.1
+Suspeita de Zika em gestante,GO,Infecções na gestação,1,1,Revalida 2024/2,0.1
+Suspeita de abuso sexual,PED,Violência contra criança e adolescente,1,1,Revalida 2025/1,0.1
+Suspeita de câncer colorretal,CIR,Câncer colorretal,1,1,Revalida 2024/2,0.1
+Suspeita de dengue,PED,Arboviroses na infância,1,1,Revalida 2024/1,0.1
+Suspeita de neoplasia vulvar,GO,Lesões vulvares,1,1,ENAMED 2026,0.1
+Suspeita de tuberculose,PREV,Tuberculose,1,1,Revalida 2024/1,0.1
+Sífilis latente tardia,GO,Infecções sexualmente transmissíveis,1,1,Revalida 2022/1,0.1
+Sífilis secundária,GO,Infecções sexualmente transmissíveis,1,1,ENARE 2023/2024,0.1
+Sífilis secundária gestacional,GO,Sífilis na gestação,1,1,Revalida 2023/1,0.1
+Síndrome POEMS,CM,Gamopatias monoclonais,1,1,ENARE 2024/2025,0.1
+Síndrome de Gilbert,CM,Hiperbilirrubinemias,1,1,Revalida 2026/1,0.1
+Síndrome de Guillain-Barré,CM,Polineuropatias,1,1,Revalida 2024/1,0.1
+Síndrome de Sheehan,GO,Hemorragia pós-parto,1,1,ENARE 2024/2025,0.1
+Síndrome de Stevens-Johnson,CM,Farmacodermias,1,1,Revalida 2022/2,0.1
+Síndrome de Turner,PED,Síndrome de Turner,1,1,Revalida 2023/1,0.1
+Síndrome de Wernicke-Korsakoff,CM,Encefalopatias carenciais,1,1,Revalida 2023/1,0.1
+Síndrome de dumping,CIR,Cirurgia bariátrica,1,1,Revalida 2023/2,0.1
+Síndrome de insensibilidade androgênica,GO,Amenorreias,1,1,ENAMED 2025,0.1
+Síndrome do X frágil,PED,Deficiência intelectual,1,1,Revalida 2023/2,0.1
+Síndrome hemolítico-urêmica,PED,Síndrome hemolítico-urêmica,1,1,ENARE 2023/2024,0.1
+Síndrome mão-pé-boca,PED,Doenças exantemáticas,1,1,Revalida 2022/2,0.1
+Síndrome neuroléptica maligna,CM,Psicofármacos,1,1,ENARE 2024/2025,0.1
+Síndrome retroviral aguda,CM,HIV/aids,1,1,Revalida 2026/1,0.1
+Síndrome torácica aguda,PED,Doença falciforme,1,1,Revalida 2025/2,0.1
+TAG,CM,Transtornos ansiosos,1,1,Revalida 2023/2,0.1
+TARE,PED,Transtornos alimentares,1,1,ENAMED 2026,0.1
+TB resistente à rifampicina,PREV,Tuberculose,1,1,Revalida 2025/1,0.1
+TB retratamento,PREV,Tuberculose,1,1,ENAMED 2025,0.1
+TCE leve com ferimento de couro cabeludo,CIR,Trauma cranioencefálico,1,1,Revalida 2025/2,0.1
+TCE leve pediátrico,PED,Trauma pediátrico,1,1,Revalida 2023/2,0.1
+TEA,PED,Transtorno do espectro autista,1,1,Revalida 2026/1,0.1
+TEP maciço,CM,Tromboembolismo venoso,1,1,Revalida 2026/1,0.1
+TOC,CM,Transtorno obsessivo-compulsivo,1,1,ENAMED 2025,0.1
+TOD,PED,Transtornos do comportamento disruptivo,1,1,ENAMED 2025,0.1
+TP borderline,CM,Transtornos de personalidade,1,1,ENAMED 2026,0.1
+TRALI,CM,Hemoterapia,1,1,ENARE 2021/2022,0.1
+TVP com história familiar,CM,Trombofilias,1,1,ENAMED 2025,0.1
+TVP recorrente,CM,Trombofilias,1,1,Revalida 2023/1,0.1
+Taquiarritmia instável,CM,Arritmias,1,1,Revalida 2023/1,0.1
+Taquicardia ventricular,CM,Arritmias,1,1,Revalida 2023/2,0.1
+Tentativa de suicídio,CM,Suicídio,1,1,Revalida 2026/1,0.1
+Teratoma cístico maduro,GO,Massas anexiais,1,1,ENARE 2024/2025,0.1
+Terceiro período do parto,GO,Assistência ao parto,1,1,ENAMED 2025,0.1
+Terror noturno,PED,Distúrbios do sono,1,1,Revalida 2026/1,0.1
+Tireoidite subaguda de De Quervain,CM,Tireoidites,1,1,ENAMED 2025,0.1
+Tireotoxicose,CM,Hipertireoidismo,1,1,Revalida 2026/1,0.1
+Tontura por polifarmácia,CM,Iatrogenia e polifarmácia,1,1,Revalida 2026/1,0.1
+Torção testicular,CIR,Escroto agudo,1,1,Revalida 2024/2,0.1
+Toxoplasmose congênita,PED,Infecções congênitas,1,1,Revalida 2023/1,0.1
+Toxoplasmose na gestação,GO,Infecções na gestação,1,1,ENARE 2021/2022,0.1
+Toxoplasmose pregressa,GO,Infecções na gestação,1,1,Revalida 2022/2,0.1
+Transposição das grandes artérias,PED,Cardiopatias congênitas,1,1,Revalida 2022/1,0.1
+Transtorno de ansiedade com agorafobia,CM,Transtornos ansiosos,1,1,Revalida 2022/2,0.1
+Transtorno de compulsão alimentar,PED,Transtornos alimentares,1,1,ENARE 2022/2023,0.1
+Transtorno específico de aprendizagem,PED,Transtornos de aprendizagem,1,1,Revalida 2024/1,0.1
+Transtorno por uso de álcool,CM,Transtornos por uso de substâncias,1,1,ENAMED 2025,0.1
+Transtorno psicótico,CM,Esquizofrenia e psicoses,1,1,ENARE 2024/2025,0.1
+Trauma de face,CIR,Via aérea no trauma,1,1,Revalida 2023/2,0.1
+Trauma mamilar,PED,Aleitamento materno,1,1,Revalida 2025/2,0.1
+Trauma pediátrico,CIR,Trauma pediátrico,1,1,Revalida 2024/1,0.1
+Trauma raquimedular cervical,CIR,Trauma raquimedular,1,1,Revalida 2023/2,0.1
+Trauma sem déficit neurológico,CIR,Trauma raquimedular,1,1,Revalida 2023/1,0.1
+Traço falciforme,PED,Triagem neonatal,1,1,Revalida 2024/1,0.1
+Tristeza puerperal,GO,Transtornos psiquiátricos no puerpério,1,1,Revalida 2026/1,0.1
+Trombofilia gestacional,GO,Trombofilias na gestação,1,1,Revalida 2022/2,0.1
+Trombose hemorroidária,CIR,Doenças orificiais,1,1,ENARE 2024/2025,0.1
+Tuberculose miliar,PED,Tuberculose na infância,1,1,ENARE 2023/2024,0.1
+Tuberculose no HIV,CM,HIV/aids,1,1,Revalida 2022/1,0.1
+Tumor de Pancoast,CM,Câncer de pulmão,1,1,ENARE 2022/2023,0.1
+Tumor de ovário suspeito,GO,Massas anexiais,1,1,Revalida 2024/1,0.1
+Tumor em fase terminal,PED,Cuidados paliativos,1,1,Revalida 2025/1,0.1
+Uretrite gonocócica,CM,Infecções sexualmente transmissíveis,1,1,ENARE 2024/2025,0.1
+Urticária medicamentosa,CM,Farmacodermias,1,1,Revalida 2023/2,0.1
+Uso crônico de benzodiazepínico,CM,Transtornos por uso de substâncias,1,1,Revalida 2025/2,0.1
+Violência doméstica,PREV,Violência contra a mulher,1,1,Revalida 2022/2,0.1
+Violência física contra adolescente,PED,Violência contra criança e adolescente,1,1,ENAMED 2025,0.1
+Íleo adinâmico,CIR,Complicações pós-operatórias,1,1,Revalida 2025/1,0.1
+Íleo paralítico,CIR,Complicações pós-operatórias,1,1,Revalida 2026/1,0.1
+Íleo paralítico pós-operatório,CIR,Complicações pós-operatórias,1,1,ENAMED 2026,0.1
+Óbito por broncopneumonia,PREV,Declaração de óbito,1,1,Revalida 2024/2,0.1
+Óbito por pneumonia pós-síndrome gripal,PREV,Declaração de óbito,1,1,ENAMED 2025,0.1
+Óbito pós-trauma,PREV,Declaração de óbito,1,1,Revalida 2025/1,0.1
+Úlcera arterial,CIR,Doença arterial periférica,1,1,Revalida 2023/2,0.1
+Úlcera gástrica perfurada,CIR,Abdome agudo perfurativo,1,1,Revalida 2025/1,0.1
+Úlcera péptica hemorrágica,CIR,Hemorragia digestiva alta,1,1,Revalida 2022/1,0.1
+Úlcera péptica sangrante,CM,Hemorragia digestiva alta,1,1,Revalida 2024/2,0.1
+Úlcera venosa,CIR,Insuficiência venosa crônica,1,1,Revalida 2024/2,0.1

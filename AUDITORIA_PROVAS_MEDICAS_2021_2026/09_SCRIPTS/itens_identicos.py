@@ -3,7 +3,7 @@ Saída: 05_AUDITORIA_QUESTOES/ITENS_IDENTICOS.csv"""
 import json, re, sys, difflib, csv
 from config import EXAMES, path
 def norm(s): return re.sub(r'[^a-z0-9]','',s.lower())
-def key(r): return norm(r['enunciado'])[:600]
+def key(r): return norm(re.sub(r'^\s*ANULADA\s*','',r['enunciado']))[:600]
 data={}
 for e in EXAMES:
     try: data[e['id']]=json.load(open(path('03_EXTRACAO_DOS_PDFS/'+e['id']+'.json')))

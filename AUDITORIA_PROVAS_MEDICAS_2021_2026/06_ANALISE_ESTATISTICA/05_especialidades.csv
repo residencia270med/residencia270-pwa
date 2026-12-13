@@ -1,0 +1,70 @@
+﻿area,especialidade,n,pct_unicas,n_ENARE,pct_ENARE,n_ENAMED,pct_ENAMED,n_REVALIDA,pct_REVALIDA
+GO,Obstetrícia,140,10.2,37,9.5,16,8.7,91,10.8
+CIR,Cirurgia geral,95,6.9,36,9.2,8,4.3,54,6.4
+PREV,Atenção Primária à Saúde,94,6.9,18,4.6,27,14.7,58,6.9
+GO,Ginecologia geral,64,4.7,18,4.6,8,4.3,40,4.8
+CM,Cardiologia,47,3.4,19,4.9,7,3.8,23,2.7
+CIR,Trauma,41,3.0,7,1.8,6,3.3,30,3.6
+PREV,Ética e legislação médica,41,3.0,13,3.3,5,2.7,23,2.7
+CM,Infectologia,39,2.9,13,3.3,5,2.7,22,2.6
+PREV,Epidemiologia,34,2.5,14,3.6,6,3.3,15,1.8
+GO,Ginecologia oncológica,33,2.4,9,2.3,5,2.7,19,2.3
+PED,Puericultura,33,2.4,6,1.5,5,2.7,24,2.9
+PREV,Vigilância em saúde,33,2.4,10,2.6,4,2.2,19,2.3
+CM,Pneumologia,32,2.3,11,2.8,3,1.6,19,2.3
+PED,Neonatologia,30,2.2,6,1.5,2,1.1,23,2.7
+PREV,Políticas de saúde e SUS,29,2.1,6,1.5,2,1.1,21,2.5
+CM,Endocrinologia,29,2.1,6,1.5,6,3.3,19,2.3
+CM,Gastroenterologia,29,2.1,9,2.3,3,1.6,17,2.0
+CM,Psiquiatria,28,2.0,5,1.3,7,3.8,17,2.0
+CM,Reumatologia,26,1.9,12,3.1,3,1.6,13,1.5
+PED,Infectologia pediátrica,25,1.8,5,1.3,3,1.6,17,2.0
+PED,Hematologia pediátrica,25,1.8,7,1.8,4,2.2,14,1.7
+GO,Ginecologia endócrina,22,1.6,7,1.8,2,1.1,14,1.7
+PED,Pneumologia pediátrica,22,1.6,7,1.8,3,1.6,12,1.4
+CM,Neurologia,22,1.6,5,1.3,3,1.6,16,1.9
+CIR,Urologia,22,1.6,2,0.5,1,0.5,19,2.3
+CM,Dermatologia,19,1.4,3,0.8,2,1.1,15,1.8
+PED,Emergências pediátricas,16,1.2,4,1.0,1,0.5,11,1.3
+PREV,Saúde do trabalhador,16,1.2,4,1.0,2,1.1,11,1.3
+PED,Endocrinologia pediátrica,16,1.2,5,1.3,3,1.6,8,1.0
+CM,Hematologia,16,1.2,6,1.5,2,1.1,8,1.0
+GO,Mastologia,15,1.1,3,0.8,0,0.0,12,1.4
+CM,Geriatria,15,1.1,5,1.3,1,0.5,10,1.2
+CIR,Cirurgia oncológica,15,1.1,8,2.1,1,0.5,7,0.8
+CM,Nefrologia,15,1.1,2,0.5,2,1.1,12,1.4
+CIR,Ortopedia,14,1.0,3,0.8,2,1.1,9,1.1
+CIR,Coloproctologia,14,1.0,5,1.3,1,0.5,8,1.0
+PED,Adolescência,12,0.9,6,1.5,1,0.5,6,0.7
+PED,Gastroenterologia pediátrica,11,0.8,4,1.0,0,0.0,7,0.8
+PED,Cirurgia pediátrica,11,0.8,4,1.0,2,1.1,5,0.6
+PED,Neurologia pediátrica,10,0.7,3,0.8,3,1.6,4,0.5
+CIR,Cirurgia pediátrica,9,0.7,0,0.0,1,0.5,9,1.1
+CM,Oftalmologia,9,0.7,0,0.0,1,0.5,8,1.0
+PED,Nefrologia pediátrica,9,0.7,4,1.0,0,0.0,6,0.7
+CIR,Cirurgia de cabeça e pescoço,8,0.6,5,1.3,1,0.5,2,0.2
+GO,Planejamento familiar,8,0.6,2,0.5,1,0.5,5,0.6
+PED,Saúde mental infantil,7,0.5,0,0.0,5,2.7,3,0.4
+PED,Reumatologia pediátrica,7,0.5,1,0.3,1,0.5,6,0.7
+CM,Emergência,7,0.5,4,1.0,1,0.5,2,0.2
+PED,Dermatologia pediátrica,7,0.5,1,0.3,1,0.5,5,0.6
+PED,Cardiologia pediátrica,6,0.4,4,1.0,1,0.5,1,0.1
+PED,Otorrinolaringologia pediátrica,5,0.4,2,0.5,0,0.0,3,0.4
+PED,Genética,4,0.3,0,0.0,0,0.0,4,0.5
+CIR,Cirurgia vascular,3,0.2,0,0.0,0,0.0,3,0.4
+PREV,Saúde ambiental,3,0.2,1,0.3,1,0.5,1,0.1
+PED,Desenvolvimento,3,0.2,2,0.5,0,0.0,1,0.1
+CM,Toxicologia,3,0.2,0,0.0,2,1.1,1,0.1
+GO,Uroginecologia,2,0.1,2,0.5,0,0.0,0,0.0
+CM,Clínica geral,2,0.1,2,0.5,0,0.0,0,0.0
+GO,Ginecologia infanto-puberal,2,0.1,2,0.5,0,0.0,0,0.0
+CIR,Cirurgia plástica,2,0.1,2,0.5,0,0.0,0,0.0
+CIR,Otorrinolaringologia,2,0.1,0,0.0,0,0.0,2,0.2
+PED,Oftalmologia pediátrica,2,0.1,1,0.3,0,0.0,1,0.1
+CIR,Anestesiologia,1,0.1,0,0.0,1,0.5,0,0.0
+CIR,Cirurgia da mão,1,0.1,0,0.0,0,0.0,1,0.1
+CM,Cuidados paliativos,1,0.1,0,0.0,0,0.0,1,0.1
+CM,Oncologia,1,0.1,0,0.0,0,0.0,1,0.1
+CIR,Cirurgia torácica,1,0.1,1,0.3,0,0.0,0,0.0
+CIR,Neurocirurgia,1,0.1,0,0.0,0,0.0,1,0.1
+PED,Ortopedia pediátrica,1,0.1,1,0.3,0,0.0,0,0.0

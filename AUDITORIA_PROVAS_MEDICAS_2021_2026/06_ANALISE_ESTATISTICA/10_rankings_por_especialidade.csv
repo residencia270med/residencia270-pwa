@@ -1,0 +1,547 @@
+﻿area,especialidade,rank,tema,n,denominador,pct
+Cirurgia,Anestesiologia,1,Anestesia local,1,1,100.0
+Cirurgia,Cirurgia da mão,1,Lesões tendíneas,1,1,100.0
+Cirurgia,Cirurgia de cabeça e pescoço,1,Câncer de tireoide,5,8,62.5
+Cirurgia,Cirurgia de cabeça e pescoço,2,Câncer de boca,1,8,12.5
+Cirurgia,Cirurgia de cabeça e pescoço,3,Complicações da tireoidectomia,1,8,12.5
+Cirurgia,Cirurgia de cabeça e pescoço,4,Nódulo de tireoide,1,8,12.5
+Cirurgia,Cirurgia geral,1,Complicações pós-operatórias,10,95,10.5
+Cirurgia,Cirurgia geral,2,Pancreatite,8,95,8.4
+Cirurgia,Cirurgia geral,3,Pré-operatório,7,95,7.4
+Cirurgia,Cirurgia geral,4,Obstrução intestinal,7,95,7.4
+Cirurgia,Cirurgia geral,5,Hérnias da parede abdominal,6,95,6.3
+Cirurgia,Cirurgia geral,6,Cirurgia bariátrica,5,95,5.3
+Cirurgia,Cirurgia geral,7,Colangite,5,95,5.3
+Cirurgia,Cirurgia geral,8,Diverticulite,5,95,5.3
+Cirurgia,Cirurgia geral,9,Feridas,4,95,4.2
+Cirurgia,Cirurgia geral,10,Anestesia,3,95,3.2
+Cirurgia,Cirurgia geral,11,Apendicite aguda,3,95,3.2
+Cirurgia,Cirurgia geral,12,Abdome agudo inflamatório,3,95,3.2
+Cirurgia,Cirurgia geral,13,Icterícia obstrutiva,3,95,3.2
+Cirurgia,Cirurgia geral,14,Procedimentos,3,95,3.2
+Cirurgia,Cirurgia geral,15,Nutrição em cirurgia,2,95,2.1
+Cirurgia,Cirurgia geral,16,Colecistite aguda,2,95,2.1
+Cirurgia,Cirurgia geral,17,Anestesia local,2,95,2.1
+Cirurgia,Cirurgia geral,18,Complicações de acesso venoso central,2,95,2.1
+Cirurgia,Cirurgia geral,19,Abdome agudo vascular,2,95,2.1
+Cirurgia,Cirurgia geral,20,Tumores neuroendócrinos,1,95,1.1
+Cirurgia,Cirurgia geral,21,Abdome agudo,1,95,1.1
+Cirurgia,Cirurgia geral,22,Colelitíase,1,95,1.1
+Cirurgia,Cirurgia geral,23,Cicatrização,1,95,1.1
+Cirurgia,Cirurgia geral,24,Cirrose hepática,1,95,1.1
+Cirurgia,Cirurgia geral,25,Tumores hepáticos benignos,1,95,1.1
+Cirurgia,Cirurgia geral,26,Videolaparoscopia,1,95,1.1
+Cirurgia,Cirurgia geral,27,Infecção de sítio cirúrgico,1,95,1.1
+Cirurgia,Cirurgia geral,28,Hemorragia digestiva alta,1,95,1.1
+Cirurgia,Cirurgia geral,29,Complicações da colecistectomia,1,95,1.1
+Cirurgia,Cirurgia geral,30,Abdome agudo perfurativo,1,95,1.1
+Cirurgia,Cirurgia geral,31,Doença do refluxo gastroesofágico,1,95,1.1
+Cirurgia,Cirurgia geral,32,Ingestão de cáusticos,1,95,1.1
+Cirurgia,Cirurgia oncológica,1,Melanoma,4,15,26.7
+Cirurgia,Cirurgia oncológica,2,Câncer de pâncreas,4,15,26.7
+Cirurgia,Cirurgia oncológica,3,Câncer de esôfago,3,15,20.0
+Cirurgia,Cirurgia oncológica,4,Câncer gástrico,2,15,13.3
+Cirurgia,Cirurgia oncológica,5,Marcadores tumorais,1,15,6.7
+Cirurgia,Cirurgia oncológica,6,Complicações pós-operatórias,1,15,6.7
+Cirurgia,Cirurgia pediátrica,1,Fimose,2,9,22.2
+Cirurgia,Cirurgia pediátrica,2,Hérnia inguinal na infância,2,9,22.2
+Cirurgia,Cirurgia pediátrica,3,Doença de Hirschsprung,2,9,22.2
+Cirurgia,Cirurgia pediátrica,4,Estenose hipertrófica de piloro,1,9,11.1
+Cirurgia,Cirurgia pediátrica,5,Escroto agudo,1,9,11.1
+Cirurgia,Cirurgia pediátrica,6,Massas cervicais,1,9,11.1
+Cirurgia,Cirurgia plástica,1,Cicatrização,1,2,50.0
+Cirurgia,Cirurgia plástica,2,Retalhos e enxertos,1,2,50.0
+Cirurgia,Cirurgia torácica,1,Complicações da intubação,1,1,100.0
+Cirurgia,Cirurgia vascular,1,Doença arterial periférica,1,3,33.3
+Cirurgia,Cirurgia vascular,2,Pé diabético,1,3,33.3
+Cirurgia,Cirurgia vascular,3,Insuficiência venosa crônica,1,3,33.3
+Cirurgia,Coloproctologia,1,Câncer colorretal,6,14,42.9
+Cirurgia,Coloproctologia,2,Doenças orificiais,6,14,42.9
+Cirurgia,Coloproctologia,3,Diverticulite,1,14,7.1
+Cirurgia,Coloproctologia,4,Constipação e fecaloma,1,14,7.1
+Cirurgia,Neurocirurgia,1,Síndrome da cauda equina,1,1,100.0
+Cirurgia,Ortopedia,1,Ortopedia pediátrica,3,14,21.4
+Cirurgia,Ortopedia,2,Fraturas expostas,2,14,14.3
+Cirurgia,Ortopedia,3,Lombalgia,2,14,14.3
+Cirurgia,Ortopedia,4,Deformidades da coluna,2,14,14.3
+Cirurgia,Ortopedia,5,Infecções osteoarticulares,2,14,14.3
+Cirurgia,Ortopedia,6,Fraturas do membro superior,1,14,7.1
+Cirurgia,Ortopedia,7,Entorse de tornozelo,1,14,7.1
+Cirurgia,Ortopedia,8,Tumores ósseos,1,14,7.1
+Cirurgia,Otorrinolaringologia,1,Otites e complicações,1,2,50.0
+Cirurgia,Otorrinolaringologia,2,Epistaxe,1,2,50.0
+Cirurgia,Trauma,1,Trauma torácico,9,41,22.0
+Cirurgia,Trauma,2,Queimaduras,8,41,19.5
+Cirurgia,Trauma,3,Trauma cranioencefálico,7,41,17.1
+Cirurgia,Trauma,4,Trauma raquimedular,5,41,12.2
+Cirurgia,Trauma,5,Trauma abdominal,3,41,7.3
+Cirurgia,Trauma,6,Via aérea no trauma,2,41,4.9
+Cirurgia,Trauma,7,Atendimento inicial ao politraumatizado (ATLS),2,41,4.9
+Cirurgia,Trauma,8,Choque hemorrágico,1,41,2.4
+Cirurgia,Trauma,9,Atendimento pré-hospitalar,1,41,2.4
+Cirurgia,Trauma,10,Trauma pediátrico,1,41,2.4
+Cirurgia,Trauma,11,Trauma pélvico,1,41,2.4
+Cirurgia,Trauma,12,Trauma na gestação,1,41,2.4
+Cirurgia,Urologia,1,Trauma urológico,5,22,22.7
+Cirurgia,Urologia,2,Tumores de testículo,4,22,18.2
+Cirurgia,Urologia,3,Litíase urinária,3,22,13.6
+Cirurgia,Urologia,4,Hiperplasia prostática benigna,2,22,9.1
+Cirurgia,Urologia,5,Câncer de próstata,2,22,9.1
+Cirurgia,Urologia,6,Tumores de bexiga,2,22,9.1
+Cirurgia,Urologia,7,Câncer de pênis,2,22,9.1
+Cirurgia,Urologia,8,Fístulas urogenitais,1,22,4.5
+Cirurgia,Urologia,9,Tumores renais,1,22,4.5
+Clínica Médica,Cardiologia,1,Arritmias,13,47,27.7
+Clínica Médica,Cardiologia,2,Hipertensão arterial sistêmica,9,47,19.1
+Clínica Médica,Cardiologia,3,Síndromes coronarianas agudas,8,47,17.0
+Clínica Médica,Cardiologia,4,Insuficiência cardíaca,4,47,8.5
+Clínica Médica,Cardiologia,5,Cardiopatias congênitas no adulto,3,47,6.4
+Clínica Médica,Cardiologia,6,Emergências hipertensivas,3,47,6.4
+Clínica Médica,Cardiologia,7,Parada cardiorrespiratória,2,47,4.3
+Clínica Médica,Cardiologia,8,Valvopatias,1,47,2.1
+Clínica Médica,Cardiologia,9,Farmacologia cardiovascular,1,47,2.1
+Clínica Médica,Cardiologia,10,Dor torácica,1,47,2.1
+Clínica Médica,Cardiologia,11,Doenças do pericárdio,1,47,2.1
+Clínica Médica,Cardiologia,12,Endocardite infecciosa,1,47,2.1
+Clínica Médica,Clínica geral,1,Dor,2,2,100.0
+Clínica Médica,Cuidados paliativos,1,Cuidados paliativos,1,1,100.0
+Clínica Médica,Dermatologia,1,Farmacodermias,5,19,26.3
+Clínica Médica,Dermatologia,2,Câncer de pele,4,19,21.1
+Clínica Médica,Dermatologia,3,Micoses profundas,2,19,10.5
+Clínica Médica,Dermatologia,4,Micoses superficiais,2,19,10.5
+Clínica Médica,Dermatologia,5,Porfirias,1,19,5.3
+Clínica Médica,Dermatologia,6,Leishmaniose tegumentar,1,19,5.3
+Clínica Médica,Dermatologia,7,Hanseníase,1,19,5.3
+Clínica Médica,Dermatologia,8,Ectoparasitoses,1,19,5.3
+Clínica Médica,Dermatologia,9,Dermatozoonoses,1,19,5.3
+Clínica Médica,Dermatologia,10,Infecções bacterianas de pele,1,19,5.3
+Clínica Médica,Emergência,1,Parada cardiorrespiratória,3,7,42.9
+Clínica Médica,Emergência,2,Intoxicações exógenas,2,7,28.6
+Clínica Médica,Emergência,3,Anafilaxia,1,7,14.3
+Clínica Médica,Emergência,4,Ventilação mecânica,1,7,14.3
+Clínica Médica,Endocrinologia,1,Diabetes mellitus,12,29,41.4
+Clínica Médica,Endocrinologia,2,Hipertireoidismo,5,29,17.2
+Clínica Médica,Endocrinologia,3,Hipotireoidismo,4,29,13.8
+Clínica Médica,Endocrinologia,4,Osteoporose,2,29,6.9
+Clínica Médica,Endocrinologia,5,Nódulo de tireoide,2,29,6.9
+Clínica Médica,Endocrinologia,6,Tireoidites,1,29,3.4
+Clínica Médica,Endocrinologia,7,Dislipidemias,1,29,3.4
+Clínica Médica,Endocrinologia,8,Hiperparatireoidismo,1,29,3.4
+Clínica Médica,Endocrinologia,9,Doenças da adrenal,1,29,3.4
+Clínica Médica,Gastroenterologia,1,Doença inflamatória intestinal,7,29,24.1
+Clínica Médica,Gastroenterologia,2,Cirrose hepática,4,29,13.8
+Clínica Médica,Gastroenterologia,3,Doença do refluxo gastroesofágico,3,29,10.3
+Clínica Médica,Gastroenterologia,4,Hepatites virais,3,29,10.3
+Clínica Médica,Gastroenterologia,5,Doenças do esôfago,2,29,6.9
+Clínica Médica,Gastroenterologia,6,Hemorragia digestiva alta,2,29,6.9
+Clínica Médica,Gastroenterologia,7,Síndrome do intestino irritável,2,29,6.9
+Clínica Médica,Gastroenterologia,8,Hepatopatias metabólicas,1,29,3.4
+Clínica Médica,Gastroenterologia,9,Hepatopatias autoimunes,1,29,3.4
+Clínica Médica,Gastroenterologia,10,Doenças das vias biliares,1,29,3.4
+Clínica Médica,Gastroenterologia,11,Síndromes disabsortivas,1,29,3.4
+Clínica Médica,Gastroenterologia,12,Helicobacter pylori,1,29,3.4
+Clínica Médica,Gastroenterologia,13,Hiperbilirrubinemias,1,29,3.4
+Clínica Médica,Geriatria,1,Cuidados paliativos,3,15,20.0
+Clínica Médica,Geriatria,2,Avaliação geriátrica ampla,3,15,20.0
+Clínica Médica,Geriatria,3,Comunicação de diagnóstico e más notícias,2,15,13.3
+Clínica Médica,Geriatria,4,Quedas no idoso,2,15,13.3
+Clínica Médica,Geriatria,5,Delirium,2,15,13.3
+Clínica Médica,Geriatria,6,Sobrecarga do cuidador,1,15,6.7
+Clínica Médica,Geriatria,7,Iatrogenia e polifarmácia,1,15,6.7
+Clínica Médica,Geriatria,8,Lesão por pressão,1,15,6.7
+Clínica Médica,Hematologia,1,Anemias,3,16,18.8
+Clínica Médica,Hematologia,2,Hemoterapia,2,16,12.5
+Clínica Médica,Hematologia,3,Trombofilias,2,16,12.5
+Clínica Médica,Hematologia,4,Doença falciforme,2,16,12.5
+Clínica Médica,Hematologia,5,Tromboembolismo venoso,2,16,12.5
+Clínica Médica,Hematologia,6,Anticoagulação,1,16,6.2
+Clínica Médica,Hematologia,7,Gamopatias monoclonais,1,16,6.2
+Clínica Médica,Hematologia,8,Linfomas,1,16,6.2
+Clínica Médica,Hematologia,9,Púrpuras e plaquetopenias,1,16,6.2
+Clínica Médica,Hematologia,10,Mieloma múltiplo,1,16,6.2
+Clínica Médica,Infectologia,1,Arboviroses,9,39,23.1
+Clínica Médica,Infectologia,2,HIV/aids,4,39,10.3
+Clínica Médica,Infectologia,3,Leptospirose,3,39,7.7
+Clínica Médica,Infectologia,4,Sepse,3,39,7.7
+Clínica Médica,Infectologia,5,Antimicrobianos,2,39,5.1
+Clínica Médica,Infectologia,6,Riquetsioses (febre maculosa),2,39,5.1
+Clínica Médica,Infectologia,7,Esquistossomose,2,39,5.1
+Clínica Médica,Infectologia,8,Meningites,2,39,5.1
+Clínica Médica,Infectologia,9,Osteomielite,1,39,2.6
+Clínica Médica,Infectologia,10,Sífilis,1,39,2.6
+Clínica Médica,Infectologia,11,Hanseníase,1,39,2.6
+Clínica Médica,Infectologia,12,Herpes-zóster,1,39,2.6
+Clínica Médica,Infectologia,13,Botulismo,1,39,2.6
+Clínica Médica,Infectologia,14,Infecções sexualmente transmissíveis,1,39,2.6
+Clínica Médica,Infectologia,15,Doença de Chagas,1,39,2.6
+Clínica Médica,Infectologia,16,Infecção hospitalar,1,39,2.6
+Clínica Médica,Infectologia,17,Infecção do trato urinário,1,39,2.6
+Clínica Médica,Infectologia,18,Malária,1,39,2.6
+Clínica Médica,Infectologia,19,Influenza,1,39,2.6
+Clínica Médica,Infectologia,20,Micoses profundas,1,39,2.6
+Clínica Médica,Nefrologia,1,Síndromes glomerulares,4,15,26.7
+Clínica Médica,Nefrologia,2,Doença renal crônica,3,15,20.0
+Clínica Médica,Nefrologia,3,Distúrbios hidroeletrolíticos,2,15,13.3
+Clínica Médica,Nefrologia,4,Infecção do trato urinário,2,15,13.3
+Clínica Médica,Nefrologia,5,Lesão renal aguda,2,15,13.3
+Clínica Médica,Nefrologia,6,Distúrbios ácido-base,1,15,6.7
+Clínica Médica,Nefrologia,7,Terapia renal substitutiva,1,15,6.7
+Clínica Médica,Neurologia,1,Cefaleias,5,22,22.7
+Clínica Médica,Neurologia,2,AVC,4,22,18.2
+Clínica Médica,Neurologia,3,Doença de Parkinson,4,22,18.2
+Clínica Médica,Neurologia,4,Encefalopatias carenciais,2,22,9.1
+Clínica Médica,Neurologia,5,Doenças desmielinizantes,1,22,4.5
+Clínica Médica,Neurologia,6,Paralisia facial,1,22,4.5
+Clínica Médica,Neurologia,7,Polineuropatias,1,22,4.5
+Clínica Médica,Neurologia,8,Hipertensão intracraniana,1,22,4.5
+Clínica Médica,Neurologia,9,Neuropatias e radiculopatias,1,22,4.5
+Clínica Médica,Neurologia,10,Mielopatias,1,22,4.5
+Clínica Médica,Neurologia,11,Demências,1,22,4.5
+Clínica Médica,Oftalmologia,1,Urgências oftalmológicas,5,9,55.6
+Clínica Médica,Oftalmologia,2,Afecções palpebrais,3,9,33.3
+Clínica Médica,Oftalmologia,3,Glaucoma,1,9,11.1
+Clínica Médica,Oncologia,1,Metástases ósseas,1,1,100.0
+Clínica Médica,Pneumologia,1,Pneumonia adquirida na comunidade,7,32,21.9
+Clínica Médica,Pneumologia,2,Derrame pleural,6,32,18.8
+Clínica Médica,Pneumologia,3,Asma,3,32,9.4
+Clínica Médica,Pneumologia,4,Câncer de pulmão,3,32,9.4
+Clínica Médica,Pneumologia,5,DPOC,3,32,9.4
+Clínica Médica,Pneumologia,6,Tabagismo,3,32,9.4
+Clínica Médica,Pneumologia,7,Abscesso pulmonar,2,32,6.2
+Clínica Médica,Pneumologia,8,Nódulo pulmonar,2,32,6.2
+Clínica Médica,Pneumologia,9,Apneia obstrutiva do sono,1,32,3.1
+Clínica Médica,Pneumologia,10,Doenças pulmonares intersticiais,1,32,3.1
+Clínica Médica,Pneumologia,11,Tromboembolismo venoso,1,32,3.1
+Clínica Médica,Psiquiatria,1,Transtornos por uso de substâncias,7,28,25.0
+Clínica Médica,Psiquiatria,2,Transtornos alimentares,4,28,14.3
+Clínica Médica,Psiquiatria,3,Transtornos ansiosos,4,28,14.3
+Clínica Médica,Psiquiatria,4,Psicofármacos,3,28,10.7
+Clínica Médica,Psiquiatria,5,Esquizofrenia e psicoses,2,28,7.1
+Clínica Médica,Psiquiatria,6,Depressão,2,28,7.1
+Clínica Médica,Psiquiatria,7,Transtorno obsessivo-compulsivo,1,28,3.6
+Clínica Médica,Psiquiatria,8,Transtorno bipolar,1,28,3.6
+Clínica Médica,Psiquiatria,9,Transtornos de personalidade,1,28,3.6
+Clínica Médica,Psiquiatria,10,Intoxicações exógenas,1,28,3.6
+Clínica Médica,Psiquiatria,11,Suicídio,1,28,3.6
+Clínica Médica,Psiquiatria,12,Emergências psiquiátricas,1,28,3.6
+Clínica Médica,Reumatologia,1,Artrite reumatoide,4,26,15.4
+Clínica Médica,Reumatologia,2,Lúpus eritematoso sistêmico,4,26,15.4
+Clínica Médica,Reumatologia,3,Espondiloartrites,4,26,15.4
+Clínica Médica,Reumatologia,4,Fibromialgia,3,26,11.5
+Clínica Médica,Reumatologia,5,Vasculites,2,26,7.7
+Clínica Médica,Reumatologia,6,Lombalgia,2,26,7.7
+Clínica Médica,Reumatologia,7,Miopatias inflamatórias,1,26,3.8
+Clínica Médica,Reumatologia,8,Gota,1,26,3.8
+Clínica Médica,Reumatologia,9,Febre reumática,1,26,3.8
+Clínica Médica,Reumatologia,10,Osteoporose,1,26,3.8
+Clínica Médica,Reumatologia,11,Esclerose sistêmica,1,26,3.8
+Clínica Médica,Reumatologia,12,Artrites,1,26,3.8
+Clínica Médica,Reumatologia,13,Monoartrite aguda,1,26,3.8
+Clínica Médica,Toxicologia,1,Intoxicações exógenas,3,3,100.0
+Ginecologia e Obstetrícia,Ginecologia endócrina,1,Climatério,8,22,36.4
+Ginecologia e Obstetrícia,Ginecologia endócrina,2,Amenorreias,7,22,31.8
+Ginecologia e Obstetrícia,Ginecologia endócrina,3,Síndrome dos ovários policísticos,2,22,9.1
+Ginecologia e Obstetrícia,Ginecologia endócrina,4,Hiperprolactinemia,1,22,4.5
+Ginecologia e Obstetrícia,Ginecologia endócrina,5,Fisiologia menstrual,1,22,4.5
+Ginecologia e Obstetrícia,Ginecologia endócrina,6,Infertilidade,1,22,4.5
+Ginecologia e Obstetrícia,Ginecologia endócrina,7,Sangramento uterino anormal,1,22,4.5
+Ginecologia e Obstetrícia,Ginecologia endócrina,8,Insuficiência ovariana prematura,1,22,4.5
+Ginecologia e Obstetrícia,Ginecologia geral,1,Vulvovaginites,12,64,18.8
+Ginecologia e Obstetrícia,Ginecologia geral,2,Sangramento uterino anormal,11,64,17.2
+Ginecologia e Obstetrícia,Ginecologia geral,3,Anticoncepção,9,64,14.1
+Ginecologia e Obstetrícia,Ginecologia geral,4,Infecções sexualmente transmissíveis,8,64,12.5
+Ginecologia e Obstetrícia,Ginecologia geral,5,Doença inflamatória pélvica,6,64,9.4
+Ginecologia e Obstetrícia,Ginecologia geral,6,Massas anexiais,6,64,9.4
+Ginecologia e Obstetrícia,Ginecologia geral,7,Lesões vulvares,4,64,6.2
+Ginecologia e Obstetrícia,Ginecologia geral,8,Endometriose,3,64,4.7
+Ginecologia e Obstetrícia,Ginecologia geral,9,Violência sexual,1,64,1.6
+Ginecologia e Obstetrícia,Ginecologia geral,10,Infecção de sítio cirúrgico,1,64,1.6
+Ginecologia e Obstetrícia,Ginecologia geral,11,Sexualidade feminina,1,64,1.6
+Ginecologia e Obstetrícia,Ginecologia geral,12,Miomatose uterina,1,64,1.6
+Ginecologia e Obstetrícia,Ginecologia geral,13,Infecção do trato urinário,1,64,1.6
+Ginecologia e Obstetrícia,Ginecologia infanto-puberal,1,Tumores genitais na infância,1,2,50.0
+Ginecologia e Obstetrícia,Ginecologia infanto-puberal,2,Puberdade precoce,1,2,50.0
+Ginecologia e Obstetrícia,Ginecologia oncológica,1,Rastreamento do câncer de colo,16,33,48.5
+Ginecologia e Obstetrícia,Ginecologia oncológica,2,Doença trofoblástica gestacional,3,33,9.1
+Ginecologia e Obstetrícia,Ginecologia oncológica,3,Sangramento pós-menopausa,3,33,9.1
+Ginecologia e Obstetrícia,Ginecologia oncológica,4,Lesões vulvares,3,33,9.1
+Ginecologia e Obstetrícia,Ginecologia oncológica,5,Câncer de endométrio,2,33,6.1
+Ginecologia e Obstetrícia,Ginecologia oncológica,6,Câncer de ovário,2,33,6.1
+Ginecologia e Obstetrícia,Ginecologia oncológica,7,Massas anexiais,2,33,6.1
+Ginecologia e Obstetrícia,Ginecologia oncológica,8,Lesões precursoras do colo,2,33,6.1
+Ginecologia e Obstetrícia,Mastologia,1,Rastreamento do câncer de mama,7,15,46.7
+Ginecologia e Obstetrícia,Mastologia,2,Câncer de mama,5,15,33.3
+Ginecologia e Obstetrícia,Mastologia,3,Mastite e abscesso mamário,2,15,13.3
+Ginecologia e Obstetrícia,Mastologia,4,Doenças benignas da mama,1,15,6.7
+Ginecologia e Obstetrícia,Obstetrícia,1,Infecções na gestação,16,140,11.4
+Ginecologia e Obstetrícia,Obstetrícia,2,Síndromes hipertensivas da gestação,14,140,10.0
+Ginecologia e Obstetrícia,Obstetrícia,3,Hemorragias da primeira metade da gestação,12,140,8.6
+Ginecologia e Obstetrícia,Obstetrícia,4,Pré-natal,11,140,7.9
+Ginecologia e Obstetrícia,Obstetrícia,5,Assistência ao parto,10,140,7.1
+Ginecologia e Obstetrícia,Obstetrícia,6,Diabetes na gestação,8,140,5.7
+Ginecologia e Obstetrícia,Obstetrícia,7,Hemorragia pós-parto,7,140,5.0
+Ginecologia e Obstetrícia,Obstetrícia,8,Prematuridade,7,140,5.0
+Ginecologia e Obstetrícia,Obstetrícia,9,Sífilis na gestação,6,140,4.3
+Ginecologia e Obstetrícia,Obstetrícia,10,Vitalidade fetal,4,140,2.9
+Ginecologia e Obstetrícia,Obstetrícia,11,Indução do parto,4,140,2.9
+Ginecologia e Obstetrícia,Obstetrícia,12,Hemorragias da segunda metade da gestação,4,140,2.9
+Ginecologia e Obstetrícia,Obstetrícia,13,HIV na gestação,3,140,2.1
+Ginecologia e Obstetrícia,Obstetrícia,14,Restrição de crescimento fetal,3,140,2.1
+Ginecologia e Obstetrícia,Obstetrícia,15,Trombofilias na gestação,3,140,2.1
+Ginecologia e Obstetrícia,Obstetrícia,16,Parto operatório,2,140,1.4
+Ginecologia e Obstetrícia,Obstetrícia,17,Estática fetal,2,140,1.4
+Ginecologia e Obstetrícia,Obstetrícia,18,Puerpério,2,140,1.4
+Ginecologia e Obstetrícia,Obstetrícia,19,Infecção urinária na gestação,2,140,1.4
+Ginecologia e Obstetrícia,Obstetrícia,20,Gestação prolongada,2,140,1.4
+Ginecologia e Obstetrícia,Obstetrícia,21,Rotura prematura de membranas,2,140,1.4
+Ginecologia e Obstetrícia,Obstetrícia,22,Aloimunização Rh,2,140,1.4
+Ginecologia e Obstetrícia,Obstetrícia,23,Cesariana e via de parto,2,140,1.4
+Ginecologia e Obstetrícia,Obstetrícia,24,Doenças da tireoide na gestação,2,140,1.4
+Ginecologia e Obstetrícia,Obstetrícia,25,Fisiologia da gestação,1,140,0.7
+Ginecologia e Obstetrícia,Obstetrícia,26,Gestação gemelar,1,140,0.7
+Ginecologia e Obstetrícia,Obstetrícia,27,Líquido amniótico,1,140,0.7
+Ginecologia e Obstetrícia,Obstetrícia,28,Diagnóstico de gravidez,1,140,0.7
+Ginecologia e Obstetrícia,Obstetrícia,29,Trauma na gestação,1,140,0.7
+Ginecologia e Obstetrícia,Obstetrícia,30,Anemia na gestação,1,140,0.7
+Ginecologia e Obstetrícia,Obstetrícia,31,Gestação após cirurgia bariátrica,1,140,0.7
+Ginecologia e Obstetrícia,Obstetrícia,32,Distocias,1,140,0.7
+Ginecologia e Obstetrícia,Obstetrícia,33,Rotura uterina,1,140,0.7
+Ginecologia e Obstetrícia,Obstetrícia,34,Transtornos psiquiátricos no puerpério,1,140,0.7
+Ginecologia e Obstetrícia,Planejamento familiar,1,Anticoncepção,6,8,75.0
+Ginecologia e Obstetrícia,Planejamento familiar,2,Esterilização,2,8,25.0
+Ginecologia e Obstetrícia,Uroginecologia,1,Incontinência urinária,2,2,100.0
+Pediatria,Adolescência,1,Violência contra criança e adolescente,5,12,41.7
+Pediatria,Adolescência,2,Puberdade,4,12,33.3
+Pediatria,Adolescência,3,Infecções sexualmente transmissíveis,1,12,8.3
+Pediatria,Adolescência,4,Transtornos alimentares,1,12,8.3
+Pediatria,Adolescência,5,Imunizações,1,12,8.3
+Pediatria,Cardiologia pediátrica,1,Sopros cardíacos,3,6,50.0
+Pediatria,Cardiologia pediátrica,2,Cardiopatias congênitas,2,6,33.3
+Pediatria,Cardiologia pediátrica,3,Endocardite infecciosa,1,6,16.7
+Pediatria,Cirurgia pediátrica,1,Doença de Hirschsprung,3,11,27.3
+Pediatria,Cirurgia pediátrica,2,Abdome agudo na infância,2,11,18.2
+Pediatria,Cirurgia pediátrica,3,Apendicite aguda,1,11,9.1
+Pediatria,Cirurgia pediátrica,4,Derrame pleural na infância,1,11,9.1
+Pediatria,Cirurgia pediátrica,5,Malformações do trato digestivo,1,11,9.1
+Pediatria,Cirurgia pediátrica,6,Hérnia inguinal na infância,1,11,9.1
+Pediatria,Cirurgia pediátrica,7,Invaginação intestinal,1,11,9.1
+Pediatria,Cirurgia pediátrica,8,Estenose hipertrófica de piloro,1,11,9.1
+Pediatria,Dermatologia pediátrica,1,Ectoparasitoses,4,7,57.1
+Pediatria,Dermatologia pediátrica,2,Infecções bacterianas de pele,1,7,14.3
+Pediatria,Dermatologia pediátrica,3,Dermatite seborreica,1,7,14.3
+Pediatria,Dermatologia pediátrica,4,Dermatite atópica,1,7,14.3
+Pediatria,Desenvolvimento,1,Transtorno do espectro autista,2,3,66.7
+Pediatria,Desenvolvimento,2,Transtornos de aprendizagem,1,3,33.3
+Pediatria,Emergências pediátricas,1,Intoxicações exógenas,6,16,37.5
+Pediatria,Emergências pediátricas,2,Acidentes por animais peçonhentos,1,16,6.2
+Pediatria,Emergências pediátricas,3,Afogamento,1,16,6.2
+Pediatria,Emergências pediátricas,4,Anafilaxia,1,16,6.2
+Pediatria,Emergências pediátricas,5,Obstrução de via aérea superior na infância,1,16,6.2
+Pediatria,Emergências pediátricas,6,Distúrbios ácido-base,1,16,6.2
+Pediatria,Emergências pediátricas,7,Parada cardiorrespiratória pediátrica,1,16,6.2
+Pediatria,Emergências pediátricas,8,Trauma pediátrico,1,16,6.2
+Pediatria,Emergências pediátricas,9,Desidratação,1,16,6.2
+Pediatria,Emergências pediátricas,10,Queimaduras,1,16,6.2
+Pediatria,Emergências pediátricas,11,Cuidados paliativos,1,16,6.2
+Pediatria,Endocrinologia pediátrica,1,Cetoacidose diabética,6,16,37.5
+Pediatria,Endocrinologia pediátrica,2,Baixa estatura,3,16,18.8
+Pediatria,Endocrinologia pediátrica,3,Diabetes mellitus tipo 1,2,16,12.5
+Pediatria,Endocrinologia pediátrica,4,Obesidade infantil,2,16,12.5
+Pediatria,Endocrinologia pediátrica,5,Puberdade precoce,2,16,12.5
+Pediatria,Endocrinologia pediátrica,6,Hiperplasia adrenal congênita,1,16,6.2
+Pediatria,Gastroenterologia pediátrica,1,Diarreia aguda,4,11,36.4
+Pediatria,Gastroenterologia pediátrica,2,Desidratação,2,11,18.2
+Pediatria,Gastroenterologia pediátrica,3,Alergia alimentar,1,11,9.1
+Pediatria,Gastroenterologia pediátrica,4,Distúrbios gastrointestinais funcionais,1,11,9.1
+Pediatria,Gastroenterologia pediátrica,5,Parasitoses intestinais,1,11,9.1
+Pediatria,Gastroenterologia pediátrica,6,Constipação intestinal,1,11,9.1
+Pediatria,Gastroenterologia pediátrica,7,Colestase neonatal,1,11,9.1
+Pediatria,Genética,1,Síndrome de Down,2,4,50.0
+Pediatria,Genética,2,Síndrome de Turner,1,4,25.0
+Pediatria,Genética,3,Deficiência intelectual,1,4,25.0
+Pediatria,Hematologia pediátrica,1,Tumores sólidos da infância,5,25,20.0
+Pediatria,Hematologia pediátrica,2,Anemias,5,25,20.0
+Pediatria,Hematologia pediátrica,3,Doença falciforme,4,25,16.0
+Pediatria,Hematologia pediátrica,4,Leucemias,4,25,16.0
+Pediatria,Hematologia pediátrica,5,Linfadenopatias,2,25,8.0
+Pediatria,Hematologia pediátrica,6,Púrpuras,2,25,8.0
+Pediatria,Hematologia pediátrica,7,Linfomas,1,25,4.0
+Pediatria,Hematologia pediátrica,8,Neutropenia febril,1,25,4.0
+Pediatria,Hematologia pediátrica,9,Hemotransfusão,1,25,4.0
+Pediatria,Infectologia pediátrica,1,Doenças exantemáticas,6,25,24.0
+Pediatria,Infectologia pediátrica,2,Mononucleose,3,25,12.0
+Pediatria,Infectologia pediátrica,3,Doença de Kawasaki,2,25,8.0
+Pediatria,Infectologia pediátrica,4,Tuberculose na infância,2,25,8.0
+Pediatria,Infectologia pediátrica,5,Coqueluche,2,25,8.0
+Pediatria,Infectologia pediátrica,6,Covid-19 na infância,2,25,8.0
+Pediatria,Infectologia pediátrica,7,Infecções congênitas,2,25,8.0
+Pediatria,Infectologia pediátrica,8,Febre sem sinais localizatórios,2,25,8.0
+Pediatria,Infectologia pediátrica,9,Arboviroses na infância,2,25,8.0
+Pediatria,Infectologia pediátrica,10,Caxumba,1,25,4.0
+Pediatria,Infectologia pediátrica,11,Meningites,1,25,4.0
+Pediatria,Nefrologia pediátrica,1,Infecção do trato urinário,3,9,33.3
+Pediatria,Nefrologia pediátrica,2,Síndromes glomerulares,2,9,22.2
+Pediatria,Nefrologia pediátrica,3,Síndrome hemolítico-urêmica,2,9,22.2
+Pediatria,Nefrologia pediátrica,4,Enurese,1,9,11.1
+Pediatria,Nefrologia pediátrica,5,Distúrbios miccionais,1,9,11.1
+Pediatria,Neonatologia,1,Icterícia neonatal,6,30,20.0
+Pediatria,Neonatologia,2,Reanimação neonatal,4,30,13.3
+Pediatria,Neonatologia,3,Triagem neonatal,4,30,13.3
+Pediatria,Neonatologia,4,Desconforto respiratório do RN,3,30,10.0
+Pediatria,Neonatologia,5,Dermatoses neonatais,2,30,6.7
+Pediatria,Neonatologia,6,Assistência ao RN em sala de parto,1,30,3.3
+Pediatria,Neonatologia,7,Infecções congênitas,1,30,3.3
+Pediatria,Neonatologia,8,Íleo meconial,1,30,3.3
+Pediatria,Neonatologia,9,Exame físico do recém-nascido,1,30,3.3
+Pediatria,Neonatologia,10,Sepse neonatal,1,30,3.3
+Pediatria,Neonatologia,11,Sífilis congênita,1,30,3.3
+Pediatria,Neonatologia,12,Hipoglicemia neonatal,1,30,3.3
+Pediatria,Neonatologia,13,Distúrbios da diferenciação sexual,1,30,3.3
+Pediatria,Neonatologia,14,Malformações do trato digestivo,1,30,3.3
+Pediatria,Neonatologia,15,Perda de peso neonatal,1,30,3.3
+Pediatria,Neonatologia,16,Infecções cutâneas do RN,1,30,3.3
+Pediatria,Neurologia pediátrica,1,Crise febril,4,10,40.0
+Pediatria,Neurologia pediátrica,2,Cefaleias,1,10,10.0
+Pediatria,Neurologia pediátrica,3,Eventos paroxísticos não epilépticos,1,10,10.0
+Pediatria,Neurologia pediátrica,4,Epilepsias,1,10,10.0
+Pediatria,Neurologia pediátrica,5,Síndromes neurocutâneas,1,10,10.0
+Pediatria,Neurologia pediátrica,6,Estado de mal epiléptico,1,10,10.0
+Pediatria,Neurologia pediátrica,7,Distúrbios do sono,1,10,10.0
+Pediatria,Oftalmologia pediátrica,1,Catarata congênita,1,2,50.0
+Pediatria,Oftalmologia pediátrica,2,Alterações oculares no lactente,1,2,50.0
+Pediatria,Ortopedia pediátrica,1,Ortopedia pediátrica,1,1,100.0
+Pediatria,Otorrinolaringologia pediátrica,1,Faringoamigdalites,2,5,40.0
+Pediatria,Otorrinolaringologia pediátrica,2,Otite média aguda,1,5,20.0
+Pediatria,Otorrinolaringologia pediátrica,3,Corpo estranho,1,5,20.0
+Pediatria,Otorrinolaringologia pediátrica,4,Hipertrofia adenoamigdaliana,1,5,20.0
+Pediatria,Pneumologia pediátrica,1,Pneumonia na infância,7,22,31.8
+Pediatria,Pneumologia pediátrica,2,Bronquiolite,6,22,27.3
+Pediatria,Pneumologia pediátrica,3,Asma,4,22,18.2
+Pediatria,Pneumologia pediátrica,4,Laringotraqueíte (crupe),3,22,13.6
+Pediatria,Pneumologia pediátrica,5,Fibrose cística,1,22,4.5
+Pediatria,Pneumologia pediátrica,6,Insuficiência respiratória,1,22,4.5
+Pediatria,Puericultura,1,Imunizações,15,33,45.5
+Pediatria,Puericultura,2,Aleitamento materno,4,33,12.1
+Pediatria,Puericultura,3,Crescimento,4,33,12.1
+Pediatria,Puericultura,4,Desenvolvimento neuropsicomotor,4,33,12.1
+Pediatria,Puericultura,5,Alimentação no primeiro ano,2,33,6.1
+Pediatria,Puericultura,6,Prevenção de acidentes,2,33,6.1
+Pediatria,Puericultura,7,Obesidade infantil,1,33,3.0
+Pediatria,Puericultura,8,Deficiências de micronutrientes,1,33,3.0
+Pediatria,Reumatologia pediátrica,1,Vasculites,4,7,57.1
+Pediatria,Reumatologia pediátrica,2,Febre reumática,1,7,14.3
+Pediatria,Reumatologia pediátrica,3,Artrite séptica,1,7,14.3
+Pediatria,Reumatologia pediátrica,4,Doença de Kawasaki,1,7,14.3
+Pediatria,Saúde mental infantil,1,TDAH,3,7,42.9
+Pediatria,Saúde mental infantil,2,Transtornos do comportamento disruptivo,1,7,14.3
+Pediatria,Saúde mental infantil,3,Transtornos alimentares,1,7,14.3
+Pediatria,Saúde mental infantil,4,Transtorno do espectro autista,1,7,14.3
+Pediatria,Saúde mental infantil,5,Transtornos de aprendizagem,1,7,14.3
+Preventiva,Atenção Primária à Saúde,1,Tuberculose,10,94,10.6
+Preventiva,Atenção Primária à Saúde,2,Saúde de populações específicas,6,94,6.4
+Preventiva,Atenção Primária à Saúde,3,Abordagem centrada na pessoa,5,94,5.3
+Preventiva,Atenção Primária à Saúde,4,Rastreamento no adulto,4,94,4.3
+Preventiva,Atenção Primária à Saúde,5,Abordagem familiar,4,94,4.3
+Preventiva,Atenção Primária à Saúde,6,IST/HIV na APS,4,94,4.3
+Preventiva,Atenção Primária à Saúde,7,Lombalgia na APS,4,94,4.3
+Preventiva,Atenção Primária à Saúde,8,Níveis de prevenção,3,94,3.2
+Preventiva,Atenção Primária à Saúde,9,Organização e atributos da APS,3,94,3.2
+Preventiva,Atenção Primária à Saúde,10,Rastreamento do câncer de próstata,3,94,3.2
+Preventiva,Atenção Primária à Saúde,11,Imunizações,3,94,3.2
+Preventiva,Atenção Primária à Saúde,12,Trabalho em equipe,3,94,3.2
+Preventiva,Atenção Primária à Saúde,13,Rastreamento do câncer colorretal,3,94,3.2
+Preventiva,Atenção Primária à Saúde,14,Violência contra a mulher,3,94,3.2
+Preventiva,Atenção Primária à Saúde,15,Educação em saúde,3,94,3.2
+Preventiva,Atenção Primária à Saúde,16,Tabagismo na APS,3,94,3.2
+Preventiva,Atenção Primária à Saúde,17,Projeto terapêutico singular,2,94,2.1
+Preventiva,Atenção Primária à Saúde,18,Saúde mental na APS,2,94,2.1
+Preventiva,Atenção Primária à Saúde,19,Saúde da população LGBTQIA+,2,94,2.1
+Preventiva,Atenção Primária à Saúde,20,Violência contra a pessoa idosa,2,94,2.1
+Preventiva,Atenção Primária à Saúde,21,Saúde ambiental e mudanças climáticas,2,94,2.1
+Preventiva,Atenção Primária à Saúde,22,Rede de Atenção Psicossocial,2,94,2.1
+Preventiva,Atenção Primária à Saúde,23,Transtornos por uso de substâncias,2,94,2.1
+Preventiva,Atenção Primária à Saúde,24,Violência sexual,2,94,2.1
+Preventiva,Atenção Primária à Saúde,25,Saúde da população rural,1,94,1.1
+Preventiva,Atenção Primária à Saúde,26,Promoção da saúde,1,94,1.1
+Preventiva,Atenção Primária à Saúde,27,Registro clínico,1,94,1.1
+Preventiva,Atenção Primária à Saúde,28,Legislação em saúde mental,1,94,1.1
+Preventiva,Atenção Primária à Saúde,29,Depressão na adolescência,1,94,1.1
+Preventiva,Atenção Primária à Saúde,30,Promoção da saúde e alimentação,1,94,1.1
+Preventiva,Atenção Primária à Saúde,31,Desastres,1,94,1.1
+Preventiva,Atenção Primária à Saúde,32,Saúde indígena,1,94,1.1
+Preventiva,Atenção Primária à Saúde,33,Saúde da mulher no climatério,1,94,1.1
+Preventiva,Atenção Primária à Saúde,34,Territorialização,1,94,1.1
+Preventiva,Atenção Primária à Saúde,35,Saúde da criança na APS,1,94,1.1
+Preventiva,Atenção Primária à Saúde,36,Abordagem comportamental,1,94,1.1
+Preventiva,Atenção Primária à Saúde,37,Sistemas de informação em saúde,1,94,1.1
+Preventiva,Atenção Primária à Saúde,38,Redes de atenção à saúde,1,94,1.1
+Preventiva,Epidemiologia,1,Testes diagnósticos,7,34,20.6
+Preventiva,Epidemiologia,2,Desenhos de estudo,7,34,20.6
+Preventiva,Epidemiologia,3,Indicadores de saúde,5,34,14.7
+Preventiva,Epidemiologia,4,Interpretação de dados epidemiológicos,3,34,8.8
+Preventiva,Epidemiologia,5,Determinantes sociais da saúde,3,34,8.8
+Preventiva,Epidemiologia,6,Medidas de associação,2,34,5.9
+Preventiva,Epidemiologia,7,Mortalidade materna,2,34,5.9
+Preventiva,Epidemiologia,8,Medicina baseada em evidências,1,34,2.9
+Preventiva,Epidemiologia,9,Níveis de prevenção,1,34,2.9
+Preventiva,Epidemiologia,10,Conceitos epidemiológicos,1,34,2.9
+Preventiva,Epidemiologia,11,Imunizações,1,34,2.9
+Preventiva,Epidemiologia,12,Mortalidade infantil,1,34,2.9
+Preventiva,Políticas de saúde e SUS,1,Legislação do SUS,4,29,13.8
+Preventiva,Políticas de saúde e SUS,2,Princípios do SUS,4,29,13.8
+Preventiva,Políticas de saúde e SUS,3,Controle social,4,29,13.8
+Preventiva,Políticas de saúde e SUS,4,Segurança do paciente,2,29,6.9
+Preventiva,Políticas de saúde e SUS,5,Organização e atributos da APS,2,29,6.9
+Preventiva,Políticas de saúde e SUS,6,Saúde indígena,2,29,6.9
+Preventiva,Políticas de saúde e SUS,7,Práticas integrativas,2,29,6.9
+Preventiva,Políticas de saúde e SUS,8,Saúde suplementar,2,29,6.9
+Preventiva,Políticas de saúde e SUS,9,Sistemas de saúde comparados,1,29,3.4
+Preventiva,Políticas de saúde e SUS,10,Qualidade em saúde,1,29,3.4
+Preventiva,Políticas de saúde e SUS,11,Medicamentos no SUS,1,29,3.4
+Preventiva,Políticas de saúde e SUS,12,Saúde da população privada de liberdade,1,29,3.4
+Preventiva,Políticas de saúde e SUS,13,Saúde da população LGBTQIA+,1,29,3.4
+Preventiva,Políticas de saúde e SUS,14,Planejamento em saúde,1,29,3.4
+Preventiva,Políticas de saúde e SUS,15,Telessaúde,1,29,3.4
+Preventiva,Saúde ambiental,1,Saúde ambiental e mudanças climáticas,2,3,66.7
+Preventiva,Saúde ambiental,2,Acidentes por animais peçonhentos,1,3,33.3
+Preventiva,Saúde do trabalhador,1,Intoxicações ocupacionais,6,16,37.5
+Preventiva,Saúde do trabalhador,2,Pneumoconioses,4,16,25.0
+Preventiva,Saúde do trabalhador,3,Acidente de trabalho,2,16,12.5
+Preventiva,Saúde do trabalhador,4,Dermatoses ocupacionais,2,16,12.5
+Preventiva,Saúde do trabalhador,5,Vigilância em saúde do trabalhador,1,16,6.2
+Preventiva,Saúde do trabalhador,6,Acidente com material biológico,1,16,6.2
+Preventiva,Vigilância em saúde,1,Esquistossomose,3,33,9.1
+Preventiva,Vigilância em saúde,2,Controle de vetores,3,33,9.1
+Preventiva,Vigilância em saúde,3,Surtos e emergências em saúde pública,3,33,9.1
+Preventiva,Vigilância em saúde,4,Raiva,3,33,9.1
+Preventiva,Vigilância em saúde,5,Febre amarela,3,33,9.1
+Preventiva,Vigilância em saúde,6,Doença diarreica aguda,3,33,9.1
+Preventiva,Vigilância em saúde,7,Arboviroses,2,33,6.1
+Preventiva,Vigilância em saúde,8,Covid-19,2,33,6.1
+Preventiva,Vigilância em saúde,9,Sistemas de informação em saúde,1,33,3.0
+Preventiva,Vigilância em saúde,10,Biossegurança,1,33,3.0
+Preventiva,Vigilância em saúde,11,Doenças de notificação compulsória,1,33,3.0
+Preventiva,Vigilância em saúde,12,Meningites,1,33,3.0
+Preventiva,Vigilância em saúde,13,Doenças exantemáticas,1,33,3.0
+Preventiva,Vigilância em saúde,14,Mpox,1,33,3.0
+Preventiva,Vigilância em saúde,15,Síndromes respiratórias,1,33,3.0
+Preventiva,Vigilância em saúde,16,Difteria,1,33,3.0
+Preventiva,Vigilância em saúde,17,Desastres,1,33,3.0
+Preventiva,Vigilância em saúde,18,Tétano,1,33,3.0
+Preventiva,Vigilância em saúde,19,Imunizações,1,33,3.0
+Preventiva,Ética e legislação médica,1,Sigilo médico,6,41,14.6
+Preventiva,Ética e legislação médica,2,Declaração de óbito,5,41,12.2
+Preventiva,Ética e legislação médica,3,"Autonomia, consentimento e recusa terapêutica",5,41,12.2
+Preventiva,Ética e legislação médica,4,Exercício profissional e CEM,5,41,12.2
+Preventiva,Ética e legislação médica,5,Comunicação de diagnóstico e más notícias,3,41,7.3
+Preventiva,Ética e legislação médica,6,Atendimento ao adolescente,3,41,7.3
+Preventiva,Ética e legislação médica,7,Bioética,3,41,7.3
+Preventiva,Ética e legislação médica,8,Saúde do adolescente,2,41,4.9
+Preventiva,Ética e legislação médica,9,Aborto legal,2,41,4.9
+Preventiva,Ética e legislação médica,10,Transferência de pacientes,1,41,2.4
+Preventiva,Ética e legislação médica,11,Prontuário e documentos médicos,1,41,2.4
+Preventiva,Ética e legislação médica,12,Telessaúde,1,41,2.4
+Preventiva,Ética e legislação médica,13,Violência contra criança e adolescente,1,41,2.4
+Preventiva,Ética e legislação médica,14,Direitos da gestante,1,41,2.4
+Preventiva,Ética e legislação médica,15,Doação de órgãos,1,41,2.4
+Preventiva,Ética e legislação médica,16,Saúde da população LGBTQIA+,1,41,2.4

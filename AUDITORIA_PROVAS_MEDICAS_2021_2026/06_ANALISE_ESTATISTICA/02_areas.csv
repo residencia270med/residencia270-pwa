@@ -1,0 +1,26 @@
+﻿recorte,denominador,total,area,n,pct
+Consolidado (itens únicos válidos),UNICAS,1367,Clínica Médica,340,24.9
+Consolidado (itens únicos válidos),UNICAS,1367,Cirurgia,229,16.8
+Consolidado (itens únicos válidos),UNICAS,1367,Ginecologia e Obstetrícia,286,20.9
+Consolidado (itens únicos válidos),UNICAS,1367,Pediatria,262,19.2
+Consolidado (itens únicos válidos),UNICAS,1367,Preventiva,250,18.3
+"Consolidado (aplicadas, incl. anuladas)",APLICADAS,1500,Clínica Médica,375,25.0
+"Consolidado (aplicadas, incl. anuladas)",APLICADAS,1500,Cirurgia,256,17.1
+"Consolidado (aplicadas, incl. anuladas)",APLICADAS,1500,Ginecologia e Obstetrícia,304,20.3
+"Consolidado (aplicadas, incl. anuladas)",APLICADAS,1500,Pediatria,295,19.7
+"Consolidado (aplicadas, incl. anuladas)",APLICADAS,1500,Preventiva,270,18.0
+ENARE (válidas),VALIDAS,390,Clínica Médica,102,26.2
+ENARE (válidas),VALIDAS,390,Cirurgia,69,17.7
+ENARE (válidas),VALIDAS,390,Ginecologia e Obstetrícia,80,20.5
+ENARE (válidas),VALIDAS,390,Pediatria,73,18.7
+ENARE (válidas),VALIDAS,390,Preventiva,66,16.9
+ENAMED (válidas),VALIDAS,184,Clínica Médica,48,26.1
+ENAMED (válidas),VALIDAS,184,Cirurgia,22,12.0
+ENAMED (válidas),VALIDAS,184,Ginecologia e Obstetrícia,32,17.4
+ENAMED (válidas),VALIDAS,184,Pediatria,35,19.0
+ENAMED (válidas),VALIDAS,184,Preventiva,47,25.5
+REVALIDA (válidas),VALIDAS,839,Clínica Médica,204,24.3
+REVALIDA (válidas),VALIDAS,839,Cirurgia,145,17.3
+REVALIDA (válidas),VALIDAS,839,Ginecologia e Obstetrícia,181,21.6
+REVALIDA (válidas),VALIDAS,839,Pediatria,161,19.2
+REVALIDA (válidas),VALIDAS,839,Preventiva,148,17.6
