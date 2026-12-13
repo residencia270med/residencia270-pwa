@@ -588,8 +588,8 @@ function renderPlano() {
   el.innerHTML = `<div class="card"><h2>🗓️ Roteiro completo até a prova</h2>
     <p class="small muted">${fmtFull(S.plano.ini)} → ${fmtFull(S.plano.fim)} · ${S.plano.dias.length} dias · ${nt} temas · ${S.plano.dias.filter(x => x.tipo === 'prova').length} provas completas · reta final de revisão: ${S.plano.F} dias</p>
     <div class="filters"><input class="full" type="search" placeholder="Buscar tema ou subtema…" value="${esc(f.q)}" oninput="renderPlano.f.q=this.value;refiltra('plano')">
-      <select onchange="renderPlano.f.a=this.value;renderPlano()"><option value="">Todas as áreas</option>${AREAS.map(a => `<option value="${a}" ${f.a === a ? 'selected' : ''}>${AREA_NOME[a]}</option>`).join('')}</select>
-      <select onchange="renderPlano.f.p=this.value;renderPlano()"><option value="">Todas as prioridades</option>${TIERS.concat('Prova completa').map(p => `<option ${f.p === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
+      <select onchange="renderPlano.f.a=this.value;renderPlano()"><option value="">Áreas</option>${AREAS.map(a => `<option value="${a}" ${f.a === a ? 'selected' : ''}>${AREA_NOME[a]}</option>`).join('')}</select>
+      <select onchange="renderPlano.f.p=this.value;renderPlano()"><option value="">Prioridades</option>${TIERS.concat('Prova completa').map(p => `<option ${f.p === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
       <select onchange="renderPlano.f.s=this.value;renderPlano()"><option value="">Todos</option><option value="pend" ${f.s === 'pend' ? 'selected' : ''}>Pendentes</option><option value="ok" ${f.s === 'ok' ? 'selected' : ''}>Concluídos</option></select></div>
     <div class="chips">${[...new Set(S.plano.dias.map(x => x.d.slice(0, 7)))].map(k => `<button class="chip ${k === hj.slice(0, 7) ? 'on' : ''}" onclick="document.getElementById('m${k}')?.scrollIntoView({behavior:'smooth'})">${parse(k + '-01').toLocaleDateString('pt-BR', {month: 'short', year: '2-digit'})}</button>`).join('')}</div>
     <div class="row" style="margin-bottom:6px"><button class="btn sm" onclick="document.querySelector('#plano .dbtn.today')?.scrollIntoView({behavior:'smooth',block:'center'})">📍 Ir para hoje</button><span class="tiny muted"><b style="color:var(--acc)">●</b> concluído · <b style="color:#ff6b81">●</b> atrasado · toque no dia para abrir</span></div>
@@ -633,8 +633,8 @@ function renderTemas() {
     <div class="row" style="margin-bottom:10px">${TIERS.map(p => `<span class="pill ${p}">${p} ${T.filter(t => t.p === p && t.n).length}</span>`).join(' ')}</div>
     <div class="small" style="margin-bottom:10px"><b style="color:var(--ouro)">Ouro</b> = temas principais · <b style="color:var(--prata)">Prata</b> = secundários · <b style="color:var(--bronze)">Bronze</b> = terciários · <b style="color:#aab4c5">Complementar</b> = apareceram pouco</div>
     <div class="filters"><input class="full" type="search" placeholder="Buscar tema ou subtema…" value="${esc(f.q)}" oninput="renderTemas.f.q=this.value;refiltra('temas')">
-      <select onchange="renderTemas.f.a=this.value;renderTemas()"><option value="">Todas as áreas</option>${AREAS.map(a => `<option value="${a}" ${f.a === a ? 'selected' : ''}>${AREA_NOME[a]}</option>`).join('')}</select>
-      <select onchange="renderTemas.f.p=this.value;renderTemas()"><option value="">Todas as prioridades</option>${TIERS.map(p => `<option ${f.p === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
+      <select onchange="renderTemas.f.a=this.value;renderTemas()"><option value="">Áreas</option>${AREAS.map(a => `<option value="${a}" ${f.a === a ? 'selected' : ''}>${AREA_NOME[a]}</option>`).join('')}</select>
+      <select onchange="renderTemas.f.p=this.value;renderTemas()"><option value="">Prioridades</option>${TIERS.map(p => `<option ${f.p === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
       <select onchange="renderTemas.f.s=this.value;renderTemas()"><option value="">Todos</option><option value="pend" ${f.s === 'pend' ? 'selected' : ''}>Não estudados</option><option value="ok" ${f.s === 'ok' ? 'selected' : ''}>Estudados</option></select></div>
     <div class="small muted">${lista.length} temas</div>${html}</div>`;
 }
