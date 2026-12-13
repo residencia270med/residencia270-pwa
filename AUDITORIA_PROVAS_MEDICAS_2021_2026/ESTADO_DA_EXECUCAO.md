@@ -1,26 +1,25 @@
 # ESTADO DA EXECUÇÃO — Auditoria ENARE / ENAMED / REVALIDA (2021–2026)
 
-Última atualização: 2026-12-12
+Última atualização: 2026-12-13 — **CONCLUÍDO**
 
-## Concluído
-- [x] Fase 1 — Inventário/aquisição: provas do Drive do usuário (pasta "APP - RESIDÊNCIA/PROVAS NA ÍNTEGRA") + documentos OFICIAIS baixados do INEP (download.inep.gov.br) e HU Brasil/Ebserh.
-- [x] Identificação real dos cadernos (nomes do Drive estavam deslocados em 1 ano — ver config.py `nota_arquivo`).
-- [x] Fase 2 — Extração: 16 aplicações × 100 = 1.600 questões localizadas (09_SCRIPTS/extract.py; Revalida 2022/1 via OCR: extract_ocr_revalida2022_1.py).
-- [x] Fase 4 — Gabaritos: 05_AUDITORIA_QUESTOES/AUDITORIA_GABARITOS.csv (09_SCRIPTS/parse_gabaritos.py).
+## Fases
+- [x] 1 Inventário e aquisição (Drive do usuário + documentos oficiais INEP e HU Brasil/Ebserh); identificação real dos cadernos (`config.py`)
+- [x] 2 Extração: 16 aplicações × 100 = 1.600 questões (Revalida 2022/1 por OCR)
+- [x] 3 Classificação questão a questão: 16/16 arquivos em `05_AUDITORIA_QUESTOES/classificacao/`
+- [x] 4 Auditoria de gabaritos (`AUDITORIA_GABARITOS.csv`): 81 anuladas, 13 excluídas do cálculo, 200 pendentes de validação (ENARE 2022/23 e 2023/24)
+- [x] 5–8 Base consolidada, normalização, estatística, comparação, tendências e prioridades (`build_base.py`, `analise.py`)
+- [x] 9 QC: `qc.py`, 15/15 verificações OK
+- [x] 10 PDFs (`relatorios.py`), planilha com 14 abas (`planilha.py`), dicionário de dados, pendências e entrega em `12_ENTREGA_FINAL/`
 
-## Em andamento
-- [ ] Fase 3 — Classificação questão a questão (05_AUDITORIA_QUESTOES/classificacao/<exame>.csv), por lotes.
-
-## A fazer
-- [ ] Fase 5–8 — Estatística, comparação, tendências, prioridades (09_SCRIPTS/analise.py)
-- [ ] Fase 10 — Planilha, CSV/JSON, PDFs
+## Números finais
+Aplicadas 1.500 · válidas 1.413 · itens únicos válidos 1.370 · 464 temas · prioridades: 36 muito alta / 58 alta / 115 intermediária / 255 complementar.
 
 ## Decisões
-- ENAMED 2026 = Revalida 2026/2 (mesmo caderno e gabarito definitivo idêntico) → contado UMA vez.
-- ENAMED 2026 reaplicação → seção separada, fora do consolidado principal.
-- ENAMED 2025 e Revalida 2025/2 (mesmo dia, itens em comum segundo nota do INEP) → testes distintos; itens idênticos são marcados e deduplicados no consolidado "itens únicos".
-- ENARE a partir de 2025/2026 (acesso direto) usa a nota do ENAMED.
+- ENAMED 2026 = Revalida 2026/2, contado uma única vez; a reaplicação fica em seção separada.
+- ENAMED 2025 e Revalida 2025/2 têm 50 itens idênticos, contados uma vez no consolidado de itens únicos (mantida a cópia válida).
+- ENARE a partir de 2025/2026 usa a nota do ENAMED.
+- Escore de prioridade com peso maior para o padrão INEP, porque o objetivo do usuário é o ENAMED.
 
-## Pendências documentais
-- ENARE 2022/2023 e 2023/2024: gabarito oficial definitivo não localizado no portal HU Brasil (usada imagem do Drive; anulações não confirmadas).
-- ENARE 2020/2021 (1ª edição, prova em jan/2021) fora do escopo do usuário (ciclos 2021/2022 em diante).
+## Próximos passos (só quando o usuário pedir)
+- Cronograma diário (APK → PWA para iPhone) baseado na matriz de prioridades.
+- SES-PE como complemento.

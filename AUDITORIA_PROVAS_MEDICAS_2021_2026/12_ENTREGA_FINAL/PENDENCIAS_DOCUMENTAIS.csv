@@ -1,0 +1,14 @@
+﻿Item,Descrição,Tratamento / impacto
+ENARE 2022/2023 — gabarito,"Gabarito oficial definitivo não localizado no portal HU Brasil/Ebserh. Foi usada a imagem do gabarito do Drive, fonte não oficial. Nenhuma anulação desta prova foi confirmada documentalmente.",100 questões marcadas como PENDENTE DE VALIDAÇÃO (gabarito_pendente_validacao=True). A classificação por tema não é afetada; o denominador de válidas pode estar superestimado se houve anulações.
+ENARE 2023/2024 — gabarito,"Mesma situação: foi usada a imagem do gabarito do Drive, fonte não oficial.",100 questões PENDENTE DE VALIDAÇÃO; as anulações não foram confirmadas.
+ENARE 2024/2025 — gabarito,Gabarito definitivo da FGV obtido de cópia no Drive. A anulação foi confirmada pelo comunicado oficial FGV/Ebserh.,"Baixo impacto: as respostas vêm da FGV, mas não do portal oficial."
+ENARE 2021/2022–2024/2025 — cadernos,"Cadernos obtidos do Drive do usuário, sem link público oficial permanente. Identificados pelo cabeçalho (edital e ciclo).",Rastreabilidade pelo arquivo em 01_PROVAS_ORIGINAIS.
+ENARE 2020/2021,"1ª edição, prova de janeiro/2021. Fora do escopo definido pelo usuário (ciclos 2021/2022 em diante).",Não analisada.
+ENARE 2025/2026 em diante,O acesso direto passou a usar a nota do ENAMED. Não há prova ENARE própria.,Representado pelo ENAMED 2025/2026.
+Revalida 2022/1 — texto,"O PDF oficial não tem mapeamento Unicode. O texto foi obtido por OCR (Tesseract, 300 dpi).",Itens com leitura ambígua marcados com “(OCR parcial)” no subtema e “(provável)” no diagnóstico. Os gabaritos são oficiais.
+ENAMED 2025 — texto,"O PDF oficial do INEP usa fonte sem mapeamento Unicode. O texto foi extraído da cópia do Drive (mesmo caderno 01), conferida pelo conteúdo.",Nenhum: o gabarito é oficial do INEP.
+Revalida 2026/1 — gabarito,Gabarito definitivo oficial lido por OCR e conferido com a cópia do Drive.,Baixo.
+Questões com figura,"Imagens (ECG, radiografias, fotos) não são reproduzidas na base. A classificação usou o enunciado e as alternativas.",Coluna tem_figura indica as questões afetadas. Consulte o PDF original.
+Importância clínica,"Não existe medida objetiva. O escore de prioridade usa como aproximação a proporção de questões de diagnóstico, exame e conduta (5% do peso).",Critério declarado na Metodologia.
+Classificação temática,Feita por leitura individual de cada questão. Os sinônimos foram unificados por dicionário explícito (normalizacao.py). Outra pessoa poderia agrupar temas limítrofes de outra forma.,Os rótulos originais ficam preservados na base (colunas *_original).
+Tendências,"Há 4 a 5 aplicações INEP por período, sem teste estatístico.","São sinais descritivos, não previsão."

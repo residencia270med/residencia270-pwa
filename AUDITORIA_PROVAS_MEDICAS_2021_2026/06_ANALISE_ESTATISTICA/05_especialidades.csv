@@ -1,12 +1,12 @@
 ﻿area,especialidade,n,pct_unicas,n_ENARE,pct_ENARE,n_ENAMED,pct_ENAMED,n_REVALIDA,pct_REVALIDA
 GO,Obstetrícia,140,10.2,37,9.5,16,8.7,91,10.8
-CIR,Cirurgia geral,95,6.9,36,9.2,8,4.3,54,6.4
-PREV,Atenção Primária à Saúde,94,6.9,18,4.6,27,14.7,58,6.9
+CIR,Cirurgia geral,96,7.0,36,9.2,8,4.3,54,6.4
+PREV,Atenção Primária à Saúde,95,6.9,18,4.6,27,14.7,58,6.9
 GO,Ginecologia geral,64,4.7,18,4.6,8,4.3,40,4.8
 CM,Cardiologia,47,3.4,19,4.9,7,3.8,23,2.7
 CIR,Trauma,41,3.0,7,1.8,6,3.3,30,3.6
 PREV,Ética e legislação médica,41,3.0,13,3.3,5,2.7,23,2.7
-CM,Infectologia,39,2.9,13,3.3,5,2.7,22,2.6
+CM,Infectologia,39,2.8,13,3.3,5,2.7,22,2.6
 PREV,Epidemiologia,34,2.5,14,3.6,6,3.3,15,1.8
 GO,Ginecologia oncológica,33,2.4,9,2.3,5,2.7,19,2.3
 PED,Puericultura,33,2.4,6,1.5,5,2.7,24,2.9
@@ -39,9 +39,9 @@ PED,Adolescência,12,0.9,6,1.5,1,0.5,6,0.7
 PED,Gastroenterologia pediátrica,11,0.8,4,1.0,0,0.0,7,0.8
 PED,Cirurgia pediátrica,11,0.8,4,1.0,2,1.1,5,0.6
 PED,Neurologia pediátrica,10,0.7,3,0.8,3,1.6,4,0.5
-CIR,Cirurgia pediátrica,9,0.7,0,0.0,1,0.5,9,1.1
+PED,Nefrologia pediátrica,10,0.7,4,1.0,0,0.0,6,0.7
 CM,Oftalmologia,9,0.7,0,0.0,1,0.5,8,1.0
-PED,Nefrologia pediátrica,9,0.7,4,1.0,0,0.0,6,0.7
+CIR,Cirurgia pediátrica,9,0.7,0,0.0,1,0.5,9,1.1
 CIR,Cirurgia de cabeça e pescoço,8,0.6,5,1.3,1,0.5,2,0.2
 GO,Planejamento familiar,8,0.6,2,0.5,1,0.5,5,0.6
 PED,Saúde mental infantil,7,0.5,0,0.0,5,2.7,3,0.4

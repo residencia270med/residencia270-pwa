@@ -654,6 +654,7 @@ Hérnias da parede abdominal,CIR,Cirurgia geral,ENARE_2022-2023,14,Nervos na her
 Hérnias da parede abdominal,CIR,Cirurgia geral,REVALIDA_2022-2,92,Hérnia femoral encarcerada,Hérnia femoral encarcerada,Diagnóstico,Interpretação,A,VALIDA
 Hérnias da parede abdominal,CIR,Cirurgia geral,REVALIDA_2023-2,57,Hérnia incisional em obesa: perda ponderal antes da cirurgia,Hérnia incisional,Conduta/tratamento,Aplicação,C,VALIDA
 Hérnias da parede abdominal,CIR,Cirurgia geral,ENARE_2024-2025,39,Hérnia inguinoescrotal: Lichtenstein,Hérnia inguinal,Conduta/tratamento,Aplicação,D,VALIDA
+Hérnias da parede abdominal,CIR,Cirurgia geral,REVALIDA_2025-2,10,Hérnia femoral encarcerada em idosa,Hérnia femoral encarcerada,Diagnóstico,Interpretação,C,VALIDA
 Hérnias da parede abdominal,CIR,Cirurgia geral,REVALIDA_2026-1,88,Hérnia inguinal indireta: manobra de oclusão do anel,Hérnia inguinal indireta,Diagnóstico,Interpretação,B,VALIDA
 IST/HIV na APS,PREV,Atenção Primária à Saúde,REVALIDA_2023-2,100,"TR de sífilis reagente: VDRL, notificação e testagem",Sífilis,Conduta/tratamento,Aplicação,C,VALIDA
 IST/HIV na APS,PREV,Atenção Primária à Saúde,ENAMED_2025,20,PEP seguida de PrEP em população-chave,Exposição sexual de risco,Prevenção/rastreamento/imunização,Aplicação,C,VALIDA
@@ -831,6 +832,7 @@ Lúpus eritematoso sistêmico,CM,Reumatologia,REVALIDA_2024-2,81,LES: FAN como e
 Malformações do trato digestivo,PED,Neonatologia,REVALIDA_2025-1,12,Atresia de esôfago (polidrâmnio),Atresia de esôfago,Diagnóstico,Interpretação,A,VALIDA
 Malformações do trato digestivo,PED,Cirurgia pediátrica,ENAMED_2026,53,"Atresia de esôfago: polidrâmnio, sialorreia, sonda que não progride",Atresia de esôfago,Interpretação de exame,Interpretação,A,VALIDA
 Malária,CM,Infectologia,REVALIDA_2024-2,70,Malária importada: hematoscopia e antimalárico,Malária,Diagnóstico,Interpretação,A,VALIDA
+Malária,PREV,Atenção Primária à Saúde,REVALIDA_2025-2,40,Quimioprofilaxia em área endêmica (não indicada de rotina),,Prevenção/rastreamento/imunização,Aplicação,B,VALIDA
 Marcadores tumorais,CIR,Cirurgia oncológica,ENARE_2022-2023,7,"CA 19-9, CA-125, CEA, AFP",,Conceito/fisiopatologia,Memorização,E,VALIDA
 Massas anexiais,GO,Ginecologia oncológica,REVALIDA_2022-1,34,Ultrassonografia de alto risco para malignidade na pós-menopausa,Massa anexial suspeita,Escolha de exame/confirmação,Interpretação,A,VALIDA
 Massas anexiais,GO,Ginecologia geral,REVALIDA_2022-2,29,Torção de cisto ovariano,Torção anexial,Diagnóstico,Interpretação,A,VALIDA
@@ -1301,6 +1303,7 @@ Tuberculose,PREV,Atenção Primária à Saúde,REVALIDA_2025-1,31,"TRM com resis
 Tuberculose,PREV,Atenção Primária à Saúde,ENAMED_2026,79,Seguimento do tratamento: consulta mensal,Tuberculose pulmonar,Conduta/tratamento,Memorização,A,VALIDA
 Tuberculose na infância,PED,Infectologia pediátrica,ENARE_2023-2024,56,Tuberculose miliar: iniciar esquema,Tuberculose miliar,Diagnóstico,Interpretação,C,VALIDA
 Tuberculose na infância,PED,Infectologia pediátrica,REVALIDA_2025-1,68,Contato sintomático: radiografia e prova tuberculínica,Suspeita de TB pulmonar infantil,Escolha de exame/confirmação,Aplicação,C,VALIDA
+Tubulopatias,PED,Nefrologia pediátrica,REVALIDA_2025-2,2,Acidose tubular renal / síndrome de Fanconi: distúrbio ácido-básico,Tubulopatia com raquitismo,Conceito/fisiopatologia,Interpretação,B,VALIDA
 Tumores de bexiga,CIR,Urologia,REVALIDA_2022-2,2,Hematúria em tabagista idoso: uretrocistoscopia,Carcinoma de bexiga,Escolha de exame/confirmação,Aplicação,A,VALIDA
 Tumores de bexiga,CIR,Urologia,REVALIDA_2024-1,52,Hematúria em exposto a aminas aromáticas: cistoscopia com biópsia,Carcinoma urotelial de bexiga,Escolha de exame/confirmação,Aplicação,B,VALIDA
 Tumores de testículo,CIR,Urologia,REVALIDA_2022-2,77,Massa testicular com calcificações,Tumor de testículo,Diagnóstico,Interpretação,C,VALIDA

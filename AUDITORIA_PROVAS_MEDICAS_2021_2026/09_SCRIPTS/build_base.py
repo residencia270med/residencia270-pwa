@@ -59,6 +59,17 @@ def main():
                 arquivo_prova=e.get("prova", ""), fonte_texto=x.get("fonte_texto", "texto nativo do PDF"),
             ))
     df = pd.DataFrame(rows)
+    # Correção de segmentação do OCR (Revalida 2022/1): o enunciado caiu em alt_A e as alternativas C/D ficaram
+    # fundidas. Reorganização apenas posicional do texto (conferida no PDF original, página 7); nenhum texto alterado.
+    for i in df.index[(df.enunciado == "") & df.fonte_texto.str.contains("OCR")]:
+        alts = [df.at[i, f"alt_{k}"] for k in "ABCDE" if df.at[i, f"alt_{k}"]]
+        partes = []
+        for t in alts[1:]:
+            partes += [x.strip() for x in re.split(r"\s[O©®]\s(?=[a-záéíóú])", t) if x.strip()]
+        df.at[i, "enunciado"] = alts[0]
+        for k, t in zip("ABCDE", partes + [""] * 5):
+            df.at[i, f"alt_{k}"] = t
+        df.at[i, "fonte_texto"] += " (segmentação corrigida manualmente)"
     df = df.merge(gab.rename(columns={"numero": "numero"}), on=["exame_id", "numero"], how="left", validate="1:1")
     df["anulada"] = df.status.eq("ANULADA")
     df["excluida_calculo_oficial"] = df.status.str.contains("EXCLUIDA")
@@ -73,7 +84,11 @@ def main():
         df.loc[df.id_questao == b, "item_identico_a"] = a
         if {r.exame_a, r.exame_b} == {"ENAMED_2025", "REVALIDA_2025-2"}:
             # mesmo item aplicado no mesmo dia em dois exames: conta 1 vez no consolidado de itens únicos
-            df.loc[df.id_questao == f"REVALIDA_2025-2_Q{int(r.numero_b):03d}", "conta_como_item_unico"] = False
+            # Mantém a cópia do ENAMED; se ela não for válida (anulada/excluída) e a do Revalida for, mantém a do Revalida.
+            ia, ib = (a, b) if r.exame_a == "ENAMED_2025" else (b, a)
+            va = not (df.loc[df.id_questao == ia, "anulada"].iloc[0] or df.loc[df.id_questao == ia, "excluida_calculo_oficial"].iloc[0])
+            vb = not (df.loc[df.id_questao == ib, "anulada"].iloc[0] or df.loc[df.id_questao == ib, "excluida_calculo_oficial"].iloc[0])
+            df.loc[df.id_questao == (ia if (vb and not va) else ib), "conta_como_item_unico"] = False
     df["consolidado_principal"] = ~df.reaplicacao
     df["finalidade"] = df.exame_id.map({
         "ENAMED_2025": "ENAMED 2025 (nota usada no ENARE 2025/2026 acesso direto)",

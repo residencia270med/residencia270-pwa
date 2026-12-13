@@ -149,36 +149,36 @@ Clínica Médica,27,Síndromes glomerulares,4,340,1.2
 Clínica Médica,28,Transtornos alimentares,4,340,1.2
 Clínica Médica,29,Transtornos ansiosos,4,340,1.2
 Clínica Médica,30,Doença do refluxo gastroesofágico,3,340,0.9
-Cirurgia,1,Complicações pós-operatórias,11,229,4.8
-Cirurgia,2,Trauma torácico,9,229,3.9
-Cirurgia,3,Queimaduras,8,229,3.5
-Cirurgia,4,Pancreatite,8,229,3.5
-Cirurgia,5,Pré-operatório,7,229,3.1
-Cirurgia,6,Obstrução intestinal,7,229,3.1
-Cirurgia,7,Trauma cranioencefálico,7,229,3.1
-Cirurgia,8,Hérnias da parede abdominal,6,229,2.6
-Cirurgia,9,Câncer colorretal,6,229,2.6
-Cirurgia,10,Diverticulite,6,229,2.6
-Cirurgia,11,Doenças orificiais,6,229,2.6
-Cirurgia,12,Cirurgia bariátrica,5,229,2.2
-Cirurgia,13,Câncer de tireoide,5,229,2.2
-Cirurgia,14,Colangite,5,229,2.2
-Cirurgia,15,Trauma raquimedular,5,229,2.2
-Cirurgia,16,Trauma urológico,5,229,2.2
-Cirurgia,17,Melanoma,4,229,1.7
-Cirurgia,18,Feridas,4,229,1.7
-Cirurgia,19,Câncer de pâncreas,4,229,1.7
-Cirurgia,20,Tumores de testículo,4,229,1.7
-Cirurgia,21,Anestesia,3,229,1.3
-Cirurgia,22,Ortopedia pediátrica,3,229,1.3
-Cirurgia,23,Câncer de esôfago,3,229,1.3
-Cirurgia,24,Litíase urinária,3,229,1.3
-Cirurgia,25,Apendicite aguda,3,229,1.3
-Cirurgia,26,Trauma abdominal,3,229,1.3
-Cirurgia,27,Abdome agudo inflamatório,3,229,1.3
-Cirurgia,28,Icterícia obstrutiva,3,229,1.3
-Cirurgia,29,Anestesia local,3,229,1.3
-Cirurgia,30,Procedimentos,3,229,1.3
+Cirurgia,1,Complicações pós-operatórias,11,230,4.8
+Cirurgia,2,Trauma torácico,9,230,3.9
+Cirurgia,3,Queimaduras,8,230,3.5
+Cirurgia,4,Pancreatite,8,230,3.5
+Cirurgia,5,Pré-operatório,7,230,3.0
+Cirurgia,6,Hérnias da parede abdominal,7,230,3.0
+Cirurgia,7,Obstrução intestinal,7,230,3.0
+Cirurgia,8,Trauma cranioencefálico,7,230,3.0
+Cirurgia,9,Câncer colorretal,6,230,2.6
+Cirurgia,10,Diverticulite,6,230,2.6
+Cirurgia,11,Doenças orificiais,6,230,2.6
+Cirurgia,12,Cirurgia bariátrica,5,230,2.2
+Cirurgia,13,Câncer de tireoide,5,230,2.2
+Cirurgia,14,Colangite,5,230,2.2
+Cirurgia,15,Trauma raquimedular,5,230,2.2
+Cirurgia,16,Trauma urológico,5,230,2.2
+Cirurgia,17,Melanoma,4,230,1.7
+Cirurgia,18,Feridas,4,230,1.7
+Cirurgia,19,Câncer de pâncreas,4,230,1.7
+Cirurgia,20,Tumores de testículo,4,230,1.7
+Cirurgia,21,Anestesia,3,230,1.3
+Cirurgia,22,Ortopedia pediátrica,3,230,1.3
+Cirurgia,23,Câncer de esôfago,3,230,1.3
+Cirurgia,24,Litíase urinária,3,230,1.3
+Cirurgia,25,Apendicite aguda,3,230,1.3
+Cirurgia,26,Trauma abdominal,3,230,1.3
+Cirurgia,27,Abdome agudo inflamatório,3,230,1.3
+Cirurgia,28,Icterícia obstrutiva,3,230,1.3
+Cirurgia,29,Anestesia local,3,230,1.3
+Cirurgia,30,Procedimentos,3,230,1.3
 Ginecologia e Obstetrícia,1,Infecções na gestação,16,286,5.6
 Ginecologia e Obstetrícia,2,Rastreamento do câncer de colo,16,286,5.6
 Ginecologia e Obstetrícia,3,Anticoncepção,15,286,5.2
@@ -209,63 +209,63 @@ Ginecologia e Obstetrícia,27,Restrição de crescimento fetal,3,286,1.0
 Ginecologia e Obstetrícia,28,Trombofilias na gestação,3,286,1.0
 Ginecologia e Obstetrícia,29,Endometriose,3,286,1.0
 Ginecologia e Obstetrícia,30,Sangramento pós-menopausa,3,286,1.0
-Pediatria,1,Imunizações,16,262,6.1
-Pediatria,2,Pneumonia na infância,7,262,2.7
-Pediatria,3,Cetoacidose diabética,6,262,2.3
-Pediatria,4,Intoxicações exógenas,6,262,2.3
-Pediatria,5,Bronquiolite,6,262,2.3
-Pediatria,6,Doenças exantemáticas,6,262,2.3
-Pediatria,7,Icterícia neonatal,6,262,2.3
-Pediatria,8,Violência contra criança e adolescente,5,262,1.9
-Pediatria,9,Tumores sólidos da infância,5,262,1.9
-Pediatria,10,Anemias,5,262,1.9
-Pediatria,11,Reanimação neonatal,4,262,1.5
-Pediatria,12,Ectoparasitoses,4,262,1.5
-Pediatria,13,Vasculites,4,262,1.5
-Pediatria,14,Diarreia aguda,4,262,1.5
-Pediatria,15,Doença falciforme,4,262,1.5
-Pediatria,16,Aleitamento materno,4,262,1.5
-Pediatria,17,Leucemias,4,262,1.5
-Pediatria,18,Puberdade,4,262,1.5
-Pediatria,19,Crescimento,4,262,1.5
-Pediatria,20,Desenvolvimento neuropsicomotor,4,262,1.5
-Pediatria,21,Crise febril,4,262,1.5
-Pediatria,22,Asma,4,262,1.5
-Pediatria,23,Triagem neonatal,4,262,1.5
-Pediatria,24,Laringotraqueíte (crupe),3,262,1.1
-Pediatria,25,Doença de Kawasaki,3,262,1.1
-Pediatria,26,Infecções congênitas,3,262,1.1
-Pediatria,27,Sopros cardíacos,3,262,1.1
-Pediatria,28,Baixa estatura,3,262,1.1
-Pediatria,29,Obesidade infantil,3,262,1.1
-Pediatria,30,Transtorno do espectro autista,3,262,1.1
-Preventiva,1,Tuberculose,10,250,4.0
-Preventiva,2,Testes diagnósticos,7,250,2.8
-Preventiva,3,Desenhos de estudo,7,250,2.8
-Preventiva,4,Intoxicações ocupacionais,6,250,2.4
-Preventiva,5,Sigilo médico,6,250,2.4
-Preventiva,6,Saúde de populações específicas,6,250,2.4
-Preventiva,7,Indicadores de saúde,5,250,2.0
-Preventiva,8,Abordagem centrada na pessoa,5,250,2.0
-Preventiva,9,Declaração de óbito,5,250,2.0
-Preventiva,10,"Autonomia, consentimento e recusa terapêutica",5,250,2.0
-Preventiva,11,Organização e atributos da APS,5,250,2.0
-Preventiva,12,Exercício profissional e CEM,5,250,2.0
-Preventiva,13,Imunizações,5,250,2.0
-Preventiva,14,Legislação do SUS,4,250,1.6
-Preventiva,15,Níveis de prevenção,4,250,1.6
-Preventiva,16,Saúde ambiental e mudanças climáticas,4,250,1.6
-Preventiva,17,Princípios do SUS,4,250,1.6
-Preventiva,18,Rastreamento no adulto,4,250,1.6
-Preventiva,19,Pneumoconioses,4,250,1.6
-Preventiva,20,Abordagem familiar,4,250,1.6
-Preventiva,21,IST/HIV na APS,4,250,1.6
-Preventiva,22,Lombalgia na APS,4,250,1.6
-Preventiva,23,Saúde da população LGBTQIA+,4,250,1.6
-Preventiva,24,Controle social,4,250,1.6
-Preventiva,25,Comunicação de diagnóstico e más notícias,3,250,1.2
-Preventiva,26,Atendimento ao adolescente,3,250,1.2
-Preventiva,27,Interpretação de dados epidemiológicos,3,250,1.2
-Preventiva,28,Bioética,3,250,1.2
-Preventiva,29,Determinantes sociais da saúde,3,250,1.2
-Preventiva,30,Rastreamento do câncer de próstata,3,250,1.2
+Pediatria,1,Imunizações,16,263,6.1
+Pediatria,2,Pneumonia na infância,7,263,2.7
+Pediatria,3,Cetoacidose diabética,6,263,2.3
+Pediatria,4,Intoxicações exógenas,6,263,2.3
+Pediatria,5,Bronquiolite,6,263,2.3
+Pediatria,6,Doenças exantemáticas,6,263,2.3
+Pediatria,7,Icterícia neonatal,6,263,2.3
+Pediatria,8,Violência contra criança e adolescente,5,263,1.9
+Pediatria,9,Tumores sólidos da infância,5,263,1.9
+Pediatria,10,Anemias,5,263,1.9
+Pediatria,11,Reanimação neonatal,4,263,1.5
+Pediatria,12,Ectoparasitoses,4,263,1.5
+Pediatria,13,Vasculites,4,263,1.5
+Pediatria,14,Diarreia aguda,4,263,1.5
+Pediatria,15,Doença falciforme,4,263,1.5
+Pediatria,16,Aleitamento materno,4,263,1.5
+Pediatria,17,Leucemias,4,263,1.5
+Pediatria,18,Puberdade,4,263,1.5
+Pediatria,19,Crescimento,4,263,1.5
+Pediatria,20,Desenvolvimento neuropsicomotor,4,263,1.5
+Pediatria,21,Crise febril,4,263,1.5
+Pediatria,22,Asma,4,263,1.5
+Pediatria,23,Triagem neonatal,4,263,1.5
+Pediatria,24,Laringotraqueíte (crupe),3,263,1.1
+Pediatria,25,Doença de Kawasaki,3,263,1.1
+Pediatria,26,Infecções congênitas,3,263,1.1
+Pediatria,27,Sopros cardíacos,3,263,1.1
+Pediatria,28,Baixa estatura,3,263,1.1
+Pediatria,29,Obesidade infantil,3,263,1.1
+Pediatria,30,Transtorno do espectro autista,3,263,1.1
+Preventiva,1,Tuberculose,10,251,4.0
+Preventiva,2,Testes diagnósticos,7,251,2.8
+Preventiva,3,Desenhos de estudo,7,251,2.8
+Preventiva,4,Intoxicações ocupacionais,6,251,2.4
+Preventiva,5,Sigilo médico,6,251,2.4
+Preventiva,6,Saúde de populações específicas,6,251,2.4
+Preventiva,7,Indicadores de saúde,5,251,2.0
+Preventiva,8,Abordagem centrada na pessoa,5,251,2.0
+Preventiva,9,Declaração de óbito,5,251,2.0
+Preventiva,10,"Autonomia, consentimento e recusa terapêutica",5,251,2.0
+Preventiva,11,Organização e atributos da APS,5,251,2.0
+Preventiva,12,Exercício profissional e CEM,5,251,2.0
+Preventiva,13,Imunizações,5,251,2.0
+Preventiva,14,Legislação do SUS,4,251,1.6
+Preventiva,15,Níveis de prevenção,4,251,1.6
+Preventiva,16,Saúde ambiental e mudanças climáticas,4,251,1.6
+Preventiva,17,Princípios do SUS,4,251,1.6
+Preventiva,18,Rastreamento no adulto,4,251,1.6
+Preventiva,19,Pneumoconioses,4,251,1.6
+Preventiva,20,Abordagem familiar,4,251,1.6
+Preventiva,21,IST/HIV na APS,4,251,1.6
+Preventiva,22,Lombalgia na APS,4,251,1.6
+Preventiva,23,Saúde da população LGBTQIA+,4,251,1.6
+Preventiva,24,Controle social,4,251,1.6
+Preventiva,25,Comunicação de diagnóstico e más notícias,3,251,1.2
+Preventiva,26,Atendimento ao adolescente,3,251,1.2
+Preventiva,27,Interpretação de dados epidemiológicos,3,251,1.2
+Preventiva,28,Bioética,3,251,1.2
+Preventiva,29,Determinantes sociais da saúde,3,251,1.2
+Preventiva,30,Rastreamento do câncer de próstata,3,251,1.2

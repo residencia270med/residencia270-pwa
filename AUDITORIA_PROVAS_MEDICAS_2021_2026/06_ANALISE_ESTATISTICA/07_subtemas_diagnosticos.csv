@@ -118,6 +118,7 @@ Hemotórax,CIR,Trauma torácico,2,2,ENAMED 2026; Revalida 2025/1,0.1
 Hepatite C crônica,CM,Hepatites virais,2,2,ENARE 2024/2025; Revalida 2022/1,0.1
 Hipertireoidismo,CM,Hipertireoidismo,2,2,ENAMED 2026; Revalida 2023/1,0.1
 Hipotireoidismo gestacional,GO,Doenças da tireoide na gestação,2,2,Revalida 2024/1; Revalida 2024/2,0.1
+Hérnia femoral encarcerada,CIR,Hérnias da parede abdominal,2,2,Revalida 2022/2; Revalida 2025/2,0.1
 Hérnia inguinal indireta,CIR,Hérnia inguinal na infância,2,2,Revalida 2022/1; Revalida 2026/1,0.1
 Icterícia neonatal,PED,Icterícia neonatal,2,2,ENARE 2024/2025; Revalida 2022/2,0.1
 Infecção de ferida operatória,CIR,Infecção de sítio cirúrgico,2,2,ENAMED 2026; Revalida 2022/1,0.1
@@ -409,7 +410,6 @@ Hipotensão medicamentosa,CM,Quedas no idoso,1,1,Revalida 2022/2,0.1
 Hipotensão ortostática,CM,Quedas no idoso,1,1,ENAMED 2025,0.1
 Hipotireoidismo,CM,Hipotireoidismo,1,1,Revalida 2024/2,0.1
 Hérnia diafragmática congênita,PED,Reanimação neonatal,1,1,ENAMED 2025,0.1
-Hérnia femoral encarcerada,CIR,Hérnias da parede abdominal,1,1,Revalida 2022/2,0.1
 Hérnia incisional,CIR,Hérnias da parede abdominal,1,1,Revalida 2023/2,0.1
 IAM com supra de ST,CM,Síndromes coronarianas agudas,1,1,ENARE 2022/2023,0.1
 IAM de ventrículo direito,CM,Síndromes coronarianas agudas,1,1,Revalida 2022/1,0.1
@@ -684,6 +684,7 @@ Trombofilia gestacional,GO,Trombofilias na gestação,1,1,Revalida 2022/2,0.1
 Trombose hemorroidária,CIR,Doenças orificiais,1,1,ENARE 2024/2025,0.1
 Tuberculose miliar,PED,Tuberculose na infância,1,1,ENARE 2023/2024,0.1
 Tuberculose no HIV,CM,HIV/aids,1,1,Revalida 2022/1,0.1
+Tubulopatia com raquitismo,PED,Tubulopatias,1,1,Revalida 2025/2,0.1
 Tumor de Pancoast,CM,Câncer de pulmão,1,1,ENARE 2022/2023,0.1
 Tumor de ovário suspeito,GO,Massas anexiais,1,1,Revalida 2024/1,0.1
 Tumor em fase terminal,PED,Cuidados paliativos,1,1,Revalida 2025/1,0.1
