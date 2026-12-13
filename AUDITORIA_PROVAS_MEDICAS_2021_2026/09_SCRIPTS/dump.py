@@ -17,7 +17,7 @@ for q in qs:
         continue
     st = re.sub(r"\s+", " ", q["enunciado"]).strip()
     if len(st) > mx:
-        st = st[: mx - 250] + " […] " + st[-250:]
+        st = st[: mx // 3] + " […] " + st[-(mx - mx // 3):]
     g = gab.get(n, {})
     key = g.get("gabarito_definitivo", "?")
     alts = q["alternativas"]

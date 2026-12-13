@@ -1,0 +1,100 @@
+1|CM|Cardiologia|Emergências hipertensivas|Encefalopatia hipertensiva: TC de crânio e nitroprussiato|EM|A|I|Encefalopatia hipertensiva
+2|PREV|Políticas de saúde e SUS|Segurança do paciente|Cirurgia segura: etapa de identificação (sign in)|GS|M|I|
+3|PED|Puericultura|Prevenção de acidentes|Transporte de crianças em veículos|PR|M|I|
+4|PREV|Atenção Primária à Saúde|Saúde da mulher no climatério|Prevenção primária de osteoporose: medidas não farmacológicas|PR|A|B|
+5|PREV|Atenção Primária à Saúde|Territorialização|Divisão em microáreas por homogeneidade|GS|A|I|
+6|CM|Dermatologia|Farmacodermias|Urticária por AINE sem anafilaxia: anti-histamínico|CD|A|B|Urticária medicamentosa
+7|CIR|Urologia|Trauma urológico|Lesão de uretra: uretrocistografia retrógrada|EX|A|I|Trauma de uretra
+8|CIR|Cirurgia geral|Cirurgia bariátrica|Síndrome de dumping|DX|I|I|Síndrome de dumping
+9|PED|Adolescência|Puberdade|Telarca aos 9 anos: puberdade normal|DX|I|I|Desenvolvimento puberal normal
+10|PED|Infectologia pediátrica|Febre sem sinais localizatórios|Lactente febril com prova do laço negativa: infecção bacteriana grave|CD|A|A|Infecção bacteriana grave
+11|CIR|Cirurgia geral|Pancreatite|Pancreatite aguda: hipocalcemia (QT longo)|FS|I|I|Hipocalcemia na pancreatite
+12|CIR|Cirurgia geral|Abdome agudo vascular|Isquemia mesentérica: angio-TC|EX|A|I|Isquemia mesentérica aguda
+13|PED|Emergências pediátricas|Trauma cranioencefálico na infância|TCE leve: critérios para TC (PECARN)|EX|A|I|TCE leve pediátrico
+14|GO|Ginecologia endócrina|Climatério|Terapia hormonal de menor risco: estradiol transdérmico|CD|A|I|Síndrome climatérica
+15|GO|Ginecologia geral|Sangramento uterino anormal|SUA agudo: exames iniciais e progestágeno|CD|A|I|Sangramento uterino anormal
+16|CM|Gastroenterologia|Síndrome do intestino irritável|SII: diagnóstico|DX|I|I|Síndrome do intestino irritável
+17|CM|Gastroenterologia|Doença do refluxo gastroesofágico|DRGE com sinais de alarme/obesidade: EDA|EX|A|I|DRGE
+18|CIR|Cirurgia pediátrica|Fimose|Fimose patológica (infecções): postectomia eletiva|CD|A|B|Fimose patológica
+19|GO|Mastologia|Câncer de mama|BI-RADS 0 com massa palpável: USG|EX|A|I|Nódulo mamário palpável
+20|PREV|Políticas de saúde e SUS|Práticas integrativas|PNPIC: caráter multiprofissional|GS|M|I|
+21|CM|Endocrinologia|Hipertireoidismo|Doença de Graves: TRAb|EX|A|I|Doença de Graves
+22|CIR|Cirurgia geral|Colangite aguda|Colangite: antibioticoterapia imediata|CD|A|I|Colangite aguda
+23|PREV|Epidemiologia|Mortalidade infantil|Causas evitáveis de óbito infantil|EP|M|I|
+24|GO|Ginecologia geral|Anticoncepção|LES: elegibilidade (progestágeno isolado)|CD|A|I|Lúpus eritematoso sistêmico
+25|CM|Geriatria|Sobrecarga do cuidador|Avaliar sobrecarga do cuidador (Zarit)|GS|A|I|
+26|CM|Dermatologia|Leishmaniose tegumentar|Úlcera de bordas elevadas: antimoniato de meglumina|DX|I|I|Leishmaniose tegumentar
+27|CM|Dermatologia|Câncer de pele|Melanoma: diagnóstico pela imagem|DX|I|B|Melanoma
+28|PED|Puericultura|Alimentação no primeiro ano|Fórmula infantil na ausência materna|CD|A|I|
+29|GO|Ginecologia geral|Vulvovaginites|Candidíase: pH normal, Whiff negativo|DX|I|B|Candidíase vulvovaginal
+30|PREV|Atenção Primária à Saúde|Abordagem familiar|Ecomapa: dinâmica familiar|GS|A|I|
+31|CM|Reumatologia|Artrites|Artrite séptica (líquido sinovial >50 mil)|IE|I|I|Artrite séptica
+32|CIR|Cirurgia geral|Febre pós-operatória|Abscesso intra-abdominal pós-laparotomia: TC|EX|A|I|Infecção intra-abdominal
+33|PED|Emergências pediátricas|Desidratação e choque|Desidratação grave: 20 mL/kg SF em 30 min (plano C)|EM|A|I|Desidratação grave
+34|GO|Ginecologia oncológica|Rastreamento do câncer de colo|LSIL ≥25 anos: repetir em 6 meses|CD|M|B|LSIL
+35|PED|Puericultura|Desenvolvimento neuropsicomotor|Atraso do DNPM: referenciar com coordenação com APS|CD|A|I|Atraso do desenvolvimento
+36|CM|Psiquiatria|Transtornos ansiosos|Transtorno de ansiedade generalizada|DX|I|B|TAG
+37|CIR|Urologia|Tumores de bexiga|Hematúria em tabagista: tumor urotelial|EX|A|I|Carcinoma urotelial
+38|PREV|Ética e legislação médica|Sigilo médico|Anticoncepção na adolescente sem os pais|ET|A|I|
+39|GO|Ginecologia geral|Massas anexiais|Cisto de corpo lúteo hemorrágico estável: observação|CD|A|I|Cisto hemorrágico
+40|PREV|Políticas de saúde e SUS|Planejamento em saúde|Plano municipal: ampliação da APS integrada|GS|A|I|
+41|CM|Nefrologia|Síndromes glomerulares|Síndrome nefrótica por nefrite lúpica|DX|I|I|Nefrite lúpica
+42|CIR|Urologia|Fístulas urogenitais|Fístula ureterovaginal pós-histerectomia|DX|I|A|Fístula ureterovaginal
+43|PED|Reumatologia pediátrica|Vasculites|Vasculite por IgA com acometimento renal|DX|I|I|Vasculite por IgA
+44|GO|Ginecologia endócrina|Climatério|Hipertrigliceridemia: trocar estrogênio oral por transdérmico|CD|A|A|Climatério com dislipidemia
+45|PREV|Saúde do trabalhador|Pneumoconioses|Asbestose: exposição na construção civil|DX|I|B|Asbestose
+46|CM|Neurologia|Cefaleias|Cefaleia em adolescente: sinais de alarme|DX|I|I|Cefaleia primária
+47|CM|Oftalmologia|Urgências oftalmológicas|Queimadura química ocular: irrigação abundante|EM|A|B|Queimadura química ocular
+48|PED|Endocrinologia pediátrica|Baixa estatura|Teste de GH: interpretação|IE|I|A|Baixa estatura
+49|GO|Mastologia|Rastreamento do câncer de mama|35 anos sem alto risco: exame clínico, sem mamografia|PR|A|I|
+50|CM|Endocrinologia|Diabetes mellitus|Cetoacidose: hidratação inicial com SF 0,9%|EM|M|B|Cetoacidose diabética
+51|CM|Toxicologia|Intoxicações exógenas|Síndrome colinérgica por organofosforado: atropina|EM|A|I|Intoxicação por organofosforado
+52|CM|Oncologia|Metástases ósseas|Lesões líticas em coluna com história de câncer de mama: metástase|DX|I|B|Metástase óssea
+53|PED|Hematologia pediátrica|Neutropenia febril|Neutropenia febril em LLA: hemograma e culturas|EX|A|I|Neutropenia febril
+54|GO|Obstetrícia|Infecções na gestação|Profilaxia intraparto para EGB: indicações|PR|A|I|Prevenção de sepse neonatal por EGB
+55|PREV|Políticas de saúde e SUS|Princípios do SUS|Acessibilidade e gestão (charge)|FS|I|I|
+56|PREV|Atenção Primária à Saúde|Lombalgia na APS|Lombalgia com comprometimento neurológico: imagem|EX|A|I|Lombalgia com déficit neurológico
+57|CIR|Cirurgia geral|Hérnias da parede abdominal|Hérnia incisional em obesa: perda ponderal antes da cirurgia|CD|A|I|Hérnia incisional
+58|PED|Genética|Síndrome de Down|RN com Down: rastreio de cardiopatia (eco)|EX|A|I|Síndrome de Down
+59|GO|Obstetrícia|Síndromes hipertensivas da gestação|Pré-eclâmpsia com sinais de gravidade a 35 semanas: interrupção|CD|A|I|Pré-eclâmpsia grave
+60|PREV|Vigilância em saúde|Arboviroses|Chikungunya: manejo, notificação e busca ativa|GS|A|I|Chikungunya
+61|PED|Infectologia pediátrica|Mononucleose|Mononucleose: sorologia para EBV|EX|A|B|Mononucleose infecciosa
+62|CIR|Trauma|Via aérea no trauma|Trauma de face grave: cricotireoidostomia|EM|A|I|Trauma de face
+63|PED|Neonatologia|Desconforto respiratório do RN|Taquipneia transitória: evolução radiológica|IE|I|I|Taquipneia transitória do RN
+64|GO|Obstetrícia|Hemorragia pós-parto|HPP: ácido tranexâmico precoce + uterotônicos|EM|A|I|Hemorragia pós-parto
+65|PREV|Atenção Primária à Saúde|Tuberculose|Consultório na Rua: TB sensível e tratamento diretamente observado|CD|A|I|Tuberculose pulmonar
+66|CM|Infectologia|Leptospirose|Leptospirose: microaglutinação|EX|A|I|Leptospirose
+67|CIR|Trauma|Trauma torácico|PCR traumática com sinais de tamponamento|EM|A|A|Tamponamento cardíaco traumático
+68|PREV|Ética e legislação médica|ECA e direitos da criança|Recusa vacinal dos pais: Conselho Tutelar|ET|A|I|
+69|PREV|Ética e legislação médica|Direitos da gestante|Lei do acompanhante no parto|ET|M|B|
+70|PED|Imunizações|Calendário vacinal do adolescente|Esquema para adolescente sem cartão|PR|A|I|
+71|CM|Hematologia|Mieloma múltiplo|Lesões ósseas e sonolência (hipercalcemia): mielograma|DX|I|I|Mieloma múltiplo
+72|CIR|Coloproctologia|Doenças orificiais|Fissura anal posterior|DX|I|B|Fissura anal
+73|PED|Emergências pediátricas|Parada cardiorrespiratória pediátrica|PCR com via aérea avançada: compressões contínuas e ventilação|EM|A|I|PCR pediátrica
+74|GO|Obstetrícia|Infecções na gestação|Febre na gestação de 30 semanas: avaliação obstétrica urgente|CD|A|I|Febre na gestação
+75|PREV|Atenção Primária à Saúde|Saúde da criança na APS|Atribuições do ACS na saúde da criança|GS|M|I|
+76|CM|Cardiologia|Arritmias|Taquicardia ventricular instável com pulso: cardioversão|EM|A|I|Taquicardia ventricular
+77|CIR|Cirurgia vascular|Doença arterial periférica|Úlcera arterial: insuficiência arterial crônica|DX|I|I|Úlcera arterial
+78|CIR|Cirurgia pediátrica|Doença de Hirschsprung|Enema opaco com retenção de bário|EX|A|I|Doença de Hirschsprung
+79|GO|Obstetrícia|Pré-natal|Estática fetal e altura uterina|IE|I|B|
+80|PREV|Vigilância em saúde|Febre amarela|Caso suspeito: notificação imediata e IgM ELISA|GS|A|I|Febre amarela
+81|CM|Gastroenterologia|Cirrose e complicações|Peritonite bacteriana espontânea: ceftriaxona|CD|A|I|PBE
+82|CIR|Trauma|Trauma raquimedular|Lesão cervical baixa (C7): nível motor|FS|I|A|Trauma raquimedular cervical
+83|PED|Neonatologia|Icterícia neonatal|Hiperbilirrubinemia grave: fototerapia intensiva e preparo para EST|EM|A|A|Hiperbilirrubinemia neonatal grave
+84|GO|Obstetrícia|Vitalidade fetal|Cardiotocografia antes de 32 semanas: limitações|FS|M|I|
+85|PREV|Políticas de saúde e SUS|Controle social|Conselho Local de Saúde|GS|M|I|
+86|CM|Endocrinologia|Diabetes mellitus|Nefropatia diabética incipiente: albuminúria persistente|EX|M|I|Doença renal do diabetes
+87|CM|Oftalmologia|Glaucoma|Glaucoma: pressão intraocular e amitriptilina|DX|I|A|Glaucoma de ângulo fechado
+88|CIR|Ortopedia|Deformidades da coluna|Escoliose: radiografia panorâmica|EX|A|I|Escoliose
+89|GO|Obstetrícia|Pré-natal|Datação da gestação: CCN até 12 semanas|FS|M|B|
+90|PREV|Atenção Primária à Saúde|Lombalgia na APS|Lombalgia mecânica: tratamento conservador|CD|A|B|Lombalgia mecânica
+91|CIR|Urologia|Litíase urinária|Pielonefrite obstrutiva com sepse: descompressão urológica|EM|A|A|Pielonefrite obstrutiva
+92|CIR|Urologia|Tumores de testículo|Hidrocele reacional a tumor: USG de bolsa|EX|A|I|Câncer de testículo
+93|CM|Toxicologia|Intoxicações exógenas|Intoxicação medicamentosa em adolescente: manejo|EM|A|I|Tentativa de suicídio por intoxicação
+94|GO|Obstetrícia|Prematuridade|Fatores de risco de parto pré-termo|FS|M|B|
+95|PREV|Políticas de saúde e SUS|Saúde suplementar|Atuação do MFC na saúde suplementar|GS|M|I|
+96|CM|Pneumologia|Abscesso pulmonar|Abscesso pulmonar: antibiótico empírico|DX|I|I|Abscesso pulmonar
+97|CIR|Cirurgia geral|Cirurgia bariátrica|Indicação de bariátrica: encaminhamento|CD|A|I|Obesidade grave
+98|PED|Genética|Deficiência intelectual|X frágil: sequenciamento genético|EX|A|A|Síndrome do X frágil
+99|GO|Obstetrícia|Rotura prematura de membranas|RPM: diagnóstico clínico|DX|I|B|Rotura de membranas
+100|PREV|Atenção Primária à Saúde|Infecções sexualmente transmissíveis|TR de sífilis reagente: VDRL, notificação e testagem|CD|A|I|Sífilis

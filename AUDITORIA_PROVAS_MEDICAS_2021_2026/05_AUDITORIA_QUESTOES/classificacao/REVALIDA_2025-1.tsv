@@ -1,0 +1,100 @@
+1|CM|Cardiologia|Arritmias|Bradiarritmia (BAV avançado) estável no ECG: marca-passo transcutâneo de prontidão|IE|I|A|Bloqueio atrioventricular
+2|CIR|Cirurgia geral|Abdome agudo perfurativo|Úlcera péptica perfurada: pneumoperitônio na TC|DX|I|I|Úlcera gástrica perfurada
+3|PED|Endocrinologia pediátrica|Puberdade precoce|Puberdade precoce central x telarca precoce isolada (idade óssea)|DX|I|I|Puberdade precoce central
+4|GO|Obstetrícia|Hemorragias da primeira metade da gestação|Ameaça de aborto: diagnóstico e conduta|DX|I|B|Ameaça de abortamento
+5|PREV|Vigilância em saúde|Surtos em populações institucionalizadas|Escabiose em presídio: higiene ambiental e ivermectina|CD|A|I|Surto de escabiose
+6|CM|Gastroenterologia|Helicobacter pylori|Falha de erradicação: esquema quádruplo com bismuto|CD|A|A|H. pylori refratário
+7|CIR|Trauma|Via aérea no trauma|Hipoxemia refratária: via aérea definitiva|EM|A|I|Insuficiência respiratória no trauma
+8|PED|Cirurgia pediátrica|Abdome agudo na infância|Apendicite: sinal de peritonite como indicação cirúrgica|DX|I|B|Apendicite aguda
+9|GO|Obstetrícia|Síndromes hipertensivas da gestação|HAS crônica: trocar BRA por metildopa, AAS e lesão de órgão-alvo|CD|A|I|HAS crônica gestacional
+10|PREV|Ética e legislação médica|Aborto legal|Gestação indesejada sem violência: informação, sigilo e redução de danos|ET|A|A|
+11|CM|Pneumologia|Tabagismo|Cessação: terapia comportamental + reposição de nicotina|CD|A|B|Tabagismo
+12|PED|Neonatologia|Malformações do trato digestivo|Atresia de esôfago (polidrâmnio)|DX|I|B|Atresia de esôfago
+13|PED|Neonatologia|Perda de peso neonatal|Perda ponderal fisiológica (5%)|IE|A|B|
+14|GO|Ginecologia endócrina|Climatério|Menopausa cirúrgica com endometriose: terapia estroprogestativa|CD|A|A|Menopausa cirúrgica
+15|PED|Violência na infância e adolescência|Abuso sexual infantil|Registro, notificação SINAN e Conselho Tutelar|ET|A|I|Suspeita de abuso sexual
+16|CM|Psiquiatria|Transtornos por uso de substâncias|Delirium tremens: benzodiazepínico IV|EM|A|I|Delirium tremens
+17|CIR|Cirurgia geral|Pré-operatório|Jejum pré-anestésico (sólidos 6–8h, líquidos claros 2h)|CD|M|B|
+18|PED|Neonatologia|Triagem neonatal|Teste do pezinho após 28 dias: exceção|PR|M|I|
+19|GO|Obstetrícia|Vitalidade fetal intraparto|Desaceleração/bradicardia transitória: medidas de ressuscitação intrauterina|CD|A|I|Alteração da FCF intraparto
+20|PREV|Atenção Primária à Saúde|Abordagem comportamental|Estágios de mudança: contemplação|FS|I|I|
+21|CM|Pneumologia|DPOC|Classificação GOLD espirométrica (VEF1)|IE|A|I|DPOC
+22|CM|Oftalmologia|Urgências oftalmológicas|Trauma ocular aberto: escudo rígido e antibiótico sistêmico|EM|A|I|Perfuração ocular
+23|PED|Infectologia pediátrica|Infecções congênitas|STORCH: achados característicos|DX|M|A|Infecções congênitas
+24|GO|Obstetrícia|Hemorragias da segunda metade da gestação|DPP com instabilidade: estabilizar e cesárea imediata|EM|A|I|Descolamento prematuro de placenta
+25|PREV|Atenção Primária à Saúde|Saúde de populações específicas|Povos ciganos/Romani: especificidades|GS|M|I|
+26|CM|Pneumologia|DPOC|Exacerbação grave: corticoide sistêmico e internação|EM|A|I|Exacerbação de DPOC
+27|CIR|Cirurgia geral|Abdome agudo inflamatório|Apendicite: sinal de McBurney|DX|I|B|Apendicite aguda
+28|PED|Imunizações|Imunobiológicos especiais|Palivizumabe em prematuro/cardiopata|PR|A|I|Prevenção de VSR
+29|GO|Obstetrícia|Infecções na gestação|Dengue na gestante com plaquetopenia: internação|CD|A|I|Dengue na gestação
+30|PREV|Atenção Primária à Saúde|Saúde ambiental e mudanças climáticas|Poluição e promoção da saúde|PR|M|I|
+31|PREV|Atenção Primária à Saúde|Tuberculose|TRM com resistência à rifampicina: novo TRM, cultura e referência|CD|A|A|TB resistente à rifampicina
+32|PREV|Ética e legislação médica|Código de Ética Médica|Negligência, imprudência e imperícia|ET|A|I|
+33|PED|Puericultura|Aleitamento materno|Ordenha e conservação do leite materno|PR|M|I|
+34|PED|Adolescência|Puberdade|Orientação sobre menarca e contracepção na adolescente|CD|A|I|
+35|PREV|Atenção Primária à Saúde|Saúde de populações específicas|Saúde indígena e ribeirinha: práticas tradicionais e participação|GS|A|I|
+36|CM|Infectologia|Influenza|Pneumonia viral por influenza: oseltamivir|CD|A|I|Influenza com pneumonia
+37|PREV|Ética e legislação médica|Doação de órgãos|Consentimento familiar (Lei 9.434)|ET|M|I|
+38|PED|Puericultura|Alimentação complementar|Introdução alimentar aos 6 meses|CD|M|B|
+39|GO|Ginecologia geral|Vulvovaginites|Vaginose bacteriana: critérios de Amsel e metronidazol|DX|I|B|Vaginose bacteriana
+40|PREV|Atenção Primária à Saúde|Lombalgia na APS|Lombalgia sem sinais de alerta: sem exames, AINE e exercício|CD|A|B|Lombalgia mecânica
+41|PREV|Atenção Primária à Saúde|Infecções sexualmente transmissíveis|Sífilis secundária: VDRL|EX|A|I|Sífilis
+42|CIR|Cirurgia geral|Pós-operatório|Protocolos ERAS/ACERTO: dieta oral precoce|CD|M|I|
+43|PED|Pneumologia pediátrica|Pneumonias na infância|Pneumonia grave com hipoxemia: internação, O2 e antibiótico IV|EM|A|I|Pneumonia grave
+44|GO|Obstetrícia|Aloimunização Rh|Coombs indireto positivo: pré-natal de alto risco|CD|A|I|Aloimunização Rh
+45|PREV|Epidemiologia|Desenhos de estudo|Estudo transversal|EP|M|B|
+46|CM|Reumatologia|Artrite reumatoide|AR soronegativa: metotrexato|DX|I|I|Artrite reumatoide
+47|CIR|Trauma|Atendimento inicial ao politraumatizado (ATLS)|XABCDE: controle de hemorragia exsanguinante (torniquete)|EM|A|I|Amputação traumática com choque
+48|PED|Endocrinologia pediátrica|Obesidade infantil|Obesidade e acantose nigricans: mudança de estilo de vida|DX|I|B|Obesidade infantil
+49|CM|Endocrinologia|Osteoporose|Osteoporose induzida por corticoide: bisfosfonato, cálcio e vitamina D|CD|A|I|Osteoporose
+50|PREV|Vigilância em saúde|Esquistossomose|Kato-Katz positivo: praziquantel e notificação|CD|A|I|Esquistossomose
+51|CM|Infectologia|Arboviroses|Dengue com sinais de alarme (grupo C): hidratação venosa e internação|PG|A|I|Dengue
+52|CIR|Cirurgia geral|Icterícia obstrutiva|Coledocolitíase confirmada: CPRE|CD|A|I|Coledocolitíase
+53|PED|Hematologia pediátrica|Anemias|Anemia macrocítica carencial: ferro e B12|CD|A|I|Anemia carencial
+54|GO|Ginecologia geral|Sangramento uterino anormal|SUA sem instabilidade: USG transvaginal na APS|EX|A|I|Sangramento uterino anormal
+55|PREV|Atenção Primária à Saúde|Rastreamento do câncer colorretal|Rastreio no SUS: pesquisa de sangue oculto|PR|A|I|
+56|PREV|Vigilância em saúde|Raiva|Agressão por herbívoro (boi): esquema vacinal completo|PR|A|I|Agressão por animal de produção
+57|CIR|Trauma|Trauma torácico|Hemotórax por PAF: drenagem no 5º EIC|EM|A|I|Hemotórax
+58|PED|Pneumologia pediátrica|Asma|Asma persistente: corticoide inalatório + LABA|CD|A|I|Asma persistente
+59|GO|Mastologia|Rastreamento do câncer de mama|Alto risco familiar: mamografia a partir dos 35 anos|PR|A|I|
+60|PED|Puericultura|Desenvolvimento neuropsicomotor|Sinais de alerta de TEA: valorizar queixa materna e investigar|CD|A|I|Atraso do desenvolvimento
+61|CM|Cardiologia|Endocardite infecciosa|Endocardite: hemorragias subungueais e sopro|DX|I|B|Endocardite infecciosa
+62|PREV|Ética e legislação médica|Declaração de óbito|Morte por causa externa tardia: IML|ET|A|I|Óbito pós-trauma
+63|PED|Gastroenterologia pediátrica|Constipação intestinal|Fecaloma: desimpactação com enema/PEG|CD|A|I|Constipação funcional
+64|GO|Obstetrícia|Via de parto|Cesárea a pedido: a partir de 39 semanas|ET|A|I|
+65|GO|Ginecologia geral|Anticoncepção|DIU de cobre pós-parto (4–6 semanas) e mecanismo de ação|FS|M|I|
+66|CM|Cardiologia|Hipertensão arterial sistêmica|HAS com albuminúria: IECA|CD|A|B|HAS com nefropatia
+67|CIR|Cirurgia pediátrica|Massas cervicais|Cisto tireoglosso|DX|I|B|Cisto do ducto tireoglosso
+68|PED|Infectologia pediátrica|Tuberculose na infância|Contato sintomático: radiografia e prova tuberculínica|EX|A|I|Suspeita de TB pulmonar infantil
+69|GO|Obstetrícia|Prematuridade|Antecedente de parto prematuro: progesterona vaginal|PR|A|I|Risco de parto prematuro
+70|GO|Obstetrícia|Síndromes hipertensivas da gestação|Pré-eclâmpsia na UBS: estabilizar e acionar SAMU|EM|A|I|Pré-eclâmpsia
+71|CM|Reumatologia|Espondiloartrites|Lombalgia inflamatória: provas inflamatórias e RM de sacroilíacas|EX|A|I|Espondiloartrite axial
+72|PED|Gastroenterologia pediátrica|Colestase neonatal|Atresia de vias biliares: encaminhamento urgente|DX|I|I|Atresia biliar
+73|PED|Infectologia pediátrica|Doenças exantemáticas|Exantema súbito: diagnóstico clínico|DX|I|B|Exantema súbito
+74|GO|Ginecologia geral|Massas anexiais|Cisto ovariano simples: repetir USG|CD|A|B|Cisto ovariano funcional
+75|GO|Mastologia|Câncer de mama|Nódulo mamário na gestação: USG ± mamografia|EX|A|I|Nódulo mamário gestacional
+76|CM|Dermatologia|Câncer de pele|Melanoma: lesão pigmentada em crescimento|DX|I|B|Melanoma
+77|CIR|Trauma|Atendimento inicial ao politraumatizado (ATLS)|Prioridade: via aérea|EM|M|B|Politrauma
+78|PED|Reumatologia pediátrica|Vasculites|Púrpura de Henoch-Schönlein (vasculite por IgA)|DX|I|B|Vasculite por IgA
+79|GO|Mastologia|Mastite e abscesso mamário|Abscesso com flutuação: drenagem cirúrgica e manter amamentação|CD|A|I|Abscesso mamário puerperal
+80|PED|Imunizações|Calendário vacinal do adolescente|HPV: faixa etária e dose única|PR|M|I|
+81|CIR|Cirurgia geral|Pancreatite|Pancreatite crônica alcoólica: TC e manejo da dor|EX|A|I|Pancreatite crônica
+82|CIR|Urologia|Trauma urológico|Trauma de uretra (hematoma em asa de borboleta): cistostomia|EM|A|I|Lesão de uretra
+83|PED|Hematologia pediátrica|Anemias|Falha do tratamento da anemia ferropriva: subdose e dieta|CD|A|I|Anemia ferropriva
+84|GO|Obstetrícia|Hemorragias da primeira metade da gestação|Gravidez ectópica íntegra: critérios para metotrexato|CD|A|I|Gestação ectópica
+85|PREV|Atenção Primária à Saúde|Violência contra a pessoa idosa|Negligência em ILPI: violência institucional|ET|A|I|
+86|CM|Cuidados paliativos|Controle de sintomas|Dispneia em fim de vida com diretiva antecipada: morfina|ET|A|A|Fim de vida
+87|PED|Otorrinolaringologia pediátrica|Corpo estranho|Corpo estranho nasal (bateria): remoção imediata|EM|A|I|Corpo estranho nasal
+88|PED|Hematologia pediátrica|Leucemias|LLA: indicação de transplante de medula|CD|M|A|LLA
+89|GO|Ginecologia oncológica|Lesões precursoras do colo|NIC de alto grau: conização (excluir invasão)|CD|A|I|NIC 3
+90|PREV|Vigilância em saúde|Febre amarela|Dose única vigente: não reforçar|PR|M|I|
+91|CIR|Cirurgia geral|Pós-operatório|Íleo pós-operatório por hipocalemia|FS|I|I|Íleo adinâmico
+92|CIR|Urologia|Hiperplasia prostática benigna|Falha do tratamento clínico: RTU de próstata|CD|A|I|HPB
+93|PED|Cuidados paliativos pediátricos|Fim de vida|Criança oncológica terminal: opioides e não reanimação|ET|A|A|Tumor em fase terminal
+94|PREV|Ética e legislação médica|Comunicação de más notícias|Recusa de exame: informar risco de câncer|ET|A|I|Sangramento pós-menopausa
+95|PREV|Vigilância em saúde|Imunizações: evidências e políticas|Hesitação vacinal e desinformação|PR|A|I|
+96|PREV|Ética e legislação médica|Recusa terapêutica|Testemunha de Jeová adulto: respeitar autonomia|ET|A|I|
+97|CIR|Cirurgia geral|Doença do refluxo gastroesofágico|Estenose péptica: dilatação endoscópica e IBP|CD|A|I|Estenose péptica de esôfago
+98|PREV|Ética e legislação médica|Recusa terapêutica|Menor em risco de vida: transfundir|ET|A|I|
+99|GO|Ginecologia oncológica|Sangramento pós-menopausa|Tamoxifeno com endométrio espessado: estudo histológico|EX|A|I|Espessamento endometrial por tamoxifeno
+100|PREV|Epidemiologia|Testes diagnósticos|Cálculo de sensibilidade|EP|A|B|

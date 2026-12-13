@@ -1,0 +1,100 @@
+1|CIR|Urologia|Litíase urinária|Cólica nefrética: analgesia e hidratação|DX|I|B|Litíase renal
+2|CIR|Cirurgia vascular|Insuficiência venosa crônica|Úlcera venosa: compressão elástica e elevação|CD|A|I|Úlcera venosa
+3|CM|Cardiologia|Parada cardiorrespiratória|AESP: RCP contínua, epinefrina e via aérea|EM|A|I|PCR em AESP
+4|GO|Obstetrícia|Pré-natal|Manobras de Leopold: situação e apresentação|FS|I|B|
+5|PREV|Políticas de saúde e SUS|Legislação do SUS|Lei 8.142: fundo e conselho de saúde para repasses|GS|M|I|
+6|CM|Neurologia|Neuropatias e radiculopatias|Lombociatalgia com déficit sensitivo-motor|DX|I|I|Radiculopatia lombar
+7|CIR|Urologia|Tumores renais|Massa renal sólida hipervascular: carcinoma de células renais|DX|I|B|Carcinoma de células renais
+8|PED|Neonatologia|Hipoglicemia neonatal|RN de mãe diabética/GIG: monitorar glicemia capilar|CD|A|B|Filho de mãe diabética
+9|GO|Ginecologia endócrina|Climatério|Terapia hormonal em histerectomizada: estradiol transdérmico|CD|A|I|Síndrome climatérica
+10|PREV|Políticas de saúde e SUS|Princípios do SUS|Universalidade e equidade (indicadores por quintil)|FS|I|I|
+11|CM|Cardiologia|Arritmias|FA instável: cardioversão elétrica|EM|A|I|Fibrilação atrial com instabilidade
+12|CIR|Cirurgia geral|Antibioticoprofilaxia cirúrgica|Cirurgia limpa sem tela: sem profilaxia|CD|M|B|
+13|PED|Otorrinolaringologia pediátrica|Faringoamigdalites|Faringite estreptocócica: penicilina benzatina|CD|M|B|Faringoamigdalite estreptocócica
+14|GO|Ginecologia geral|Anticoncepção|Laqueadura: Lei do planejamento familiar (informar métodos)|ET|M|I|
+15|CM|Dermatologia|Ectoparasitoses|Tungíase: retirada, anti-helmíntico e antitetânica|CD|A|I|Tungíase
+16|CIR|Trauma|Trauma cranioencefálico|Hipertensão intracraniana: tríade de Cushing|FS|I|I|TCE grave
+17|CIR|Queimados|Grande queimado|Classificação e reposição volêmica (Parkland)|CD|A|A|Queimadura de 2º grau extensa
+18|PED|Infectologia pediátrica|Arboviroses na infância|Prova do laço: técnica|EX|M|I|Dengue
+19|GO|Obstetrícia|Assistência ao parto|Fórceps: pré-requisitos|FS|M|I|
+20|PREV|Vigilância em saúde|Doença diarreica aguda|Cólera: notificação imediata|GS|M|I|Cólera
+21|CM|Gastroenterologia|Doenças do esôfago|Megaesôfago chagásico: sorologia para Chagas|EX|A|I|Megaesôfago chagásico
+22|CIR|Cirurgia geral|Fístulas digestivas|Fístula colocutânea pós-operatória: tratamento conservador|CD|A|A|Fístula enterocutânea
+23|PED|Neonatologia|Icterícia neonatal|Hemólise não imune: deficiência de G6PD|IE|I|A|Deficiência de G6PD
+24|GO|Obstetrícia|Doenças da tireoide na gestação|Hipotireoidismo na gestação: TSH mensal|CD|A|I|Hipotireoidismo gestacional
+25|PREV|Ética e legislação médica|Declaração de óbito|Morte natural em domicílio: médico assistente e sequência causal|ET|A|I|Óbito por broncopneumonia
+26|CM|Neurologia|Mielopatias|Paraparesia flácida em diabética: RM toracolombar|EX|A|A|Compressão medular
+27|CIR|Neurocirurgia|Síndrome da cauda equina|Hérnia discal com cauda equina: descompressão de urgência|EM|A|I|Síndrome da cauda equina
+28|PED|Hematologia pediátrica|Hemotransfusão|Reação febril não hemolítica|DX|I|I|Reação transfusional
+29|GO|Obstetrícia|Restrição de crescimento fetal|RCF: circunferência abdominal e Doppler|EX|M|I|Restrição de crescimento fetal
+30|PREV|Políticas de saúde e SUS|Controle social|Conselhos e conferências de saúde|GS|M|I|
+31|CM|Pneumologia|Nódulo pulmonar|Nódulo sólido de 18 mm em tabagista: TC com contraste|EX|A|I|Nódulo pulmonar suspeito
+32|CIR|Cirurgia geral|Febre pós-operatória|Febre no 1º PO: atelectasia (radiografia de tórax)|EX|A|I|Febre pós-operatória
+33|CIR|Cirurgia pediátrica|Escroto agudo|Torção testicular: encaminhamento imediato|EM|A|B|Torção testicular
+34|GO|Ginecologia oncológica|Rastreamento do câncer de colo|ASC-US ≥30 anos: repetir em 6 meses|CD|M|B|ASC-US
+35|PREV|Atenção Primária à Saúde|Níveis de atenção e prevenção|AAS pós-AVC: prevenção secundária|FS|M|B|
+36|CM|Psiquiatria|Transtornos por uso de substâncias|AUDIT positivo: orientação e naltrexona/acamprosato|CD|A|I|Uso nocivo de álcool
+37|CIR|Trauma|Via aérea no trauma|TCE com Glasgow 9: via aérea com proteção cervical|EM|A|I|TCE
+38|PREV|Atenção Primária à Saúde|Violência sexual|Profilaxia de IST não virais após violência sexual|CD|A|I|Violência sexual
+39|GO|Obstetrícia|Indução do parto|Hipertensão gestacional a termo com Bishop favorável: indução|CD|A|I|Hipertensão gestacional
+40|PREV|Saúde do trabalhador|Pneumoconioses|Asbestose: placas pleurais e fibrose|DX|I|I|Asbestose
+41|CM|Endocrinologia|Hipotireoidismo|Depressão refratária: investigar hipotireoidismo (depressão secundária)|DX|I|I|Hipotireoidismo
+42|CIR|Cirurgia oncológica|Complicações pós-operatórias|Fístula pancreática pós-Whipple: amilase no dreno|EX|A|I|Fístula pancreática
+43|PED|Hematologia pediátrica|Doença falciforme|Genética: herança do traço falciforme|FS|I|I|
+44|GO|Obstetrícia|Assistência ao parto|Avaliação da dinâmica uterina|FS|M|B|
+45|PREV|Atenção Primária à Saúde|Tuberculose|População em situação de rua: baciloscopia prioritária|EX|A|I|Sintomático respiratório
+46|CM|Cardiologia|Síndrome coronariana aguda|Dor torácica com alterações dinâmicas no ECG: manejo|EM|A|A|SCA
+47|CIR|Trauma|Trauma raquimedular|Escala ASIA: quadríceps (L3)|FS|I|A|Lesão medular lombar
+48|PED|Dermatologia pediátrica|Ectoparasitoses|Larva migrans: tiabendazol tópico|DX|I|B|Larva migrans cutânea
+49|GO|Ginecologia geral|Endometriose|Endometriose profunda: RM de pelve|EX|A|I|Endometriose profunda
+50|PREV|Políticas de saúde e SUS|Controle social|Conselho Municipal de Saúde: atribuições|GS|M|I|
+51|CM|Cardiologia|Parada cardiorrespiratória|Causas reversíveis na PCR: pneumotórax hipertensivo (descompressão)|EM|A|A|PCR por pneumotórax hipertensivo
+52|CIR|Ortopedia|Infecções osteoarticulares|Osteomielite/necrose: ressonância magnética|EX|A|I|Complicação osteoarticular pós-trauma
+53|PED|Nefrologia pediátrica|Infecção do trato urinário|ITU no RN: internação, antibiótico imediato e USG|CD|A|I|ITU neonatal
+54|GO|Obstetrícia|Diabetes na gestação|Glicemia de jejum 92–125: diagnóstico de DMG e MEV|CD|A|I|Diabetes gestacional
+55|PREV|Atenção Primária à Saúde|Tabagismo na APS|Abordagem intensiva em grupo|GS|A|I|
+56|CM|Cardiologia|Emergências hipertensivas|Encefalopatia hipertensiva: nitroprussiato IV|EM|A|I|Emergência hipertensiva
+57|CM|Gastroenterologia|Doença inflamatória intestinal|Retocolite ulcerativa: diagnóstico|DX|I|I|Retocolite ulcerativa
+58|PED|Nutrição pediátrica|Deficiências de micronutrientes|Hipovitaminose A: xeroftalmia|DX|I|B|Deficiência de vitamina A
+59|GO|Obstetrícia|Síndromes hipertensivas da gestação|Pré-eclâmpsia: internar para avaliar gravidade|CD|A|I|Pré-eclâmpsia
+60|CM|Geriatria|Paciente acamado|Visita domiciliar ao idoso acamado: conduta|CD|A|A|
+61|CM|Reumatologia|Fibromialgia|Fibromialgia: amitriptilina|CD|A|I|Fibromialgia
+62|PED|Emergências pediátricas|Queimaduras químicas|Queimadura química ocular: irrigação abundante|EM|A|B|Queimadura química ocular
+63|PED|Saúde mental infantil|TDAH|TDAH: diagnóstico clínico multidimensional|DX|I|I|TDAH
+64|GO|Ginecologia geral|Sangramento uterino anormal|SUA na adolescente: excluir gravidez|EX|A|I|Sangramento uterino anormal
+65|GO|Obstetrícia|Infecções na gestação|Zika na gestação: RT-PCR e notificação|EX|A|I|Suspeita de Zika em gestante
+66|CM|Endocrinologia|Diabetes mellitus|DM2 com DRC: iSGLT2|CD|A|I|DM2 com doença renal
+67|CIR|Urologia|Trauma urológico|Fístula vesicovaginal + lesão ureteral: reabordagem e reimplante|CD|A|A|Lesão de bexiga e ureter por PAF
+68|PED|Imunizações|Calendário vacinal da criança|Atualização das vacinas dos 15 meses|PR|M|I|
+69|PREV|Atenção Primária à Saúde|Violência sexual|Contracepção de emergência e profilaxia de IST após violência sexual|CD|A|I|Violência sexual
+70|CM|Infectologia|Malária|Malária importada: hematoscopia e antimalárico|DX|I|I|Malária
+71|PED|Infectologia pediátrica|Mononucleose|Mononucleose infecciosa: diagnóstico|DX|I|B|Mononucleose
+72|CIR|Cirurgia da mão|Lesões tendíneas|Lesão de tendão flexor: curativo e ortopedia|CD|A|I|Lesão tendínea da mão
+73|PED|Neonatologia|Icterícia neonatal|Indicação de exsanguineotransfusão (tabela)|IE|A|A|Doença hemolítica do RN
+74|GO|Ginecologia endócrina|Amenorreia primária|Investigar malformação mülleriana|DX|I|I|Amenorreia primária
+75|CIR|Coloproctologia|Câncer colorretal|Hematoquezia aos 54 anos: colonoscopia|EX|A|I|Suspeita de câncer colorretal
+76|CM|Endocrinologia|Doenças da adrenal|Feocromocitoma: metanefrinas|IE|I|I|Feocromocitoma
+77|CIR|Trauma|Trauma torácico|Pneumotórax hipertensivo: punção no 5º EIC|EM|A|I|Pneumotórax hipertensivo
+78|PED|Neonatologia|Distúrbios da diferenciação sexual|Genitália ambígua: cariótipo, hormônios e equipe multidisciplinar|CD|A|A|Distúrbio de diferenciação sexual
+79|GO|Ginecologia geral|Cervicites|Cervicite gonocócica: diagnóstico etiológico|DX|I|I|Cervicite gonocócica
+80|PREV|Epidemiologia|Indicadores de saúde|Mortalidade materna, natalidade e neonatal precoce|EP|A|I|
+81|CM|Reumatologia|Lúpus eritematoso sistêmico|LES: FAN como exame inicial|EX|A|I|Lúpus eritematoso sistêmico
+82|CM|Gastroenterologia|Hemorragia digestiva alta|HDA não varicosa com ressangramento: endoscopia terapêutica|CD|A|I|Úlcera péptica sangrante
+83|PED|Toxicologia pediátrica|Intoxicações exógenas|Paracetamol: N-acetilcisteína|FS|M|B|Intoxicação por paracetamol
+84|GO|Mastologia|Doenças benignas da mama|Cisto mamário: conduta conservadora|DX|I|I|Cisto mamário
+85|PREV|Atenção Primária à Saúde|Organização da agenda na APS|Modelos de agendamento (carve-out, acesso avançado)|GS|M|A|
+86|CM|Reumatologia|Lombalgia com sinais de alerta|Lombalgia com red flags: RM de coluna|EX|A|I|Lombalgia com sinal de alarme
+87|CIR|Cirurgia geral|Abdome agudo vascular|Isquemia mesentérica (pneumatose/gás portal): angio-TC e laparotomia|DX|I|A|Isquemia mesentérica
+88|PED|Gastroenterologia pediátrica|Diarreia aguda|Diarreia sem desidratação: plano A (zinco)|CD|A|B|Diarreia aguda
+89|GO|Ginecologia geral|Úlceras genitais|Teste rápido de sífilis positivo: VDRL|EX|A|I|Sífilis
+90|CM|Infectologia|Arboviroses|Dengue: diagnóstico epidemiológico|DX|I|B|Dengue
+91|CM|Nefrologia|Síndromes glomerulares|Síndrome nefrítica: nefropatia por IgA|DX|I|I|Nefropatia por IgA
+92|CIR|Otorrinolaringologia|Otites e complicações|Mastoidite: internação e antibiótico IV|EM|A|I|Mastoidite aguda
+93|PED|Genética|Síndrome de Down|Cariótipo: confirmação, mosaicismo e translocação|EX|M|I|Síndrome de Down
+94|GO|Obstetrícia|Hemorragias da primeira metade da gestação|Abortamento inevitável: diagnóstico|DX|I|B|Abortamento inevitável
+95|GO|Ginecologia geral|Sangramento uterino anormal|SUA estrutural (PALM): USG pélvica|EX|A|B|Sangramento uterino anormal
+96|CM|Nefrologia|Distúrbios do sódio|SIADH com hiponatremia grave sintomática: salina 3%|EM|A|A|SIADH paraneoplásica
+97|CIR|Ortopedia|Tumores ósseos|Osteossarcoma: RM e biópsia|DX|I|I|Osteossarcoma
+98|CIR|Cirurgia geral|Cirurgia bariátrica|Colelitíase após bariátrica: USG|DX|I|I|Colelitíase
+99|GO|Obstetrícia|Prematuridade|Colo curto: progesterona até 36 semanas|PR|A|I|Risco de parto prematuro
+100|PREV|Atenção Primária à Saúde|Tabagismo na APS|Abordagem em grupo|FS|M|I|

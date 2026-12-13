@@ -1,0 +1,100 @@
+1|CM|Cardiologia|Arritmias|BAV total/síncope: marca-passo definitivo|IE|I|I|Bloqueio atrioventricular total
+2|CIR|Urologia|Tumores de bexiga|Hematúria em tabagista idoso: uretrocistoscopia|EX|A|I|Carcinoma de bexiga
+3|PED|Puericultura|Alimentação complementar|Introdução de frutas in natura|CD|M|B|
+4|GO|Obstetrícia|Hemorragia pós-parto|Retenção placentária: exame da placenta e curetagem|CD|A|I|Hemorragia pós-parto por restos placentários
+5|CM|Psiquiatria|Depressão|Depressão com sintomas psicóticos e ideação: CAPS|CD|A|I|Depressão grave com psicose
+6|CM|Nefrologia|Doença renal crônica|DRC em hipertensa: adicionar IECA/BRA|CD|A|I|Doença renal crônica
+7|CIR|Cirurgia geral|Diverticulite|Diverticulite com abscesso >4 cm: antibiótico e drenagem|CD|A|I|Diverticulite Hinchey II
+8|PED|Endocrinologia pediátrica|Baixa estatura|Baixa estatura familiar|DX|I|I|Baixa estatura familiar
+9|GO|Ginecologia geral|Sangramento uterino anormal|Pólipo endometrial: histeroscopia|DX|I|I|Pólipo endometrial
+10|CM|Psiquiatria|Transtornos ansiosos|Agorafobia refratária: psicoterapia estruturada|CD|A|I|Transtorno de ansiedade com agorafobia
+11|CM|Dermatologia|Farmacodermias|Farmacodermia grave por anticonvulsivante (SSJ): diagnóstico clínico|DX|I|I|Síndrome de Stevens-Johnson
+12|CIR|Cirurgia geral|Colelitíase|Colelitíase sintomática: colecistectomia|CD|A|I|Colelitíase
+13|PED|Pneumologia pediátrica|Bronquiolite|Bronquiolite: suporte|DX|I|B|Bronquiolite viral aguda
+14|GO|Ginecologia geral|Sexualidade feminina|Dispareunia: causas|FS|M|I|
+15|PREV|Atenção Primária à Saúde|Educação em saúde|Hesitação vacinal: roda de conversa (competência cultural)|GS|A|I|
+16|CM|Endocrinologia|Dislipidemias|Rabdomiólise por fibrato associado à estatina|DX|I|A|Rabdomiólise medicamentosa
+17|CIR|Coloproctologia|Doenças orificiais|Abscesso anorretal: drenagem imediata|CD|A|B|Abscesso anorretal
+18|PED|Neonatologia|Desconforto respiratório do RN|Taquipneia transitória: fatores de risco|FS|M|I|Taquipneia transitória do RN
+19|GO|Obstetrícia|Gestação após cirurgia bariátrica|Intervalo cirurgia-concepção e riscos|FS|M|I|
+20|CM|Endocrinologia|Dislipidemias|Indicação de estatina|CD|A|I|Dislipidemia
+21|CM|Gastroenterologia|Helicobacter pylori|Diagnóstico na EDA: teste da urease|EX|M|I|Gastrite por H. pylori
+22|CIR|Cirurgia oncológica|Câncer de esôfago|Disfagia em câncer metastático: prótese endoscópica|CD|A|I|Câncer de esôfago avançado
+23|CIR|Ortopedia|Deformidades da coluna|Escoliose: ângulo de Cobb|DX|I|I|Escoliose idiopática
+24|GO|Ginecologia oncológica|Rastreamento do câncer de colo|AGC: colposcopia|CD|M|I|AGC
+25|GO|Obstetrícia|Sífilis na gestação|Sífilis latente: penicilina 3 doses|CD|A|I|Sífilis gestacional
+26|CM|Gastroenterologia|Doença inflamatória intestinal|Retocolite ulcerativa: corticoide|DX|I|I|Retocolite ulcerativa
+27|CIR|Cirurgia geral|Obstrução intestinal|Obstrução de delgado por bridas: SNG e observação|CD|A|I|Suboclusão por bridas
+28|PED|Hematologia pediátrica|Tumores sólidos da infância|Neuroblastoma (olhos de guaxinim, VMA)|DX|I|I|Neuroblastoma
+29|GO|Ginecologia geral|Massas anexiais|Torção de cisto ovariano|DX|I|I|Torção anexial
+30|PREV|Saúde do trabalhador|Dermatoses ocupacionais|Dermatite de contato ocupacional (látex)|DX|I|I|Dermatite de contato
+31|CM|Geriatria|Quedas no idoso|Prevenção de quedas: ajuste de anti-hipertensivos|CD|A|I|Hipotensão medicamentosa
+32|CIR|Coloproctologia|Câncer colorretal|Seguimento de pólipos adenomatosos avançados: colonoscopia em 3 anos|CD|M|I|Adenoma tubuloviloso
+33|PED|Neonatologia|Dermatoses neonatais|Eritema tóxico neonatal|DX|I|B|Eritema tóxico
+34|GO|Ginecologia oncológica|Lesões vulvares|Câncer de vulva: biópsia|DX|I|I|Câncer de vulva
+35|PREV|Atenção Primária à Saúde|Educação em saúde|Educação popular em saúde: problematização|GS|M|I|
+36|CM|Neurologia|Doença de Parkinson|Diagnóstico clínico-radiológico|DX|I|I|Doença de Parkinson
+37|CIR|Trauma|Atendimento pré-hospitalar|Motociclista: retirada de capacete e imobilização|EM|A|I|Trauma de motociclista
+38|CIR|Cirurgia pediátrica|Hérnia inguinal na infância|Hérnia inguinal no prematuro: cirurgia precoce|CD|A|I|Hérnia inguinal
+39|GO|Obstetrícia|Trombofilias na gestação|Deficiência de antitrombina com TVP prévia: AAS + enoxaparina plena|CD|A|A|Trombofilia gestacional
+40|CM|Dermatologia|Micoses profundas|Esporotricose linfocutânea (gato)|DX|I|B|Esporotricose
+41|CM|Hematologia|Linfomas|Linfadenopatia generalizada: biópsia|EX|A|I|Linfoma
+42|CM|Oftalmologia|Afecções palpebrais|Blefarite: Staphylococcus aureus|FS|M|B|Blefarite
+43|PED|Neurologia pediátrica|Crise febril|Crise febril: tranquilizar e acompanhar|CD|A|I|Convulsão febril
+44|GO|Mastologia|Câncer de mama|Fator prognóstico: linfonodo sentinela comprometido|PG|M|I|Câncer de mama
+45|PREV|Epidemiologia|Interpretação de dados epidemiológicos|SRAG/Covid por raça/etnia: leitura de gráficos|EP|I|I|
+46|CM|Hematologia|Tromboembolismo venoso|TVP em paciente oncológico: Doppler|EX|A|B|Trombose venosa profunda
+47|CM|Gastroenterologia|Doença do refluxo gastroesofágico|DRGE refratária ao IBP: EDA com biópsia|EX|A|I|DRGE refratária
+48|PED|Puericultura|Prevenção de acidentes|Acidentes no 1º ano: asfixia, quedas, corpo estranho|PR|M|B|
+49|PREV|Ética e legislação médica|Telemedicina|Prescrição por aplicativo em urgência (contracepção de emergência)|ET|A|I|
+50|CM|Cardiologia|Hipertensão arterial sistêmica|HAS no idoso: terapia e meta|CD|A|I|HAS estágio 2
+51|CM|Pneumologia|Câncer de pulmão|Tabagista idoso com derrame e consolidação: pneumonia pós-obstrutiva|DX|I|I|Neoplasia pulmonar com derrame pleural
+52|CM|Pneumologia|Derrame pleural|Derrame parapneumônico: toracocentese|EX|A|I|Derrame pleural parapneumônico
+53|PED|Puericultura|Imunizações|BCG sem cicatriz: não revacinar|CD|A|B|
+54|GO|Obstetrícia|Prematuridade|Prevenção de parto prematuro: progesterona vaginal|PR|A|I|Antecedente de parto prematuro
+55|CM|Infectologia|Arboviroses|Dengue com prova do laço positiva: hidratação e notificação|CD|A|I|Dengue
+56|CM|Pneumologia|Derrame pleural|Semiologia e radiografia de derrame pleural|DX|I|B|Derrame pleural
+57|CIR|Trauma|Queimaduras|Queimadura elétrica: gravidade não relacionada à lesão cutânea|FS|I|I|Queimadura elétrica
+58|PED|Neonatologia|Triagem neonatal|Teste do coraçãozinho alterado: repetir em 1 h|CD|A|I|
+59|GO|Ginecologia endócrina|Síndrome dos ovários policísticos|Fisiopatologia: relação LH/FSH|FS|M|I|SOP
+60|GO|Obstetrícia|Pré-natal|Critérios de encaminhamento ao pré-natal de alto risco|CD|A|I|
+61|CM|Psiquiatria|Transtornos ansiosos|Farmacoterapia (ISRS/IRSN)|CD|A|I|Transtorno de ansiedade
+62|CIR|Trauma|Trauma raquimedular|Exame de imagem inicial no trauma de coluna|EX|A|I|Trauma raquimedular
+63|PED|Neonatologia|Icterícia neonatal|Hiperbilirrubinemia no RN pré-termo tardio: fototerapia|CD|A|I|Icterícia neonatal
+64|PREV|Epidemiologia|Mortalidade materna|Classificação: morte materna indireta (covid)|EP|I|I|
+65|GO|Obstetrícia|Infecções no pré-natal|Toxoplasmose IgG+/IgM-: imunidade|EX|I|B|Toxoplasmose pregressa
+66|CM|Psiquiatria|Intoxicações exógenas|Intoxicação por benzodiazepínico: suporte|EM|A|I|Intoxicação por benzodiazepínico
+67|CIR|Cirurgia geral|Obstrução intestinal|Obstrução colônica com válvula ileocecal competente|EX|I|I|Obstrução intestinal baixa
+68|CIR|Cirurgia pediátrica|Estenose hipertrófica de piloro|Diagnóstico: ultrassonografia|EX|A|B|Estenose hipertrófica de piloro
+69|PREV|Ética e legislação médica|Sigilo médico|Grupos de mensagens e casos clínicos (CEM)|ET|A|I|
+70|GO|Ginecologia oncológica|Rastreamento do câncer de colo|Faixa etária e periodicidade do preventivo|PR|M|B|
+71|CM|Nefrologia|Síndrome nefrótica|Nefropatia membranosa paraneoplásica|DX|I|A|Nefropatia membranosa
+72|CM|Endocrinologia|Nódulo de tireoide|Nódulo espongiforme 1 cm: seguimento|CD|A|I|Nódulo tireoidiano benigno
+73|PED|Puericultura|Aleitamento materno|Síndrome de Down com sucção fraca: orientação|CD|A|I|Síndrome de Down
+74|GO|Obstetrícia|Síndromes hipertensivas da gestação|Critérios de gravidade da pré-eclâmpsia|DX|I|I|Pré-eclâmpsia
+75|PREV|Políticas de saúde|Saúde indígena|PNASPI: intervenção intercultural (alcoolismo)|GS|A|I|
+76|CM|Nefrologia|Terapia renal substitutiva|Reação anafilática ao óxido de etileno na hemodiálise|DX|I|A|Reação anafilactoide à hemodiálise
+77|CIR|Urologia|Tumores de testículo|Massa testicular com calcificações|DX|I|B|Tumor de testículo
+78|PED|Neonatologia|Sífilis congênita|Conduta materna em sífilis congênita|CD|A|I|Sífilis congênita
+79|GO|Obstetrícia|Cesariana|Profilaxia antibiótica em alérgica à penicilina: clindamicina|CD|A|I|
+80|PREV|Políticas de saúde|Saúde da população privada de liberdade|PNAISP|GS|M|I|
+81|CM|Neurologia|AVC isquêmico|Trombólise com rtPA|CD|A|I|AVC isquêmico agudo
+82|PREV|Atenção Primária à Saúde|Rastreamento do câncer de próstata|Idoso com comorbidades: não rastrear|PR|A|I|
+83|PREV|Ética e legislação médica|Sigilo médico|Adolescente em situação de risco: quebra de sigilo|ET|A|I|
+84|GO|Planejamento familiar|Métodos contraceptivos|Escolha do método contraceptivo|CD|A|I|
+85|PREV|Políticas de saúde|Saúde suplementar|Política Nacional de Saúde Suplementar (covid)|GS|M|I|
+86|CM|Infectologia|Arboviroses|Chikungunya crônica: metotrexato|CD|A|I|Chikungunya
+87|CM|Oftalmologia|Afecções palpebrais|Calázio|DX|I|B|Calázio
+88|PED|Emergências pediátricas|Intoxicações exógenas|Síndrome anticolinérgica por anti-histamínico|DX|I|I|Intoxicação por dexclorfeniramina
+89|GO|Obstetrícia|Restrição de crescimento fetal|Diástole zero com 35 semanas: cesariana|CD|A|A|Restrição de crescimento fetal
+90|GO|Planejamento familiar|Métodos contraceptivos|Direitos reprodutivos na APS: ACO sem exame prévio|PR|M|I|
+91|CM|Geriatria|Delirium|Delirium por infecção no idoso: internar e antibiótico|CD|A|I|Delirium
+92|CIR|Cirurgia geral|Hérnias da parede abdominal|Hérnia femoral encarcerada|DX|I|I|Hérnia femoral encarcerada
+93|PED|Emergências pediátricas|Intoxicações exógenas|Reação extrapiramidal por haloperidol|DX|I|I|Intoxicação por haloperidol
+94|GO|Ginecologia geral|Vulvovaginites|Candidíase recorrente na gestante: miconazol|CD|A|I|Candidíase vulvovaginal recorrente
+95|PREV|Atenção Primária à Saúde|Violência|Violência psicológica contra a mulher: notificação|CD|A|I|Violência doméstica
+96|CM|Reumatologia|Fibromialgia|Diagnóstico clínico|DX|I|B|Fibromialgia
+97|CIR|Cirurgia geral|Procedimentos|Punção arterial acidental: retirar e comprimir|CD|A|I|Punção arterial inadvertida
+98|PED|Nefrologia pediátrica|Síndrome nefrótica|Síndrome nefrótica: corticoide|CD|A|B|Síndrome nefrótica
+99|GO|Obstetrícia|Sífilis na gestação|Controle de cura: VDRL mensal|EX|M|B|Sífilis gestacional
+100|PED|Infectologia pediátrica|Doenças exantemáticas|Mão-pé-boca: afastamento da creche|CD|A|B|Síndrome mão-pé-boca
