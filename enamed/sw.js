@@ -1,5 +1,5 @@
 // Cache offline. Ao publicar uma nova versão, aumente o número de VERSAO.
-const VERSAO = 'enamed-v10';
+const VERSAO = 'enamed-v11';
 const ARQ = ['./', './index.html', './app.js', './dados.js', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQ))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim())));

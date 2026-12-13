@@ -104,7 +104,7 @@ async function token() {
   if (!conta) throw new Error('sem conta');
   if (Date.now() < conta.exp) return conta.at;
   try { guardaSessao(await authReq('token?grant_type=refresh_token', {refresh_token: conta.rt})); return conta.at; }
-  catch (e) { if (e.status === 400 || e.status === 401) { conta.expirou = true; gravaConta(); } throw e; }
+  catch (e) { if (e.status === 400 || e.status === 401) { conta.expirou = true; gravaConta(); portao(); } throw e; }
 }
 async function rest(metodo, caminho, corpo) {
   const r = await fetch(NUVEM.url + '/rest/v1/' + caminho, {method: metodo, headers: {apikey: NUVEM.chave, Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json', Accept: 'application/json'}, body: corpo ? JSON.stringify(corpo) : undefined});
@@ -176,13 +176,22 @@ function cartaoConta() {
     <p class="small">Conectado como <b>${esc(conta.email || '')}</b>. Tudo o que você marca aqui aparece no celular, no tablet, no app instalado e no site, em qualquer aparelho em que entrar com esta conta.</p>
     <p class="small muted" id="syncst">${esc(textoSync())}</p>
     <div class="row"><button class="btn" onclick="sincronizar()">Sincronizar agora</button><button class="btn" onclick="abrirTrocaSenha()">Trocar senha</button><button class="btn" onclick="sair()">Sair da conta</button></div></div>`;
-  return `<div class="card" id="cconta"><h2>☁️ Entrar na conta</h2>
-    <p class="small">Entre com a sua conta para ter o <b>mesmo cronograma e o mesmo progresso</b> no celular, no tablet e no computador, ao mesmo tempo. Pode ser a mesma conta do app antigo do cronograma.</p>
-    ${conta && conta.expirou ? '<p class="small" style="color:var(--warn)">Sua sessão expirou. Entre de novo; nada do que está neste aparelho se perde.</p>' : ''}
-    <div class="grid2"><div><label class="small muted" style="display:block">E-mail</label><input type="email" id="lem" autocomplete="username" inputmode="email" value="${esc((conta && conta.email) || '')}"></div>
-    <div><label class="small muted" style="display:block">Senha</label><input type="password" id="lse" autocomplete="current-password" minlength="6"></div></div>
-    <div class="row" style="margin-top:10px" id="lbts"><button class="btn pri" onclick="entrar(false,this)">Entrar</button><button class="btn" onclick="entrar(true,this)">Criar conta</button><button class="btn" onclick="esqueci(this)">Esqueci a senha</button></div>
-    <p class="tiny muted" id="lmsg" style="margin-top:8px">Sem conta, o progresso fica salvo só neste aparelho.</p></div>`;
+  return '';
+}
+// tela de entrada: o app só abre depois de entrar na conta
+function portao() {
+  const g = document.getElementById('gate'), fora = !conta || conta.expirou;
+  document.body.classList.toggle('bloq', fora);
+  if (!fora) { g.innerHTML = ''; return; }
+  if (document.getElementById('cconta')) return;   // já está na tela (não apaga o que foi digitado)
+  g.innerHTML = `<div class="gbox" id="cconta"><div class="logo glogo">🩺</div><h1>Cronograma ENAMED</h1>
+    <div class="gsub">ENARE · ENAMED · Revalida<br>Entre para ver o seu cronograma. Ele é o mesmo no celular, no tablet e no computador.</div>
+    ${conta && conta.expirou ? '<p class="small" style="color:var(--warn);text-align:center">Sua sessão expirou. Entre de novo; nada do seu progresso se perde.</p>' : ''}
+    <div class="card"><label class="small muted" style="display:block">E-mail</label><input type="email" id="lem" autocomplete="username" inputmode="email" value="${esc((conta && conta.email) || '')}">
+    <label class="small muted" style="display:block">Senha</label><input type="password" id="lse" autocomplete="current-password" minlength="6" onkeydown="if(event.key==='Enter')entrar(false,document.querySelector('#lbts .btn'))">
+    <div id="lbts"><button class="btn pri" onclick="entrar(false,this)">Entrar</button>
+    <div class="gl"><button class="btn" onclick="entrar(true,this)">Criar conta</button><button class="btn" onclick="esqueci(this)">Esqueci a senha</button></div></div>
+    <p class="tiny muted" id="lmsg" style="margin-top:10px;text-align:center"></p></div></div>`;
 }
 function destaca(bt, ocupado) {
   if (!bt) return;
@@ -204,7 +213,7 @@ async function entrar(criar, bt) {
     const mesma = conta && conta.email === email;
     guardaSessao(j, {expirou: false});
     if (!mesma) { conta.base = undefined; conta.local = temProgresso(S) ? 0 : (S.salvoEm || 0); gravaConta(); }
-    toast('Conectado ☁️'); renderCfg(); await sincronizar(); renderCfg();
+    portao(); toast('Conectado ☁️'); await sincronizar(); ir(S.plano ? 'hoje' : 'cfg');
   } catch (e) { m.textContent = traduz(e.message); destaca(bt, false); }
 }
 // "Esqueci a senha": o Supabase manda um link por e-mail; ao tocar nele, o app abre e pede a senha nova
@@ -233,7 +242,7 @@ function voltaDoEmail() {
     if (!mesma) { conta.base = undefined; conta.local = temProgresso(S) ? 0 : (S.salvoEm || 0); gravaConta(); }
     if (tipo === 'recovery') abrirTrocaSenha();
     else toast('Conectado ☁️');
-    sincronizar(); if (aba === 'cfg') renderCfg();
+    portao(); sincronizar(); ir(S.plano ? 'hoje' : 'cfg');
   }, 300);
 }
 function abrirTrocaSenha() {
@@ -256,7 +265,7 @@ function sair() {
   if (!confirm('Sair da conta neste aparelho? O progresso continua salvo aqui e na conta.')) return;
   const tok = conta && conta.at; conta = null; gravaConta();
   if (tok) fetch(NUVEM.url + '/auth/v1/logout', {method: 'POST', headers: {apikey: NUVEM.chave, Authorization: 'Bearer ' + tok}}).catch(() => {});
-  renderCfg(); toast('Você saiu da conta');
+  portao(); renderCfg(); toast('Você saiu da conta');
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2200); }
@@ -859,7 +868,7 @@ atualizaPill();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { rerender(); atualizaPill(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-voltaDoEmail();
+portao(); voltaDoEmail();
 // quando sincroniza: ao abrir, ao voltar para o app, quando a internet volta e a cada 30 s com o app aberto
 sincronizar();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizar(); else if (conta && (S.salvoEm || 0) > (conta.local || 0)) sincronizar(); });
