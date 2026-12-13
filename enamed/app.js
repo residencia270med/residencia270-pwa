@@ -81,13 +81,20 @@ function gerarPlano(cfg, desde) {
   const util = conteudo.filter(x => x.tipo === 'estudo');
   const orc = x => x.cap <= 90 ? x.cap : Math.round(x.cap * 0.75);    // o restante do dia fica para as revisões
   const capTot = util.reduce((s, x) => s + orc(x), 0);
-  // o que cabe: unidades inteiras; se não couber, tenta só o tema principal
+  // o que cabe: primeiro TODOS os temas Ouro/Prata/Bronze; os complementares só entram no tempo que sobrar,
+  // dos mais importantes para os menos importantes
   let need = 0; const cabem = [], sobra = [];
   for (const u of fila) {
-    if (need + custoU(u) <= capTot) { cabem.push(u); need += custoU(u); }
-    else if (T[u[0]].p !== 'Complementar' && need + custoU([u[0]]) <= capTot) { cabem.push([u[0]]); need += custoU([u[0]]); sobra.push(...u.slice(1)); }
-    else sobra.push(...u);
+    const prin = u[0];
+    if (T[prin].p === 'Complementar' || need + CUSTO[T[prin].p] > capTot) { sobra.push(prin); continue; }
+    cabem.push([prin]); need += CUSTO[T[prin].p];
   }
+  const anexos = fila.flatMap(u => T[u[0]].p === 'Complementar' ? [] : u.slice(1).map(id => [id, u[0]])).sort((a, b) => T[b[0]].s - T[a[0]].s);
+  for (const [id, host] of anexos) {
+    const u = cabem.find(v => v[0] === host);
+    if (u && need + CUSTO.Complementar <= capTot) { u.push(id); need += CUSTO.Complementar; } else sobra.push(id);
+  }
+  fila.filter(u => T[u[0]].p === 'Complementar').forEach(u => { if (need + CUSTO.Complementar <= capTot) { cabem.push([u[0]]); need += CUSTO.Complementar; } else sobra.push(u[0]); });
   const fator = capTot ? need / capTot : 0;           // < 1 quando há folga: o ritmo é reduzido proporcionalmente
   let alvo = cabem.length ? custoU(cabem[0]) / 2 : 0, usado = 0;
   for (const x of util) {
@@ -246,6 +253,7 @@ function renderHoje() {
       <div class="stats"><div class="stat"><b>🔥 ${seq}</b><span>${seq === 1 ? 'dia seguido' : 'dias seguidos'}</span></div><div class="stat"><b>🎯 ${hm(focoHj)}</b><span>de foco ${d === hoje() ? 'hoje' : 'no dia'}</span></div><div class="stat"><b>⏳ ${Math.max(0, diff(hoje(), S.cfg.prova))}</b><span>dias para a prova</span></div></div>
       <div class="week"><button class="arr" onclick="mudaDia(-7)" aria-label="Semana anterior">‹</button><div class="wdays">${semana.map(w => `<button class="wd ${w === d ? 'sel' : ''} ${w === hoje() ? 'hj' : ''}" onclick="S.dia='${w}';salvar();renderHoje()">${DIAS_SEM[parse(w).getDay()].slice(0, 3)}<b>${parse(w).getDate()}</b><i style="background:${COR_ST[statusDia(w)]}"></i></button>`).join('')}</div><button class="arr" onclick="mudaDia(7)" aria-label="Próxima semana">›</button></div>
     </div>
+    ${S.cfg.prova === '2027-09-12' ? `<div class="card note warn">📅 A data da prova está em <b>12/09/2027</b>. A próxima prova é o ENAMED de <b>abril/2027</b>: abra <b>Ajustes</b>, mude a data e toque em <b>Gerar de novo do início</b>.<div class="row" style="margin-top:8px"><button class="btn sm pri" onclick="ir('cfg')">Ajustar agora</button></div></div>` : ''}
     ${corpo}</div><div class="side">
     <div class="card"><h2>📌 Acompanhamento</h2>
       ${pend ? `<div class="note warn">🔴 <b>${pend} ${pend === 1 ? 'tarefa pendente' : 'tarefas pendentes'}</b> de dias anteriores.<div class="row" style="margin-top:8px"><button class="btn sm pri" onclick="replanejarAgora()">Replanejar a partir de hoje</button></div></div>` : '<div class="note">✅ Tudo em dia até aqui.</div>'}
@@ -375,7 +383,7 @@ function renderPerf() {
 }
 
 // ---------------- ajustes ----------------
-const cfgPadrao = () => ({inicio: hoje(), prova: '2027-09-12', min: [120, 240, 240, 240, 240, 240, 300], complementar: true});
+const cfgPadrao = () => ({inicio: hoje(), prova: '2027-04-11', min: [120, 240, 240, 240, 240, 240, 300], complementar: true});
 function renderCfg(rasc) {
   const el = document.getElementById('cfg'), c = rasc || S.cfg || cfgPadrao();
   const prev = gerarPlano(c);
@@ -385,7 +393,7 @@ function renderCfg(rasc) {
     <div class="grid2"><div>
       <label class="small muted">Início dos estudos</label><input type="date" id="ci" value="${c.inicio}">
       <label class="small muted" style="display:block;margin-top:10px">Data da prova (ENAMED)</label><input type="date" id="cp" value="${c.prova}">
-      <div class="tiny muted" style="margin-top:4px">O ENAMED 2025 foi em 19/10/2025 e o de 2026 em 13/09/2026. Ajuste a data quando o INEP publicar o edital.</div>
+      <div class="tiny muted" style="margin-top:4px">Próxima prova: ENAMED de abril/2027 (data ainda não divulgada). Deixe uma data conservadora e ajuste quando sair o edital: use “Replanejar a partir de hoje”.</div>
       <label class="small muted" style="display:block;margin-top:12px">Horas de estudo por dia da semana (0 = descanso)</label>
       <div class="wk">${DIAS_SEM.map((d, i) => `<div><label>${d}</label><input type="number" inputmode="decimal" min="0" max="14" step="0.5" id="h${i}" value="${(c.min[i] || 0) / 60}"></div>`).join('')}</div>
       <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="cc" ${c.complementar ? 'checked' : ''}> Incluir os ${T.filter(t => t.p === 'Complementar' && t.n).length} temas complementares como complementos dos temas Prata/Bronze da mesma especialidade</label>
