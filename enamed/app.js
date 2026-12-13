@@ -86,6 +86,7 @@ function traduz(m) {
   if (/at least 6|password should|weak/i.test(m)) return 'A senha precisa ter pelo menos 6 caracteres.';
   if (/signups not allowed|disabled/i.test(m)) return 'Criação de contas desativada. Use uma conta que já existe.';
   if (/fetch|network|load failed/i.test(m)) return 'Sem internet agora.';
+  if (/sending|smtp|unexpected_failure/i.test(m)) return 'O e-mail NÃO foi enviado: o serviço de e-mail da conta está com problema.';
   if (/rate limit/i.test(m)) return 'Muitas tentativas. Espere um pouco e tente de novo.';
   return m;
 }
@@ -174,39 +175,49 @@ function cartaoConta() {
   if (conta && !conta.expirou) return `<div class="card"><h2>☁️ Conta: progresso igual em todos os aparelhos</h2>
     <p class="small">Conectado como <b>${esc(conta.email || '')}</b>. Tudo o que você marca aqui aparece no celular, no tablet, no app instalado e no site, em qualquer aparelho em que entrar com esta conta.</p>
     <p class="small muted" id="syncst">${esc(textoSync())}</p>
-    <div class="row"><button class="btn" onclick="sincronizar()">Sincronizar agora</button><button class="btn" onclick="sair()">Sair da conta</button></div></div>`;
+    <div class="row"><button class="btn" onclick="sincronizar()">Sincronizar agora</button><button class="btn" onclick="abrirTrocaSenha()">Trocar senha</button><button class="btn" onclick="sair()">Sair da conta</button></div></div>`;
   return `<div class="card" id="cconta"><h2>☁️ Entrar na conta</h2>
     <p class="small">Entre com a sua conta para ter o <b>mesmo cronograma e o mesmo progresso</b> no celular, no tablet e no computador, ao mesmo tempo. Pode ser a mesma conta do app antigo do cronograma.</p>
     ${conta && conta.expirou ? '<p class="small" style="color:var(--warn)">Sua sessão expirou. Entre de novo; nada do que está neste aparelho se perde.</p>' : ''}
     <div class="grid2"><div><label class="small muted" style="display:block">E-mail</label><input type="email" id="lem" autocomplete="username" inputmode="email" value="${esc((conta && conta.email) || '')}"></div>
     <div><label class="small muted" style="display:block">Senha</label><input type="password" id="lse" autocomplete="current-password" minlength="6"></div></div>
-    <div class="row" style="margin-top:10px"><button class="btn pri" onclick="entrar(false)">Entrar</button><button class="btn" onclick="entrar(true)">Criar conta</button><button class="btn" onclick="esqueci()">Esqueci a senha</button></div>
+    <div class="row" style="margin-top:10px" id="lbts"><button class="btn pri" onclick="entrar(false,this)">Entrar</button><button class="btn" onclick="entrar(true,this)">Criar conta</button><button class="btn" onclick="esqueci(this)">Esqueci a senha</button></div>
     <p class="tiny muted" id="lmsg" style="margin-top:8px">Sem conta, o progresso fica salvo só neste aparelho.</p></div>`;
 }
-async function entrar(criar) {
+function destaca(bt, ocupado) {
+  if (!bt) return;
+  document.querySelectorAll('#lbts .btn').forEach(b => b.classList.toggle('pri', b === bt));
+  bt.disabled = !!ocupado;
+  if (ocupado) { bt.dataset.txt = bt.dataset.txt || bt.textContent; bt.textContent = '⏳ ' + bt.dataset.txt; } else if (bt.dataset.txt) bt.textContent = bt.dataset.txt;
+}
+async function entrar(criar, bt) {
   const email = document.getElementById('lem').value.trim().toLowerCase(), senha = document.getElementById('lse').value, m = document.getElementById('lmsg');
   if (!/^\S+@\S+\.\S+$/.test(email)) { m.textContent = 'Digite um e-mail válido.'; return; }
   if (senha.length < 6) { m.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
-  m.textContent = criar ? 'Criando a conta…' : 'Entrando…';
+  m.textContent = criar ? 'Criando a conta…' : 'Entrando…'; destaca(bt, true);
   try {
     const j = criar ? await authReq('signup', {email, password: senha}) : await authReq('token?grant_type=password', {email, password: senha});
-    if (!j.access_token) { m.textContent = 'Conta criada. Abra o e-mail de confirmação que enviamos e depois toque em “Entrar”.'; return; }
+    if (!j.access_token) {
+      // o servidor não diz se o e-mail já existia: nesse caso ele devolve um usuário sem "identidades"
+      m.textContent = j.identities && !j.identities.length ? 'Esse e-mail já tem conta. Use “Entrar” com a sua senha, ou “Esqueci a senha”.' : 'Conta criada. Abra o e-mail de confirmação que enviamos e depois toque em “Entrar”.';
+      destaca(bt, false); return; }
     const mesma = conta && conta.email === email;
     guardaSessao(j, {expirou: false});
     if (!mesma) { conta.base = undefined; conta.local = temProgresso(S) ? 0 : (S.salvoEm || 0); gravaConta(); }
     toast('Conectado ☁️'); renderCfg(); await sincronizar(); renderCfg();
-  } catch (e) { m.textContent = traduz(e.message); }
+  } catch (e) { m.textContent = traduz(e.message); destaca(bt, false); }
 }
 // "Esqueci a senha": o Supabase manda um link por e-mail; ao tocar nele, o app abre e pede a senha nova
-async function esqueci() {
+async function esqueci(bt) {
   const email = document.getElementById('lem').value.trim().toLowerCase(), m = document.getElementById('lmsg');
   if (!/^\S+@\S+\.\S+$/.test(email)) { m.textContent = 'Digite o seu e-mail no campo acima e toque de novo em “Esqueci a senha”.'; return; }
-  m.textContent = 'Enviando…';
+  m.textContent = 'Enviando…'; destaca(bt, true);
   try {
     const volta = location.protocol === 'https:' ? location.origin + location.pathname : 'https://residencia270med.github.io/residencia270-pwa/enamed/';
     await authReq('recover?redirect_to=' + encodeURIComponent(volta), {email});
-    m.textContent = 'Se esse e-mail tiver conta, chegou um link para criar uma senha nova (veja também o spam). Abra o link neste aparelho.';
+    m.textContent = 'Pronto: o servidor enviou um link para criar uma senha nova. Veja a caixa de entrada e o spam, e abra o link neste aparelho.';
   } catch (e) { m.textContent = traduz(e.message); }
+  destaca(bt, false);
 }
 function voltaDoEmail() {
   const h = new URLSearchParams(location.hash.slice(1));
@@ -220,12 +231,15 @@ function voltaDoEmail() {
     const mesma = conta && conta.email === email;
     guardaSessao(Object.assign(j, {user: {email}}), {expirou: false});
     if (!mesma) { conta.base = undefined; conta.local = temProgresso(S) ? 0 : (S.salvoEm || 0); gravaConta(); }
-    if (tipo === 'recovery') abrirSheet(`<h2 style="margin:2px 0 10px">🔑 Criar senha nova</h2><p class="small">${esc(email)}</p>
-      <input type="password" id="nsenha" autocomplete="new-password" placeholder="Senha nova (mínimo 6 caracteres)">
-      <p class="tiny muted" id="nsmsg" style="margin-top:8px"></p><div class="row" style="margin-top:10px"><button class="btn pri" onclick="novaSenha()">Salvar senha</button></div>`);
+    if (tipo === 'recovery') abrirTrocaSenha();
     else toast('Conectado ☁️');
     sincronizar(); if (aba === 'cfg') renderCfg();
   }, 300);
+}
+function abrirTrocaSenha() {
+  abrirSheet(`<h2 style="margin:2px 0 10px">🔑 Senha nova</h2><p class="small">${esc((conta && conta.email) || '')}</p>
+    <input type="password" id="nsenha" autocomplete="new-password" placeholder="Senha nova (mínimo 6 caracteres)">
+    <p class="tiny muted" id="nsmsg" style="margin-top:8px">Vale também para o app antigo do cronograma, porque a conta é a mesma.</p><div class="row" style="margin-top:10px"><button class="btn pri" onclick="novaSenha()">Salvar senha</button><button class="btn" onclick="fecharSheet()">Cancelar</button></div>`);
 }
 async function novaSenha() {
   const v = document.getElementById('nsenha').value, m = document.getElementById('nsmsg');
