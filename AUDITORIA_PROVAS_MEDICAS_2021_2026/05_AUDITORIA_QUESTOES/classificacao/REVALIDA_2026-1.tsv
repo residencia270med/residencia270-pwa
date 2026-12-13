@@ -1,0 +1,100 @@
+1|CM|Neurologia|Cefaleias|Profilaxia de migrânea: amitriptilina|CD|A|I|Migrânea crônica
+2|PED|Neurologia pediátrica|Distúrbios do sono|Terror noturno|DX|I|B|Terror noturno
+3|CM|Geriatria|Delirium|Fator precipitante: dor não controlada|DX|I|I|Delirium
+4|GO|Obstetrícia|Infecção urinária na gestação|Urocultura <100.000 UFC: interpretação|EX|I|I|
+5|CM|Dermatologia|Dermatozoonoses|Larva migrans cutânea|DX|I|B|Larva migrans
+6|PREV|Saúde do trabalhador|Acidente de trabalho|Óbito por acidente de trabalho: IML, Sinan e CAT|ET|A|I|
+7|CM|Psiquiatria|Intoxicações exógenas|Intoxicação por lítio: suspender|CD|A|I|Intoxicação por lítio
+8|CM|Infectologia|Arboviroses|Chikungunya: sorologia IgM|EX|A|I|Chikungunya
+9|PED|Infectologia pediátrica|Covid-19 na infância|Síndrome inflamatória multissistêmica pediátrica|DX|I|I|SIM-P
+10|CIR|Trauma|Trauma abdominal|Instável com FAST positivo: laparotomia|CD|A|I|Hemoperitônio
+11|GO|Obstetrícia|Assistência ao parto|Trabalho de parto fisiológico: observação|CD|A|B|
+12|CM|Geriatria|Iatrogenia e polifarmácia|Desprescrição (critérios de Beers)|CD|A|I|Tontura por polifarmácia
+13|PREV|Políticas de saúde|Legislação do SUS|Tratamento fora de domicílio: acompanhante|GS|A|I|
+14|CM|Endocrinologia|Hipotireoidismo|Diagnóstico diferencial de depressão: TSH e T4L|EX|A|B|
+15|CM|Dermatologia|Farmacodermias|Farmacodermia por AINE com lesão renal: suspender|CD|A|I|Farmacodermia
+16|PREV|Vigilância em saúde|Surtos|Notificação imediata e busca ativa|GS|A|I|
+17|CIR|Cirurgia geral|Complicações pós-operatórias|Dor abdominal no pós-operatório: TC|EX|A|I|
+18|GO|Obstetrícia|Hemorragia pós-parto|Estratificação de risco: IMC >35|FS|M|I|
+19|GO|Obstetrícia|Sífilis na gestação|Tratamento da gestante e das parcerias|CD|A|I|Sífilis gestacional
+20|PREV|Epidemiologia|Indicadores de saúde|Cálculo de letalidade|EP|I|I|
+21|PED|Nefrologia pediátrica|Distúrbios miccionais|Controle esfincteriano em desenvolvimento|DX|I|B|
+22|CM|Cardiologia|Hipertensão arterial sistêmica|PCDT HAS 2025: tratamento farmacológico e não farmacológico|CD|A|B|HAS
+23|PED|Cirurgia pediátrica|Doença de Hirschsprung|Enterocolite no megacólon congênito|DX|I|I|Doença de Hirschsprung
+24|CIR|Otorrinolaringologia|Epistaxe|Epistaxe anterior: compressão e vasoconstritor|CD|A|B|Epistaxe anterior
+25|GO|Obstetrícia|Distocias|Distocia de ombro: manobra de McRoberts|EM|A|I|Distocia de ombro
+26|CM|Nefrologia|Infecção do trato urinário|Pielonefrite com sepse em UBS: ceftriaxona e transferência|CD|A|I|Pielonefrite aguda grave
+27|PREV|Epidemiologia|Interpretação de dados epidemiológicos|Diagrama de controle: nível endêmico|EP|I|I|
+28|CM|Psiquiatria|Psicofármacos|Monitorização de antidepressivo tricíclico|EX|A|I|
+29|CM|Gastroenterologia|Cirrose hepática|Paracentese sem correção de coagulopatia|CD|A|I|Ascite cirrótica
+30|PED|Otorrinolaringologia pediátrica|Hipertrofia adenoamigdaliana|Nasofibroscopia|EX|A|I|Hipertrofia de adenoide
+31|CIR|Trauma|Trauma torácico|Lesão de aorta: mediastino alargado|DX|I|I|Lesão traumática de aorta
+32|GO|Obstetrícia|Assistência ao parto|Laceração perineal: sutura com consentimento (parto humanizado)|ET|A|I|Laceração perineal
+33|PREV|Saúde do trabalhador|Vigilância em saúde do trabalhador|Agravos relacionados à fábrica: acionar vigilância|GS|A|I|
+34|PREV|Epidemiologia|Desenhos de estudo|Associação exposição-desfecho: coorte|EP|M|I|
+35|CM|Psiquiatria|Suicídio|Adolescente com tentativa: quebra de sigilo|ET|A|I|Tentativa de suicídio
+36|CM|Infectologia|HIV/aids|Infecção aguda com teste rápido negativo: carga viral|EX|A|I|Síndrome retroviral aguda
+37|PED|Desenvolvimento|Transtorno do espectro autista|Encaminhamento e intervenção precoce|CD|A|I|TEA
+38|CIR|Trauma|Trauma pélvico|Estabilização, imobilização e regulação|EM|A|I|Fratura de pelve
+39|GO|Planejamento familiar|Métodos contraceptivos|Contracepção no puerpério em adolescente: implante|CD|A|I|
+40|CM|Endocrinologia|Diabetes mellitus|DM2 com albuminúria: iSGLT2, BRA e estatina|CD|A|I|Doença renal do diabetes
+41|CM|Endocrinologia|Hipertireoidismo|Crise tireotóxica: betabloqueador|EM|A|I|Tireotoxicose
+42|PREV|Vigilância em saúde|Raiva|Mordedura de cão observável: sem profilaxia|PR|A|I|
+43|CIR|Trauma|Trauma na gestante|Lateralização da prancha à esquerda|EM|A|I|Trauma em gestante
+44|GO|Obstetrícia|HIV na gestação|Transmissão vertical, via de parto e amamentação|CD|A|I|HIV gestacional
+45|GO|Ginecologia oncológica|Rastreamento do câncer de colo|Teste de DNA-HPV a cada 5 anos|PR|M|I|
+46|CM|Pneumologia|Tromboembolismo pulmonar|TEP de alto risco: trombólise|EM|A|I|TEP maciço
+47|PED|Endocrinologia pediátrica|Puberdade precoce|Puberdade precoce central: eixo HHG|FS|I|I|Puberdade precoce central
+48|CIR|Cirurgia geral|Anestesia local|Sutura: lidocaína com vasoconstritor|CD|A|B|
+49|GO|Obstetrícia|Rotura uterina|Rotura uterina em cesárea prévia: cesariana de emergência|EM|A|I|Rotura uterina
+50|GO|Planejamento familiar|Critérios de elegibilidade|LES com HAS grave: DIU de cobre|CD|A|I|
+51|PREV|Atenção Primária à Saúde|Trabalho em equipe|DM2 insulinizado sem controle: consulta de enfermagem (técnica de aplicação)|GS|A|I|Diabetes descompensado
+52|CIR|Ortopedia|Ortopedia pediátrica|Legg-Calvé-Perthes|DX|I|I|Doença de Legg-Calvé-Perthes
+53|CIR|Cirurgia geral|Ingestão de cáusticos|Jejum e EDA entre 6 e 24 h|CD|A|I|Lesão cáustica de esôfago
+54|GO|Ginecologia geral|Infecções sexualmente transmissíveis|Úlcera genital com bubão: linfogranuloma venéreo|DX|I|I|Linfogranuloma venéreo
+55|GO|Ginecologia endócrina|Climatério|Terapia hormonal no climatério|CD|A|I|Síndrome climatérica
+56|PREV|Saúde do trabalhador|Acidente com material biológico|PEP para HIV: indicação|CD|A|I|
+57|CM|Emergência|Intoxicações exógenas|Intoxicação por opioide: naloxona|EM|A|B|Intoxicação por opioide
+58|CM|Infectologia|Micoses sistêmicas|Convulsão em paciente com massa pulmonar fúngica: TC de crânio|EX|A|I|Neurocriptococose/criptococoma
+59|PED|Infectologia pediátrica|Meningites|Meningite meningocócica: LCR bacteriano|EX|I|I|Meningite bacteriana
+60|CIR|Trauma|Queimaduras|Reposição volêmica com cristaloide (ATLS 11)|CD|A|I|Grande queimado
+61|GO|Ginecologia geral|Doença inflamatória pélvica|Abscesso tubo-ovariano: internação e antibiótico IV|CD|A|I|Abscesso tubo-ovariano
+62|CM|Geriatria|Avaliação geriátrica ampla|IVCF-20: itens de pontuação|FS|M|I|
+63|PREV|Atenção Primária à Saúde|Trabalho em equipe|Visita domiciliar interdisciplinar|GS|A|I|
+64|GO|Obstetrícia|Transtornos psiquiátricos no puerpério|Baby blues/sofrimento puerperal: apoio psicossocial|CD|A|I|Tristeza puerperal
+65|CM|Cardiologia|Síndromes coronarianas agudas|SCA sem supra: AAS e clopidogrel|EM|A|I|SCA sem supradesnivelamento de ST
+66|PED|Endocrinologia pediátrica|Cetoacidose diabética|Hidratação inicial e insulina contínua|EM|A|I|Cetoacidose diabética
+67|CIR|Cirurgia geral|Complicações pós-operatórias|Íleo paralítico prolongado|DX|I|I|Íleo paralítico
+68|GO|Mastologia|Rastreamento do câncer de mama|BI-RADS 4C: encaminhar à mastologia|CD|A|B|Lesão suspeita de mama
+69|PREV|Políticas de saúde|Telessaúde|Teleconsultoria|GS|M|I|
+70|PREV|Ética e legislação médica|Saúde da população LGBTQIA+|Nome social em atestado|ET|A|I|
+71|CM|Neurologia|Demências|Demência vascular|DX|I|I|Demência vascular
+72|CM|Nefrologia|Lesão renal aguda|LRA pré-renal: suspender IECA/diurético e hidratar|CD|A|I|Lesão renal aguda pré-renal
+73|PED|Hematologia pediátrica|Púrpuras|Púrpura trombocitopênica imune|DX|I|B|PTI
+74|CM|Geriatria|Lesão por pressão|Mudança de decúbito a cada 2 h|PR|A|B|Lesão por pressão
+75|GO|Ginecologia oncológica|Rastreamento do câncer de colo|AGC: USG transvaginal e colposcopia|CD|A|I|AGC
+76|PREV|Atenção Primária à Saúde|Saúde da população LGBTQIA+|Rastreamento de câncer de colo em homem trans: estrogênio tópico|PR|A|I|
+77|PREV|Vigilância em saúde|Controle de vetores|Arboviroses: manejo ambiental intersetorial|GS|A|I|
+78|CM|Pneumologia|Tabagismo|Tratamento farmacológico: bupropiona|CD|M|B|Tabagismo
+79|PREV|Ética e legislação médica|Capacidade de decisão|Idosa com demência: avaliar capacidade|ET|A|I|Doença de Alzheimer
+80|CM|Dermatologia|Infecções bacterianas de pele|Furunculose de repetição|DX|I|B|Furunculose
+81|CIR|Cirurgia geral|Pré-operatório|Jejum abreviado (ACERTO/ERAS)|CD|M|B|
+82|GO|Ginecologia geral|Sangramento uterino anormal|Pólipo endometrial: histopatologia|DX|I|B|Pólipo endometrial
+83|PREV|Vigilância em saúde|Controle de vetores|Mudança climática e período de incubação extrínseco|FS|M|I|
+84|PREV|Atenção Primária à Saúde|Redes de atenção à saúde|Continuidade do cuidado pós-alta na IC|GS|A|I|Insuficiência cardíaca
+85|CM|Psiquiatria|Emergências psiquiátricas|Agitação psicomotora: contenção e haloperidol|EM|A|I|Agitação psicomotora
+86|CM|Cardiologia|Insuficiência cardíaca|IC em idosa com hipotensão postural: ajuste posológico|CD|A|I|Insuficiência cardíaca
+87|PED|Pneumologia pediátrica|Pneumonia na infância|Pneumonia grave: ceftriaxona e internação|CD|A|I|Pneumonia adquirida na comunidade grave
+88|CIR|Cirurgia geral|Hérnias da parede abdominal|Hérnia inguinal indireta: manobra de oclusão do anel|DX|I|B|Hérnia inguinal indireta
+89|GO|Obstetrícia|Hemorragias da primeira metade da gestação|Gravidez ectópica: beta-hCG e USG transvaginal|EX|A|B|Gravidez ectópica
+90|CIR|Cirurgia geral|Procedimentos|Retirada de anzol|CD|A|B|
+91|CM|Gastroenterologia|Hiperbilirrubinemias|Síndrome de Gilbert: orientar|DX|I|I|Síndrome de Gilbert
+92|PED|Gastroenterologia pediátrica|Diarreia aguda|Diarreia sem desidratação: plano A|CD|A|B|Diarreia aguda
+93|CIR|Cirurgia geral|Nutrição em cirurgia|Instabilidade hemodinâmica: nutrição parenteral|CD|A|I|
+94|GO|Ginecologia geral|Vulvovaginites|Tricomoníase: metronidazol|CD|A|B|Tricomoníase
+95|CM|Infectologia|Arboviroses|Dengue com sinais de alarme: hidratação venosa e internação|CD|A|I|Dengue grupo C
+96|CM|Reumatologia|Monoartrite aguda|Artrocentese: cristais, Gram e cultura|EX|A|I|Monoartrite aguda
+97|PED|Pneumologia pediátrica|Bronquiolite|Agente etiológico: VSR|FS|M|B|Bronquiolite viral aguda
+98|CM|Hematologia|Tromboembolismo venoso|Suspeita de TVP: Doppler|EX|A|I|Trombose venosa profunda
+99|PREV|Ética e legislação médica|Atendimento ao adolescente|Autonomia da adolescente na via de parto|ET|A|I|
+100|PED|Infectologia pediátrica|Doenças exantemáticas|Sarampo: vitamina A|CD|A|I|Sarampo

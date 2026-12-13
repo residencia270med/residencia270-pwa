@@ -1,0 +1,100 @@
+1|CM|Infectologia|Infecções bacterianas crônicas|Actinomicose cervicofacial: antibiótico prolongado|CD|A|A|Actinomicose
+2|CIR|Cirurgia oncológica|Câncer de pâncreas|Icterícia obstrutiva indolor: neoplasia de cabeça de pâncreas|DX|I|I|Adenocarcinoma de pâncreas
+3|PED|Hematologia pediátrica|Púrpuras|PTI pós-viral: observação|CD|A|I|PTI
+4|GO|Mastologia|Rastreamento do câncer de mama|Mamografia 50-69 anos bienal (INCA)|PR|M|B|
+5|PREV|Atenção Primária à Saúde|Projeto terapêutico singular|Má adesão: PTS pactuado|GS|A|I|HAS e tabagismo
+6|CM|Cardiologia|Emergências hipertensivas|Encefalopatia hipertensiva|EM|A|I|Encefalopatia hipertensiva
+7|CIR|Trauma|Trauma abdominal|Trauma hepático em estável: tratamento não operatório|CD|A|I|Lesão hepática
+8|PED|Reumatologia pediátrica|Artrite séptica|Monoartrite febril após impetigo: USG e punção articular|EX|A|I|Artrite séptica
+9|GO|Obstetrícia|Diabetes na gestação|Glicemia de jejum ≥126: diabetes prévio (overt)|DX|I|I|Diabetes diagnosticado na gestação
+10|PREV|Vigilância em saúde|Covid-19|EPI conforme guia de vigilância|PR|M|B|
+11|CM|Pneumologia|Asma|Exacerbação grave de asma|EM|A|I|Asma exacerbada
+12|CIR|Cirurgia geral|Colangite|Colangite aguda: antibiótico venoso|DX|I|I|Colangite aguda
+13|PED|Puericultura|Imunizações|Calendário: tríplice viral e tetraviral|CD|M|B|
+14|GO|Obstetrícia|Síndromes hipertensivas da gestação|Pré-eclâmpsia grave a termo: sulfato de magnésio e resolução|CD|A|I|Pré-eclâmpsia grave
+15|GO|Obstetrícia|Diabetes na gestação|Diagnóstico de DMG pelo TOTG|DX|I|I|Diabetes mellitus gestacional
+16|CM|Gastroenterologia|Hepatites virais|Hepatite aguda viral|DX|I|B|Hepatite aguda viral
+17|CIR|Cirurgia geral|Hemorragia digestiva alta|Ressangramento de úlcera: reposição e nova endoscopia|CD|A|I|Úlcera péptica hemorrágica
+18|PED|Neonatologia|Sífilis congênita|VDRL do RN > materno: investigação completa e tratamento|CD|A|I|Sífilis congênita
+19|GO|Obstetrícia|Hemorragias da primeira metade da gestação|Dor pélvica aguda: gestação ectópica rota (OCR parcial)|DX|I|I|Gravidez ectópica rota
+20|PREV|Políticas de saúde|Participação social|Controle social em projeto de intervenção|GS|M|B|
+21|PED|Hematologia pediátrica|Doença falciforme|Crises álgicas recorrentes: eletroforese de hemoglobina (OCR parcial)|EX|A|I|Doença falciforme (provável)
+22|CIR|Trauma|Trauma torácico|Pneumotórax hipertensivo: descompressão|EM|A|I|Pneumotórax hipertensivo
+23|PED|Hematologia pediátrica|Tumores sólidos da infância|Massa abdominal: tumor de Wilms e USG|DX|I|I|Tumor de Wilms
+24|PED|Adolescência|Puberdade normal|Desenvolvimento puberal normal (Tanner)|CD|M|B|
+25|PREV|Vigilância em saúde|Covid-19|Equidade: priorizar vulneráveis|GS|A|I|
+26|CM|Cardiologia|Síndromes coronarianas agudas|IAM de VD: medicação inadequada (OCR parcial)|DX|I|A|IAM de ventrículo direito
+27|CIR|Trauma|Trauma urológico|Trauma renal: conduta|CD|A|I|Trauma renal
+28|PED|Puericultura|Crescimento|Classificação nutricional (escore z)|EP|M|B|
+29|GO|Obstetrícia|Infecções no pré-natal|Herpes genital na gestação: aciclovir e profilaxia com 36 sem|CD|A|I|Herpes genital
+30|GO|Obstetrícia|Pré-natal|Periodicidade das consultas de pré-natal|CD|M|B|
+31|CM|Infectologia|Infecção hospitalar|Bactéria multirresistente: precaução de contato|PR|A|I|Colonização por bactéria multirresistente
+32|CIR|Cirurgia geral|Anestesia local|Latência e duração: lidocaína e bupivacaína|FS|M|I|
+33|PED|Pneumologia pediátrica|Pneumonia na infância|Pneumonia grave: penicilina IV|CD|A|I|Pneumonia adquirida na comunidade grave
+34|GO|Ginecologia oncológica|Massas anexiais|Ultrassonografia de alto risco para malignidade na pós-menopausa|EX|I|I|Massa anexial suspeita
+35|GO|Obstetrícia|Pré-natal|Exames do 1º trimestre (CAB 32)|EX|M|B|
+36|CM|Hematologia|Anemias|Reticulocitose: anemia hemolítica (G6PD)|FS|M|I|
+37|CIR|Trauma|Queimaduras|Queimadura elétrica: reposição EV, monitorização e transferência|CD|A|I|Queimadura elétrica
+38|PED|Neurologia pediátrica|Estado de mal epiléptico|Fenobarbital: depressão respiratória|CD|A|I|Estado de mal epiléptico
+39|GO|Ginecologia geral|Vulvovaginites|Tricomoníase: exame a fresco|EX|I|B|Tricomoníase
+40|PREV|Saúde ambiental|Acidentes por animais peçonhentos|Barragem e vazante: acidentes com arraia|EP|I|I|
+41|CM|Endocrinologia|Hipertireoidismo|Doença de Graves: metimazol|CD|A|I|Doença de Graves
+42|GO|Ginecologia geral|Infecção de sítio cirúrgico|Classificação limpa-contaminada e antibioticoprofilaxia|PR|M|I|Infecção de ferida operatória
+43|PED|Pneumologia pediátrica|Asma na infância|Classificação e tratamento de manutenção|CD|A|I|Asma
+44|GO|Planejamento familiar|Métodos contraceptivos|Sangramento de escape com CHO de baixa dose|CD|A|I|
+45|PREV|Atenção Primária à Saúde|Tuberculose|TB em ex-situação de rua: esquema básico e cultura|CD|A|I|Tuberculose pulmonar
+46|CM|Nefrologia|Infecção do trato urinário|Cistite não complicada|DX|I|B|Cistite aguda
+47|CM|Oftalmologia|Trauma ocular|Ceratite actínica do soldador|CD|A|B|Ceratoconjuntivite actínica
+48|PED|Infectologia pediátrica|Covid-19 na infância|Febre, exantema e conjuntivite pós-covid (OCR parcial)|DX|I|I|SIM-P (provável)
+49|GO|Planejamento familiar|Critérios de elegibilidade|Contracepção em mulher vivendo com HIV|CD|A|I|
+50|PREV|Atenção Primária à Saúde|Rastreamento do câncer de próstata|Decisão compartilhada|PR|A|I|
+51|PREV|Atenção Primária à Saúde|Tuberculose|Tuberculose pós-primária: cavitação apical|DX|I|B|Tuberculose pulmonar
+52|CIR|Ortopedia|Entorse de tornozelo|Critérios de Ottawa negativos: imobilização e AINE|CD|A|B|Entorse de tornozelo
+53|PED|Neonatologia|Reanimação neonatal|Passos iniciais da reanimação (OCR parcial)|EM|A|I|
+54|GO|Ginecologia endócrina|Infertilidade|Desejo de gestação pós-laqueadura: investigar outros fatores|CD|A|I|Infertilidade
+55|CM|Infectologia|HIV/aids|Infecção oportunista pulmonar no HIV: TRM-TB e cultura|EX|A|I|Tuberculose no HIV
+56|CM|Endocrinologia|Nódulo de tireoide|Nódulo palpável: ultrassonografia|EX|A|B|Nódulo tireoidiano
+57|CIR|Urologia|Litíase urinária|Conduta na litíase ureteral|CD|A|I|Litíase ureteral
+58|PED|Endocrinologia pediátrica|Cetoacidose diabética|Edema cerebral: manitol (OCR parcial)|EM|A|A|Edema cerebral na cetoacidose
+59|GO|Ginecologia endócrina|Sangramento uterino anormal|SUA na menarca: anovulação|DX|I|B|Sangramento anovulatório
+60|CIR|Cirurgia geral|Procedimentos|Unha encravada: cantoplastia|CD|A|B|Onicocriptose
+61|CM|Pneumologia|DPOC|Espirometria no diagnóstico de DPOC|EX|I|I|DPOC
+62|CIR|Cirurgia oncológica|Câncer de pâncreas|Icterícia obstrutiva em tabagista: USG inicial|EX|A|I|Câncer de pâncreas
+63|PED|Neonatologia|Triagem neonatal|Teste do coraçãozinho: diferença >3% alterada|EX|I|B|
+64|GO|Obstetrícia|HIV na gestação|Via de parto e AZT intraparto|CD|A|I|HIV gestacional
+65|PREV|Atenção Primária à Saúde|Abordagem centrada na pessoa|Entrevista motivacional: ambivalência|GS|A|I|
+66|CM|Dermatologia|Micoses superficiais|Tinha extensa refratária: KOH e terbinafina oral|CD|A|I|Tinea corporis
+67|CIR|Cirurgia de cabeça e pescoço|Câncer de tireoide|Nódulo com linfonodos: USG e PAAF|EX|A|I|Câncer de tireoide
+68|PED|Gastroenterologia pediátrica|Parasitoses intestinais|Suboclusão por Ascaris: SNG e óleo mineral|CD|A|I|Obstrução por áscaris
+69|GO|Obstetrícia|Pré-natal|Vacinação da gestante: influenza e dTpa|PR|M|B|
+70|PED|Puericultura|Imunizações|Calendário vacinal aos 15-18 meses|CD|M|B|
+71|CM|Reumatologia|Lúpus eritematoso sistêmico|Anti-DNA nativo|DX|I|B|Lúpus eritematoso sistêmico
+72|PREV|Ética e legislação médica|Prontuário e documentos médicos|Propriedade e guarda do prontuário|ET|M|B|
+73|PED|Infectologia pediátrica|Doença de Kawasaki|Febre prolongada e descamação de extremidades|DX|I|B|Doença de Kawasaki
+74|GO|Ginecologia oncológica|Rastreamento do câncer de colo|LSIL: repetir citologia em 6 meses|CD|M|B|LSIL
+75|PREV|Saúde do trabalhador|Pneumoconioses|Silicose: rastrear tuberculose|PR|M|I|Silicose
+76|GO|Ginecologia geral|Infecções sexualmente transmissíveis|Sífilis latente: teste não treponêmico e tratamento|CD|A|I|Sífilis latente tardia
+77|CIR|Cirurgia pediátrica|Hérnia inguinal na infância|Hérnia inguinal indireta: cirurgia eletiva|DX|I|B|Hérnia inguinal indireta
+78|PED|Cirurgia pediátrica|Doença de Hirschsprung|Diagnóstico na síndrome de Down: enema contrastado|EX|I|I|Doença de Hirschsprung
+79|GO|Obstetrícia|Síndromes hipertensivas da gestação|Hipertensão crônica: trocar IECA por metildopa|CD|A|I|Hipertensão arterial crônica na gestação
+80|PREV|Vigilância em saúde|Esquistossomose|Tratamento conforme prevalência: positivos e conviventes|GS|A|I|Esquistossomose
+81|CM|Pneumologia|Pneumonia adquirida na comunidade|Derrame parapneumônico: conduta (OCR parcial)|CD|A|I|Pneumonia com derrame pleural
+82|CIR|Cirurgia geral|Feridas|Classificação de feridas: contaminada|FS|M|B|
+83|CM|Infectologia|Leishmaniose visceral|Diagnóstico laboratorial|EX|I|I|Leishmaniose visceral
+84|GO|Ginecologia geral|Doença inflamatória pélvica|Critérios de internação|CD|A|I|Doença inflamatória pélvica
+85|CM|Geriatria|Cuidados paliativos|Sedação paliativa em sintomas refratários|ET|A|I|Melanoma metastático terminal
+86|CM|Pneumologia|Asma|Crise grave refratária: internação (OCR parcial)|EM|A|I|Asma exacerbada
+87|CIR|Coloproctologia|Câncer colorretal|Tumor de cólon direito: anemia e massa|DX|I|I|Câncer de cólon direito
+88|PED|Infectologia pediátrica|Caxumba|Pancreatite por caxumba: tomografia|EX|I|A|Pancreatite urliana
+89|GO|Ginecologia geral|Sangramento uterino anormal|Tratamento a longo prazo: SIU-LNG|CD|A|I|Sangramento uterino anormal
+90|CM|Psiquiatria|Transtornos ansiosos|Abordagem na APS: atividade física e apoio psicológico|CD|A|I|Transtorno de pânico
+91|CM|Gastroenterologia|Hepatites virais|Hepatite viral crônica em usuário de drogas injetáveis (OCR parcial)|CD|A|A|Hepatite C crônica (provável)
+92|CIR|Trauma|Trauma cranioencefálico|Classificação e conduta no TCE leve|CD|A|I|TCE leve
+93|PED|Cardiologia pediátrica|Cardiopatias congênitas|TGA: prostaglandina|EM|A|I|Transposição das grandes artérias
+94|GO|Ginecologia oncológica|Lesões precursoras do colo|HSIL com colposcopia satisfatória: EZT|CD|A|I|NIC de alto grau
+95|PREV|Atenção Primária à Saúde|Educação em saúde|Educação popular: escuta ativa|GS|A|B|
+96|CIR|Urologia|Câncer de próstata|Investigação de próstata aumentada/PSA (OCR parcial)|CD|A|I|
+97|CIR|Cirurgia geral|Feridas|Sutura por planos: escolha dos fios|CD|A|I|Ferimento cortocontuso
+98|PED|Gastroenterologia pediátrica|Desidratação|Desidratação com oligúria: expansão com SF 0,9%|EM|A|I|Lesão renal aguda pré-renal
+99|GO|Obstetrícia|Estática fetal|Situação, apresentação e posição|FS|M|B|
+100|GO|Ginecologia oncológica|Rastreamento do câncer de colo|Citologia alterada de baixo grau: repetir em 6 meses|CD|M|B|
