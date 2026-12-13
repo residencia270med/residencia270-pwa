@@ -125,7 +125,7 @@ function juntar(sv, lo) {
 }
 function aplica(novo) {
   const dia = S.dia, abaAntes = aba;
-  S = Object.assign(padrao(), novo); S.dia = dia; gravarLocal();
+  S = Object.assign(padrao(), novo); S.dia = dia; gravarLocal(); corrigePlano();
   if (!document.getElementById('sheet').classList.contains('open')) { if (!S.plano && abaAntes !== 'cfg') ir('cfg'); else rerender(); atualizaPill(); }
 }
 const agendaSync = () => { if (!conta || conta.expirou) return; clearTimeout(SY.t); SY.t = setTimeout(sincronizar, 1500); };
@@ -335,14 +335,15 @@ function gerarPlano(cfg, desde) {
   const util = conteudo.filter(x => x.tipo === 'estudo');
   const orc = x => x.cap <= 90 ? x.cap : Math.round(x.cap * 0.75);    // o restante do dia fica para as revisões
   const capTot = util.reduce((s, x) => s + orc(x), 0);
-  // o que cabe: primeiro TODOS os temas Ouro/Prata/Bronze; os complementares só entram no tempo que sobrar,
-  // dos mais importantes para os menos importantes
+  // TODOS os temas Ouro/Prata/Bronze entram sempre (se o tempo for curto, os dias ficam um pouco mais cheios);
+  // os complementares só entram no tempo que sobrar, dos mais importantes para os menos importantes
   let need = 0; const cabem = [], sobra = [];
   for (const u of fila) {
     const prin = u[0];
-    if (T[prin].p === 'Complementar' || need + CUSTO[T[prin].p] > capTot) { sobra.push(prin); continue; }
+    if (T[prin].p === 'Complementar') { sobra.push(prin); continue; }
     cabem.push([prin]); need += CUSTO[T[prin].p];
   }
+  const needPrin = need;
   const anexos = fila.flatMap(u => T[u[0]].p === 'Complementar' ? [] : u.slice(1).map(id => [id, u[0]])).sort((a, b) => T[b[0]].s - T[a[0]].s);
   for (const [id, host] of anexos) {
     const u = cabem.find(v => v[0] === host);
@@ -351,13 +352,27 @@ function gerarPlano(cfg, desde) {
   fila.filter(u => T[u[0]].p === 'Complementar').forEach(u => { if (need + CUSTO.Complementar <= capTot) { cabem.push([u[0]]); need += CUSTO.Complementar; } else sobra.push(u[0]); });
   const fator = capTot ? need / capTot : 0;           // < 1 quando há folga: o ritmo é reduzido proporcionalmente
   let alvo = cabem.length ? custoU(cabem[0]) / 2 : 0, usado = 0;
+  // nenhum dia passa das horas que você tem nele (o complemento de um tema pode ir para o dia seguinte)
+  const carga = x => x.itens.reduce((s, i) => s + (i.anexo ? CUSTO.Complementar : CUSTO[T[i.id].p]), 0);
+  const poe = (x, u) => u.forEach((id, j) => x.itens.push(j ? {k: 't', id, anexo: u[0]} : {k: 't', id}));
   for (const x of util) {
     alvo += orc(x) * fator;
     while (cabem.length && usado + custoU(cabem[0]) / 2 <= alvo + 0.01) {
-      const u = cabem.shift(); u.forEach((id, j) => x.itens.push(j ? {k: 't', id, anexo: u[0]} : {k: 't', id})); usado += custoU(u);
+      const u = cabem[0];
+      if (carga(x) + CUSTO[T[u[0]].p] > x.cap && x.itens.length) break;          // o dia já está cheio
+      cabem.shift(); usado += custoU(u);
+      const cab = [u[0]]; let c = carga(x) + CUSTO[T[u[0]].p];
+      for (const a of u.slice(1)) { if (c + CUSTO.Complementar <= x.cap) { cab.push(a); c += CUSTO.Complementar; } else cabem.unshift([a]); }
+      poe(x, cab);
     }
   }
-  if (cabem.length) cabem.flat().forEach(id => util[util.length - 1].itens.push({k: 't', id}));
+  // o que ainda restou vai para os dias com mais tempo livre (sem passar das horas do dia, se der)
+  for (const u of cabem) for (const id of u) {
+    const custo = T[id].p === 'Complementar' ? CUSTO.Complementar : CUSTO[T[id].p];
+    const x = util.reduce((m, y) => (y.cap - carga(y) > m.cap - carga(m)) ? y : m, util[0]);
+    if (T[id].p === 'Complementar' && x.cap - carga(x) < custo) { sobra.push(id); continue; }
+    x.itens.push(T[id].p === 'Complementar' && u[0] !== id ? {k: 't', id, anexo: u[0]} : {k: 't', id});
+  }
   util.forEach(x => { if (!x.itens.length) x.tipo = 'livre'; });
   // reta final: revisão rápida de Ouro, depois Prata, depois Bronze
   const rf = ['Ouro', 'Prata', 'Bronze'].flatMap(p => T.filter(t => t.p === p && t.n).sort((a, b) => a.rk - b.rk).map(t => t.id));
@@ -367,9 +382,16 @@ function gerarPlano(cfg, desde) {
     while (rf.length && orc >= CUSTO_RF) { x.itens.push({k: 'rf', id: rf.shift()}); orc -= CUSTO_RF; }
     if (!x.itens.length) x.tipo = 'livre';
   }
-  return {criado: hoje(), ini, fim, prova: cfg.prova, dias, naoCouberam: sobra.filter(id => T[id].p !== 'Complementar'), complementaresFora: sobra.filter(id => T[id].p === 'Complementar').length, F};
+  return {criado: hoje(), ini, fim, prova: cfg.prova, dias, naoCouberam: sobra.filter(id => T[id].p !== 'Complementar'), complementaresFora: sobra.filter(id => T[id].p === 'Complementar').length, F,
+    aperto: capTot ? Math.round(Math.max(0, needPrin / capTot - 1) * 100) : 0};
 }
 
+// cronogramas feitos antes da regra "todos os temas Ouro/Prata/Bronze entram": reorganiza de hoje em diante, mantendo o que já foi feito
+function corrigePlano() {
+  if (!S.plano || !S.cfg || !(S.plano.naoCouberam || []).length || hoje() >= S.cfg.prova) return;
+  const desde = hoje() > S.plano.ini ? hoje() : S.plano.ini;
+  if (aplicarPlano(desde)) setTimeout(() => toast('Cronograma reorganizado: agora todos os temas Ouro, Prata e Bronze estão dentro ✅'), 600);
+}
 function aplicarPlano(desde) {
   const novo = gerarPlano(S.cfg, desde);
   if (novo.erro) { toast(novo.erro); return false; }
@@ -683,7 +705,7 @@ function renderCfg(rasc) {
       ${S.plano ? '<button class="btn" onclick="salvarCfg(true)">Replanejar a partir de hoje</button>' : ''}</div>
       <div class="tiny muted" style="margin-top:6px">“Replanejar” mantém o histórico e o que você já estudou e redistribui o que falta de hoje até a prova.</div>
     </div><div>
-      <div class="note"><b>Prévia</b><br>${prev.erro ? esc(prev.erro) : `${prev.dias.length} dias · ${nt} temas (≈${media} por dia de estudo) · reta final de ${prev.F} dias${prev.naoCouberam.length ? `<br><span style="color:var(--warn)">⚠️ ${prev.naoCouberam.length} temas não cabem: aumente as horas ou mude a data.</span>` : '<br>✅ Todos os temas Ouro, Prata e Bronze cabem.'}${prev.complementaresFora ? `<br><span class="tiny">${prev.complementaresFora} complementares ficaram de fora por falta de tempo.</span>` : ''}`}</div>
+      <div class="note"><b>Prévia</b><br>${prev.erro ? esc(prev.erro) : `${prev.dias.length} dias · ${nt} temas (≈${media} por dia de estudo) · reta final de ${prev.F} dias${prev.naoCouberam.length ? `<br><span style="color:var(--warn)">⚠️ ${prev.naoCouberam.length} temas não cabem: aumente as horas ou mude a data.</span>` : '<br>✅ Todos os temas Ouro, Prata e Bronze estão no cronograma.'}${prev.aperto ? `<br><span style="color:var(--warn)">⚠️ Para caber todos os temas, os dias de estudo ficam cerca de ${prev.aperto}% mais cheios (sobra menos tempo para as revisões). Se puder, aumente um pouco as horas.</span>` : ''}${prev.complementaresFora ? `<br><span class="tiny">${prev.complementaresFora} complementares ficaram de fora por falta de tempo.</span>` : ''}`}</div>
       <div class="note" style="margin-top:10px"><b>Como o cronograma é montado</b><br>
         1) <b style="color:var(--ouro)">Ouro</b> → <b style="color:var(--prata)">Prata</b> → <b style="color:var(--bronze)">Bronze</b>: primeiro os temas principais, alternando as áreas conforme o peso de cada uma na prova.<br>
         2) Cada tema vem com os subtemas e pontos-chave que você precisa dominar.<br>
@@ -857,6 +879,7 @@ function atualizaTopo() {
 }
 document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir(b.dataset.t); });
 aplicaTema(); matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', aplicaTema);
+corrigePlano();
 ir(S.plano ? 'hoje' : 'cfg');
 setInterval(() => { if (S.foco && !document.getElementById('sheet').classList.contains('open')) { atualizaPill(); if (restante() <= 0 && S.foco.pausa == null) { bip(); encerrarFoco(true, true); } } }, 1000);
 atualizaPill();
