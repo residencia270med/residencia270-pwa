@@ -60,10 +60,149 @@ const hm = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? pad(m % 60) : ''}` :
 const padrao = () => ({cfg: null, plano: null, estudo: {}, sub: {}, rev: {}, rf: {}, dom: {}, dia: null, notas: {}, tempo: {}, tempoTema: {}, foco: null, focoMin: 25, visual: 'auto', edDatas: {}, ciclos: [], pc: {}});
 let S;
 try { S = Object.assign(padrao(), JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) { S = padrao(); }
-const salvar = () => { try { S.salvoEm = Date.now(); localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { toast('Não foi possível salvar: armazenamento cheio'); } };
+const gravarLocal = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { toast('Não foi possível salvar: armazenamento cheio'); } };
+// toda alteração: grava no aparelho na hora e, com a conta conectada, manda para a nuvem
+const salvar = () => { S.salvoEm = Math.max(Date.now(), (S.salvoEm || 0) + 1); gravarLocal(); try { agendaSync(); } catch (e) { } };
 // pede ao navegador para não apagar os dados do app (Safari/Chrome) e salva sempre que o app vai para segundo plano
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-addEventListener('pagehide', () => salvar()); document.addEventListener('visibilitychange', () => { if (document.hidden) salvar(); });
+addEventListener('pagehide', () => gravarLocal()); document.addEventListener('visibilitychange', () => { if (document.hidden) gravarLocal(); });
+
+// ---------------- conta e sincronização entre aparelhos ----------------
+// O progresso continua salvo no aparelho a cada toque. Com a conta conectada, ele também vai para a nuvem
+// e os outros aparelhos (celular, tablet, APK, site) puxam as mudanças ao abrir e enquanto estão abertos.
+const NUVEM = {url: 'https://vcdfemnfpaowoiuyjrgl.supabase.co', chave: 'sb_publishable_15jeLJhkInqsK0Doj3lyGw_2XY0WLR8'};
+const LSC = 'cronograma-enamed-conta';
+const SO_LOCAL = ['dia'];   // o dia que você está olhando é de cada aparelho
+const MAPAS = ['estudo', 'sub', 'rev', 'rf', 'dom', 'notas', 'tempo', 'tempoTema', 'pc', 'edDatas'];
+let conta = null; try { conta = JSON.parse(localStorage.getItem(LSC) || 'null'); } catch (e) { conta = null; }
+const SY = {rodando: false, denovo: false, t: null, msg: '', ok: null};
+const gravaConta = () => { if (conta) localStorage.setItem(LSC, JSON.stringify(conta)); else localStorage.removeItem(LSC); };
+const nomeAparelho = () => { const u = navigator.userAgent; return /iPad|Tablet/i.test(u) || (/Android/i.test(u) && !/Mobile/i.test(u)) ? 'tablet' : /Android|iPhone|Mobile/i.test(u) ? 'celular' : 'computador'; };
+function traduz(m) {
+  m = String(m || '');
+  if (/invalid login|invalid_credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+  if (/not confirmed/i.test(m)) return 'Confirme o seu e-mail (veja a caixa de entrada e o spam) e depois toque em Entrar.';
+  if (/already registered|already exists/i.test(m)) return 'Esse e-mail já tem conta. Use “Entrar”.';
+  if (/at least 6|password should|weak/i.test(m)) return 'A senha precisa ter pelo menos 6 caracteres.';
+  if (/signups not allowed|disabled/i.test(m)) return 'Criação de contas desativada. Use uma conta que já existe.';
+  if (/fetch|network|load failed/i.test(m)) return 'Sem internet agora.';
+  if (/rate limit/i.test(m)) return 'Muitas tentativas. Espere um pouco e tente de novo.';
+  return m;
+}
+async function authReq(caminho, corpo) {
+  const r = await fetch(NUVEM.url + '/auth/v1/' + caminho, {method: 'POST', headers: {apikey: NUVEM.chave, 'Content-Type': 'application/json'}, body: JSON.stringify(corpo)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error_description || j.msg || j.message || j.error || j.error_code || ('erro ' + r.status)); e.status = r.status; throw e; }
+  return j;
+}
+function guardaSessao(j, extra) {
+  conta = Object.assign({}, conta || {}, extra || {}, {email: (j.user && j.user.email) || (conta && conta.email), at: j.access_token, rt: j.refresh_token, exp: Date.now() + ((j.expires_in || 3600) - 120) * 1000});
+  gravaConta();
+}
+async function token() {
+  if (!conta) throw new Error('sem conta');
+  if (Date.now() < conta.exp) return conta.at;
+  try { guardaSessao(await authReq('token?grant_type=refresh_token', {refresh_token: conta.rt})); return conta.at; }
+  catch (e) { if (e.status === 400 || e.status === 401) { conta.expirou = true; gravaConta(); } throw e; }
+}
+async function rest(metodo, caminho, corpo) {
+  const r = await fetch(NUVEM.url + '/rest/v1/' + caminho, {method: metodo, headers: {apikey: NUVEM.chave, Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json', Accept: 'application/json'}, body: corpo ? JSON.stringify(corpo) : undefined});
+  if (r.status === 401) { conta.exp = 0; gravaConta(); }
+  if (!r.ok) throw new Error('nuvem ' + r.status);
+  return r.json();
+}
+const temProgresso = x => !!(x && (x.plano || Object.keys(x.estudo || {}).length || Object.keys(x.pc || {}).length));
+const paraNuvem = () => { const o = Object.assign({}, S); SO_LOCAL.forEach(k => delete o[k]); return o; };
+// quando os dois lados mudaram: junta tudo que foi marcado nos dois; o cronograma (plano) fica o gerado por último
+function juntar(sv, lo) {
+  const r = Object.assign(padrao(), sv);
+  MAPAS.forEach(k => { r[k] = Object.assign({}, sv[k] || {}, lo[k] || {}); });
+  if (((lo.plano && lo.plano.geradoEm) || 0) > ((sv.plano && sv.plano.geradoEm) || 0)) { r.plano = lo.plano; r.cfg = lo.cfg; }
+  r.ciclos = ((lo.ciclos || []).length >= (sv.ciclos || []).length) ? lo.ciclos : sv.ciclos;
+  r.visual = lo.visual; r.focoMin = lo.focoMin; r.foco = lo.foco || sv.foco;
+  return r;
+}
+function aplica(novo) {
+  const dia = S.dia, abaAntes = aba;
+  S = Object.assign(padrao(), novo); S.dia = dia; gravarLocal();
+  if (!document.getElementById('sheet').classList.contains('open')) { if (!S.plano && abaAntes !== 'cfg') ir('cfg'); else rerender(); atualizaPill(); }
+}
+const agendaSync = () => { if (!conta || conta.expirou) return; clearTimeout(SY.t); SY.t = setTimeout(sincronizar, 1500); };
+async function sincronizar() {
+  if (!conta || conta.expirou) return;
+  if (SY.rodando) { SY.denovo = true; return; }
+  SY.rodando = true; mostraSync('Sincronizando…');
+  try {
+    for (let tent = 0; tent < 4; tent++) {
+      const sujo = (S.salvoEm || 0) > (conta.local || 0);
+      const meta = await rest('GET', 'enamed_progresso?select=em');
+      const emNuvem = meta.length ? +meta[0].em : null;
+      if (emNuvem !== null && emNuvem !== conta.base) {               // outro aparelho mudou algo
+        const [linha] = await rest('GET', 'enamed_progresso?select=estado,em');
+        const sv = linha.estado;
+        if (sujo && conta.base !== undefined) { S = Object.assign(juntar(sv, S), {dia: S.dia, salvoEm: Math.max(Date.now(), (S.salvoEm || 0) + 1)}); gravarLocal(); aplica(S); }
+        else if (sujo && temProgresso(S) && temProgresso(sv)) { S = Object.assign(juntar(sv, S), {dia: S.dia, salvoEm: Math.max(Date.now(), linha.em + 1)}); gravarLocal(); aplica(S); }
+        else if (sujo && temProgresso(S) && !temProgresso(sv)) { /* a conta está vazia: este aparelho manda o dele */ }
+        else { aplica(Object.assign({}, sv, {salvoEm: linha.em})); conta.base = linha.em; conta.local = linha.em; gravaConta(); toastSync(); continue; }
+        conta.base = linha.em; gravaConta();
+      }
+      const precisa = (S.salvoEm || 0) > (conta.local || 0) || (emNuvem === null && temProgresso(S));
+      if (!precisa) { if (emNuvem !== null) { conta.base = emNuvem; gravaConta(); } break; }
+      const em = Math.max(S.salvoEm || 0, (conta.base || 0) + 1);
+      S.salvoEm = em; gravarLocal();
+      const ficou = await rest('POST', 'rpc/enamed_salvar', {p_estado: paraNuvem(), p_em: em, p_base: emNuvem, p_aparelho: nomeAparelho()});
+      if (+ficou === em) { conta.base = em; conta.local = em; gravaConta(); break; }
+      // alguém gravou no meio do caminho: volta, baixa e junta
+    }
+    SY.ok = Date.now(); mostraSync();
+  } catch (e) {
+    mostraSync(conta && conta.expirou ? 'Sessão expirada: entre de novo' : traduz(e.message) + ' As mudanças ficam no aparelho e sobem quando a conexão voltar.');
+  } finally {
+    SY.rodando = false;
+    if (SY.denovo) { SY.denovo = false; agendaSync(); }
+  }
+}
+let toastSyncT = 0;
+function toastSync() { if (Date.now() - toastSyncT > 8000) { toastSyncT = Date.now(); toast('☁️ Atualizado com o outro aparelho'); } }
+function mostraSync(msg) {
+  SY.msg = msg || '';
+  const el = document.getElementById('syncst'); if (el) el.textContent = textoSync();
+  const h = document.getElementById('hsub'); if (h && conta) h.dataset.nuvem = '1';
+}
+const textoSync = () => !conta ? '' : conta.expirou ? 'Sessão expirada: entre de novo.' : SY.msg || (SY.ok ? `Sincronizado às ${new Date(SY.ok).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}` : 'Conectado');
+function cartaoConta() {
+  if (conta && !conta.expirou) return `<div class="card"><h2>☁️ Conta: progresso igual em todos os aparelhos</h2>
+    <p class="small">Conectado como <b>${esc(conta.email || '')}</b>. Tudo o que você marca aqui aparece no celular, no tablet, no app instalado e no site, em qualquer aparelho em que entrar com esta conta.</p>
+    <p class="small muted" id="syncst">${esc(textoSync())}</p>
+    <div class="row"><button class="btn" onclick="sincronizar()">Sincronizar agora</button><button class="btn" onclick="sair()">Sair da conta</button></div></div>`;
+  return `<div class="card" id="cconta"><h2>☁️ Entrar na conta</h2>
+    <p class="small">Entre com a sua conta para ter o <b>mesmo cronograma e o mesmo progresso</b> no celular, no tablet e no computador, ao mesmo tempo. Pode ser a mesma conta do app antigo do cronograma.</p>
+    ${conta && conta.expirou ? '<p class="small" style="color:var(--warn)">Sua sessão expirou. Entre de novo; nada do que está neste aparelho se perde.</p>' : ''}
+    <div class="grid2"><div><label class="small muted" style="display:block">E-mail</label><input type="email" id="lem" autocomplete="username" inputmode="email" value="${esc((conta && conta.email) || '')}"></div>
+    <div><label class="small muted" style="display:block">Senha</label><input type="password" id="lse" autocomplete="current-password" minlength="6"></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn pri" onclick="entrar(false)">Entrar</button><button class="btn" onclick="entrar(true)">Criar conta</button></div>
+    <p class="tiny muted" id="lmsg" style="margin-top:8px">Sem conta, o progresso fica salvo só neste aparelho.</p></div>`;
+}
+async function entrar(criar) {
+  const email = document.getElementById('lem').value.trim().toLowerCase(), senha = document.getElementById('lse').value, m = document.getElementById('lmsg');
+  if (!/^\S+@\S+\.\S+$/.test(email)) { m.textContent = 'Digite um e-mail válido.'; return; }
+  if (senha.length < 6) { m.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
+  m.textContent = criar ? 'Criando a conta…' : 'Entrando…';
+  try {
+    const j = criar ? await authReq('signup', {email, password: senha}) : await authReq('token?grant_type=password', {email, password: senha});
+    if (!j.access_token) { m.textContent = 'Conta criada. Abra o e-mail de confirmação que enviamos e depois toque em “Entrar”.'; return; }
+    const mesma = conta && conta.email === email;
+    guardaSessao(j, {expirou: false});
+    if (!mesma) { conta.base = undefined; conta.local = temProgresso(S) ? 0 : (S.salvoEm || 0); gravaConta(); }
+    toast('Conectado ☁️'); renderCfg(); await sincronizar(); renderCfg();
+  } catch (e) { m.textContent = traduz(e.message); }
+}
+function sair() {
+  if (!confirm('Sair da conta neste aparelho? O progresso continua salvo aqui e na conta.')) return;
+  const tok = conta && conta.at; conta = null; gravaConta();
+  if (tok) fetch(NUVEM.url + '/auth/v1/logout', {method: 'POST', headers: {apikey: NUVEM.chave, Authorization: 'Bearer ' + tok}}).catch(() => {});
+  renderCfg(); toast('Você saiu da conta');
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2200); }
 
@@ -171,7 +310,7 @@ function aplicarPlano(desde) {
   const novo = gerarPlano(S.cfg, desde);
   if (novo.erro) { toast(novo.erro); return false; }
   if (desde && S.plano) { novo.dias = S.plano.dias.filter(x => x.d < desde).concat(novo.dias); novo.ini = S.plano.ini; }
-  S.plano = novo; S.dia = null; salvar(); return true;
+  S.plano = novo; S.plano.geradoEm = Date.now(); S.dia = null; salvar(); return true;
 }
 
 // ---------------- progresso ----------------
@@ -315,7 +454,7 @@ function renderHoje() {
         <div class="small muted" style="margin-top:3px">${d === hoje() ? 'Hoje · ' : ''}${x && x.tipo === 'prova' ? 'Prova completa no seu banco de questões · ~5h, sem temas novos' : `~${hm(minutos)} de ${x && x.cap ? hm(x.cap) : '—'} disponíveis`}</div></div>
         <div class="ring">${ring(tot ? ok / tot : 0)}<div class="v"><div>${ok}/${tot}<small>tarefas</small></div></div></div></div>
       <div class="stats"><div class="stat"><b>🔥 ${seq}</b><span>${seq === 1 ? 'dia seguido' : 'dias seguidos'}</span></div><div class="stat"><b>🎯 ${hm(focoHj)}</b><span>de foco ${d === hoje() ? 'hoje' : 'no dia'}</span></div><div class="stat"><b>⏳ ${Math.max(0, diff(hoje(), S.cfg.prova))}</b><span>dias para a prova</span></div></div>
-      <div class="week"><button class="arr" onclick="mudaDia(-7)" aria-label="Semana anterior">‹</button><div class="wdays">${semana.map(w => `<button class="wd ${w === d ? 'sel' : ''} ${w === hoje() ? 'hj' : ''}" onclick="S.dia='${w}';salvar();renderHoje()">${DIAS_SEM[parse(w).getDay()].slice(0, 3)}<b>${parse(w).getDate()}</b><i style="background:${COR_ST[statusDia(w)]}"></i></button>`).join('')}</div><button class="arr" onclick="mudaDia(7)" aria-label="Próxima semana">›</button></div>
+      <div class="week"><button class="arr" onclick="mudaDia(-7)" aria-label="Semana anterior">‹</button><div class="wdays">${semana.map(w => `<button class="wd ${w === d ? 'sel' : ''} ${w === hoje() ? 'hj' : ''}" onclick="S.dia='${w}';gravarLocal();renderHoje()">${DIAS_SEM[parse(w).getDay()].slice(0, 3)}<b>${parse(w).getDate()}</b><i style="background:${COR_ST[statusDia(w)]}"></i></button>`).join('')}</div><button class="arr" onclick="mudaDia(7)" aria-label="Próxima semana">›</button></div>
     </div>
     ${hoje() > S.cfg.prova ? (() => { const nx = proximaEd(); return `<div class="card note">🎓 <b>A prova de ${fmtFull(S.cfg.prova)} já passou.</b> ${nx ? `Próxima: <b>${nx.rot}</b> (${fmtFull(edData(nx.id))}${edOficial(nx.id) ? '' : ', prevista'}).` : ''}
       <div class="row" style="margin-top:9px"><button class="btn sm pri" onclick="novoCiclo(false)">Continuar de onde parei</button><button class="btn sm" onclick="novoCiclo(true)">Recomeçar ciclo (revisar tudo)</button></div>
@@ -325,9 +464,9 @@ function renderHoje() {
     <div class="card"><h2>📌 Acompanhamento</h2>
       ${pend ? `<div class="note warn">🔴 <b>${pend} ${pend === 1 ? 'tarefa pendente' : 'tarefas pendentes'}</b> de dias anteriores.<div class="row" style="margin-top:8px"><button class="btn sm pri" onclick="replanejarAgora()">Replanejar a partir de hoje</button></div></div>` : '<div class="note">✅ Tudo em dia até aqui.</div>'}
       <div class="kpis" style="margin-top:10px">${kpi(Object.keys(S.estudo).length, 'temas estudados')}${kpi(Object.keys(S.rev).length, 'revisões feitas')}</div>
-      ${(() => { const x = S.plano.dias.find(x => x.d >= hoje() && x.tipo === 'prova' && !itemFeito(x.itens[0])); return x ? `<div class="note" style="margin-top:10px;cursor:pointer" onclick="S.dia='${x.d}';salvar();renderHoje();scrollTo(0,0)">📝 Próxima prova completa: <b>${esc(PC(x.itens[0].id).rot)}</b> · ${DIAS_SEM[parse(x.d).getDay()]} ${fmtShort(x.d)}</div>` : ''; })()}</div>
-    <div class="card"><h2>🧭 Ir para</h2><div class="row"><button class="btn sm" onclick="mudaDia(-1)">← Dia anterior</button><button class="btn sm" onclick="S.dia=null;salvar();renderHoje()">Hoje</button><button class="btn sm" onclick="mudaDia(1)">Próximo →</button></div>
-      <input type="date" style="margin-top:10px" value="${d}" min="${S.plano.ini}" max="${S.plano.fim}" onchange="S.dia=this.value||null;salvar();renderHoje()">
+      ${(() => { const x = S.plano.dias.find(x => x.d >= hoje() && x.tipo === 'prova' && !itemFeito(x.itens[0])); return x ? `<div class="note" style="margin-top:10px;cursor:pointer" onclick="S.dia='${x.d}';gravarLocal();renderHoje();scrollTo(0,0)">📝 Próxima prova completa: <b>${esc(PC(x.itens[0].id).rot)}</b> · ${DIAS_SEM[parse(x.d).getDay()]} ${fmtShort(x.d)}</div>` : ''; })()}</div>
+    <div class="card"><h2>🧭 Ir para</h2><div class="row"><button class="btn sm" onclick="mudaDia(-1)">← Dia anterior</button><button class="btn sm" onclick="S.dia=null;gravarLocal();renderHoje()">Hoje</button><button class="btn sm" onclick="mudaDia(1)">Próximo →</button></div>
+      <input type="date" style="margin-top:10px" value="${d}" min="${S.plano.ini}" max="${S.plano.fim}" onchange="S.dia=this.value||null;gravarLocal();renderHoje()">
       <div class="tiny muted" style="margin-top:8px">Dica: deslize para os lados para trocar de dia.</div></div>
     <div class="card"><div class="row" style="justify-content:space-between"><span class="small"><b style="color:var(--ouro)">Ouro</b> principais · <b style="color:var(--prata)">Prata</b> secundários · <b style="color:var(--bronze)">Bronze</b> terciários</span></div></div>
   </div></div>`;
@@ -355,7 +494,7 @@ function renderPlano() {
     const ok = x.itens.filter(itemFeito).length, n = x.itens.length, [, fc] = fase(x);
     const cor = {Ouro: 'var(--ouro)', Prata: 'var(--prata)', Bronze: 'var(--bronze)', Complementar: 'var(--comp)', Final: '#d6456f', Revisao: 'var(--acc)', Prova: 'var(--violet)'}[fc] || 'var(--line)';
     const resumo = x.tipo === 'folga' ? 'descanso' : x.tipo === 'prova' ? '📝 ' + PC(x.itens[0].id).rot : n ? x.itens.map(i => T[i.id].t).join(' · ') : 'dia livre';
-    html += `<button class="dbtn ${x.d === hj ? 'today' : ''} ${n && ok === n ? 'ok' : ''} ${x.d < hj && ok < n ? 'late' : ''}" style="--ac:${cor}" onclick="S.dia='${x.d}';salvar();ir('hoje')">
+    html += `<button class="dbtn ${x.d === hj ? 'today' : ''} ${n && ok === n ? 'ok' : ''} ${x.d < hj && ok < n ? 'late' : ''}" style="--ac:${cor}" onclick="S.dia='${x.d}';gravarLocal();ir('hoje')">
       <b>${DIAS_SEM[parse(x.d).getDay()]} ${fmtShort(x.d)}</b><div class="k">${esc(resumo)}</div>${n ? `<div class="mb"><div style="width:${ok / n * 100}%"></div></div>` : ''}</button>`;
   }
   if (mes) html += '</div>';
@@ -460,7 +599,7 @@ function renderCfg(rasc) {
   const prev = gerarPlano(c);
   const nt = prev.dias ? prev.dias.reduce((s, x) => s + x.itens.filter(i => i.k === 't').length, 0) : 0;
   const media = prev.dias ? (nt / Math.max(1, prev.dias.filter(x => x.tipo === 'estudo').length)).toFixed(1).replace('.', ',') : 0;
-  el.innerHTML = `<div class="card"><h2>⚙️ ${S.cfg ? 'Ajustes do cronograma' : 'Montar meu cronograma'}</h2>
+  el.innerHTML = cartaoConta() + `<div class="card"><h2>⚙️ ${S.cfg ? 'Ajustes do cronograma' : 'Montar meu cronograma'}</h2>
     <div class="grid2"><div>
       <label class="small muted">Início dos estudos</label><input type="date" id="ci" value="${c.inicio}">
       <label class="small muted" style="display:block;margin-top:12px">Qual prova você vai fazer?</label>
@@ -534,7 +673,7 @@ function importar() {
   i.onchange = () => { const r = new FileReader(); r.onload = () => { try { S = Object.assign(padrao(), JSON.parse(r.result)); salvar(); toast('Progresso importado'); ir('hoje'); } catch (e) { toast('Arquivo inválido'); } }; r.readAsText(i.files[0]); };
   i.click();
 }
-function zerar() { if (confirm('Apagar cronograma e progresso deste aparelho?') && confirm('Tem certeza? Não dá para desfazer.')) { S = padrao(); salvar(); ir('cfg'); } }
+function zerar() { if (confirm(conta ? 'Apagar cronograma e progresso? Você está conectado: isso apaga também na conta, em todos os aparelhos.' : 'Apagar cronograma e progresso deste aparelho?') && confirm('Tem certeza? Não dá para desfazer.')) { S = padrao(); salvar(); ir('cfg'); } }
 
 // ---------------- adiar ----------------
 function adiar(id) {
@@ -626,7 +765,7 @@ function marcarSub(k) {
 function dominio(id, v) { S.dom[id] = v; salvar(); rerender(); }
 function marcarRev(k) { if (S.rev[k]) delete S.rev[k]; else S.rev[k] = hoje(); salvar(); rerender(); }
 function marcarRF(id) { if (S.rf[id]) delete S.rf[id]; else S.rf[id] = hoje(); salvar(); rerender(); }
-function mudaDia(n) { const d = add(S.dia || hoje(), n); if (S.plano && (d < S.plano.ini || d > S.plano.fim)) return; S.dia = d; salvar(); renderHoje(); scrollTo(0, 0); }
+function mudaDia(n) { const d = add(S.dia || hoje(), n); if (S.plano && (d < S.plano.ini || d > S.plano.fim)) return; S.dia = d; gravarLocal(); renderHoje(); scrollTo(0, 0); }
 
 let aba = 'hoje';
 // botão "voltar" do Android: fecha a folha aberta, depois volta para Hoje; se já está em Hoje, o app fecha
@@ -664,3 +803,10 @@ atualizaPill();
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) mudaDia(dx < 0 ? 1 : -1); }, {passive: true}); })();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { rerender(); atualizaPill(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// quando sincroniza: ao abrir, ao voltar para o app, quando a internet volta e a cada 30 s com o app aberto
+sincronizar();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizar(); else if (conta && (S.salvoEm || 0) > (conta.local || 0)) sincronizar(); });
+addEventListener('online', () => sincronizar());
+setInterval(() => { if (!document.hidden) sincronizar(); }, 30000);
+
