@@ -11,6 +11,17 @@ const REV_INTERVALOS = [7, 30, 90];                                     // revis
 const CUSTO_REV = 20, CUSTO_RF = 30;
 const DIAS_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const T = TEMAS;
+// ENAMED semestral a partir de 2027 (Lei 15.527/2026). Datas PREVISTAS até o INEP publicar cada edital;
+// o usuário pode corrigir a data de cada edição em Ajustes e marcá-la como oficial.
+const EDICOES = [
+  {id: '2027.1', rot: 'ENAMED 2027.1', janela: '1º semestre · abril de 2027', data: '2027-04-11'},
+  {id: '2027.2', rot: 'ENAMED 2027.2', janela: '2º semestre · set./out. de 2027', data: '2027-10-10'},
+  {id: '2028.1', rot: 'ENAMED 2028.1', janela: '1º semestre · abril de 2028', data: '2028-04-09'},
+  {id: '2028.2', rot: 'ENAMED 2028.2', janela: '2º semestre · set./out. de 2028', data: '2028-10-08'},
+];
+const ED = id => EDICOES.find(e => e.id === id) || EDICOES[0];
+const edData = id => (S.edDatas && S.edDatas[id] && S.edDatas[id].data) || ED(id).data;
+const edOficial = id => !!(S.edDatas && S.edDatas[id] && S.edDatas[id].oficial);
 
 // ---------------- datas ----------------
 const pad = n => String(n).padStart(2, '0');
@@ -25,7 +36,7 @@ const fmtFull = s => parse(s).toLocaleDateString('pt-BR');
 const hm = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? pad(m % 60) : ''}` : `${m} min`;
 
 // ---------------- estado ----------------
-const padrao = () => ({cfg: null, plano: null, estudo: {}, sub: {}, rev: {}, rf: {}, dom: {}, dia: null, notas: {}, tempo: {}, tempoTema: {}, foco: null, focoMin: 25, visual: 'auto'});
+const padrao = () => ({cfg: null, plano: null, estudo: {}, sub: {}, rev: {}, rf: {}, dom: {}, dia: null, notas: {}, tempo: {}, tempoTema: {}, foco: null, focoMin: 25, visual: 'auto', edDatas: {}, ciclos: []});
 let S;
 try { S = Object.assign(padrao(), JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) { S = padrao(); }
 const salvar = () => localStorage.setItem(LS, JSON.stringify(S));
@@ -253,6 +264,9 @@ function renderHoje() {
       <div class="stats"><div class="stat"><b>🔥 ${seq}</b><span>${seq === 1 ? 'dia seguido' : 'dias seguidos'}</span></div><div class="stat"><b>🎯 ${hm(focoHj)}</b><span>de foco ${d === hoje() ? 'hoje' : 'no dia'}</span></div><div class="stat"><b>⏳ ${Math.max(0, diff(hoje(), S.cfg.prova))}</b><span>dias para a prova</span></div></div>
       <div class="week"><button class="arr" onclick="mudaDia(-7)" aria-label="Semana anterior">‹</button><div class="wdays">${semana.map(w => `<button class="wd ${w === d ? 'sel' : ''} ${w === hoje() ? 'hj' : ''}" onclick="S.dia='${w}';salvar();renderHoje()">${DIAS_SEM[parse(w).getDay()].slice(0, 3)}<b>${parse(w).getDate()}</b><i style="background:${COR_ST[statusDia(w)]}"></i></button>`).join('')}</div><button class="arr" onclick="mudaDia(7)" aria-label="Próxima semana">›</button></div>
     </div>
+    ${hoje() > S.cfg.prova ? (() => { const nx = proximaEd(); return `<div class="card note">🎓 <b>A prova de ${fmtFull(S.cfg.prova)} já passou.</b> ${nx ? `Próxima: <b>${nx.rot}</b> (${fmtFull(edData(nx.id))}${edOficial(nx.id) ? '' : ', prevista'}).` : ''}
+      <div class="row" style="margin-top:9px"><button class="btn sm pri" onclick="novoCiclo(false)">Continuar de onde parei</button><button class="btn sm" onclick="novoCiclo(true)">Recomeçar ciclo (revisar tudo)</button></div>
+      <div class="tiny muted" style="margin-top:6px">“Continuar”: só o que falta + revisão final. “Recomeçar”: todos os temas de novo, do Ouro ao Bronze. Seu histórico fica guardado.</div></div>`; })() : ''}
     ${S.cfg.prova === '2027-09-12' ? `<div class="card note warn">📅 A data da prova está em <b>12/09/2027</b>. A próxima prova é o ENAMED de <b>abril/2027</b>: abra <b>Ajustes</b>, mude a data e toque em <b>Gerar de novo do início</b>.<div class="row" style="margin-top:8px"><button class="btn sm pri" onclick="ir('cfg')">Ajustar agora</button></div></div>` : ''}
     ${corpo}</div><div class="side">
     <div class="card"><h2>📌 Acompanhamento</h2>
@@ -383,7 +397,7 @@ function renderPerf() {
 }
 
 // ---------------- ajustes ----------------
-const cfgPadrao = () => ({inicio: hoje(), prova: '2027-04-11', min: [120, 240, 240, 240, 240, 240, 300], complementar: true});
+const cfgPadrao = () => ({inicio: hoje(), ed: '2027.1', prova: edData('2027.1'), oficial: edOficial('2027.1'), min: [120, 240, 240, 240, 240, 240, 300], complementar: true});
 function renderCfg(rasc) {
   const el = document.getElementById('cfg'), c = rasc || S.cfg || cfgPadrao();
   const prev = gerarPlano(c);
@@ -392,8 +406,13 @@ function renderCfg(rasc) {
   el.innerHTML = `<div class="card"><h2>⚙️ ${S.cfg ? 'Ajustes do cronograma' : 'Montar meu cronograma'}</h2>
     <div class="grid2"><div>
       <label class="small muted">Início dos estudos</label><input type="date" id="ci" value="${c.inicio}">
-      <label class="small muted" style="display:block;margin-top:10px">Data da prova (ENAMED)</label><input type="date" id="cp" value="${c.prova}">
-      <div class="tiny muted" style="margin-top:4px">Próxima prova: ENAMED de abril/2027 (data ainda não divulgada). Deixe uma data conservadora e ajuste quando sair o edital: use “Replanejar a partir de hoje”.</div>
+      <label class="small muted" style="display:block;margin-top:12px">Qual prova você vai fazer?</label>
+      <input type="hidden" id="ced" value="${c.ed || '2027.1'}">
+      <div style="display:grid;gap:6px;margin-top:4px">${EDICOES.filter(e => edData(e.id) > hoje() || e.id === c.ed).map(e => { const sel = (c.ed || '2027.1') === e.id, dt = sel ? c.prova : edData(e.id), of = sel ? c.oficial : edOficial(e.id);
+        return `<button type="button" class="dbtn" style="--ac:${sel ? 'var(--acc)' : 'var(--line2)'};${sel ? 'outline:2px solid var(--acc)' : ''}" onclick="escolheEd('${e.id}')"><b>${sel ? '◉' : '○'} ${e.rot}</b><div class="k">${e.janela} · ${fmtFull(dt)} ${of ? '✅ data oficial' : '(prevista)'}</div></button>`; }).join('')}</div>
+      <label class="small muted" style="display:block;margin-top:10px">Data desta prova</label><input type="date" id="cp" value="${c.prova}">
+      <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="cof" ${c.oficial ? 'checked' : ''}> Data oficial (edital do INEP publicado)</label>
+      <div class="tiny muted" style="margin-top:4px">Desde 2027 o ENAMED tem duas provas por ano. Enquanto o INEP não publica o edital, a data é uma previsão. Quando sair a data oficial, corrija aqui e toque em “Replanejar a partir de hoje”.</div>
       <label class="small muted" style="display:block;margin-top:12px">Horas de estudo por dia da semana (0 = descanso)</label>
       <div class="wk">${DIAS_SEM.map((d, i) => `<div><label>${d}</label><input type="number" inputmode="decimal" min="0" max="14" step="0.5" id="h${i}" value="${(c.min[i] || 0) / 60}"></div>`).join('')}</div>
       <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="cc" ${c.complementar ? 'checked' : ''}> Incluir os ${T.filter(t => t.p === 'Complementar' && t.n).length} temas complementares como complementos dos temas Prata/Bronze da mesma especialidade</label>
@@ -417,14 +436,29 @@ function renderCfg(rasc) {
     <div class="card"><h2>💾 Backup</h2><p class="small muted">Seu progresso fica salvo só neste aparelho. Exporte de vez em quando para não perder nada.</p>
       <div class="row"><button class="btn" onclick="exportar()">Exportar progresso</button><button class="btn" onclick="importar()">Importar progresso</button><button class="btn dng" onclick="zerar()">Apagar tudo</button></div></div>
     <div class="card"><h2>📱 Instalar no iPhone</h2><p class="small">No Safari, toque em <b>Compartilhar</b> (□↑) e depois em <b>Adicionar à Tela de Início</b>. O app abre em tela cheia e funciona sem internet.</p></div>`;
-  ['ci', 'cp', 'cc', ...DIAS_SEM.map((_, i) => 'h' + i)].forEach(id => document.getElementById(id).addEventListener('change', () => renderCfg(lerCfg())));
+  ['ci', 'cp', 'cof', 'cc', ...DIAS_SEM.map((_, i) => 'h' + i)].forEach(id => document.getElementById(id).addEventListener('change', () => renderCfg(lerCfg())));
 }
-const lerCfg = () => ({inicio: document.getElementById('ci').value, prova: document.getElementById('cp').value,
+const lerCfg = () => ({inicio: document.getElementById('ci').value, prova: document.getElementById('cp').value, ed: document.getElementById('ced').value, oficial: document.getElementById('cof').checked,
   min: DIAS_SEM.map((_, i) => Math.round((+document.getElementById('h' + i).value || 0) * 60)), complementar: document.getElementById('cc').checked});
+function escolheEd(id) { const c = lerCfg(); c.ed = id; c.prova = edData(id); c.oficial = edOficial(id); renderCfg(c); }
+// prova passou: organiza para a próxima edição
+function proximaEd() { const i = EDICOES.findIndex(e => e.id === (S.cfg && S.cfg.ed)); return EDICOES.find((e, j) => j > i && edData(e.id) > hoje()); }
+function novoCiclo(recomecar) {
+  const nx = proximaEd(); if (!nx) return toast('Cadastre a data da próxima prova em Ajustes.');
+  const msg = recomecar ? `Recomeçar o ciclo para o ${nx.rot}? Seu progresso atual fica guardado no histórico e todos os temas voltam ao roteiro (ótimo para revisar tudo).` : `Organizar para o ${nx.rot}? O que você já estudou continua marcado; o roteiro passa a ter só o que falta + revisão final.`;
+  if (!confirm(msg)) return;
+  S.ciclos = (S.ciclos || []).concat({ed: S.cfg.ed || '', prova: S.cfg.prova, fim: hoje(), estudo: S.estudo, sub: S.sub, rev: S.rev, rf: S.rf, dom: S.dom});
+  if (recomecar) { S.estudo = {}; S.sub = {}; S.rev = {}; S.dom = {}; }
+  S.rf = {};
+  S.cfg = Object.assign({}, S.cfg, {ed: nx.id, prova: edData(nx.id), oficial: edOficial(nx.id), inicio: hoje()});
+  S.plano = null;
+  if (aplicarPlano(null)) { toast(`Cronograma pronto para o ${nx.rot} ✅`); ir('hoje'); }
+}
 function salvarCfg(replanejar) {
   const c = lerCfg();
   if (!c.inicio || !c.prova || c.prova <= c.inicio) return toast('Confira as datas.');
   if (!c.min.some(Boolean)) return toast('Defina horas em pelo menos um dia.');
+  S.edDatas = S.edDatas || {}; S.edDatas[c.ed] = {data: c.prova, oficial: c.oficial};
   if (!replanejar && S.plano && !confirm('Gerar de novo do início? O que você já estudou continua marcado; só a distribuição dos dias muda.')) return;
   S.cfg = c;
   if (aplicarPlano(replanejar ? (hoje() > c.inicio ? hoje() : c.inicio) : null)) { toast('Cronograma pronto ✅'); ir('hoje'); }
@@ -544,7 +578,7 @@ function atualizaTopo() {
   if (!S.cfg) return;
   const n = diff(hoje(), S.cfg.prova);
   document.getElementById('hcount').textContent = n >= 0 ? n : '—';
-  document.getElementById('hcountl').textContent = n >= 0 ? `dias até ${fmtShort(S.cfg.prova)}` : 'prova realizada';
+  document.getElementById('hcountl').textContent = n >= 0 ? `dias até ${fmtShort(S.cfg.prova)}${S.cfg.oficial ? '' : ' (prev.)'}` : 'prova realizada';
   const tot = T.filter(t => t.n && t.p !== 'Complementar').length;
   const pc = Math.round(T.filter(t => t.n && t.p !== 'Complementar' && S.estudo[t.id]).length / tot * 100);
   document.getElementById('hsub').textContent = `${pc}% concluído · 🔥 ${sequencia()} ${sequencia() === 1 ? 'dia' : 'dias'}`;
