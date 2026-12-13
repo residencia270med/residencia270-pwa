@@ -889,7 +889,19 @@ atualizaPill();
   h.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) mudaDia(dx < 0 ? 1 : -1); }, {passive: true}); })();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { rerender(); atualizaPill(); } });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// atualização automática: procura versão nova ao abrir e ao voltar para o app; quando chega, recarrega sozinho
+if ('serviceWorker' in navigator) {
+  const tinhaControle = !!navigator.serviceWorker.controller; let recarregou = false;
+  navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(reg => {
+    reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!tinhaControle || recarregou) return; recarregou = true;
+    const vai = () => { gravarLocal(); location.reload(); };
+    if (document.getElementById('sheet').classList.contains('open')) document.addEventListener('visibilitychange', () => { if (document.hidden) vai(); }, {once: true}); else vai();
+  });
+}
 
 portao(); voltaDoEmail();
 // quando sincroniza: ao abrir, ao voltar para o app, quando a internet volta e a cada 30 s com o app aberto
