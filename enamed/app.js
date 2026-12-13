@@ -25,7 +25,7 @@ const fmtFull = s => parse(s).toLocaleDateString('pt-BR');
 const hm = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? pad(m % 60) : ''}` : `${m} min`;
 
 // ---------------- estado ----------------
-const padrao = () => ({cfg: null, plano: null, estudo: {}, sub: {}, rev: {}, rf: {}, dom: {}, dia: null});
+const padrao = () => ({cfg: null, plano: null, estudo: {}, sub: {}, rev: {}, rf: {}, dom: {}, dia: null, notas: {}, tempo: {}, tempoTema: {}, foco: null, focoMin: 25, visual: 'auto'});
 let S;
 try { S = Object.assign(padrao(), JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) { S = padrao(); }
 const salvar = () => localStorage.setItem(LS, JSON.stringify(S));
@@ -162,58 +162,98 @@ function incidencia(t) {
   return f.map(x => `<span class="fact">${esc(x)}</span>`).join('');
 }
 function cardTema(t, d, anexo) {
-  const feito = S.estudo[t.id];
-  return `<div class="item ${feito ? 'done' : ''} ${anexo != null ? 'anexo' : ''}" style="border-left-color:var(--${t.a})">${anexo != null ? `<div class="tiny muted" style="margin-bottom:4px">➕ Complemento de <b>${esc(T[anexo].t)}</b></div>` : ''}
+  const feito = S.estudo[t.id], nota = S.notas[t.id], min = S.tempoTema[t.id] || 0;
+  const noPlano = S.plano && S.plano.dias.some(x => x.itens.some(i => i.k === 't' && i.id === t.id));
+  return `<div class="item ${feito ? 'done' : ''} ${anexo != null ? 'anexo' : ''}" style="--ac:var(--${t.a})">${anexo != null ? `<div class="tiny muted" style="margin-bottom:4px">➕ Complemento de <b>${esc(T[anexo].t)}</b></div>` : ''}
     <div class="top"><div><div class="sub">${areaDot(t.a)}${esc(AREA_NOME[t.a])} · ${esc(t.e)}</div><div class="ttl">${esc(t.t)}</div></div><span class="pill ${t.p}">${t.p.toUpperCase()}</span></div>
-    <div class="facts"><span class="fact">⏱️ ${hm(CUSTO[t.p])}</span>${incidencia(t)}</div>
-    ${listaSubtemas(t, true)}
-    <div class="chk"><input type="checkbox" id="e${t.id}" ${feito ? 'checked' : ''} onchange="marcarEstudo(${t.id},'${d}')"><label for="e${t.id}">${feito ? 'Tema estudado em ' + fmtShort(feito) : 'Marcar tema como estudado'}</label>
+    <div class="facts"><span class="fact">⏱️ ${hm(CUSTO[t.p])}</span>${min ? `<span class="fact">🎯 ${hm(min)} de foco</span>` : ''}${incidencia(t)}</div>
+    ${anexo != null ? `<details class="q"><summary>▸ Subtemas (${t.sub.length})</summary>${listaSubtemas(t, true)}</details>` : listaSubtemas(t, true)}
+    <div class="acts"><button class="act" onclick="abrirFoco(${t.id})">▶ Foco</button><button class="act ${nota ? 'on' : ''}" onclick="abrirNotas(${t.id})">📝 ${nota ? 'Anotações' : 'Anotar'}</button>${!feito && noPlano && anexo == null ? `<button class="act" onclick="adiar(${t.id})">⏭ Adiar</button>` : ''}</div>
+    <div class="chk"><input type="checkbox" id="e${t.id}" ${feito ? 'checked' : ''} onchange="marcarEstudo(${t.id},'${d}')"><label for="e${t.id}">${feito ? 'Estudado em ' + fmtShort(feito) : 'Marcar tema como estudado'}</label>
     ${feito ? `<div class="dom" title="Como ficou o tema?">${[1, 2, 3].map(v => `<button class="${S.dom[t.id] === v ? 'on' : ''}" onclick="dominio(${t.id},${v})">${['😟', '🙂', '😎'][v - 1]}</button>`).join('')}</div>` : ''}</div></div>`;
 }
 function cardRev(r) {
   const t = T[r.id], k = r.id + '|' + r.int, feito = S.rev[k], atraso = diff(r.due, hoje());
-  return `<div class="item ${feito ? 'done' : ''}" style="border-left-color:var(--acc)">
+  return `<div class="item ${feito ? 'done' : ''}" style="--ac:var(--acc)">
     <div class="top"><div><div class="sub">${areaDot(t.a)}${esc(AREA_NOME[t.a])} · revisão de ${r.int} dias · ${hm(CUSTO_REV)}${atraso > 0 && !feito ? ` · <span style="color:var(--warn)">atrasada ${atraso}d</span>` : ''}</div><div class="ttl">${esc(t.t)}</div></div><span class="pill Revisao">REVISÃO</span></div>
     <details class="q"><summary>▸ Subtemas do tema</summary>${listaSubtemas(t, false)}</details>
+    <div class="acts">${S.notas[t.id] ? `<button class="act on" onclick="abrirNotas(${t.id})">📝 Ver anotações</button>` : `<button class="act" onclick="abrirNotas(${t.id})">📝 Anotar</button>`}<button class="act" onclick="abrirFoco(${t.id})">▶ Foco</button></div>
     <div class="chk"><input type="checkbox" id="r${k}" ${feito ? 'checked' : ''} onchange="marcarRev('${k}')"><label for="r${k}">${feito ? 'Revisado' : 'Marcar revisão como feita'}</label></div></div>`;
 }
 function cardRF(it) {
   const t = T[it.id], feito = S.rf[it.id];
-  return `<div class="item ${feito ? 'done' : ''}" style="border-left-color:#d6456f">
+  return `<div class="item ${feito ? 'done' : ''}" style="--ac:#d6456f">
     <div class="top"><div><div class="sub">${areaDot(t.a)}${esc(AREA_NOME[t.a])} · revisão final · ${hm(CUSTO_RF)}</div><div class="ttl">${esc(t.t)}</div></div><span class="pill ${t.p}">${t.p.toUpperCase()}</span></div>
     <details class="q"><summary>▸ Subtemas do tema</summary>${listaSubtemas(t, false)}</details>
+    ${S.notas[t.id] ? `<div class="acts"><button class="act on" onclick="abrirNotas(${t.id})">📝 Ver anotações</button></div>` : ''}
     <div class="chk"><input type="checkbox" id="f${t.id}" ${feito ? 'checked' : ''} onchange="marcarRF(${t.id})"><label for="f${t.id}">${feito ? 'Revisado' : 'Marcar como revisado'}</label></div></div>`;
 }
 const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
 
-// ---------------- telas ----------------
+// ---------------- sequência de dias, atividade e foco ----------------
+function diasAtivos() {
+  const s = new Set();
+  [S.estudo, S.rev, S.rf, S.sub].forEach(o => Object.values(o).forEach(d => s.add(d)));
+  Object.entries(S.tempo).forEach(([d, m]) => m > 0 && s.add(d));
+  return s;
+}
+function sequencia() {
+  const a = diasAtivos(); let d = hoje(), n = 0;
+  if (!a.has(d)) d = add(d, -1);
+  while (a.has(d)) { n++; d = add(d, -1); }
+  return n;
+}
+function statusDia(d) {
+  const x = diaPlano(d); if (!x) return 'none';
+  if (x.tipo === 'folga') return 'folga';
+  const n = x.itens.length, ok = x.itens.filter(itemFeito).length;
+  if (!n) return 'livre';
+  if (ok === n) return 'ok';
+  return d < hoje() ? 'late' : 'plan';
+}
+const COR_ST = {ok: 'var(--acc)', late: '#ff6b81', plan: 'var(--violet)', folga: 'transparent', livre: 'var(--line2)', none: 'transparent'};
+function ring(p, cor) {
+  const r = 36, c = 2 * Math.PI * r;
+  return `<svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="${cor || 'var(--acc)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}" style="transition:stroke-dashoffset .5s"/></svg>`;
+}
+
+// ---------------- tela Hoje ----------------
 function renderHoje() {
   const el = document.getElementById('hoje');
-  if (!S.plano) { el.innerHTML = `<div class="card"><h2>Bem-vindo 👋</h2><p>Configure a data da prova e suas horas de estudo para gerar o cronograma.</p><button class="btn pri" onclick="ir('cfg')">Configurar agora</button></div>`; return; }
+  if (!S.plano) { el.innerHTML = `<div class="card hero"><h2>Bem-vindo 👋</h2><p>Informe a data da prova e as suas horas de estudo. O app monta o cronograma de temas Ouro, Prata e Bronze até o dia da prova.</p><button class="btn pri" onclick="ir('cfg')">Montar meu cronograma</button></div>`; return; }
   const d = S.dia || hoje(), x = diaPlano(d), [fn, fc] = fase(x);
   const revs = revisoesDoDia(d), itens = x ? x.itens : [];
   const tot = itens.length + revs.length, ok = itens.filter(itemFeito).length + revs.filter(r => S.rev[r.id + '|' + r.int]).length;
   const minutos = itens.reduce((m, it) => m + (it.k === 't' ? CUSTO[T[it.id].p] : CUSTO_RF), 0) + revs.length * CUSTO_REV;
-  const pend = pendentesAte(d);
+  const pend = pendentesAte(d), seq = sequencia(), focoHj = S.tempo[d] || 0;
   const novos = itens.filter(i => i.k === 't'), rfs = itens.filter(i => i.k === 'rf');
+  // semana (segunda a domingo) do dia selecionado
+  const dow = (parse(d).getDay() + 6) % 7, seg = add(d, -dow);
+  const semana = Array.from({length: 7}, (_, i) => add(seg, i));
   let corpo = '';
   if (novos.length) corpo += `<div class="card"><h2>📚 Conteúdo do dia</h2>${novos.map(i => cardTema(T[i.id], d, i.anexo)).join('')}</div>`;
-  if (revs.length) corpo += `<div class="card"><h2>🔁 Revisões espaçadas (${revs.length})</h2>${revs.map(cardRev).join('')}</div>`;
+  if (revs.length) corpo += `<div class="card"><h2>🔁 Revisões espaçadas <span class="pill">${revs.length}</span></h2>${revs.map(cardRev).join('')}</div>`;
   if (rfs.length) corpo += `<div class="card"><h2>🎯 Revisão final</h2>${rfs.map(cardRF).join('')}</div>`;
-  if (x && x.tipo === 'livre') corpo += `<div class="card"><h2>🌤️ Dia livre</h2><p class="small">Nenhum tema novo programado. Use o dia para colocar em dia as revisões atrasadas e reforçar os temas que você marcou com 😟.</p></div>`;
-  if (x && x.tipo === 'folga') corpo += `<div class="card"><h2>🌿 Descanso</h2><p class="small">Dia sem estudo programado. Descansar faz parte do plano.</p></div>`;
+  if (x && x.tipo === 'livre') corpo += `<div class="card"><h2>🌤️ Dia livre</h2><p class="small">Nenhum tema novo hoje. Bom momento para pôr em dia as revisões e reforçar os temas marcados com 😟${pend ? ', ou adiantar o que ficou pendente' : ''}.</p></div>`;
+  if (x && x.tipo === 'folga') corpo += `<div class="card"><h2>🌿 Descanso</h2><p class="small">Dia sem estudo programado. Descansar também faz parte do plano.</p></div>`;
   if (!x) corpo += `<div class="card"><p>Esta data está fora do cronograma (${fmtFull(S.plano.ini)} a ${fmtFull(S.plano.fim)}).</p></div>`;
   el.innerHTML = `<div class="grid2"><div>
-    <div class="card"><div class="dayhead"><div><span class="pill ${fc}">${esc(fn)}</span>
-      <div class="dt" style="margin-top:6px">${esc(fmtLong(d))}</div><div class="small muted">${d === hoje() ? 'Hoje · ' : ''}${tot} ${tot === 1 ? 'tarefa' : 'tarefas'} · ~${hm(minutos)} planejados${x && x.cap ? ' de ' + hm(x.cap) + ' disponíveis' : ''}</div></div>
-      <div class="legend"><span class="pill Ouro">OURO</span><span class="pill Prata">PRATA</span><span class="pill Bronze">BRONZE</span></div></div>
-      <div class="bar" style="margin-top:12px"><div style="width:${tot ? ok / tot * 100 : 0}%"></div></div><div class="small muted" style="margin-top:6px">${ok}/${tot} concluídas</div></div>
-    ${corpo}</div><div>
+    <div class="card hero">
+      <div class="herotop"><div style="min-width:0"><span class="pill ${fc}">${esc(fn)}</span>
+        <div class="dt" style="margin-top:7px">${esc(fmtLong(d))}</div>
+        <div class="small muted" style="margin-top:3px">${d === hoje() ? 'Hoje · ' : ''}~${hm(minutos)} de ${x && x.cap ? hm(x.cap) : '—'} disponíveis</div></div>
+        <div class="ring">${ring(tot ? ok / tot : 0)}<div class="v"><div>${ok}/${tot}<small>tarefas</small></div></div></div></div>
+      <div class="stats"><div class="stat"><b>🔥 ${seq}</b><span>${seq === 1 ? 'dia seguido' : 'dias seguidos'}</span></div><div class="stat"><b>🎯 ${hm(focoHj)}</b><span>de foco ${d === hoje() ? 'hoje' : 'no dia'}</span></div><div class="stat"><b>⏳ ${Math.max(0, diff(hoje(), S.cfg.prova))}</b><span>dias para a prova</span></div></div>
+      <div class="week"><button class="arr" onclick="mudaDia(-7)" aria-label="Semana anterior">‹</button><div class="wdays">${semana.map(w => `<button class="wd ${w === d ? 'sel' : ''} ${w === hoje() ? 'hj' : ''}" onclick="S.dia='${w}';salvar();renderHoje()">${DIAS_SEM[parse(w).getDay()].slice(0, 3)}<b>${parse(w).getDate()}</b><i style="background:${COR_ST[statusDia(w)]}"></i></button>`).join('')}</div><button class="arr" onclick="mudaDia(7)" aria-label="Próxima semana">›</button></div>
+    </div>
+    ${corpo}</div><div class="side">
     <div class="card"><h2>📌 Acompanhamento</h2>
-      ${pend ? `<div class="note warn">🔴 <b>${pend} ${pend === 1 ? 'tema pendente' : 'temas pendentes'}</b> de dias anteriores.<br><span class="small">Se acumulou, use <b>Ajustes → Replanejar a partir de hoje</b>: o app redistribui o que falta até a prova.</span></div>` : '<div class="note">✅ Nenhuma pendência de dias anteriores.</div>'}
+      ${pend ? `<div class="note warn">🔴 <b>${pend} ${pend === 1 ? 'tarefa pendente' : 'tarefas pendentes'}</b> de dias anteriores.<div class="row" style="margin-top:8px"><button class="btn sm pri" onclick="replanejarAgora()">Replanejar a partir de hoje</button></div></div>` : '<div class="note">✅ Tudo em dia até aqui.</div>'}
       <div class="kpis" style="margin-top:10px">${kpi(Object.keys(S.estudo).length, 'temas estudados')}${kpi(Object.keys(S.rev).length, 'revisões feitas')}</div></div>
-    <div class="card"><h2>🔎 Navegar</h2><div class="row"><button class="btn" onclick="mudaDia(-1)">← Anterior</button><button class="btn" onclick="S.dia=null;salvar();renderHoje()">Hoje</button><button class="btn" onclick="mudaDia(1)">Próximo →</button></div>
-      <input type="date" style="margin-top:10px" value="${d}" min="${S.plano.ini}" max="${S.plano.fim}" onchange="S.dia=this.value||null;salvar();renderHoje()"></div>
+    <div class="card"><h2>🧭 Ir para</h2><div class="row"><button class="btn sm" onclick="mudaDia(-1)">← Dia anterior</button><button class="btn sm" onclick="S.dia=null;salvar();renderHoje()">Hoje</button><button class="btn sm" onclick="mudaDia(1)">Próximo →</button></div>
+      <input type="date" style="margin-top:10px" value="${d}" min="${S.plano.ini}" max="${S.plano.fim}" onchange="S.dia=this.value||null;salvar();renderHoje()">
+      <div class="tiny muted" style="margin-top:8px">Dica: deslize para os lados para trocar de dia.</div></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><span class="small"><b style="color:var(--ouro)">Ouro</b> principais · <b style="color:var(--prata)">Prata</b> secundários · <b style="color:var(--bronze)">Bronze</b> terciários</span></div></div>
   </div></div>`;
 }
 
@@ -235,11 +275,11 @@ function renderPlano() {
   let mes = '', html = '';
   for (const x of dias) {
     const m = parse(x.d).toLocaleDateString('pt-BR', {month: 'long', year: 'numeric'});
-    if (m !== mes) { if (mes) html += '</div>'; html += `<div class="month">${m}</div><div class="days">`; mes = m; }
+    if (m !== mes) { if (mes) html += '</div>'; html += `<div class="month" id="m${x.d.slice(0, 7)}">${m}</div><div class="days">`; mes = m; }
     const ok = x.itens.filter(itemFeito).length, n = x.itens.length, [, fc] = fase(x);
     const cor = {Ouro: 'var(--ouro)', Prata: 'var(--prata)', Bronze: 'var(--bronze)', Complementar: 'var(--comp)', Final: '#d6456f', Revisao: 'var(--acc)'}[fc] || 'var(--line)';
     const resumo = x.tipo === 'folga' ? 'descanso' : n ? x.itens.map(i => T[i.id].t).join(' · ') : 'dia livre';
-    html += `<button class="dbtn ${x.d === hj ? 'today' : ''} ${n && ok === n ? 'ok' : ''} ${x.d < hj && ok < n ? 'late' : ''}" style="border-top-color:${cor}" onclick="S.dia='${x.d}';salvar();ir('hoje')">
+    html += `<button class="dbtn ${x.d === hj ? 'today' : ''} ${n && ok === n ? 'ok' : ''} ${x.d < hj && ok < n ? 'late' : ''}" style="--ac:${cor}" onclick="S.dia='${x.d}';salvar();ir('hoje')">
       <b>${DIAS_SEM[parse(x.d).getDay()]} ${fmtShort(x.d)}</b><div class="k">${esc(resumo)}</div>${n ? `<div class="mb"><div style="width:${ok / n * 100}%"></div></div>` : ''}</button>`;
   }
   if (mes) html += '</div>';
@@ -250,6 +290,8 @@ function renderPlano() {
       <select onchange="renderPlano.f.a=this.value;renderPlano()"><option value="">Todas as áreas</option>${AREAS.map(a => `<option value="${a}" ${f.a === a ? 'selected' : ''}>${AREA_NOME[a]}</option>`).join('')}</select>
       <select onchange="renderPlano.f.p=this.value;renderPlano()"><option value="">Todas as prioridades</option>${TIERS.map(p => `<option ${f.p === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
       <select onchange="renderPlano.f.s=this.value;renderPlano()"><option value="">Todos</option><option value="pend" ${f.s === 'pend' ? 'selected' : ''}>Pendentes</option><option value="ok" ${f.s === 'ok' ? 'selected' : ''}>Concluídos</option></select></div>
+    <div class="chips">${[...new Set(S.plano.dias.map(x => x.d.slice(0, 7)))].map(k => `<button class="chip ${k === hj.slice(0, 7) ? 'on' : ''}" onclick="document.getElementById('m${k}')?.scrollIntoView({behavior:'smooth'})">${parse(k + '-01').toLocaleDateString('pt-BR', {month: 'short', year: '2-digit'})}</button>`).join('')}</div>
+    <div class="row" style="margin-bottom:6px"><button class="btn sm" onclick="document.querySelector('#plano .dbtn.today')?.scrollIntoView({behavior:'smooth',block:'center'})">📍 Ir para hoje</button><span class="tiny muted"><b style="color:var(--acc)">●</b> concluído · <b style="color:#ff6b81">●</b> atrasado · toque no dia para abrir</span></div>
     ${html || '<p class="muted">Nada encontrado.</p>'}</div>`;
 }
 let _tm;
@@ -273,12 +315,13 @@ function renderTemas() {
     const la = lista.filter(t => t.a === a); if (!la.length) continue;
     const esp = [...new Set(la.map(t => t.e))].sort((x, y) => la.filter(t => t.e === y).reduce((s, t) => s + t.n, 0) - la.filter(t => t.e === x).reduce((s, t) => s + t.n, 0));
     const est = la.filter(t => S.estudo[t.id]).length;
-    html += `<details class="grp" ${f.a || q ? 'open' : ''}><summary><span>${areaDot(a)}${AREA_NOME[a]}</span><span class="small muted">${est}/${la.length} estudados ▾</span></summary>`;
+    html += `<details class="grp" ${f.a || q ? 'open' : ''}><summary><span>${areaDot(a)}${AREA_NOME[a]}</span><span style="text-align:right"><span class="small muted">${est}/${la.length} ▾</span><div class="bar"><div style="width:${est / la.length * 100}%;background:var(--${a})"></div></div></span></summary>`;
     for (const e of esp) {
       html += `<div class="esp">${esc(e)}</div>`;
       for (const t of la.filter(t => t.e === e).sort((x, y) => x.rk - y.rk)) {
-        html += `<details class="item" style="border-left-color:var(--${a});padding:10px 12px"><summary style="list-style:none;cursor:pointer"><div class="top"><div><div class="ttl" style="font-size:14px">${esc(t.t)}</div><div class="sub">${t.sub.length} subtemas · ${quandoTema(t.id)}</div></div><span class="pill ${t.p}">${t.p.toUpperCase()}</span></div></summary>
+        html += `<details class="item" style="--ac:var(--${a});padding:10px 12px"><summary style="list-style:none;cursor:pointer"><div class="top"><div><div class="ttl" style="font-size:14px">${esc(t.t)}</div><div class="sub">${t.sub.length} subtemas · ${quandoTema(t.id)}${S.notas[t.id] ? ' · 📝' : ''}</div></div><span class="pill ${t.p}">${t.p.toUpperCase()}</span></div></summary>
           <div class="facts"><span class="fact">⏱️ ${hm(CUSTO[t.p])}</span>${incidencia(t)}</div>${listaSubtemas(t, true)}
+          <div class="acts"><button class="act" onclick="abrirFoco(${t.id})">▶ Foco</button><button class="act ${S.notas[t.id] ? 'on' : ''}" onclick="abrirNotas(${t.id})">📝 ${S.notas[t.id] ? 'Anotações' : 'Anotar'}</button></div>
           <div class="chk"><input type="checkbox" id="te${t.id}" ${S.estudo[t.id] ? 'checked' : ''} onchange="marcarEstudo(${t.id},hoje())"><label for="te${t.id}">${S.estudo[t.id] ? 'Estudado' : 'Marcar tema como estudado'}</label></div></details>`;
       }
     }
@@ -300,21 +343,34 @@ function renderPerf() {
   const rel = T.filter(t => t.n > 0);
   const hb = (lab, ok, tot, cor) => `<div class="hb"><span>${lab}</span><div class="t"><div style="width:${tot ? ok / tot * 100 : 0}%;background:${cor}"></div></div><b>${ok}/${tot}</b></div>`;
   const porTier = TIERS.map(p => { const l = rel.filter(t => t.p === p); return [p, l.filter(t => S.estudo[t.id]).length, l.length]; });
-  const porArea = AREAS.map(a => { const l = rel.filter(t => t.a === a && t.p !== 'Complementar'); return [a, l.filter(t => S.estudo[t.id]).length, l.length]; });
+  const porArea = AREAS.map(a => { const l = rel.filter(t => t.a === a); return [a, l.filter(t => S.estudo[t.id]).length, l.length]; });
   const base = rel.filter(t => t.p !== 'Complementar'), est = base.filter(t => S.estudo[t.id]).length;
   const dom1 = Object.entries(S.dom).filter(([, v]) => v === 1).map(([id]) => T[id]);
-  let atraso = 0; if (S.cfg) atraso = revisoesDoDia(hoje()).filter(r => r.due < hoje()).length;
-  // ritmo: temas planejados até hoje x estudados
+  const atraso = S.cfg ? revisoesDoDia(hoje()).filter(r => r.due < hoje()).length : 0;
   const plan = S.plano ? S.plano.dias.filter(x => x.d < hoje()).reduce((s, x) => s + x.itens.filter(i => i.k === 't').length, 0) : 0;
-  el.innerHTML = `<div class="card"><h2>📊 Desempenho do roteiro</h2><div class="kpis">${kpi(Math.round(est / base.length * 100) + '%', 'de Ouro + Prata + Bronze')}${kpi(Object.keys(S.estudo).length, 'temas estudados')}${kpi(Object.keys(S.rev).length, 'revisões feitas')}${kpi(S.cfg ? Math.max(0, diff(hoje(), S.cfg.prova)) : '—', 'dias para a prova')}</div>
-    ${S.plano ? `<div class="note ${Object.keys(S.estudo).length < plan ? 'warn' : ''}" style="margin-top:10px">Ritmo: ${plan} temas estavam planejados até ontem; você estudou ${Object.keys(S.estudo).length}. ${atraso ? `${atraso} revisões atrasadas.` : ''}</div>` : ''}</div>
+  const nEst = Object.keys(S.estudo).length;
+  const focoTot = Object.values(S.tempo).reduce((a, b) => a + b, 0);
+  // últimos 14 dias: minutos de foco e tarefas concluídas
+  const dias14 = Array.from({length: 14}, (_, i) => add(hoje(), i - 13));
+  const tarefas = d => [S.estudo, S.rev, S.rf].reduce((n, o) => n + Object.values(o).filter(v => v === d).length, 0);
+  const maxM = Math.max(30, ...dias14.map(d => S.tempo[d] || 0)), maxT = Math.max(2, ...dias14.map(tarefas));
+  const chart = (fn, max, fmt) => `<div class="chart">${dias14.map(d => `<div class="c ${d === hoje() ? 'hj' : ''}"><em>${fn(d) ? fmt(fn(d)) : ''}</em><div style="height:${fn(d) / max * 100}%"></div><span>${parse(d).getDate()}</span></div>`).join('')}</div>`;
+  const topFoco = Object.entries(S.tempoTema).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  el.innerHTML = `<div class="card hero"><div class="herotop"><div><h2 style="margin:0 0 4px">📊 Seu progresso</h2><div class="small muted">Ouro + Prata + Bronze estudados</div>
+      <div class="stats"><div class="stat"><b>🔥 ${sequencia()}</b><span>dias seguidos</span></div><div class="stat"><b>🎯 ${hm(focoTot)}</b><span>de foco</span></div><div class="stat"><b>🔁 ${Object.keys(S.rev).length}</b><span>revisões</span></div></div></div>
+      <div class="ring">${ring(base.length ? est / base.length : 0)}<div class="v"><div>${Math.round(est / base.length * 100)}%<small>${est}/${base.length}</small></div></div></div></div>
+    ${S.plano ? `<div class="note ${nEst < plan ? 'warn' : ''}" style="margin-top:12px">${nEst >= plan ? '✅ No ritmo:' : '⚠️ Abaixo do ritmo:'} ${plan} temas planejados até ontem, ${nEst} estudados.${atraso ? ` ${atraso} revisões atrasadas.` : ''}</div>` : ''}</div>
     <div class="grid2"><div>
-    <div class="card"><h2>Por prioridade</h2>${porTier.map(([p, o, t]) => hb(`<span class="pill ${p}">${p}</span>`, o, t, `var(--${p === 'Complementar' ? 'comp' : p.toLowerCase()})`)).join('')}</div>
-    <div class="card"><h2>Por área <span class="small muted">(Ouro + Prata + Bronze)</span></h2>${porArea.map(([a, o, t]) => hb(AREA_NOME[a], o, t, `var(--${a})`)).join('')}</div>
-    </div><div>
-    <div class="card"><h2>😟 Temas para reforçar</h2><p class="small muted">Temas que você marcou como 😟 depois de estudar. Eles ganham uma revisão extra 3 dias depois.</p>
+    <div class="card"><h2>⏱️ Minutos de foco · últimos 14 dias</h2>${focoTot ? chart(d => S.tempo[d] || 0, maxM, v => v) : '<p class="small muted">Use o botão ▶ Foco nos temas para registrar seu tempo de estudo.</p>'}</div>
+    <div class="card"><h2>✅ Tarefas concluídas · últimos 14 dias</h2>${chart(tarefas, maxT, v => v)}</div>
+    <div class="card"><h2>Por prioridade</h2>${porTier.map(([p, o, t]) => hb(`<span class="pill ${p}">${p}</span>`, o, t, p === 'Complementar' ? 'var(--comp)' : `var(--${p.toLowerCase()})`)).join('')}</div>
+    <div class="card"><h2>Por grande área</h2>${porArea.map(([a, o, t]) => hb(`${areaDot(a)}${AREA_NOME[a]}`, o, t, `var(--${a})`)).join('')}</div>
+    </div><div class="side">
+    ${topFoco.length ? `<div class="card"><h2>🎯 Onde você mais focou</h2>${topFoco.map(([id, m]) => `<div class="tema"><span class="small">${areaDot(T[id].a)}${esc(T[id].t)}</span><b class="small">${hm(m)}</b></div>`).join('')}</div>` : ''}
+    <div class="card"><h2>😟 Temas para reforçar</h2><p class="small muted">Temas que você marcou com 😟. Eles ganham uma revisão extra 3 dias depois.</p>
       ${dom1.map(t => `<div class="tema"><span class="small">${areaDot(t.a)}${esc(t.t)}</span><span class="pill ${t.p}">${t.p}</span></div>`).join('') || '<p class="small muted">Nenhum ainda.</p>'}</div>
-    ${S.plano && S.plano.naoCouberam.length ? `<div class="card"><h2>⚠️ Não couberam no cronograma</h2><p class="small">${S.plano.naoCouberam.length} temas não couberam nas horas disponíveis. Aumente as horas em Ajustes ou estude-os nos dias livres: ${S.plano.naoCouberam.slice(0, 40).map(id => esc(T[id].t)).join(', ')}${S.plano.naoCouberam.length > 40 ? '…' : ''}</p></div>` : ''}
+    ${Object.keys(S.notas).length ? `<div class="card"><h2>📝 Suas anotações</h2>${Object.keys(S.notas).map(id => `<div class="tema"><span class="small">${areaDot(T[id].a)}${esc(T[id].t)}</span><button class="btn sm" onclick="abrirNotas(${id})">Abrir</button></div>`).join('')}</div>` : ''}
+    ${S.plano && S.plano.naoCouberam.length ? `<div class="card"><h2>⚠️ Não couberam</h2><p class="small">${S.plano.naoCouberam.length} temas não couberam nas horas disponíveis: ${S.plano.naoCouberam.slice(0, 30).map(id => esc(T[id].t)).join(', ')}${S.plano.naoCouberam.length > 30 ? '…' : ''}</p></div>` : ''}
     </div></div>`;
 }
 
@@ -346,6 +402,10 @@ function renderCfg(rasc) {
         5) Os complementares (caíram 1–2 vezes) não ficam acumulados no fim: cada um entra no mesmo dia de um tema Prata ou Bronze da mesma especialidade, como complemento curto (40 min).<br>6) Na reta final, revisão rápida de todos os temas Ouro, depois Prata e Bronze.<br>
         <span class="tiny muted">As prioridades vêm da análise de ${META.n_questoes} questões do ENARE 2021/22–2024/25, do Revalida 2022/1–2026/1 e do ENAMED 2025–2026. Pesaram mais os temas que se repetem nas provas do INEP, que é a banca do ENAMED.</span></div>
     </div></div></div>
+    <div class="card"><h2>🎨 Aparência e foco</h2><label class="small muted">Tema</label>
+      <div class="seg" style="margin:4px 0 12px">${[['auto', 'Automático'], ['escuro', 'Escuro'], ['claro', 'Claro']].map(([k, l]) => `<button class="${(S.visual || 'auto') === k ? 'on' : ''}" onclick="S.visual='${k}';salvar();aplicaTema();renderCfg()">${l}</button>`).join('')}</div>
+      <label class="small muted">Duração padrão do foco</label>
+      <div class="seg" style="margin-top:4px">${[25, 50, 90].map(m => `<button class="${(S.focoMin || 25) === m ? 'on' : ''}" onclick="S.focoMin=${m};salvar();renderCfg()">${m} min</button>`).join('')}</div></div>
     <div class="card"><h2>💾 Backup</h2><p class="small muted">Seu progresso fica salvo só neste aparelho. Exporte de vez em quando para não perder nada.</p>
       <div class="row"><button class="btn" onclick="exportar()">Exportar progresso</button><button class="btn" onclick="importar()">Importar progresso</button><button class="btn dng" onclick="zerar()">Apagar tudo</button></div></div>
     <div class="card"><h2>📱 Instalar no iPhone</h2><p class="small">No Safari, toque em <b>Compartilhar</b> (□↑) e depois em <b>Adicionar à Tela de Início</b>. O app abre em tela cheia e funciona sem internet.</p></div>`;
@@ -371,6 +431,82 @@ function importar() {
   i.click();
 }
 function zerar() { if (confirm('Apagar cronograma e progresso deste aparelho?') && confirm('Tem certeza? Não dá para desfazer.')) { S = padrao(); salvar(); ir('cfg'); } }
+
+// ---------------- adiar ----------------
+function adiar(id) {
+  const de = S.plano.dias.find(x => x.itens.some(i => i.k === 't' && i.id === id));
+  if (!de) return;
+  const mov = de.itens.filter(i => i.k === 't' && (i.id === id || i.anexo === id));
+  const base = de.d < hoje() ? hoje() : de.d;
+  const alvo = S.plano.dias.find(x => x.d > base && x.cap > 0 && (x.tipo === 'estudo' || x.tipo === 'livre'));
+  if (!alvo) return toast('Não há outro dia de estudo antes da reta final.');
+  de.itens = de.itens.filter(i => !mov.includes(i)); if (!de.itens.length && de.tipo === 'estudo') de.tipo = 'livre';
+  alvo.itens.push(...mov); alvo.tipo = 'estudo';
+  salvar(); rerender(); toast(`Movido para ${DIAS_SEM[parse(alvo.d).getDay()]} ${fmtShort(alvo.d)}`);
+}
+function replanejarAgora() { if (confirm('Redistribuir tudo o que falta de hoje até a prova?')) { if (aplicarPlano(hoje() > S.cfg.inicio ? hoje() : S.cfg.inicio)) { toast('Cronograma replanejado ✅'); rerender(); } } }
+
+// ---------------- folha inferior ----------------
+function abrirSheet(html) { const s = document.getElementById('sheet'); s.innerHTML = '<div class="grab"></div>' + html; document.getElementById('veil').style.display = 'block'; requestAnimationFrame(() => s.classList.add('open')); }
+function fecharSheet() { document.getElementById('sheet').classList.remove('open'); document.getElementById('veil').style.display = 'none'; clearInterval(tick.h); atualizaPill(); }
+
+// ---------------- anotações ----------------
+function abrirNotas(id) {
+  const t = T[id];
+  abrirSheet(`<div class="sub">${areaDot(t.a)}${esc(AREA_NOME[t.a])} · ${esc(t.e)}</div><h2 style="margin:2px 0 10px">📝 ${esc(t.t)}</h2>
+    <textarea id="nota" rows="12" placeholder="Resumo, macetes, condutas, o que você errou… (fica salvo só neste aparelho)" style="min-height:240px;line-height:1.5">${esc(S.notas[id] || '')}</textarea>
+    <div class="row" style="margin-top:10px;justify-content:space-between"><span class="tiny muted" id="nst">Salvo automaticamente</span><button class="btn pri" onclick="fecharSheet();rerender()">Concluir</button></div>`);
+  const ta = document.getElementById('nota');
+  ta.addEventListener('input', () => { const v = ta.value.trim(); if (v) S.notas[id] = ta.value; else delete S.notas[id]; salvar(); document.getElementById('nst').textContent = 'Salvo ✓'; });
+}
+
+// ---------------- modo foco (cronômetro) ----------------
+function restante() { const f = S.foco; if (!f) return 0; return f.pausa != null ? f.pausa : Math.max(0, Math.round((f.fim - Date.now()) / 1000)); }
+function abrirFoco(id) {
+  if (id != null && (!S.foco || S.foco.id !== id)) {
+    if (S.foco && !confirm('Já existe um foco em andamento. Encerrar e começar este?')) return abrirFoco();
+    if (S.foco) encerrarFoco(false);
+    const dur = (S.focoMin || 25) * 60; S.foco = {id, dur, fim: Date.now() + dur * 1000, pausa: null, ini: Date.now()}; salvar();
+  }
+  if (!S.foco) return;
+  const t = T[S.foco.id];
+  abrirSheet(`<div class="sub" style="text-align:center">${areaDot(t.a)}${esc(AREA_NOME[t.a])} · ${esc(t.e)}</div><h2 style="justify-content:center;margin:4px 0">${esc(t.t)}</h2>
+    <div class="timer" id="tm">--:--</div><div class="bar" style="margin:0 10px"><div id="tb" style="width:0"></div></div>
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="tp" onclick="pausarFoco()">⏸ Pausar</button><button class="btn pri" onclick="encerrarFoco(true)">✓ Encerrar e salvar</button></div>
+    <div class="seg" style="margin-top:14px">${[25, 50, 90].map(m => `<button class="${(S.focoMin || 25) === m ? 'on' : ''}" onclick="S.focoMin=${m};salvar();reiniciarFoco()">${m} min</button>`).join('')}</div>
+    <div class="tiny muted" style="text-align:center;margin-top:10px">O tempo continua contando com o app fechado. Ao encerrar, os minutos entram no seu progresso.</div>
+    ${listaSubtemas(t, true)}`);
+  tick(); clearInterval(tick.h); tick.h = setInterval(tick, 1000);
+}
+function tick() {
+  const f = S.foco; if (!f) return;
+  const r = restante(), el = document.getElementById('tm');
+  if (el) { el.textContent = `${pad(Math.floor(r / 60))}:${pad(r % 60)}`; document.getElementById('tb').style.width = (100 * (1 - r / f.dur)) + '%'; document.getElementById('tp').textContent = f.pausa != null ? '▶ Retomar' : '⏸ Pausar'; }
+  if (r <= 0 && f.pausa == null) { bip(); encerrarFoco(true, true); }
+  atualizaPill();
+}
+function pausarFoco() { const f = S.foco; if (f.pausa != null) { f.fim = Date.now() + f.pausa * 1000; f.pausa = null; } else f.pausa = restante(); salvar(); tick(); }
+function reiniciarFoco() { const id = S.foco.id; encerrarFoco(true, false, true); abrirFoco(id); }
+function encerrarFoco(salvarTempo, completo, silencioso) {
+  const f = S.foco; if (!f) return;
+  const min = Math.round((f.dur - restante()) / 60);
+  if (salvarTempo && min > 0) { const d = hoje(); S.tempo[d] = (S.tempo[d] || 0) + min; S.tempoTema[f.id] = (S.tempoTema[f.id] || 0) + min; }
+  S.foco = null; salvar(); clearInterval(tick.h);
+  if (!silencioso) { fecharSheet(); rerender(); if (min > 0) toast(completo ? `Foco concluído! +${min} min 🎉` : `+${min} min de foco salvos`); }
+}
+function atualizaPill() {
+  const p = document.getElementById('fpill'), f = S.foco, aberto = document.getElementById('sheet').classList.contains('open');
+  if (!f || aberto) { p.style.display = 'none'; return; }
+  const r = restante(); p.style.display = 'block'; p.textContent = `${f.pausa != null ? '⏸' : '⏱'} ${pad(Math.floor(r / 60))}:${pad(r % 60)} · ${T[f.id].t}`;
+}
+function bip() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value = 880; g.gain.setValueAtTime(.25, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + 1.2); o.start(); o.stop(a.currentTime + 1.2); } catch (e) {} if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
+
+// ---------------- tema visual ----------------
+function aplicaTema() {
+  const m = S.visual || 'auto', claro = m === 'claro' || (m === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.dataset.theme = claro ? 'claro' : 'escuro';
+  document.querySelector('meta[name=theme-color]').content = claro ? '#f3f6fb' : '#0a0f1c';
+}
 
 // ---------------- ações ----------------
 function marcarEstudo(id, d) {
@@ -402,8 +538,19 @@ function atualizaTopo() {
   document.getElementById('hcount').textContent = n >= 0 ? n : '—';
   document.getElementById('hcountl').textContent = n >= 0 ? `dias até ${fmtShort(S.cfg.prova)}` : 'prova realizada';
   const tot = T.filter(t => t.n && t.p !== 'Complementar').length;
-  document.getElementById('hsub').textContent = `${Math.round(Object.keys(S.estudo).length / tot * 100)}% concluído · ENARE · ENAMED · Revalida`;
+  const pc = Math.round(T.filter(t => t.n && t.p !== 'Complementar' && S.estudo[t.id]).length / tot * 100);
+  document.getElementById('hsub').textContent = `${pc}% concluído · 🔥 ${sequencia()} ${sequencia() === 1 ? 'dia' : 'dias'}`;
+  document.getElementById('hprog').style.width = pc + '%';
 }
 document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir(b.dataset.t); });
+aplicaTema(); matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', aplicaTema);
 ir(S.plano ? 'hoje' : 'cfg');
+setInterval(() => { if (S.foco && !document.getElementById('sheet').classList.contains('open')) { atualizaPill(); if (restante() <= 0 && S.foco.pausa == null) { bip(); encerrarFoco(true, true); } } }, 1000);
+atualizaPill();
+// deslizar para trocar de dia na tela Hoje
+(() => { let x0 = null, y0 = null; const h = document.getElementById('hoje');
+  h.addEventListener('touchstart', e => { if (e.target.closest('input,textarea,.wdays')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+  h.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) mudaDia(dx < 0 ? 1 : -1); }, {passive: true}); })();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { rerender(); atualizaPill(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
