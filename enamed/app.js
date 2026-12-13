@@ -33,10 +33,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2200); }
 
 // ---------------- gerador do cronograma ----------------
+// Fila de estudo em "unidades": cada unidade é um tema principal e, quando houver, os complementares da mesma especialidade.
 function filaTemas(cfg) {
-  const tiers = cfg.complementar ? TIERS : TIERS.slice(0, 3);
   const peso = META.peso_area_inep_recente, fila = [];
-  for (const tier of tiers) {
+  for (const tier of ['Ouro', 'Prata', 'Bronze']) {
     // dentro da faixa, alterna as áreas conforme o peso de cada uma na prova; em cada área, do maior escore ao menor
     const porArea = {};
     AREAS.forEach(a => porArea[a] = T.filter(t => t.p === tier && t.a === a && t.n > 0 && !S.estudo[t.id]).sort((x, y) => y.s - x.s));
@@ -45,11 +45,25 @@ function filaTemas(cfg) {
     while (resta > 0) {
       AREAS.forEach(a => cred[a] += porArea[a].length ? (peso[a] || .2) : 0);
       const a = AREAS.filter(a => porArea[a].length).sort((x, y) => cred[y] - cred[x])[0];
-      cred[a] -= 1; fila.push(porArea[a].shift().id); resta--;
+      cred[a] -= 1; fila.push([porArea[a].shift().id]); resta--;
     }
   }
-  return fila;
+  if (!cfg.complementar) return fila;
+  // complementares não formam um bloco no fim: entram junto de um tema Prata/Bronze da mesma especialidade
+  // (ou, se não houver, da mesma área), sempre no anfitrião com menos complementos
+  const anfitrioes = fila.filter(u => T[u[0]].p !== 'Ouro');
+  const comps = T.filter(t => t.p === 'Complementar' && t.n > 0 && !S.estudo[t.id]).sort((x, y) => y.s - x.s);
+  const soltos = [];
+  for (const c of comps) {
+    let cand = anfitrioes.filter(u => T[u[0]].e === c.e && u.length < 4);           // no máximo 3 complementos por tema
+    if (!cand.length) cand = anfitrioes.filter(u => T[u[0]].a === c.a && u.length < 4);
+    if (!cand.length) cand = anfitrioes.filter(u => T[u[0]].a === c.a);
+    if (!cand.length) { soltos.push([c.id]); continue; }
+    cand.reduce((m, u) => u.length < m.length ? u : m).push(c.id);
+  }
+  return fila.concat(soltos);
 }
+const custoU = u => u.reduce((s, id) => s + CUSTO[T[id].p], 0);
 
 function gerarPlano(cfg, desde) {
   const ini = desde || cfg.inicio, fim = add(cfg.prova, -1);
@@ -67,16 +81,22 @@ function gerarPlano(cfg, desde) {
   const util = conteudo.filter(x => x.tipo === 'estudo');
   const orc = x => x.cap <= 90 ? x.cap : Math.round(x.cap * 0.75);    // o restante do dia fica para as revisões
   const capTot = util.reduce((s, x) => s + orc(x), 0);
-  let need = 0, nCabe = 0;
-  for (const id of fila) { if (need + CUSTO[T[id].p] > capTot) break; need += CUSTO[T[id].p]; nCabe++; }
-  const cabem = fila.slice(0, nCabe), sobra = fila.slice(nCabe);
+  // o que cabe: unidades inteiras; se não couber, tenta só o tema principal
+  let need = 0; const cabem = [], sobra = [];
+  for (const u of fila) {
+    if (need + custoU(u) <= capTot) { cabem.push(u); need += custoU(u); }
+    else if (T[u[0]].p !== 'Complementar' && need + custoU([u[0]]) <= capTot) { cabem.push([u[0]]); need += custoU([u[0]]); sobra.push(...u.slice(1)); }
+    else sobra.push(...u);
+  }
   const fator = capTot ? need / capTot : 0;           // < 1 quando há folga: o ritmo é reduzido proporcionalmente
-  let alvo = cabem.length ? CUSTO[T[cabem[0]].p] / 2 : 0, usado = 0;
+  let alvo = cabem.length ? custoU(cabem[0]) / 2 : 0, usado = 0;
   for (const x of util) {
     alvo += orc(x) * fator;
-    while (cabem.length && usado + CUSTO[T[cabem[0]].p] / 2 <= alvo + 0.01) { const id = cabem.shift(); x.itens.push({k: 't', id}); usado += CUSTO[T[id].p]; }
+    while (cabem.length && usado + custoU(cabem[0]) / 2 <= alvo + 0.01) {
+      const u = cabem.shift(); u.forEach((id, j) => x.itens.push(j ? {k: 't', id, anexo: u[0]} : {k: 't', id})); usado += custoU(u);
+    }
   }
-  if (cabem.length) util[util.length - 1].itens.push(...cabem.map(id => ({k: 't', id})));
+  if (cabem.length) cabem.flat().forEach(id => util[util.length - 1].itens.push({k: 't', id}));
   util.forEach(x => { if (!x.itens.length) x.tipo = 'livre'; });
   // reta final: revisão rápida de Ouro, depois Prata, depois Bronze
   const rf = ['Ouro', 'Prata', 'Bronze'].flatMap(p => T.filter(t => t.p === p && t.n).sort((a, b) => a.rk - b.rk).map(t => t.id));
@@ -121,7 +141,7 @@ function fase(x) {
   if (x.tipo === 'folga') return ['Descanso', ''];
   if (x.tipo === 'final') return ['Reta final · revisão', 'Final'];
   if (x.tipo === 'livre') return ['Dia livre · revisões', 'Revisao'];
-  const t = x.itens.find(i => i.k === 't'); return t ? ['Fase ' + T[t.id].p, T[t.id].p] : ['Estudo', ''];
+  const t = x.itens.find(i => i.k === 't' && !i.anexo); return t ? ['Fase ' + T[t.id].p, T[t.id].p] : ['Estudo', ''];
 }
 
 // ---------------- componentes ----------------
@@ -141,9 +161,9 @@ function incidencia(t) {
   if (t.tr === 'aumento') f.push('📈 em alta'); else if (t.tr === 'redução') f.push('📉 em queda');
   return f.map(x => `<span class="fact">${esc(x)}</span>`).join('');
 }
-function cardTema(t, d) {
+function cardTema(t, d, anexo) {
   const feito = S.estudo[t.id];
-  return `<div class="item ${feito ? 'done' : ''}" style="border-left-color:var(--${t.a})">
+  return `<div class="item ${feito ? 'done' : ''} ${anexo != null ? 'anexo' : ''}" style="border-left-color:var(--${t.a})">${anexo != null ? `<div class="tiny muted" style="margin-bottom:4px">➕ Complemento de <b>${esc(T[anexo].t)}</b></div>` : ''}
     <div class="top"><div><div class="sub">${areaDot(t.a)}${esc(AREA_NOME[t.a])} · ${esc(t.e)}</div><div class="ttl">${esc(t.t)}</div></div><span class="pill ${t.p}">${t.p.toUpperCase()}</span></div>
     <div class="facts"><span class="fact">⏱️ ${hm(CUSTO[t.p])}</span>${incidencia(t)}</div>
     ${listaSubtemas(t, true)}
@@ -177,7 +197,7 @@ function renderHoje() {
   const pend = pendentesAte(d);
   const novos = itens.filter(i => i.k === 't'), rfs = itens.filter(i => i.k === 'rf');
   let corpo = '';
-  if (novos.length) corpo += `<div class="card"><h2>📚 Conteúdo do dia</h2>${novos.map(i => cardTema(T[i.id], d)).join('')}</div>`;
+  if (novos.length) corpo += `<div class="card"><h2>📚 Conteúdo do dia</h2>${novos.map(i => cardTema(T[i.id], d, i.anexo)).join('')}</div>`;
   if (revs.length) corpo += `<div class="card"><h2>🔁 Revisões espaçadas (${revs.length})</h2>${revs.map(cardRev).join('')}</div>`;
   if (rfs.length) corpo += `<div class="card"><h2>🎯 Revisão final</h2>${rfs.map(cardRF).join('')}</div>`;
   if (x && x.tipo === 'livre') corpo += `<div class="card"><h2>🌤️ Dia livre</h2><p class="small">Nenhum tema novo programado. Use o dia para colocar em dia as revisões atrasadas e reforçar os temas que você marcou com 😟.</p></div>`;
@@ -312,7 +332,7 @@ function renderCfg(rasc) {
       <div class="tiny muted" style="margin-top:4px">O ENAMED 2025 foi em 19/10/2025 e o de 2026 em 13/09/2026. Ajuste a data quando o INEP publicar o edital.</div>
       <label class="small muted" style="display:block;margin-top:12px">Horas de estudo por dia da semana (0 = descanso)</label>
       <div class="wk">${DIAS_SEM.map((d, i) => `<div><label>${d}</label><input type="number" inputmode="decimal" min="0" max="14" step="0.5" id="h${i}" value="${(c.min[i] || 0) / 60}"></div>`).join('')}</div>
-      <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="cc" ${c.complementar ? 'checked' : ''}> Incluir os ${T.filter(t => t.p === 'Complementar' && t.n).length} temas complementares no fim (se couberem)</label>
+      <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="cc" ${c.complementar ? 'checked' : ''}> Incluir os ${T.filter(t => t.p === 'Complementar' && t.n).length} temas complementares como complementos dos temas Prata/Bronze da mesma especialidade</label>
       <div class="row" style="margin-top:14px"><button class="btn pri" onclick="salvarCfg(false)">${S.cfg ? 'Gerar de novo do início' : 'Gerar cronograma'}</button>
       ${S.plano ? '<button class="btn" onclick="salvarCfg(true)">Replanejar a partir de hoje</button>' : ''}</div>
       <div class="tiny muted" style="margin-top:6px">“Replanejar” mantém o histórico e o que você já estudou e redistribui o que falta de hoje até a prova.</div>
@@ -323,7 +343,7 @@ function renderCfg(rasc) {
         2) Cada tema vem com os subtemas e pontos-chave que você precisa dominar.<br>
         3) Tempo por tema: Ouro 2h, Prata 1h30, Bronze 1h, usando até 75% das horas do dia. O restante fica para as revisões.<br>
         4) Cada tema estudado gera revisões automáticas com 7, 30 e 90 dias, e com 3 dias se você marcar 😟.<br>
-        5) Na reta final, revisão rápida de todos os temas Ouro, depois Prata e Bronze.<br>
+        5) Os complementares (caíram 1–2 vezes) não ficam acumulados no fim: cada um entra no mesmo dia de um tema Prata ou Bronze da mesma especialidade, como complemento curto (40 min).<br>6) Na reta final, revisão rápida de todos os temas Ouro, depois Prata e Bronze.<br>
         <span class="tiny muted">As prioridades vêm da análise de ${META.n_questoes} questões do ENARE 2021/22–2024/25, do Revalida 2022/1–2026/1 e do ENAMED 2025–2026. Pesaram mais os temas que se repetem nas provas do INEP, que é a banca do ENAMED.</span></div>
     </div></div></div>
     <div class="card"><h2>💾 Backup</h2><p class="small muted">Seu progresso fica salvo só neste aparelho. Exporte de vez em quando para não perder nada.</p>
