@@ -19,6 +19,27 @@ const EDICOES = [
   {id: '2028.1', rot: 'ENAMED 2028.1', janela: '1º semestre · abril de 2028', data: '2028-04-09'},
   {id: '2028.2', rot: 'ENAMED 2028.2', janela: '2º semestre · set./out. de 2028', data: '2028-10-08'},
 ];
+// Provas completas para responder FORA do app (no seu banco de questões), em ordem cronológica de aplicação.
+const PROVAS_COMPLETAS = [
+  {id: 'ENARE_2021-2022', rot: 'ENARE 2021/2022', obs: 'Ebserh/AOCP · 100 questões'},
+  {id: 'REVALIDA_2022-1', rot: 'Revalida 2022/1', obs: 'INEP · 100 questões'},
+  {id: 'REVALIDA_2022-2', rot: 'Revalida 2022/2', obs: 'INEP · 100 questões'},
+  {id: 'ENARE_2022-2023', rot: 'ENARE 2022/2023', obs: 'Ebserh/AOCP · 100 questões'},
+  {id: 'REVALIDA_2023-1', rot: 'Revalida 2023/1', obs: 'INEP · 100 questões'},
+  {id: 'REVALIDA_2023-2', rot: 'Revalida 2023/2', obs: 'INEP · 100 questões'},
+  {id: 'ENARE_2023-2024', rot: 'ENARE 2023/2024', obs: 'Ebserh/AOCP · 100 questões'},
+  {id: 'REVALIDA_2024-1', rot: 'Revalida 2024/1', obs: 'INEP · 100 questões'},
+  {id: 'REVALIDA_2024-2', rot: 'Revalida 2024/2', obs: 'INEP · 100 questões'},
+  {id: 'ENARE_2024-2025', rot: 'ENARE 2024/2025', obs: 'Ebserh/FGV · 100 questões'},
+  {id: 'REVALIDA_2025-1', rot: 'Revalida 2025/1', obs: 'INEP · 100 questões'},
+  {id: 'REVALIDA_2025-2', rot: 'Revalida 2025/2', obs: 'INEP · 100 questões (as 50 primeiras são iguais às do ENAMED 2025)'},
+  {id: 'ENAMED_2025', rot: 'ENAMED 2025', obs: 'INEP · 100 questões · mesmo formato da sua prova'},
+  {id: 'REVALIDA_2026-1', rot: 'Revalida 2026/1', obs: 'INEP · 100 questões'},
+  {id: 'ENAMED_2026', rot: 'ENAMED 2026', obs: 'INEP · 100 questões · prova mais recente'},
+  {id: 'ENAMED_2026_REAPLICACAO', rot: 'ENAMED 2026 (reaplicação)', obs: 'INEP · 100 questões'},
+];
+const PC = id => PROVAS_COMPLETAS.find(p => p.id === id);
+const CUSTO_PC = 300;
 const ED = id => EDICOES.find(e => e.id === id) || EDICOES[0];
 const edData = id => (S.edDatas && S.edDatas[id] && S.edDatas[id].data) || ED(id).data;
 const edOficial = id => !!(S.edDatas && S.edDatas[id] && S.edDatas[id].oficial);
@@ -36,10 +57,13 @@ const fmtFull = s => parse(s).toLocaleDateString('pt-BR');
 const hm = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? pad(m % 60) : ''}` : `${m} min`;
 
 // ---------------- estado ----------------
-const padrao = () => ({cfg: null, plano: null, estudo: {}, sub: {}, rev: {}, rf: {}, dom: {}, dia: null, notas: {}, tempo: {}, tempoTema: {}, foco: null, focoMin: 25, visual: 'auto', edDatas: {}, ciclos: []});
+const padrao = () => ({cfg: null, plano: null, estudo: {}, sub: {}, rev: {}, rf: {}, dom: {}, dia: null, notas: {}, tempo: {}, tempoTema: {}, foco: null, focoMin: 25, visual: 'auto', edDatas: {}, ciclos: [], pc: {}});
 let S;
 try { S = Object.assign(padrao(), JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) { S = padrao(); }
-const salvar = () => localStorage.setItem(LS, JSON.stringify(S));
+const salvar = () => { try { S.salvoEm = Date.now(); localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { toast('Não foi possível salvar: armazenamento cheio'); } };
+// pede ao navegador para não apagar os dados do app (Safari/Chrome) e salva sempre que o app vai para segundo plano
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+addEventListener('pagehide', () => salvar()); document.addEventListener('visibilitychange', () => { if (document.hidden) salvar(); });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2200); }
 
@@ -86,6 +110,22 @@ function gerarPlano(cfg, desde) {
   const conteudo = dias.slice(0, N - F), final = dias.slice(N - F);
   final.forEach(x => x.tipo = 'final');
   dias.forEach(x => { if (!x.cap) x.tipo = 'folga'; });
+
+  // dias de PROVA COMPLETA (respondida fora do app): espaçados ao longo do período, no dia de mais horas de cada janela,
+  // em ordem cronológica; a última fica ~1 semana antes da prova. Se não couberem todas, ficam as mais recentes.
+  const pendPC = PROVAS_COMPLETAS.filter(p => !(S.pc[p.id] && S.pc[p.id].data));
+  const janela = dias.filter(x => x.d >= add(ini, 3) && x.d <= add(fim, -5));
+  const nPC = Math.min(pendPC.length, Math.floor(janela.length / 6));
+  const listaPC = pendPC.slice(pendPC.length - nPC);
+  const pcDia = cfg.pcDia == null ? 0 : +cfg.pcDia;   // dia da semana escolhido (-1 = o dia com mais horas)
+  for (let i = 0; i < nPC; i++) {
+    const a = Math.floor(i * janela.length / nPC), b = Math.floor((i + 1) * janela.length / nPC);
+    const cand = janela.slice(a, b).filter(x => x.tipo !== 'prova'); if (!cand.length) continue;
+    const pref = pcDia >= 0 ? cand.filter(x => parse(x.d).getDay() === pcDia) : [];
+    const pool = pref.length ? pref : cand.filter(x => x.cap).length ? cand.filter(x => x.cap) : cand;
+    const dia = pref.length ? pref[0] : pool.reduce((m, x) => (x.cap > m.cap || (x.cap === m.cap && parse(x.d).getDay() === 6)) ? x : m);
+    dia.tipo = 'prova'; dia.itens = [{k: 'pc', id: listaPC[i].id}];
+  }
 
   // distribui os temas em ritmo uniforme por toda a fase de conteúdo (sem "estourar" o dia)
   const fila = filaTemas(cfg);
@@ -136,7 +176,7 @@ function aplicarPlano(desde) {
 
 // ---------------- progresso ----------------
 const diaPlano = d => S.plano && S.plano.dias.find(x => x.d === d);
-const itemFeito = it => it.k === 't' ? !!S.estudo[it.id] : !!S.rf[it.id];
+const itemFeito = it => it.k === 't' ? !!S.estudo[it.id] : it.k === 'pc' ? !!(S.pc[it.id] && S.pc[it.id].data) : !!S.rf[it.id];
 function revisoesDoDia(d) {
   const out = [], hj = hoje(), prova = S.cfg.prova;
   for (const [id, s] of Object.entries(S.estudo)) {
@@ -157,6 +197,7 @@ function pendentesAte(d) {
 function fase(x) {
   if (!x) return ['Fora do cronograma', ''];
   if (x.tipo === 'folga') return ['Descanso', ''];
+  if (x.tipo === 'prova') return ['Dia de prova completa', 'Prova'];
   if (x.tipo === 'final') return ['Reta final · revisão', 'Final'];
   if (x.tipo === 'livre') return ['Dia livre · revisões', 'Revisao'];
   const t = x.itens.find(i => i.k === 't' && !i.anexo); return t ? ['Fase ' + T[t.id].p, T[t.id].p] : ['Estudo', ''];
@@ -206,6 +247,17 @@ function cardRF(it) {
     ${S.notas[t.id] ? `<div class="acts"><button class="act on" onclick="abrirNotas(${t.id})">📝 Ver anotações</button></div>` : ''}
     <div class="chk"><input type="checkbox" id="f${t.id}" ${feito ? 'checked' : ''} onchange="marcarRF(${t.id})"><label for="f${t.id}">${feito ? 'Revisado' : 'Marcar como revisado'}</label></div></div>`;
 }
+function cardPC(id, d) {
+  const p = PC(id), r = S.pc[id] || {}, feito = !!r.data;
+  return `<div class="card" style="border-color:color-mix(in srgb,var(--violet) 45%,transparent)"><h2>📝 Prova completa do dia</h2>
+    <div class="item ${feito ? 'done' : ''}" style="--ac:var(--violet)">
+      <div class="top"><div><div class="sub">${esc(p.obs)}</div><div class="ttl" style="font-size:18px">${esc(p.rot)}</div></div><span class="pill Prova">PROVA</span></div>
+      <div class="small" style="margin-top:8px">Responda a prova <b>inteira</b> no seu banco de questões, como no dia da prova: cronometrada (~5h), sem consulta. Depois corrija e anote aqui quantas acertou.</div>
+      <div class="row" style="margin-top:10px"><label class="small muted" for="pa${id}">Acertos</label><input type="number" inputmode="numeric" min="0" max="100" id="pa${id}" value="${r.ac ?? ''}" placeholder="—" style="width:90px;min-height:38px" onchange="notaPC('${id}',this.value)"><span class="small muted">de 100</span></div>
+      <div class="chk"><input type="checkbox" id="pc${id}" ${feito ? 'checked' : ''} onchange="marcarPC('${id}','${d}')"><label for="pc${id}">${feito ? 'Prova feita em ' + fmtShort(r.data) : 'Marcar prova como feita'}</label></div></div></div>`;
+}
+function marcarPC(id, d) { const r = S.pc[id] = S.pc[id] || {}; if (r.data) delete r.data; else r.data = d && d <= hoje() ? d : hoje(); salvar(); rerender(); if (r.data) toast('Prova registrada ✅'); }
+function notaPC(id, v) { const r = S.pc[id] = S.pc[id] || {}; const n = parseInt(v, 10); if (isNaN(n)) delete r.ac; else r.ac = Math.max(0, Math.min(100, n)); if (r.ac != null && !r.data) r.data = hoje(); salvar(); if (document.activeElement) document.activeElement.blur(); setTimeout(rerender, 0); }
 const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
 
 // ---------------- sequência de dias, atividade e foco ----------------
@@ -242,13 +294,14 @@ function renderHoje() {
   const d = S.dia || hoje(), x = diaPlano(d), [fn, fc] = fase(x);
   const revs = revisoesDoDia(d), itens = x ? x.itens : [];
   const tot = itens.length + revs.length, ok = itens.filter(itemFeito).length + revs.filter(r => S.rev[r.id + '|' + r.int]).length;
-  const minutos = itens.reduce((m, it) => m + (it.k === 't' ? CUSTO[T[it.id].p] : CUSTO_RF), 0) + revs.length * CUSTO_REV;
+  const minutos = itens.reduce((m, it) => m + (it.k === 't' ? CUSTO[T[it.id].p] : it.k === 'pc' ? CUSTO_PC : CUSTO_RF), 0) + revs.length * CUSTO_REV;
   const pend = pendentesAte(d), seq = sequencia(), focoHj = S.tempo[d] || 0;
   const novos = itens.filter(i => i.k === 't'), rfs = itens.filter(i => i.k === 'rf');
   // semana (segunda a domingo) do dia selecionado
   const dow = (parse(d).getDay() + 6) % 7, seg = add(d, -dow);
   const semana = Array.from({length: 7}, (_, i) => add(seg, i));
   let corpo = '';
+  itens.filter(i => i.k === 'pc').forEach(i => corpo += cardPC(i.id, d));
   if (novos.length) corpo += `<div class="card"><h2>📚 Conteúdo do dia</h2>${novos.map(i => cardTema(T[i.id], d, i.anexo)).join('')}</div>`;
   if (revs.length) corpo += `<div class="card"><h2>🔁 Revisões espaçadas <span class="pill">${revs.length}</span></h2>${revs.map(cardRev).join('')}</div>`;
   if (rfs.length) corpo += `<div class="card"><h2>🎯 Revisão final</h2>${rfs.map(cardRF).join('')}</div>`;
@@ -259,7 +312,7 @@ function renderHoje() {
     <div class="card hero">
       <div class="herotop"><div style="min-width:0"><span class="pill ${fc}">${esc(fn)}</span>
         <div class="dt" style="margin-top:7px">${esc(fmtLong(d))}</div>
-        <div class="small muted" style="margin-top:3px">${d === hoje() ? 'Hoje · ' : ''}~${hm(minutos)} de ${x && x.cap ? hm(x.cap) : '—'} disponíveis</div></div>
+        <div class="small muted" style="margin-top:3px">${d === hoje() ? 'Hoje · ' : ''}${x && x.tipo === 'prova' ? 'Prova completa no seu banco de questões · ~5h, sem temas novos' : `~${hm(minutos)} de ${x && x.cap ? hm(x.cap) : '—'} disponíveis`}</div></div>
         <div class="ring">${ring(tot ? ok / tot : 0)}<div class="v"><div>${ok}/${tot}<small>tarefas</small></div></div></div></div>
       <div class="stats"><div class="stat"><b>🔥 ${seq}</b><span>${seq === 1 ? 'dia seguido' : 'dias seguidos'}</span></div><div class="stat"><b>🎯 ${hm(focoHj)}</b><span>de foco ${d === hoje() ? 'hoje' : 'no dia'}</span></div><div class="stat"><b>⏳ ${Math.max(0, diff(hoje(), S.cfg.prova))}</b><span>dias para a prova</span></div></div>
       <div class="week"><button class="arr" onclick="mudaDia(-7)" aria-label="Semana anterior">‹</button><div class="wdays">${semana.map(w => `<button class="wd ${w === d ? 'sel' : ''} ${w === hoje() ? 'hj' : ''}" onclick="S.dia='${w}';salvar();renderHoje()">${DIAS_SEM[parse(w).getDay()].slice(0, 3)}<b>${parse(w).getDate()}</b><i style="background:${COR_ST[statusDia(w)]}"></i></button>`).join('')}</div><button class="arr" onclick="mudaDia(7)" aria-label="Próxima semana">›</button></div>
@@ -271,7 +324,8 @@ function renderHoje() {
     ${corpo}</div><div class="side">
     <div class="card"><h2>📌 Acompanhamento</h2>
       ${pend ? `<div class="note warn">🔴 <b>${pend} ${pend === 1 ? 'tarefa pendente' : 'tarefas pendentes'}</b> de dias anteriores.<div class="row" style="margin-top:8px"><button class="btn sm pri" onclick="replanejarAgora()">Replanejar a partir de hoje</button></div></div>` : '<div class="note">✅ Tudo em dia até aqui.</div>'}
-      <div class="kpis" style="margin-top:10px">${kpi(Object.keys(S.estudo).length, 'temas estudados')}${kpi(Object.keys(S.rev).length, 'revisões feitas')}</div></div>
+      <div class="kpis" style="margin-top:10px">${kpi(Object.keys(S.estudo).length, 'temas estudados')}${kpi(Object.keys(S.rev).length, 'revisões feitas')}</div>
+      ${(() => { const x = S.plano.dias.find(x => x.d >= hoje() && x.tipo === 'prova' && !itemFeito(x.itens[0])); return x ? `<div class="note" style="margin-top:10px;cursor:pointer" onclick="S.dia='${x.d}';salvar();renderHoje();scrollTo(0,0)">📝 Próxima prova completa: <b>${esc(PC(x.itens[0].id).rot)}</b> · ${DIAS_SEM[parse(x.d).getDay()]} ${fmtShort(x.d)}</div>` : ''; })()}</div>
     <div class="card"><h2>🧭 Ir para</h2><div class="row"><button class="btn sm" onclick="mudaDia(-1)">← Dia anterior</button><button class="btn sm" onclick="S.dia=null;salvar();renderHoje()">Hoje</button><button class="btn sm" onclick="mudaDia(1)">Próximo →</button></div>
       <input type="date" style="margin-top:10px" value="${d}" min="${S.plano.ini}" max="${S.plano.fim}" onchange="S.dia=this.value||null;salvar();renderHoje()">
       <div class="tiny muted" style="margin-top:8px">Dica: deslize para os lados para trocar de dia.</div></div>
@@ -285,10 +339,10 @@ function renderPlano() {
   const f = renderPlano.f = renderPlano.f || {q: '', a: '', p: '', s: ''};
   const hj = hoje(), q = f.q.toLowerCase();
   const dias = S.plano.dias.filter(x => {
-    const ts = x.itens.map(i => T[i.id]);
+    const ts = x.itens.filter(i => i.k !== 'pc').map(i => T[i.id]);
     if (q && !ts.some(t => (t.t + ' ' + t.e + ' ' + t.sub.map(s => s[0]).join(' ')).toLowerCase().includes(q))) return false;
     if (f.a && !ts.some(t => t.a === f.a)) return false;
-    if (f.p && !x.itens.some(i => i.k === 't' && T[i.id].p === f.p)) return false;
+    if (f.p === 'Prova completa' ? x.tipo !== 'prova' : f.p && !x.itens.some(i => i.k === 't' && T[i.id].p === f.p)) return false;
     const done = x.itens.length && x.itens.every(itemFeito);
     if (f.s === 'ok' && !done) return false;
     if (f.s === 'pend' && (done || !x.itens.length)) return false;
@@ -299,18 +353,18 @@ function renderPlano() {
     const m = parse(x.d).toLocaleDateString('pt-BR', {month: 'long', year: 'numeric'});
     if (m !== mes) { if (mes) html += '</div>'; html += `<div class="month" id="m${x.d.slice(0, 7)}">${m}</div><div class="days">`; mes = m; }
     const ok = x.itens.filter(itemFeito).length, n = x.itens.length, [, fc] = fase(x);
-    const cor = {Ouro: 'var(--ouro)', Prata: 'var(--prata)', Bronze: 'var(--bronze)', Complementar: 'var(--comp)', Final: '#d6456f', Revisao: 'var(--acc)'}[fc] || 'var(--line)';
-    const resumo = x.tipo === 'folga' ? 'descanso' : n ? x.itens.map(i => T[i.id].t).join(' · ') : 'dia livre';
+    const cor = {Ouro: 'var(--ouro)', Prata: 'var(--prata)', Bronze: 'var(--bronze)', Complementar: 'var(--comp)', Final: '#d6456f', Revisao: 'var(--acc)', Prova: 'var(--violet)'}[fc] || 'var(--line)';
+    const resumo = x.tipo === 'folga' ? 'descanso' : x.tipo === 'prova' ? '📝 ' + PC(x.itens[0].id).rot : n ? x.itens.map(i => T[i.id].t).join(' · ') : 'dia livre';
     html += `<button class="dbtn ${x.d === hj ? 'today' : ''} ${n && ok === n ? 'ok' : ''} ${x.d < hj && ok < n ? 'late' : ''}" style="--ac:${cor}" onclick="S.dia='${x.d}';salvar();ir('hoje')">
       <b>${DIAS_SEM[parse(x.d).getDay()]} ${fmtShort(x.d)}</b><div class="k">${esc(resumo)}</div>${n ? `<div class="mb"><div style="width:${ok / n * 100}%"></div></div>` : ''}</button>`;
   }
   if (mes) html += '</div>';
   const nt = S.plano.dias.reduce((s, x) => s + x.itens.filter(i => i.k === 't').length, 0);
   el.innerHTML = `<div class="card"><h2>🗓️ Roteiro completo até a prova</h2>
-    <p class="small muted">${fmtFull(S.plano.ini)} → ${fmtFull(S.plano.fim)} · ${S.plano.dias.length} dias · ${nt} temas · reta final de revisão: ${S.plano.F} dias</p>
+    <p class="small muted">${fmtFull(S.plano.ini)} → ${fmtFull(S.plano.fim)} · ${S.plano.dias.length} dias · ${nt} temas · ${S.plano.dias.filter(x => x.tipo === 'prova').length} provas completas · reta final de revisão: ${S.plano.F} dias</p>
     <div class="filters"><input class="full" type="search" placeholder="Buscar tema ou subtema…" value="${esc(f.q)}" oninput="renderPlano.f.q=this.value;refiltra('plano')">
       <select onchange="renderPlano.f.a=this.value;renderPlano()"><option value="">Todas as áreas</option>${AREAS.map(a => `<option value="${a}" ${f.a === a ? 'selected' : ''}>${AREA_NOME[a]}</option>`).join('')}</select>
-      <select onchange="renderPlano.f.p=this.value;renderPlano()"><option value="">Todas as prioridades</option>${TIERS.map(p => `<option ${f.p === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
+      <select onchange="renderPlano.f.p=this.value;renderPlano()"><option value="">Todas as prioridades</option>${TIERS.concat('Prova completa').map(p => `<option ${f.p === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
       <select onchange="renderPlano.f.s=this.value;renderPlano()"><option value="">Todos</option><option value="pend" ${f.s === 'pend' ? 'selected' : ''}>Pendentes</option><option value="ok" ${f.s === 'ok' ? 'selected' : ''}>Concluídos</option></select></div>
     <div class="chips">${[...new Set(S.plano.dias.map(x => x.d.slice(0, 7)))].map(k => `<button class="chip ${k === hj.slice(0, 7) ? 'on' : ''}" onclick="document.getElementById('m${k}')?.scrollIntoView({behavior:'smooth'})">${parse(k + '-01').toLocaleDateString('pt-BR', {month: 'short', year: '2-digit'})}</button>`).join('')}</div>
     <div class="row" style="margin-bottom:6px"><button class="btn sm" onclick="document.querySelector('#plano .dbtn.today')?.scrollIntoView({behavior:'smooth',block:'center'})">📍 Ir para hoje</button><span class="tiny muted"><b style="color:var(--acc)">●</b> concluído · <b style="color:#ff6b81">●</b> atrasado · toque no dia para abrir</span></div>
@@ -388,6 +442,9 @@ function renderPerf() {
     <div class="card"><h2>Por prioridade</h2>${porTier.map(([p, o, t]) => hb(`<span class="pill ${p}">${p}</span>`, o, t, p === 'Complementar' ? 'var(--comp)' : `var(--${p.toLowerCase()})`)).join('')}</div>
     <div class="card"><h2>Por grande área</h2>${porArea.map(([a, o, t]) => hb(`${areaDot(a)}${AREA_NOME[a]}`, o, t, `var(--${a})`)).join('')}</div>
     </div><div class="side">
+    <div class="card"><h2>📝 Provas completas</h2><p class="small muted">Respondidas no seu banco de questões, em ordem cronológica.</p>
+      ${PROVAS_COMPLETAS.map(p => { const r = S.pc[p.id] || {}, x = S.plano && S.plano.dias.find(x => x.itens.some(i => i.k === 'pc' && i.id === p.id));
+        return `<div class="tema"><span class="small">${r.data ? '✅' : x ? '📅' : '·'} ${esc(p.rot)}</span><span class="small ${r.data ? '' : 'muted'}">${r.data ? (r.ac != null ? `<b>${r.ac}/100</b>` : 'feita') + ' · ' + fmtShort(r.data) : x ? fmtShort(x.d) : 'fora do roteiro'}</span></div>`; }).join('')}</div>
     ${topFoco.length ? `<div class="card"><h2>🎯 Onde você mais focou</h2>${topFoco.map(([id, m]) => `<div class="tema"><span class="small">${areaDot(T[id].a)}${esc(T[id].t)}</span><b class="small">${hm(m)}</b></div>`).join('')}</div>` : ''}
     <div class="card"><h2>😟 Temas para reforçar</h2><p class="small muted">Temas que você marcou com 😟. Eles ganham uma revisão extra 3 dias depois.</p>
       ${dom1.map(t => `<div class="tema"><span class="small">${areaDot(t.a)}${esc(t.t)}</span><span class="pill ${t.p}">${t.p}</span></div>`).join('') || '<p class="small muted">Nenhum ainda.</p>'}</div>
@@ -397,7 +454,7 @@ function renderPerf() {
 }
 
 // ---------------- ajustes ----------------
-const cfgPadrao = () => ({inicio: hoje(), ed: '2027.1', prova: edData('2027.1'), oficial: edOficial('2027.1'), min: [120, 240, 240, 240, 240, 240, 300], complementar: true});
+const cfgPadrao = () => ({inicio: hoje(), ed: '2027.1', prova: edData('2027.1'), oficial: edOficial('2027.1'), min: [120, 240, 240, 240, 240, 240, 300], complementar: true, pcDia: 0});
 function renderCfg(rasc) {
   const el = document.getElementById('cfg'), c = rasc || S.cfg || cfgPadrao();
   const prev = gerarPlano(c);
@@ -415,6 +472,9 @@ function renderCfg(rasc) {
       <div class="tiny muted" style="margin-top:4px">Desde 2027 o ENAMED tem duas provas por ano. Enquanto o INEP não publica o edital, a data é uma previsão. Quando sair a data oficial, corrija aqui e toque em “Replanejar a partir de hoje”.</div>
       <label class="small muted" style="display:block;margin-top:12px">Horas de estudo por dia da semana (0 = descanso)</label>
       <div class="wk">${DIAS_SEM.map((d, i) => `<div><label>${d}</label><input type="number" inputmode="decimal" min="0" max="14" step="0.5" id="h${i}" value="${(c.min[i] || 0) / 60}"></div>`).join('')}</div>
+      <label class="small muted" style="display:block;margin-top:12px">Dia das provas completas (ENARE, Revalida e ENAMED anteriores, cerca de 5h)</label>
+      <select id="cpd">${[[-1, 'Automático (o dia com mais horas)'], ...['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'].map((d, i) => [i, d])].map(([v, l]) => `<option value="${v}" ${(c.pcDia == null ? 0 : +c.pcDia) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <div class="tiny muted" style="margin-top:4px">Nesse dia não entram temas novos, só a prova. Escolher um dia com menos horas de estudo deixa mais tempo para os temas.</div>
       <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="cc" ${c.complementar ? 'checked' : ''}> Incluir os ${T.filter(t => t.p === 'Complementar' && t.n).length} temas complementares como complementos dos temas Prata/Bronze da mesma especialidade</label>
       <div class="row" style="margin-top:14px"><button class="btn pri" onclick="salvarCfg(false)">${S.cfg ? 'Gerar de novo do início' : 'Gerar cronograma'}</button>
       ${S.plano ? '<button class="btn" onclick="salvarCfg(true)">Replanejar a partir de hoje</button>' : ''}</div>
@@ -436,10 +496,10 @@ function renderCfg(rasc) {
     <div class="card"><h2>💾 Backup</h2><p class="small muted">Seu progresso fica salvo só neste aparelho. Exporte de vez em quando para não perder nada.</p>
       <div class="row"><button class="btn" onclick="exportar()">Exportar progresso</button><button class="btn" onclick="importar()">Importar progresso</button><button class="btn dng" onclick="zerar()">Apagar tudo</button></div></div>
     <div class="card"><h2>📱 Instalar no iPhone</h2><p class="small">No Safari, toque em <b>Compartilhar</b> (□↑) e depois em <b>Adicionar à Tela de Início</b>. O app abre em tela cheia e funciona sem internet.</p></div>`;
-  ['ci', 'cp', 'cof', 'cc', ...DIAS_SEM.map((_, i) => 'h' + i)].forEach(id => document.getElementById(id).addEventListener('change', () => renderCfg(lerCfg())));
+  ['ci', 'cp', 'cof', 'cc', 'cpd', ...DIAS_SEM.map((_, i) => 'h' + i)].forEach(id => document.getElementById(id).addEventListener('change', () => renderCfg(lerCfg())));
 }
 const lerCfg = () => ({inicio: document.getElementById('ci').value, prova: document.getElementById('cp').value, ed: document.getElementById('ced').value, oficial: document.getElementById('cof').checked,
-  min: DIAS_SEM.map((_, i) => Math.round((+document.getElementById('h' + i).value || 0) * 60)), complementar: document.getElementById('cc').checked});
+  min: DIAS_SEM.map((_, i) => Math.round((+document.getElementById('h' + i).value || 0) * 60)), complementar: document.getElementById('cc').checked, pcDia: +document.getElementById('cpd').value});
 function escolheEd(id) { const c = lerCfg(); c.ed = id; c.prova = edData(id); c.oficial = edOficial(id); renderCfg(c); }
 // prova passou: organiza para a próxima edição
 function proximaEd() { const i = EDICOES.findIndex(e => e.id === (S.cfg && S.cfg.ed)); return EDICOES.find((e, j) => j > i && edData(e.id) > hoje()); }
@@ -447,8 +507,8 @@ function novoCiclo(recomecar) {
   const nx = proximaEd(); if (!nx) return toast('Cadastre a data da próxima prova em Ajustes.');
   const msg = recomecar ? `Recomeçar o ciclo para o ${nx.rot}? Seu progresso atual fica guardado no histórico e todos os temas voltam ao roteiro (ótimo para revisar tudo).` : `Organizar para o ${nx.rot}? O que você já estudou continua marcado; o roteiro passa a ter só o que falta + revisão final.`;
   if (!confirm(msg)) return;
-  S.ciclos = (S.ciclos || []).concat({ed: S.cfg.ed || '', prova: S.cfg.prova, fim: hoje(), estudo: S.estudo, sub: S.sub, rev: S.rev, rf: S.rf, dom: S.dom});
-  if (recomecar) { S.estudo = {}; S.sub = {}; S.rev = {}; S.dom = {}; }
+  S.ciclos = (S.ciclos || []).concat({ed: S.cfg.ed || '', prova: S.cfg.prova, fim: hoje(), estudo: S.estudo, sub: S.sub, rev: S.rev, rf: S.rf, dom: S.dom, pc: S.pc});
+  if (recomecar) { S.estudo = {}; S.sub = {}; S.rev = {}; S.dom = {}; S.pc = {}; }
   S.rf = {};
   S.cfg = Object.assign({}, S.cfg, {ed: nx.id, prova: edData(nx.id), oficial: edOficial(nx.id), inicio: hoje()});
   S.plano = null;
