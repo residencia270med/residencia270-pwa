@@ -493,7 +493,7 @@ function renderCfg(rasc) {
       <div class="seg" style="margin:4px 0 12px">${[['auto', 'Automático'], ['escuro', 'Escuro'], ['claro', 'Claro']].map(([k, l]) => `<button class="${(S.visual || 'auto') === k ? 'on' : ''}" onclick="S.visual='${k}';salvar();aplicaTema();renderCfg()">${l}</button>`).join('')}</div>
       <label class="small muted">Duração padrão do foco</label>
       <div class="seg" style="margin-top:4px">${[25, 50, 90].map(m => `<button class="${(S.focoMin || 25) === m ? 'on' : ''}" onclick="S.focoMin=${m};salvar();renderCfg()">${m} min</button>`).join('')}</div></div>
-    <div class="card"><h2>💾 Backup</h2><p class="small muted">Seu progresso fica salvo só neste aparelho. Exporte de vez em quando para não perder nada.</p>
+    <div class="card"><h2>💾 Backup</h2><p class="small muted">Tudo é salvo automaticamente neste aparelho a cada toque: temas, subtemas, anotações, foco e provas. Só some se você tocar em “Apagar tudo” ou limpar os dados do app/navegador. Para levar para outro aparelho, ou por segurança, exporte de vez em quando.</p>
       <div class="row"><button class="btn" onclick="exportar()">Exportar progresso</button><button class="btn" onclick="importar()">Importar progresso</button><button class="btn dng" onclick="zerar()">Apagar tudo</button></div></div>
     <div class="card"><h2>📱 Instalar no iPhone</h2><p class="small">No Safari, toque em <b>Compartilhar</b> (□↑) e depois em <b>Adicionar à Tela de Início</b>. O app abre em tela cheia e funciona sem internet.</p></div>`;
   ['ci', 'cp', 'cof', 'cc', 'cpd', ...DIAS_SEM.map((_, i) => 'h' + i)].forEach(id => document.getElementById(id).addEventListener('change', () => renderCfg(lerCfg())));
@@ -524,8 +524,10 @@ function salvarCfg(replanejar) {
   if (aplicarPlano(replanejar ? (hoje() > c.inicio ? hoje() : c.inicio) : null)) { toast('Cronograma pronto ✅'); ir('hoje'); }
 }
 function exportar() {
+  const nome = `cronograma-enamed-${hoje()}.json`;
+  if (window.AndroidApp && AndroidApp.salvar) { AndroidApp.salvar(nome, JSON.stringify(S)); return; }   // APK: grava em Downloads
   const b = new Blob([JSON.stringify(S)], {type: 'application/json'}), a = document.createElement('a');
-  a.href = URL.createObjectURL(b); a.download = `cronograma-enamed-${hoje()}.json`; a.click();
+  a.href = URL.createObjectURL(b); a.download = nome; a.click();
 }
 function importar() {
   const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json,.json';
@@ -627,6 +629,12 @@ function marcarRF(id) { if (S.rf[id]) delete S.rf[id]; else S.rf[id] = hoje(); s
 function mudaDia(n) { const d = add(S.dia || hoje(), n); if (S.plano && (d < S.plano.ini || d > S.plano.fim)) return; S.dia = d; salvar(); renderHoje(); scrollTo(0, 0); }
 
 let aba = 'hoje';
+// botão "voltar" do Android: fecha a folha aberta, depois volta para Hoje; se já está em Hoje, o app fecha
+function voltarApp() {
+  if (document.getElementById('sheet').classList.contains('open')) { fecharSheet(); rerender(); return true; }
+  if (aba !== 'hoje') { ir('hoje'); return true; }
+  return false;
+}
 const R = {hoje: renderHoje, plano: renderPlano, temas: renderTemas, perf: renderPerf, cfg: () => renderCfg()};
 function rerender() { const y = scrollY; R[aba](); atualizaTopo(); scrollTo(0, y); }
 function ir(t) {

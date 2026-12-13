@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+
+def vc = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+android {
+    namespace 'br.com.residencia270med.cronogramaenamed'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'br.com.residencia270med.cronogramaenamed'
+        minSdk 23
+        targetSdk 35
+        versionCode vc
+        versionName "1.0.${vc}"
+    }
+}
