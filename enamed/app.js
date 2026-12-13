@@ -180,7 +180,7 @@ function cartaoConta() {
     ${conta && conta.expirou ? '<p class="small" style="color:var(--warn)">Sua sessão expirou. Entre de novo; nada do que está neste aparelho se perde.</p>' : ''}
     <div class="grid2"><div><label class="small muted" style="display:block">E-mail</label><input type="email" id="lem" autocomplete="username" inputmode="email" value="${esc((conta && conta.email) || '')}"></div>
     <div><label class="small muted" style="display:block">Senha</label><input type="password" id="lse" autocomplete="current-password" minlength="6"></div></div>
-    <div class="row" style="margin-top:10px"><button class="btn pri" onclick="entrar(false)">Entrar</button><button class="btn" onclick="entrar(true)">Criar conta</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn pri" onclick="entrar(false)">Entrar</button><button class="btn" onclick="entrar(true)">Criar conta</button><button class="btn" onclick="esqueci()">Esqueci a senha</button></div>
     <p class="tiny muted" id="lmsg" style="margin-top:8px">Sem conta, o progresso fica salvo só neste aparelho.</p></div>`;
 }
 async function entrar(criar) {
@@ -196,6 +196,47 @@ async function entrar(criar) {
     if (!mesma) { conta.base = undefined; conta.local = temProgresso(S) ? 0 : (S.salvoEm || 0); gravaConta(); }
     toast('Conectado ☁️'); renderCfg(); await sincronizar(); renderCfg();
   } catch (e) { m.textContent = traduz(e.message); }
+}
+// "Esqueci a senha": o Supabase manda um link por e-mail; ao tocar nele, o app abre e pede a senha nova
+async function esqueci() {
+  const email = document.getElementById('lem').value.trim().toLowerCase(), m = document.getElementById('lmsg');
+  if (!/^\S+@\S+\.\S+$/.test(email)) { m.textContent = 'Digite o seu e-mail no campo acima e toque de novo em “Esqueci a senha”.'; return; }
+  m.textContent = 'Enviando…';
+  try {
+    const volta = location.protocol === 'https:' ? location.origin + location.pathname : 'https://residencia270med.github.io/residencia270-pwa/enamed/';
+    await authReq('recover?redirect_to=' + encodeURIComponent(volta), {email});
+    m.textContent = 'Se esse e-mail tiver conta, chegou um link para criar uma senha nova (veja também o spam). Abra o link neste aparelho.';
+  } catch (e) { m.textContent = traduz(e.message); }
+}
+function voltaDoEmail() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('error_description')) { history.replaceState(null, '', location.pathname); setTimeout(() => toast('Link inválido ou vencido. Peça outro em Ajustes → Esqueci a senha.'), 300); return; }
+  if (!h.get('access_token')) return;
+  const j = {access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_in: +h.get('expires_in') || 3600};
+  history.replaceState(null, '', location.pathname);
+  const tipo = h.get('type');
+  setTimeout(async () => {
+    let email = ''; try { const r = await fetch(NUVEM.url + '/auth/v1/user', {headers: {apikey: NUVEM.chave, Authorization: 'Bearer ' + j.access_token}}); email = (await r.json()).email || ''; } catch (e) { }
+    const mesma = conta && conta.email === email;
+    guardaSessao(Object.assign(j, {user: {email}}), {expirou: false});
+    if (!mesma) { conta.base = undefined; conta.local = temProgresso(S) ? 0 : (S.salvoEm || 0); gravaConta(); }
+    if (tipo === 'recovery') abrirSheet(`<h2 style="margin:2px 0 10px">🔑 Criar senha nova</h2><p class="small">${esc(email)}</p>
+      <input type="password" id="nsenha" autocomplete="new-password" placeholder="Senha nova (mínimo 6 caracteres)">
+      <p class="tiny muted" id="nsmsg" style="margin-top:8px"></p><div class="row" style="margin-top:10px"><button class="btn pri" onclick="novaSenha()">Salvar senha</button></div>`);
+    else toast('Conectado ☁️');
+    sincronizar(); if (aba === 'cfg') renderCfg();
+  }, 300);
+}
+async function novaSenha() {
+  const v = document.getElementById('nsenha').value, m = document.getElementById('nsmsg');
+  if (v.length < 6) { m.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
+  m.textContent = 'Salvando…';
+  try {
+    const r = await fetch(NUVEM.url + '/auth/v1/user', {method: 'PUT', headers: {apikey: NUVEM.chave, Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json'}, body: JSON.stringify({password: v})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.msg || j.error_description || j.message || ('erro ' + r.status));
+    fecharSheet(); toast('Senha nova salva ✅'); if (aba === 'cfg') renderCfg();
+  } catch (e) { m.textContent = /same|different/i.test(e.message) ? 'Escolha uma senha diferente da anterior.' : traduz(e.message); }
 }
 function sair() {
   if (!confirm('Sair da conta neste aparelho? O progresso continua salvo aqui e na conta.')) return;
@@ -804,6 +845,7 @@ atualizaPill();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { rerender(); atualizaPill(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
+voltaDoEmail();
 // quando sincroniza: ao abrir, ao voltar para o app, quando a internet volta e a cada 30 s com o app aberto
 sincronizar();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizar(); else if (conta && (S.salvoEm || 0) > (conta.local || 0)) sincronizar(); });
