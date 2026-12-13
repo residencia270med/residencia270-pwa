@@ -1,0 +1,100 @@
+1|CM|Gastroenterologia|Cirrose hepática|Classificação de Child-Pugh: componentes|FS|M|B|Cirrose hepática
+2|CM|Psiquiatria|Álcool e drogas|Delirium tremens: benzodiazepínico e tiamina|CD|A|I|Delirium tremens
+3|CM|Pneumologia|Pneumonia adquirida na comunidade|Agente mais comum: pneumococo|FS|M|B|
+4|CM|Nefrologia|Doença renal crônica|Cockcroft-Gault e estadiamento|EX|I|I|Doença renal crônica estágio 4
+5|CM|Neurologia|Doença de Parkinson|Rigidez em roda denteada|DX|M|B|Doença de Parkinson
+6|CM|Infectologia|Sífilis|Reação de Jarisch-Herxheimer|FS|M|I|
+7|CM|Endocrinologia|Osteoporose|Teriparatida: osteoformadora|CD|M|I|Osteoporose
+8|PREV|Ética e legislação médica|Princípios da bioética|Autonomia na recusa de tratamento|ET|A|B|
+9|CM|Pneumologia|Câncer de pulmão|Síndromes paraneoplásicas|FS|M|I|
+10|CM|Infectologia|Hanseníase|Baciloscopia: Ziehl-Neelsen|EX|M|B|
+11|CM|Geriatria|Comunicação de más notícias|Técnicas de comunicação|ET|A|B|
+12|CM|Neurologia|Paralisia facial|Paralisia de Bell|DX|I|B|Paralisia facial periférica
+13|CM|Reumatologia|Espondiloartrites|Artrite psoriática: manifestações extra-articulares|FS|M|I|
+14|CM|Pneumologia|Pneumonia adquirida na comunidade|CURB-65 e contexto social: internação|CD|A|I|Pneumonia adquirida na comunidade
+15|CIR|Cirurgia de cabeça e pescoço|Câncer de tireoide|Hipocalcemia pós-tireoidectomia|DX|I|B|Hipoparatireoidismo pós-operatório
+16|CM|Cardiologia|Arritmias|Fibrilação atrial instável: cardioversão elétrica|EM|A|I|Fibrilação atrial instável
+17|PREV|Ética e legislação médica|Publicidade médica|Divulgação de tratamento não reconhecido|ET|M|I|
+18|CM|Pneumologia|Derrame pleural|Critérios de Light: transudato|EX|I|I|Derrame pleural transudativo
+19|CM|Emergência|Parada cardiorrespiratória|Comunicação em alça fechada|GS|M|I|
+20|CM|Cardiologia|Síndromes coronarianas agudas|Contraindicações absolutas à trombólise|FS|M|I|
+21|CIR|Cirurgia geral|Cicatrização|Fases da cicatrização|FS|M|B|
+22|CIR|Cirurgia geral|Apendicite aguda|Bactérias na apendicite perfurada|FS|M|I|
+23|CIR|Cirurgia geral|Anestesia|Cetamina e hipertensão|FS|M|I|
+24|CIR|Cirurgia de cabeça e pescoço|Câncer de tireoide|Complicações da tireoidectomia|FS|M|B|
+25|CIR|Cirurgia geral|Pré-operatório|Escore de Caprini: risco de TEV|EX|I|I|
+26|CIR|Cirurgia geral|Obstrução intestinal|Causa mais comum: aderências|FS|M|B|
+27|CIR|Cirurgia geral|Obstrução intestinal|Obstrução de delgado: SNG e hidratação|CD|A|B|Obstrução intestinal por bridas
+28|CIR|Coloproctologia|Diverticulite|Cirurgia de Hartmann|FS|M|B|
+29|PREV|Ética e legislação médica|Ato médico|Biópsia: ato privativo do médico|ET|M|B|
+30|CIR|Cirurgia geral|Colangite|Tríade de Charcot|DX|M|B|Colangite aguda
+31|CM|Gastroenterologia|Doença inflamatória intestinal|Crohn x retocolite (V/F)|FS|M|I|
+32|CIR|Cirurgia geral|Cirrose hepática|Child-Pugh: classificação B|EX|I|I|Cirrose hepática
+33|CIR|Cirurgia geral|Pancreatite aguda|Pseudocisto: drenagem endoscópica|CD|A|I|Pseudocisto pancreático
+34|CIR|Cirurgia geral|Apendicite aguda|Apendicite na gestação|DX|I|I|Apendicite na gestante
+35|CIR|Cirurgia geral|Complicações pós-operatórias|Síndrome de dumping precoce|DX|I|I|Dumping precoce
+36|CIR|Coloproctologia|Câncer colorretal|Genes APC/MSH2 e prevenção|FS|M|I|
+37|PREV|Ética e legislação médica|Sigilo médico|Exposição de imagem do paciente|ET|A|B|
+38|CIR|Cirurgia oncológica|Melanoma|Lesão suspeita: biópsia excisional|CD|A|B|Lesão melanocítica suspeita
+39|PREV|Ética e legislação médica|Sigilo médico|Diagnóstico de Kaposi: sigilo perante familiar|ET|A|I|Sarcoma de Kaposi
+40|PREV|Ética e legislação médica|Comunicação de diagnóstico|Informar risco de estoma ao paciente lúcido|ET|A|I|
+41|PED|Endocrinologia pediátrica|Baixa estatura|Critério: estatura abaixo do percentil 3|DX|M|B|
+42|PED|Cardiologia pediátrica|Cardiopatias congênitas|Ausculta da CIV|DX|M|B|Comunicação interventricular
+43|PED|Cirurgia pediátrica|Abdome agudo na infância|Exames iniciais e comunicação com a família|CD|A|I|
+44|PED|Emergências pediátricas|Anafilaxia|Anafilaxia: adrenalina IM|EM|A|B|Anafilaxia por picada de abelha
+45|PED|Endocrinologia pediátrica|Cetoacidose diabética|Hidratação inicial e insulina|EM|A|I|Cetoacidose diabética
+46|PED|Neurologia pediátrica|Epilepsias|Epilepsia mioclônica juvenil|DX|I|I|Epilepsia mioclônica juvenil
+47|PED|Gastroenterologia pediátrica|Diarreia aguda|Zinco na diarreia|FS|M|I|
+48|PED|Pneumologia pediátrica|Insuficiência respiratória|Conceito de insuficiência respiratória|FS|M|B|
+49|PED|Endocrinologia pediátrica|Diabetes na infância|DM1 é o mais frequente|FS|M|B|
+50|PED|Puericultura|Obesidade infantil|Tratamento: dieta e exercícios|CD|A|B|Obesidade infantil
+51|PED|Gastroenterologia pediátrica|Alergia à proteína do leite de vaca|APLV x intolerância à lactose|DX|M|I|APLV
+52|PED|Cirurgia pediátrica|Derrame pleural na infância|Empiema: drenagem guiada por ultrassom|CD|A|I|Empiema pleural
+53|PED|Hematologia pediátrica|Doença falciforme|Manejo e aconselhamento genético|CD|M|I|Doença falciforme
+54|PED|Neonatologia|Exame físico do recém-nascido|Manobra de Ortolani|EX|M|B|Displasia do desenvolvimento do quadril
+55|PED|Nefrologia pediátrica|Síndrome hemolítico-urêmica|SHU pós-diarreia|DX|I|B|Síndrome hemolítico-urêmica
+56|PED|Infectologia pediátrica|Tuberculose na infância|Tuberculose miliar: iniciar esquema|DX|I|I|Tuberculose miliar
+57|PED|Pneumologia pediátrica|Bronquiolite|Tratamento de suporte|CD|A|B|Bronquiolite viral aguda
+58|PED|Puericultura|Aleitamento materno|Fezes do lactente amamentado: manter aleitamento|CD|A|B|
+59|PED|Infectologia pediátrica|Doenças exantemáticas|Exantema súbito|DX|I|B|Exantema súbito
+60|PED|Hematologia pediátrica|Leucemias|Leucemia linfoide aguda: conceitos|FS|M|B|
+61|GO|Ginecologia oncológica|Câncer de ovário|Fatores de risco|FS|M|I|
+62|GO|Ginecologia geral|Doença inflamatória pélvica|DIP com abscesso: internação e antibiótico IV|CD|A|I|Doença inflamatória pélvica
+63|GO|Ginecologia geral|Lesões vulvovaginais benignas|Cisto do ducto de Gartner|FS|M|B|
+64|GO|Ginecologia geral|Dermatoses vulvares|Líquen escleroso: clobetasol|CD|M|B|Líquen escleroso
+65|GO|Ginecologia geral|Vulvovaginites|Candidíase vaginal (V/F)|FS|M|I|Candidíase vulvovaginal
+66|GO|Planejamento familiar|Métodos contraceptivos|SIU-LNG: contraindicações|CD|M|I|
+67|GO|Ginecologia endócrina|Fisiologia menstrual|Hormônios ovarianos|FS|M|B|
+68|GO|Ginecologia oncológica|Câncer de endométrio|Sangramento pós-menopausa: histeroscopia com biópsia|EX|A|I|Sangramento pós-menopausa
+69|GO|Ginecologia geral|Infecções sexualmente transmissíveis|Sífilis secundária: condiloma plano|DX|M|B|Sífilis secundária
+70|GO|Mastologia|Rastreamento do câncer de mama|BI-RADS 0: ultrassonografia|EX|A|B|
+71|GO|Ginecologia oncológica|Doença trofoblástica gestacional|Mola parcial: cariótipo triploide|FS|M|I|
+72|GO|Obstetrícia|Infecções no pré-natal|Toxoplasmose: prevenção primária na suscetível|PR|M|B|
+73|GO|Obstetrícia|Síndromes hipertensivas da gestação|Pré-eclâmpsia com sinais de gravidade: sulfato de magnésio|CD|A|I|Pré-eclâmpsia grave
+74|GO|Ginecologia geral|Infecções sexualmente transmissíveis|Herpes genital primo-infecção: aciclovir|CD|M|B|Herpes genital
+75|GO|Planejamento familiar|Esterilização|Lei 14.443/2022: laqueadura|ET|M|I|
+76|GO|Obstetrícia|Restrição de crescimento fetal|Doppler de artéria umbilical|EX|M|I|
+77|GO|Obstetrícia|Trombofilias na gestação|Indicação de investigação: perda fetal tardia|EX|M|I|
+78|GO|Obstetrícia|Parto operatório|Fórcipe: variedades de posição|FS|M|I|
+79|GO|Obstetrícia|Hemorragia pós-parto|Definição: >500 mL no parto vaginal|DX|M|B|Hemorragia pós-parto
+80|GO|Obstetrícia|Fisiologia da gestação|Circulação fetal e AINE|FS|M|I|
+81|PREV|Epidemiologia|Imunizações e epidemiologia|Imunidade de rebanho|EP|M|B|
+82|PREV|Epidemiologia|Desenhos de estudo|Investigação de surto: caso-controle|EP|M|B|
+83|CM|Endocrinologia|Diabetes mellitus|Fisiopatologia do DM2|FS|M|I|
+84|PREV|Vigilância em saúde|Arboviroses|Zika: definição de microcefalia grave|EP|M|I|
+85|PREV|Vigilância em saúde|Meningites|Vacina contra Haemophilus (Penta)|PR|M|B|
+86|CM|Infectologia|Rickettsioses|Febre maculosa: doxiciclina e notificação|CD|A|I|Febre maculosa
+87|GO|Obstetrícia|Pré-natal|Ganho de peso na gestação (sobrepeso)|FS|M|B|
+88|PREV|Epidemiologia|Determinantes sociais da saúde|Queda da mortalidade por TB antes dos fármacos|EP|I|I|
+89|CM|Geriatria|Avaliação geriátrica ampla|Avaliação multidimensional do idoso|FS|M|I|
+90|PED|Otorrinolaringologia pediátrica|Faringoamigdalite|Amoxicilina para prevenir febre reumática|CD|A|B|Faringoamigdalite estreptocócica
+91|PREV|Atenção Primária à Saúde|Abordagem centrada na pessoa|Empatia na doença crônica (artrose)|GS|A|I|
+92|CM|Cardiologia|Hipertensão arterial sistêmica|Hipercalemia com BRA: trocar por indapamida|CD|A|I|Hipercalemia
+93|PREV|Atenção Primária à Saúde|Abordagem centrada na pessoa|Acolher o sofrimento|GS|A|B|
+94|PREV|Políticas de saúde|Segurança do paciente|Erro diagnóstico: postura ativa|GS|M|I|
+95|PREV|Atenção Primária à Saúde|Rastreamento do câncer de próstata|PSA: decisão compartilhada|PR|A|I|
+96|CIR|Cirurgia geral|Feridas|Sutura em criança: fio e anestésico|CD|A|I|Ferimento corto-contuso
+97|PREV|Atenção Primária à Saúde|Promoção da saúde|Atividade física para 6-17 anos|PR|M|B|
+98|PREV|Atenção Primária à Saúde|Imunizações|Hesitação vacinal|GS|A|I|
+99|CM|Infectologia|HIV/aids|Pneumocistose: vidro fosco peri-hilar|EX|I|I|Pneumocistose
+100|PREV|Atenção Primária à Saúde|Trabalho em equipe|PTS e interdisciplinaridade (pessoa com deficiência)|GS|A|I|

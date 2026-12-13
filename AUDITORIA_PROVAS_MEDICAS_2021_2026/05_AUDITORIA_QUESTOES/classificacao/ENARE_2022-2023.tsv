@@ -1,0 +1,100 @@
+1|CIR|Cirurgia geral|Feridas|Classificação de cirurgias quanto à contaminação|FS|M|B|
+2|CIR|Coloproctologia|Câncer colorretal|Polipose adenomatosa familiar: indicação cirúrgica|CD|A|I|PAF
+3|CIR|Cirurgia geral|Pré-operatório|Antibioticoprofilaxia em cirurgia cardíaca: cefazolina|PR|M|B|
+4|CM|Gastroenterologia|Doença inflamatória intestinal|Características de Crohn e RCU|FS|M|I|
+5|CIR|Cirurgia de cabeça e pescoço|Câncer de tireoide|Complicações da tireoidectomia: nervo laríngeo recorrente|FS|M|B|
+6|CIR|Ortopedia|Fraturas expostas|Gustilo I: cefalotina, antitetânica e desbridamento|CD|A|I|Fratura exposta de tíbia
+7|CIR|Cirurgia oncológica|Marcadores tumorais|CA 19-9, CA-125, CEA, AFP|FS|M|B|
+8|CIR|Cirurgia geral|Cirurgia bariátrica|Critérios de indicação|CD|A|B|Obesidade grau I
+9|CIR|Cirurgia oncológica|Melanoma|Lesão suspeita: biópsia excisional|CD|A|B|Lesão pigmentada suspeita
+10|PREV|Ética e legislação médica|Consentimento informado|Cirurgia de urgência sem consentimento|ET|A|I|Abdome agudo obstrutivo
+11|CM|Pneumologia|Câncer de pulmão|Síndrome de Pancoast|DX|M|B|Tumor de Pancoast
+12|CIR|Cirurgia plástica|Retalhos e enxertos|Conceitos|FS|M|B|
+13|CIR|Cirurgia geral|Colelitíase|Indicações de CPRE|CD|M|B|
+14|CIR|Cirurgia geral|Hérnias da parede abdominal|Nervos na herniorrafia inguinal|FS|M|I|
+15|CIR|Cirurgia oncológica|Câncer de esôfago|Via alimentar em estenose esofágica: jejunostomia|CD|A|I|Câncer de esôfago obstrutivo
+16|CIR|Urologia|Hiperplasia prostática benigna|Tansulosina e finasterida|FS|M|B|HPB
+17|CIR|Cirurgia oncológica|Câncer de pâncreas|Anatomia: artéria mesentérica superior|FS|M|I|
+18|CIR|Urologia|Litíase urinária|Pielonefrite obstrutiva: descompressão urgente|CD|A|I|Pionefrose/obstrução ureteral infectada
+19|CIR|Trauma|Trauma cranioencefálico|Hematoma epidural: cirurgia|DX|I|B|Hematoma epidural
+20|CIR|Cirurgia geral|Anestesia|Cateter peridural e anticoagulação|CD|A|I|
+21|CM|Cardiologia|Arritmias|Taquiarritmia instável: cardioversão sincronizada|EM|A|I|Taquicardia instável
+22|CM|Cardiologia|Síndromes coronarianas agudas|IAM com supra em idosa (apresentação atípica): reperfusão|EM|A|I|IAM com supra de ST
+23|CM|Cardiologia|Cardiopatias congênitas no adulto|Síndrome de Eisenmenger: cianose|FS|M|B|Síndrome de Eisenmenger
+24|CM|Cardiologia|Insuficiência cardíaca|Estágios da AHA|FS|M|I|
+25|CM|Cardiologia|Valvopatias|Estenose mitral: estalido de abertura|DX|I|I|Estenose mitral
+26|CM|Endocrinologia|Diabetes mellitus|Cetoacidose e LADA: anti-GAD|DX|I|I|Cetoacidose diabética
+27|CM|Endocrinologia|Hipotireoidismo|Exames no seguimento de Hashimoto|EX|M|I|
+28|CIR|Trauma|Trauma cranioencefálico|Escala de coma de Glasgow|EX|I|B|TCE grave
+29|CM|Emergência|Parada cardiorrespiratória|Colapso: checar responsividade|EM|A|B|
+30|CM|Clínica geral|Dor|Fisiopatologia: nociceptores e transdução|FS|M|I|
+31|CM|Neurologia|AVC isquêmico|Controle pressórico e trombólise|CD|A|I|AVC isquêmico agudo
+32|CM|Pneumologia|DPOC|Acidose respiratória crônica agudizada|EX|I|I|DPOC exacerbado
+33|CM|Neurologia|Doenças desmielinizantes|Neuromielite óptica (Devic)|FS|M|I|
+34|CM|Reumatologia|Gota|Tratamento da crise: colchicina e contraindicações|CD|A|I|Gota
+35|CM|Hematologia|Anticoagulação|Anticoagulantes anti-Xa|FS|M|B|
+36|CM|Reumatologia|Febre reumática|Critérios de Jones|DX|M|B|
+37|CM|Infectologia|Antimicrobianos|Prostatite por Pseudomonas: ertapenem inadequado|CD|M|I|Prostatite bacteriana
+38|PREV|Epidemiologia|Indicadores de saúde|Mortalidade por câncer no Brasil: pulmão|EP|M|B|
+39|CM|Reumatologia|Artrite reumatoide|Metotrexato: primeira escolha|CD|M|B|Artrite reumatoide
+40|CM|Cardiologia|Farmacologia cardiovascular|Carvedilol: contraindicações|FS|M|I|
+41|PED|Hematologia pediátrica|Tumores sólidos da infância|Epidemiologia das neoplasias pediátricas|FS|M|I|
+42|PED|Cirurgia pediátrica|Apendicite aguda|Fase inicial: dor periumbilical, febre e anorexia|DX|M|B|Apendicite aguda
+43|PED|Dermatologia pediátrica|Escabiose|Tratar contactantes|CD|A|B|Escabiose
+44|PED|Puericultura|Imunizações|Tríplice viral: dose zero|CD|M|I|
+45|PED|Pneumologia pediátrica|Pneumonia na infância|Falha terapêutica com dor pleurítica: radiografia (derrame)|EX|A|I|Pneumonia complicada
+46|PED|Adolescência|Infecções sexualmente transmissíveis|Hepatite B: outras vias de transmissão|FS|M|B|
+47|PED|Infectologia pediátrica|Doença de Kawasaki|Critério mandatório: febre|DX|M|B|Doença de Kawasaki
+48|PED|Hematologia pediátrica|Linfadenopatias|Linfonodo supraclavicular: biópsia|CD|A|I|
+49|PED|Neonatologia|Infecções congênitas|Rubéola congênita|FS|M|I|Rubéola congênita
+50|PED|Nefrologia pediátrica|Glomerulonefrite pós-estreptocócica|Complemento e prognóstico|EX|M|I|GNPE
+51|PED|Emergências pediátricas|Afogamento|Afogamento: ventilação de resgate|EM|A|B|Afogamento
+52|PED|Reumatologia pediátrica|Vasculites|Púrpura de Henoch-Schönlein|FS|M|I|Vasculite por IgA
+53|PED|Adolescência|Transtornos alimentares|Compulsão alimentar|DX|I|B|Transtorno de compulsão alimentar
+54|PED|Otorrinolaringologia pediátrica|Otite média aguda|Fatores de risco|FS|M|B|
+55|PED|Neurologia pediátrica|Eventos paroxísticos não epilépticos|Perda de fôlego: benigna|CD|A|B|Perda de fôlego cianótica
+56|PED|Endocrinologia pediátrica|Hiperplasia adrenal congênita|Deficiência de 21-hidroxilase|FS|M|I|
+57|PED|Oftalmologia pediátrica|Catarata congênita|Causas metabólicas: hipoglicemia|FS|M|I|
+58|PED|Neonatologia|Íleo meconial|Íleo meconial sem fibrose cística: prematuro|FS|M|I|
+59|PED|Cardiologia pediátrica|Sopros cardíacos|Sopro patológico: frêmito|DX|M|B|
+60|PED|Pneumologia pediátrica|Bronquiolite|Bronquiolite: conceitos (V/F)|FS|M|I|Bronquiolite viral aguda
+61|GO|Ginecologia geral|Doença inflamatória pélvica|Tratamento ambulatorial: ceftriaxona e azitromicina|CD|A|B|Doença inflamatória pélvica
+62|GO|Uroginecologia|Incontinência urinária|Bexiga hiperativa: anticolinérgicos e biofeedback|CD|M|I|
+63|GO|Ginecologia geral|Vulvovaginites|Vaginose bacteriana (V/F)|FS|M|I|Vaginose bacteriana
+64|GO|Ginecologia geral|Vulvovaginites|Vaginose citolítica|FS|M|I|
+65|GO|Mastologia|Câncer de mama|Achado mais sugestivo: nódulo sólido único|DX|M|B|
+66|GO|Uroginecologia|Incontinência urinária|Hiperatividade detrusora: tratamento comportamental|CD|A|I|Bexiga hiperativa
+67|GO|Ginecologia oncológica|Câncer de endométrio|Espessamento endometrial pós-menopausa: histeroscopia|EX|A|I|Sangramento pós-menopausa
+68|GO|Ginecologia oncológica|Câncer de ovário|Tumor de Krukenberg|FS|M|B|
+69|GO|Ginecologia endócrina|Hiperprolactinemia|Amenorreia e galactorreia|FS|M|B|
+70|GO|Ginecologia endócrina|Amenorreias|Causas de amenorreia primária|FS|M|B|
+71|GO|Obstetrícia|HIV na gestação|Teste rápido na admissão e AZT|CD|A|I|
+72|GO|Obstetrícia|Síndromes hipertensivas da gestação|Síndrome HELLP|FS|M|I|Síndrome HELLP
+73|GO|Obstetrícia|Pré-natal|Gestante vegana: vitamina B12|FS|M|B|
+74|GO|Obstetrícia|Diabetes na gestação|Rastreamento: TOTG 75 g com 24-28 semanas|EX|M|B|
+75|GO|Obstetrícia|Indução do parto|Cesárea anterior: sonda de Foley|CD|A|I|Gestação pós-termo com cesárea prévia
+76|GO|Obstetrícia|Puerpério|Inibição da lactação: cabergolina|CD|M|B|
+77|GO|Obstetrícia|Infecção urinária na gestação|ITU de repetição: tratamento e profilaxia|CD|A|I|ITU recorrente na gestação
+78|GO|Obstetrícia|Indução do parto|Indução com cesárea prévia: ocitocina|CD|M|I|
+79|GO|Obstetrícia|Síndromes hipertensivas da gestação|Aconselhamento pré-concepcional e profilaxia de pré-eclâmpsia|PR|A|I|Hipertensão arterial crônica
+80|GO|Ginecologia oncológica|Doença trofoblástica gestacional|Mola completa: aspiração e beta-hCG seriado|CD|A|B|Mola hidatiforme completa
+81|PREV|Epidemiologia|Conceitos epidemiológicos|Endemia, epidemia, surto, pandemia|EP|M|B|
+82|PREV|Epidemiologia|Desenhos de estudo|Coorte prospectiva|EP|M|B|
+83|CM|Hematologia|Anemias|Anemia de doença crônica|DX|I|I|Anemia de doença crônica
+84|CM|Cardiologia|Hipertensão arterial sistêmica|Edema por anlodipino|CD|M|B|
+85|CM|Psiquiatria|Psicofármacos|Lítio e tireoide|CD|A|B|
+86|CM|Reumatologia|Lúpus eritematoso sistêmico|Hidroxicloroquina: avaliação oftalmológica|PR|M|B|
+87|CM|Infectologia|Arboviroses|Sinais de alarme da dengue|DX|M|B|Dengue
+88|CM|Pneumologia|Apneia obstrutiva do sono|Fator de risco para HAS|FS|M|B|
+89|PED|Desenvolvimento|Dificuldades de aprendizagem|Avaliar ambiente familiar e escolar|CD|A|I|
+90|CM|Dermatologia|Câncer de pele|Carcinoma basocelular nodular|DX|M|B|Carcinoma basocelular
+91|PREV|Atenção Primária à Saúde|Acesso e resolutividade|HAS na UBS: acolher e resolver|GS|A|B|
+92|PREV|Saúde do trabalhador|Acidente de trabalho|CAT em acidente grave|ET|M|I|
+93|PREV|Vigilância em saúde|Doenças de notificação compulsória|Dengue: notificação semanal|GS|M|I|
+94|PREV|Saúde do trabalhador|Pneumoconioses|Silicose|DX|I|B|Silicose
+95|PREV|Saúde do trabalhador|Intoxicações ocupacionais|Intoxicação por mercúrio|DX|I|I|Hidrargirismo
+96|PREV|Epidemiologia|Testes diagnósticos|Cálculo de sensibilidade|EP|M|B|
+97|PREV|Ética e legislação médica|Princípios da bioética|Autonomia|ET|M|B|
+98|PREV|Atenção Primária à Saúde|Rastreamento de câncer|Check-up: exames não indicados|PR|A|B|
+99|PREV|Saúde do trabalhador|Intoxicações ocupacionais|Organofosforado: notificação no SINAN|DX|I|B|Intoxicação por organofosforado
+100|PREV|Epidemiologia|Mortalidade materna|Morte materna tardia|EP|M|B|

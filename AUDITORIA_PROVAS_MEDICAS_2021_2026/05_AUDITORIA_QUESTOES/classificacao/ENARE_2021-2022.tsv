@@ -1,0 +1,100 @@
+1|CIR|Cirurgia geral|Pré-operatório|Antibioticoprofilaxia em cirurgia colorretal|PR|M|I|
+2|CIR|Cirurgia plástica|Cicatrização|Queloide|DX|I|B|Queloide
+3|CIR|Cirurgia geral|Anestesia|Raquianestesia: vantagens e riscos|FS|M|I|
+4|CIR|Cirurgia geral|Nutrição em cirurgia|Equação de Harris-Benedict|FS|M|B|
+5|CIR|Ortopedia|Ortopedia pediátrica|Fratura em galho verde|FS|M|B|Fratura em galho verde
+6|CIR|Cirurgia geral|Cirurgia bariátrica|Contraindicação: etilismo ativo|CD|A|I|Obesidade grave
+7|CIR|Cirurgia de cabeça e pescoço|Câncer de tireoide|Anatomia cirúrgica: paratireoides|FS|M|I|
+8|CIR|Cirurgia geral|Tumores neuroendócrinos|Tríade de Whipple: insulinoma|DX|M|I|Insulinoma
+9|CM|Gastroenterologia|Doença do refluxo gastroesofágico|Diagnóstico (pHmetria) e hérnia hiatal|EX|M|I|DRGE
+10|CIR|Cirurgia geral|Hérnias da parede abdominal|Exame físico da hérnia inguinal|DX|M|B|Hérnia inguinal
+11|CIR|Cirurgia oncológica|Câncer gástrico|Câncer gástrico difuso hereditário (CDH1)|FS|M|I|
+12|CIR|Cirurgia geral|Obstrução intestinal|Causa mais comum: aderências|FS|M|B|Obstrução de delgado
+13|CIR|Trauma|Queimaduras|Via aérea e fórmula de Parkland|EM|A|I|Grande queimado
+14|CM|Hematologia|Hemoterapia|Indicações de transfusão de hemácias e plaquetas|CD|A|I|
+15|CIR|Cirurgia geral|Abdome agudo|Semiologia da peritonite|DX|M|I|
+16|PREV|Ética e legislação médica|Comunicação de diagnóstico|Direito do paciente à informação|ET|A|I|Câncer de próstata
+17|CIR|Cirurgia torácica|Complicações da intubação|Complicações traqueais da IOT prolongada|FS|M|I|
+18|CM|Geriatria|Cuidados paliativos|Idoso com demência avançada: cuidados paliativos|ET|A|I|Demência avançada
+19|CIR|Cirurgia oncológica|Melanoma|Prognóstico e biópsia excisional|PG|M|I|Melanoma
+20|CIR|Coloproctologia|Câncer colorretal|Síndromes hereditárias (Lynch)|FS|M|I|
+21|CM|Cardiologia|Cardiopatias congênitas no adulto|Síndrome de Eisenmenger: cianose|DX|I|I|Síndrome de Eisenmenger
+22|CM|Cardiologia|Arritmias|Taquiarritmia instável: cardioversão sincronizada|EM|A|I|Taquicardia instável
+23|CM|Neurologia|AVC isquêmico|Escala NIHSS|FS|M|I|
+24|PREV|Ética e legislação médica|Transferência de pacientes|Responsabilidade na transferência|ET|A|I|
+25|CM|Clínica geral|Dor|Fisiopatologia da dor|FS|M|A|
+26|CM|Emergência|Intoxicações exógenas|Intoxicação por opioide: naloxona|EM|A|B|Intoxicação por opioide
+27|CM|Geriatria|Comunicação de más notícias|Escuta e comunicação terapêutica|ET|M|I|
+28|CM|Hematologia|Anticoagulação|DOAC: mecanismo de ação|FS|M|I|
+29|CM|Reumatologia|Miopatias inflamatórias|Dermatomiosite: pápulas de Gottron|DX|I|B|Dermatomiosite
+30|CM|Pneumologia|Asma|Corticoide inalatório como base|CD|M|B|Asma
+31|CM|Psiquiatria|Álcool e drogas|Abstinência alcoólica: diazepam|CD|A|I|Delirium tremens
+32|CM|Cardiologia|Insuficiência cardíaca|IC descompensada: perfil quente e úmido|DX|I|I|IC descompensada
+33|CM|Hematologia|Hemoterapia|TRALI: critérios diagnósticos|FS|M|I|TRALI
+34|CM|Reumatologia|Vasculites|Arterite temporal: idade >50|FS|M|I|Arterite de células gigantes
+35|CM|Reumatologia|Artrite reumatoide|Fator reumatoide|FS|M|I|Artrite reumatoide
+36|CM|Emergência|Parada cardiorrespiratória|Suporte básico: checar pulso e respiração|EM|A|B|PCR
+37|CM|Infectologia|Antimicrobianos|Pseudomonas: ertapenem sem cobertura|CD|M|I|ITU por Pseudomonas
+38|CM|Cardiologia|Arritmias|Taquicardias de QRS estreito e regular|DX|M|I|
+39|CM|Infectologia|Osteomielite|Osteomielite não hematogênica|FS|M|I|Osteomielite
+40|CM|Cardiologia|Insuficiência cardíaca|Sacubitril-valsartana na ICFEr|CD|M|B|ICFEr
+41|PREV|Ética e legislação médica|Atendimento ao adolescente|Assentimento do menor|ET|A|I|Leucemia
+42|PED|Nefrologia pediátrica|Enurese|Enurese noturna: conceitos|FS|M|I|Enurese
+43|PED|Neonatologia|Assistência ao RN em sala de parto|Clampeamento tardio do cordão|CD|M|I|
+44|PED|Neonatologia|Reanimação neonatal|Avaliação da frequência cardíaca|FS|M|I|
+45|PED|Puericultura|Imunizações|Vacina rotavírus: regras|CD|M|B|
+46|PED|Puericultura|Imunizações|Vacinas inativadas do PNI|FS|M|B|
+47|PED|Neurologia pediátrica|Cefaleias|Migrânea com aura na infância|DX|I|I|Migrânea com aura
+48|PED|Pneumologia pediátrica|Fibrose cística|Fisiopatologia: proteína CFTR|FS|M|I|Fibrose cística
+49|CM|Nefrologia|Distúrbios ácido-base|Ânion gap|FS|M|I|
+50|PED|Adolescência|Violência contra criança e adolescente|Violência psicológica e escuta protegida|ET|M|I|
+51|PED|Pneumologia pediátrica|Infecções de vias aéreas superiores|Laringotraqueíte leve: corticoide|CD|A|B|Crupe viral
+52|PED|Cardiologia pediátrica|Endocardite infecciosa|Etiologia bacteriana|FS|M|B|Endocardite infecciosa
+53|PED|Gastroenterologia pediátrica|Dor abdominal crônica|Sinais de alarme de dor orgânica|DX|I|I|Dor abdominal funcional
+54|PED|Emergências pediátricas|Acidentes por animais peçonhentos|Acidente por enxame de abelhas|FS|M|I|Acidente apílico
+55|PED|Pneumologia pediátrica|Pneumonia na infância|Critério de internação: tiragem subcostal|CD|A|B|Pneumonia adquirida na comunidade
+56|PED|Hematologia pediátrica|Linfadenopatias|Linfonodo benigno vs neoplásico|DX|I|I|
+57|PED|Endocrinologia pediátrica|Cetoacidose diabética|Gasometria: acidose com ânion gap elevado|EX|I|B|Cetoacidose diabética
+58|PREV|Ética e legislação médica|Atendimento ao adolescente|Sigilo e prescrição de ACO|ET|A|I|
+59|PED|Emergências pediátricas|Intoxicações exógenas|Descongestionante nasal: toxíndrome simpatomimética|DX|I|I|Intoxicação por vasoconstritor nasal
+60|PED|Hematologia pediátrica|Tumores sólidos da infância|Tumor de Wilms: anaplasia|FS|M|I|Tumor de Wilms
+61|GO|Obstetrícia|Assistência ao parto|Partograma: trabalho de parto fisiológico|EX|I|B|
+62|GO|Obstetrícia|Hemorragias da segunda metade da gestação|DPP: conduta|CD|A|I|Descolamento prematuro de placenta
+63|GO|Obstetrícia|Infecções no pré-natal|Toxoplasmose: IgG de alta avidez|EX|I|I|Toxoplasmose na gestação
+64|GO|Obstetrícia|Vitalidade fetal|Cardiotocografia anteparto|EX|M|I|
+65|GO|Ginecologia geral|Sangramento uterino anormal|PALM-COEIN e histeroscopia|FS|M|I|
+66|GO|Obstetrícia|Síndromes hipertensivas da gestação|Pré-eclâmpsia grave: sulfato de magnésio|CD|A|I|Pré-eclâmpsia grave
+67|GO|Ginecologia geral|Infecções sexualmente transmissíveis|Úlcera genital dolorosa com bubão fistulizado: cancro mole|DX|I|I|Cancro mole
+68|GO|Ginecologia endócrina|Amenorreias|Síndromes e cariótipo (Morris 46,XY)|FS|M|I|
+69|GO|Obstetrícia|Indução do parto|Índice de Bishop|FS|M|B|
+70|GO|Mastologia|Nódulo mamário|Imagem e BI-RADS|EX|I|I|
+71|GO|Obstetrícia|Parto operatório|Fórcipe de Kielland|CD|M|I|
+72|GO|Obstetrícia|Estática fetal|Manobras de Leopold|FS|M|B|
+73|GO|Ginecologia endócrina|Climatério|Terapia hormonal: indicações|CD|M|I|Síndrome climatérica
+74|GO|Ginecologia oncológica|Doença trofoblástica gestacional|Critérios de neoplasia trofoblástica|DX|M|I|Neoplasia trofoblástica gestacional
+75|GO|Ginecologia geral|Sangramento uterino anormal|Adenomiose|DX|I|B|Adenomiose
+76|GO|Obstetrícia|Hemorragias da segunda metade da gestação|Placenta prévia|DX|I|B|Placenta prévia
+77|GO|Ginecologia geral|Vulvovaginites|Tricomoníase: tratar paciente e parceiro|CD|A|B|Tricomoníase
+78|GO|Obstetrícia|Diabetes na gestação|TOTG normal: orientações|EX|I|I|
+79|GO|Ginecologia oncológica|Rastreamento do câncer de colo|ASC-US: repetir em 6 meses|CD|M|B|ASC-US
+80|GO|Obstetrícia|Assistência ao parto|Laceração perineal de 2º grau|DX|M|B|Laceração perineal
+81|PREV|Epidemiologia|Medicina baseada em evidências|Pirâmide de evidências|EP|M|B|
+82|PREV|Epidemiologia|Interpretação de dados epidemiológicos|Diagrama de controle: limiar endêmico superior|EP|M|B|
+83|PREV|Epidemiologia|Testes diagnósticos|Razão de verossimilhança|EP|I|A|
+84|PREV|Vigilância em saúde|Sistemas de informação em saúde|SINAN, SIM, SINASC, SIH|GS|M|B|
+85|PREV|Epidemiologia|Indicadores de saúde|Classificação de indicadores|EP|I|I|
+86|PREV|Políticas de saúde|História e legislação do SUS|NOB 01/96: PAB|GS|M|I|
+87|PREV|Políticas de saúde|Legislação do SUS|Capital estrangeiro (Lei 13.097/2015)|GS|M|A|
+88|PREV|Atenção Primária à Saúde|Abordagem centrada na pessoa|Método clínico centrado na pessoa|GS|A|I|
+89|PREV|Atenção Primária à Saúde|Abordagem centrada na pessoa|Prescrição antecipada de antibiótico e decisão compartilhada|ET|A|I|
+90|PREV|Atenção Primária à Saúde|Saúde da população rural|Riscos ocupacionais rurais|GS|M|I|
+91|PREV|Epidemiologia|Níveis de prevenção|Leavell & Clark na insuficiência cardíaca|EP|I|I|
+92|PREV|Políticas de saúde|Sistemas de saúde comparados|Beveridge, Bismarck, Semashko|GS|M|I|
+93|PREV|Atenção Primária à Saúde|Prevenção quaternária|Demora permitida na lombalgia|PR|I|I|
+94|PREV|Saúde ambiental|Mudanças climáticas e saúde|Seca na Amazônia: vigilância ambiental|GS|M|I|
+95|PREV|Epidemiologia|Medidas de associação|OR, RR, RAR e NNT|EP|I|A|
+96|PREV|Políticas de saúde|Qualidade em saúde|Quadruple Aim|GS|M|I|
+97|PREV|Políticas de saúde|Princípios do SUS|Equidade (PNAB)|GS|A|I|
+98|PREV|Atenção Primária à Saúde|Rastreamento de câncer|Rastreamentos recomendados pelo MS/INCA|PR|M|I|
+99|PREV|Vigilância em saúde|Biossegurança|Paramentação: sequência|PR|M|B|
+100|PREV|Ética e legislação médica|Declaração de óbito|Comunicação de óbito e DO|ET|A|I|

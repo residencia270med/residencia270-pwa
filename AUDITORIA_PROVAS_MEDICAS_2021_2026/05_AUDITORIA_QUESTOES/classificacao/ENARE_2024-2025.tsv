@@ -1,0 +1,100 @@
+1|CM|Hematologia|Anemias|Deficiência de B12: reposição IM|CD|A|I|Anemia megaloblástica
+2|CM|Infectologia|HIV/aids|Síndrome inflamatória de reconstituição imune: manter TARV e corticoide|CD|A|A|SIRI
+3|CM|Reumatologia|Lombalgia|Lombalgia em idoso: sinais de alarme e investigação|EX|A|I|Lombalgia com sinais de alarme
+4|CM|Infectologia|Herpes-zóster|Zóster disseminado: aciclovir IV e isolamento|CD|A|I|Herpes-zóster disseminado
+5|CM|Hematologia|Gamopatias monoclonais|Síndrome POEMS: eletroforese com imunofixação|EX|A|A|Síndrome POEMS
+6|CM|Reumatologia|Lúpus eritematoso sistêmico|Anemia em doença autoimune: corticoide|CD|A|A|Lúpus eritematoso sistêmico
+7|CM|Pneumologia|Doenças pulmonares intersticiais|Pneumonia em organização|DX|I|A|Pneumonia em organização
+8|CM|Gastroenterologia|Doenças do esôfago|Esofagite eosinofílica: corticoide tópico deglutido|CD|A|I|Esofagite eosinofílica
+9|CM|Cardiologia|Arritmias|FA com estenose mitral reumática: varfarina|CD|A|I|Fibrilação atrial valvar
+10|CM|Psiquiatria|Psicofármacos|Síndrome neuroléptica maligna: dantrolene e bromocriptina|CD|M|I|Síndrome neuroléptica maligna
+11|CM|Dermatologia|Farmacodermias|DRESS|DX|I|I|DRESS
+12|CM|Gastroenterologia|Hepatopatias metabólicas|Doença de Wilson|DX|I|I|Doença de Wilson
+13|CM|Reumatologia|Espondiloartrites|Espondilite anquilosante|DX|I|B|Espondilite anquilosante
+14|CM|Cardiologia|Hipertensão arterial sistêmica|Hipertensão secundária: estenose de artéria renal|DX|I|I|Estenose de artéria renal
+15|CM|Dermatologia|Porfirias|Porfiria cutânea tardia associada ao HCV|DX|I|A|Porfiria cutânea tardia
+16|CM|Infectologia|Leptospirose|Lesão renal na leptospirose|FS|M|I|Leptospirose
+17|CM|Infectologia|Botulismo|Paralisia flácida descendente|DX|I|I|Botulismo
+18|CM|Infectologia|Leptospirose|Síndrome de Weil|DX|I|I|Leptospirose
+19|CM|Gastroenterologia|Hepatites virais|Hepatite C: retratamento (glecaprevir/pibrentasvir)|CD|M|A|Hepatite C crônica
+20|CM|Gastroenterologia|Hepatopatias autoimunes|Colangite biliar primária: antimitocôndria|DX|I|I|Colangite biliar primária
+21|CIR|Cirurgia oncológica|Melanoma|Melanoma: excisão ampla e linfonodo|CD|A|I|Melanoma
+22|CIR|Cirurgia de cabeça e pescoço|Câncer de boca|Carcinoma espinocelular: biópsia e estadiamento|DX|I|I|Carcinoma epidermoide de boca
+23|CIR|Trauma|Trauma abdominal|Falha do tratamento não operatório esplênico: esplenectomia|CD|A|I|Lesão esplênica
+24|CIR|Trauma|Queimaduras|Reposição volêmica: Parkland|CD|M|B|Grande queimado
+25|CIR|Cirurgia geral|Obstrução intestinal|Obstrução de delgado: hidratação e SNG|CD|A|B|Obstrução intestinal
+26|CIR|Ortopedia|Fraturas do membro superior|Fratura diafisária do úmero desviada: fixação|CD|A|I|Fratura de úmero
+27|CIR|Trauma|Trauma torácico|Tamponamento cardíaco: toracotomia|EM|A|I|Tamponamento cardíaco
+28|CIR|Cirurgia geral|Complicações pós-operatórias|Síndrome de dumping|DX|M|B|Dumping
+29|CM|Gastroenterologia|Doença inflamatória intestinal|Doença de Crohn|DX|I|B|Doença de Crohn
+30|CIR|Cirurgia geral|Apendicite aguda|Apendicite perfurada com abscesso|CD|A|I|Apendicite perfurada
+31|GO|Obstetrícia|Hemorragias da primeira metade da gestação|Gravidez tubária rota|DX|I|B|Gravidez ectópica rota
+32|CIR|Cirurgia geral|Tumores hepáticos benignos|Hiperplasia nodular focal|DX|I|I|Hiperplasia nodular focal
+33|CIR|Coloproctologia|Doenças orificiais|Trombose hemorroidária: tratamento conservador|CD|A|B|Trombose hemorroidária
+34|CIR|Cirurgia geral|Pancreatite aguda|Escore BISAP|FS|M|I|
+35|CIR|Cirurgia geral|Diverticulite|Abscesso >4 cm: antibiótico e drenagem percutânea|CD|A|I|Diverticulite Hinchey II
+36|CIR|Cirurgia geral|Colangite|Colangite leve: antibiótico e suporte|CD|A|I|Colangite aguda
+37|CIR|Trauma|Choque hemorrágico|Choque grau III: transfusão 1:1:1 e cirurgia|EM|A|I|Choque hemorrágico
+38|CIR|Cirurgia geral|Obstrução intestinal|Síndrome de Ogilvie: neostigmina|CD|A|I|Pseudo-obstrução colônica
+39|CIR|Cirurgia geral|Hérnias da parede abdominal|Hérnia inguinoescrotal: Lichtenstein|CD|A|B|Hérnia inguinal
+40|CIR|Cirurgia geral|Videolaparoscopia|Alterações hemodinâmicas do pneumoperitônio|FS|M|I|
+41|PED|Adolescência|Puberdade normal|Estadiamento de Tanner|EX|M|I|
+42|PED|Neonatologia|Prematuridade|Vacinação do prematuro internado|CD|M|I|
+43|PED|Infectologia pediátrica|Doenças exantemáticas|Exantema súbito|DX|I|B|Exantema súbito
+44|PED|Puericultura|Imunizações|HPV em uso de corticoide nasal: vacinar|CD|M|B|
+45|PED|Neonatologia|Icterícia neonatal|Critérios de icterícia patológica|DX|I|I|Icterícia neonatal
+46|PED|Gastroenterologia pediátrica|Distúrbios gastrointestinais funcionais|Síndrome do intestino irritável (Roma IV)|DX|M|I|
+47|PED|Desenvolvimento|Transtorno do espectro autista|M-CHAT-R: triagem|EX|M|B|
+48|PED|Puericultura|Aleitamento materno|Aconselhamento em amamentação|GS|A|I|
+49|PED|Adolescência|Violência contra criança e adolescente|Notificação de suspeita de violência|ET|A|I|
+50|PED|Adolescência|Imunizações|Atualização vacinal do adolescente|CD|A|I|
+51|PED|Gastroenterologia pediátrica|Desidratação|Desidratação: TRO 75 mL/kg em 4 h (plano B)|CD|A|B|Desidratação
+52|PED|Cirurgia pediátrica|Doença de Hirschsprung|Enema opaco: zona de transição|EX|I|I|Doença de Hirschsprung
+53|PED|Ortopedia pediátrica|Dor em membros inferiores|Doença de Osgood-Schlatter|DX|I|B|Osgood-Schlatter
+54|PREV|Vigilância em saúde|Esquistossomose|Período de transmissibilidade|FS|M|I|
+55|CM|Infectologia|Infecções sexualmente transmissíveis|Uretrite gonocócica: ceftriaxona e azitromicina|CD|M|B|Uretrite gonocócica
+56|CM|Infectologia|Diarreias infecciosas|Cólera: antibiótico de escolha|CD|M|I|Cólera
+57|PED|Nefrologia pediátrica|Síndrome hemolítico-urêmica|Antibiótico e risco de SHU|FS|M|I|
+58|PED|Infectologia pediátrica|Coqueluche|Tratamento com macrolídeo|CD|M|B|Coqueluche
+59|PED|Cardiologia pediátrica|Sopros cardíacos|Sopro em lactente sindrômico: cardiopediatra|CD|A|I|
+60|PED|Hematologia pediátrica|Leucemias|Dor óssea, esplenomegalia e petéquias|DX|I|B|Leucemia aguda
+61|GO|Ginecologia geral|Massas anexiais|Torção anexial|DX|I|B|Torção anexial
+62|GO|Ginecologia geral|Violência sexual|Atendimento à vítima: profilaxias e coleta de vestígios|CD|A|I|Violência sexual
+63|GO|Ginecologia endócrina|Síndrome dos ovários policísticos|Diagnóstico clínico|DX|I|B|SOP
+64|GO|Ginecologia endócrina|Climatério|Menopausa precoce pós-quimioterapia: tratamento não hormonal|CD|A|I|Insuficiência ovariana pós-quimioterapia
+65|GO|Ginecologia infanto-puberal|Tumores genitais na infância|Sarcoma botrioide|DX|I|I|Rabdomiossarcoma embrionário de vagina
+66|GO|Ginecologia oncológica|Rastreamento do câncer de colo|HSIL com HPV-16: colposcopia|CD|M|B|HSIL
+67|GO|Mastologia|Câncer de mama|Níveis axilares: peitoral menor|FS|M|B|
+68|GO|Ginecologia infanto-puberal|Puberdade precoce|Puberdade precoce central|DX|I|I|Puberdade precoce central
+69|GO|Ginecologia geral|Infecções sexualmente transmissíveis|Herpes genital: aciclovir|CD|A|B|Herpes genital
+70|GO|Ginecologia geral|Sangramento uterino anormal|Sangramento pós-menopausa: pólipo endometrial|DX|I|I|Pólipo endometrial
+71|GO|Ginecologia geral|Massas anexiais|Teratoma maduro (cisto dermoide)|FS|I|I|Teratoma cístico maduro
+72|GO|Ginecologia geral|Vulvovaginites|Vaginose bacteriana: metronidazol|CD|M|B|Vaginose bacteriana
+73|GO|Obstetrícia|Hemorragia pós-parto|Síndrome de Sheehan após DPP|FS|M|I|Síndrome de Sheehan
+74|GO|Obstetrícia|Síndromes hipertensivas da gestação|Síndrome HELLP: definição|FS|M|B|Síndrome HELLP
+75|GO|Obstetrícia|Infecções no pré-natal|Parvovírus B19: Doppler de ACM|EX|M|I|Anemia fetal por parvovírus
+76|GO|Obstetrícia|Gestação gemelar|Restrição de crescimento seletiva|DX|I|A|RCF seletiva
+77|GO|Obstetrícia|Líquido amniótico|Polidrâmnio: displasia tanatofórica|FS|M|I|Polidrâmnio
+78|GO|Obstetrícia|Diagnóstico de gravidez|Sinal de Hegar|FS|M|B|
+79|GO|Obstetrícia|Hemorragias da primeira metade da gestação|Abortamento incompleto: esvaziamento uterino|CD|A|B|Abortamento incompleto
+80|GO|Obstetrícia|Arboviroses na gestação|Dengue na gestante: sinais de alarme|DX|I|I|Dengue na gestação
+81|CM|Pneumologia|Asma|Diagnóstico clínico de asma|DX|I|B|Asma
+82|PREV|Vigilância em saúde|Doenças exantemáticas|Rubéola: confirmação sorológica|EX|M|B|Rubéola
+83|GO|Obstetrícia|Pré-natal|Vacina influenza na gestação: revacinar|PR|M|B|
+84|PREV|Atenção Primária à Saúde|Atributos da APS|Funções da APS|GS|M|I|
+85|PREV|Vigilância em saúde|Mpox|Monitoramento de alto risco: diário|GS|M|I|Mpox
+86|CM|Psiquiatria|Psicoses|Paciente psicótico que recusa tratamento: acolher na APS|CD|A|I|Transtorno psicótico
+87|CM|Geriatria|Cuidados paliativos|Idoso com Alzheimer avançado: cuidados paliativos|ET|A|I|Demência avançada
+88|CM|Pneumologia|Tabagismo|Entrevista motivacional e farmacoterapia|CD|A|I|Tabagismo
+89|CM|Cardiologia|Hipertensão arterial sistêmica|Critério diagnóstico|DX|M|B|HAS
+90|CM|Endocrinologia|Diabetes mellitus|Critérios diagnósticos|DX|M|B|Diabetes mellitus
+91|CM|Cardiologia|Hipertensão arterial sistêmica|HAS controlada: manter|CD|A|B|HAS
+92|CM|Endocrinologia|Diabetes mellitus|Pé diabético: classificação de risco|PR|M|I|
+93|PREV|Atenção Primária à Saúde|Projeto terapêutico singular|Suporte à cuidadora de idosa acamada|GS|A|I|
+94|PREV|Atenção Primária à Saúde|Abordagem familiar|Ciclo de vida familiar: crise acidental|GS|M|I|
+95|PREV|Atenção Primária à Saúde|Abordagem familiar|Genograma|GS|I|I|
+96|PREV|Atenção Primária à Saúde|Registro clínico|RCOP/SOAP|GS|M|B|
+97|CM|Reumatologia|Vasculites|Arterite de células gigantes: VHS|DX|I|I|Arterite de células gigantes
+98|PREV|Atenção Primária à Saúde|Tuberculose|Populações vulneráveis: situação de rua|EP|M|B|
+99|PREV|Vigilância em saúde|Síndromes respiratórias|Definição de SRAG|GS|M|B|
+100|PREV|Vigilância em saúde|Difteria|Pseudomembrana e asfixia|DX|I|B|Difteria
